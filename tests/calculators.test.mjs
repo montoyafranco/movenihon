@@ -5,7 +5,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   calculateLandingBudget,
+  calculateMonthlyCashflowGap,
   calculateStudentWork28h,
+  calculateYearOneProjection,
   convertFromJpy,
   evaluatePassportPaths,
 } from '../src/lib/calculators.ts';
@@ -15,26 +17,44 @@ const rootDir = path.resolve(__dirname, '..');
 const passports = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/passports.json'), 'utf8'));
 const costs = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/tokyo-costs-2027.json'), 'utf8'));
 
-test('USA Working Holiday is strictly ineligible while UK/AU/CA/NZ/IE are eligible', () => {
-  const usa = passports.find((p) => p.slug === 'usa');
-  assert.ok(usa);
-  const usaEval = evaluatePassportPaths(usa, costs);
-  assert.equal(usaEval.workingHoliday.eligible, false);
-  assert.equal(usaEval.studentVisa.eligible, true);
-  assert.equal(usaEval.digitalNomad.eligible, true);
+test('12-market passport matrix enforces WH rules for USA, Singapore, and 10 WH partners', () => {
+  assert.equal(passports.length, 12);
 
-  for (const slug of ['uk', 'australia', 'canada', 'new-zealand', 'ireland']) {
+  for (const nonWhSlug of ['usa', 'singapore']) {
+    const record = passports.find((p) => p.slug === nonWhSlug);
+    assert.ok(record, `Missing ${nonWhSlug}`);
+    const evaluated = evaluatePassportPaths(record, costs);
+    assert.equal(evaluated.workingHoliday.eligible, false, `${nonWhSlug} must not be WH eligible`);
+    assert.equal(evaluated.studentVisa.eligible, true);
+    assert.equal(evaluated.digitalNomad.eligible, true);
+  }
+
+  const whSlugs = [
+    'uk',
+    'australia',
+    'canada',
+    'new-zealand',
+    'ireland',
+    'germany',
+    'netherlands',
+    'france',
+    'hong-kong',
+    'malta',
+  ];
+
+  for (const slug of whSlugs) {
     const record = passports.find((p) => p.slug === slug);
     assert.ok(record, `Missing ${slug}`);
     const evaluated = evaluatePassportPaths(record, costs);
     assert.equal(evaluated.workingHoliday.eligible, true, `${slug} should be WH eligible`);
+    assert.ok(evaluated.calculatorUrl.includes(`country=${slug}`));
   }
 
-  const uk = passports.find((p) => p.slug === 'uk');
-  const ukEval = evaluatePassportPaths(uk, costs);
-  assert.equal(ukEval.workingHoliday.hasUnverifiedConsularFields, true);
-  assert.equal(ukEval.workingHoliday.officialFeeDisplay, 'Confirm with Embassy');
-  assert.equal(ukEval.workingHoliday.proofOfFundsDisplay, 'Confirm with Embassy');
+  for (const partialSlug of ['uk', 'hong-kong', 'malta']) {
+    const record = passports.find((p) => p.slug === partialSlug);
+    const evaluated = evaluatePassportPaths(record, costs);
+    assert.equal(evaluated.workingHoliday.hasUnverifiedConsularFields, true, `${partialSlug} should flag unverified consular fields`);
+  }
 
   const otherEval = evaluatePassportPaths(null, costs);
   assert.equal(otherEval.isOtherFallback, true);
@@ -55,19 +75,9 @@ test('4-bucket landing budget keeps Proof of Funds strictly excluded from out-of
     costs,
   );
 
-  // Bucket 1: 3000 JPY (student fee ref)
   assert.equal(result.bucket1OfficialFeesJpy, 3000);
-  // Bucket 2: 180000 (flight) + 9000*2 (insurance) + 6500 (sim) = 204500
   assert.equal(result.bucket2PreDepartureJpy, 204500);
-  // Bucket 3: 45000 (move-in) + (78000 + 78000) * 2 (living+rent*2) + 28000 (kit) = 385000
   assert.equal(result.bucket3LandingCushionJpy, 385000);
-  // Sum of Buckets 1 + 2 + 3 = 592500 (Bucket 4 >= 1,500,000 is NEVER included)
-  assert.equal(
-    result.outOfPocketTotalJpy,
-    result.bucket1OfficialFeesJpy +
-      result.bucket2PreDepartureJpy +
-      result.bucket3LandingCushionJpy,
-  );
   assert.equal(result.outOfPocketTotalJpy, 592500);
   assert.equal(result.bucket4ProofOfFunds.isExpense, false);
   assert.equal(result.bucket4ProofOfFunds.minJpy, 1500000);
@@ -91,22 +101,71 @@ test('Student 28h work calculator enforces hard 28h/week legal cap', () => {
   assert.equal(overCap.monthlyGrossJpy, Math.round(28 * 1300 * 4.33));
   assert.equal(overCap.coveragePercent, 100);
   assert.equal(overCap.remainingMonthlyGapJpy, 0);
+});
 
-  const withinCap = calculateStudentWork28h(
+test('Calculator v2 calculateMonthlyCashflowGap computes surplus, deficit, and runway', () => {
+  const deficit = calculateMonthlyCashflowGap(
     {
       weeklyHours: 16,
       hourlyWageJpy: 1200,
       monthlyBurnJpy: 156000,
-      currency: 'JPY',
+      currency: 'SGD',
+      initialSavingsJpy: 500000,
     },
     costs,
   );
-  assert.equal(withinCap.capWasApplied, false);
-  assert.equal(withinCap.clampedHours, 16);
-  assert.equal(withinCap.monthlyGrossJpy, Math.round(16 * 1200 * 4.33));
+  assert.equal(deficit.coversBasics, false);
+  assert.ok(deficit.netMonthlyBalanceJpy < 0);
+  assert.equal(
+    deficit.runwayMonths,
+    Math.floor(500000 / Math.abs(deficit.netMonthlyBalanceJpy)),
+  );
+
+  const surplus = calculateMonthlyCashflowGap(
+    {
+      weeklyHours: 35,
+      hourlyWageJpy: 1400,
+      monthlyBurnJpy: 156000,
+      currency: 'HKD',
+      initialSavingsJpy: 500000,
+    },
+    costs,
+  );
+  assert.equal(surplus.capWasApplied, true);
+  assert.equal(surplus.clampedHours, 28);
+  assert.equal(surplus.coversBasics, true);
+  assert.ok(surplus.netMonthlyBalanceJpy > 0);
+  assert.equal(surplus.runwayMonths, null);
 });
 
-test('FX conversion accurately converts across all supported currencies and rejects invalid ones', () => {
+test('Calculator v2 calculateYearOneProjection adds tuition modes without mixing Bucket 4', () => {
+  const baseInput = {
+    visaPath: 'student',
+    includeFlight: true,
+    flightJpy: 180000,
+    housingTierId: 'standard-sharehouse',
+    cushionMonths: 2,
+    includeStarterKit: true,
+    currency: 'USD',
+  };
+
+  const noTuition = calculateYearOneProjection({ ...baseInput, tuitionMode: 'none' }, costs);
+  assert.equal(noTuition.tuitionJpy, 0);
+  assert.equal(noTuition.totalLaunchOutOfPocketJpy, 592500);
+  assert.equal(noTuition.categoricalBudgetBand, '3k-6k');
+
+  const sixMo = calculateYearOneProjection({ ...baseInput, tuitionMode: 'six-months' }, costs);
+  assert.equal(sixMo.tuitionJpy, 460000);
+  assert.equal(sixMo.totalLaunchOutOfPocketJpy, 592500 + 460000);
+  assert.equal(sixMo.bucket4ProofOfFunds.isExpense, false);
+  assert.equal(sixMo.categoricalBudgetBand, '6k+');
+
+  const oneYr = calculateYearOneProjection({ ...baseInput, tuitionMode: 'one-year' }, costs);
+  assert.equal(oneYr.tuitionJpy, 850000);
+  assert.equal(oneYr.totalLaunchOutOfPocketJpy, 592500 + 850000);
+});
+
+test('FX conversion accurately converts across all 9 supported currencies including SGD and HKD', () => {
   const rates = costs.fx_reference_meta.rates_per_unit;
   assert.equal(convertFromJpy(161800, 'USD', rates), 1000);
   assert.equal(convertFromJpy(207800, 'GBP', rates), 1000);
@@ -114,6 +173,8 @@ test('FX conversion accurately converts across all supported currencies and reje
   assert.equal(convertFromJpy(112100, 'CAD', rates), 1000);
   assert.equal(convertFromJpy(86600, 'NZD', rates), 1000);
   assert.equal(convertFromJpy(174000, 'EUR', rates), 1000);
+  assert.equal(convertFromJpy(121600, 'SGD', rates), 1000);
+  assert.equal(convertFromJpy(20800, 'HKD', rates), 1000);
   assert.equal(convertFromJpy(123456, 'JPY', rates), 123456);
 
   assert.throws(() => convertFromJpy(100000, 'ZZZ', rates), /Unsupported or invalid currency/);

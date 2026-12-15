@@ -17,10 +17,12 @@ assert(fs.existsSync(distDir), 'dist/ directory does not exist (run build first)
 const passports = JSON.parse(
   fs.readFileSync(path.join(rootDir, 'src/data/passports.json'), 'utf8'),
 );
+const { GUIDES } = await import('../src/data/guides.ts');
 
 // 1. Verify expected files exist dynamically
 const expectedFiles = [
   'index.html',
+  'countries.html',
   'visa-checker.html',
   'tokyo-budget-calculator.html',
   'about.html',
@@ -31,12 +33,18 @@ const expectedFiles = [
   'sitemap-index.xml',
   'favicon.svg',
   ...passports.map((p) => `move-from/${p.slug}.html`),
+  ...GUIDES.map((g) => `guides/${g.slug}.html`),
 ];
 
 for (const rel of expectedFiles) {
   const full = path.join(distDir, rel);
   assert(fs.existsSync(full), `Missing expected build artifact: dist/${rel}`);
 }
+
+const guidesIndexExists =
+  fs.existsSync(path.join(distDir, 'guides.html')) ||
+  fs.existsSync(path.join(distDir, 'guides/index.html'));
+assert(guidesIndexExists, 'Missing expected build artifact: dist/guides.html or dist/guides/index.html');
 
 // 2. Verify robots.txt matches PUBLIC_IS_STAGING
 const isStaging = process.env.PUBLIC_IS_STAGING === 'true';
@@ -67,7 +75,10 @@ function walkHtml(dir, base = '') {
 }
 
 const htmlFiles = walkHtml(distDir);
-assert(htmlFiles.length >= expectedFiles.filter((f) => f.endsWith('.html')).length, 'Unexpected low HTML file count');
+assert(
+  htmlFiles.length >= expectedFiles.filter((f) => f.endsWith('.html')).length + 1,
+  'Unexpected low HTML file count',
+);
 
 function resolveInternalHref(rawHref) {
   const clean = rawHref.split('#')[0].split('?')[0];
@@ -83,9 +94,27 @@ function resolveInternalHref(rawHref) {
   return candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile());
 }
 
+const bannedCliches = [
+  /land of the rising sun/i,
+  /embark on an unforgettable journey/i,
+  /unlock your dream life/i,
+  /game-changer/i,
+  /look no further/i,
+  /without breaking the bank/i,
+  /act now!/i,
+];
+
+const guideRelPaths = new Set(GUIDES.map((g) => `guides/${g.slug}.html`));
+
 for (const relHtml of htmlFiles) {
   const html = fs.readFileSync(path.join(distDir, relHtml), 'utf8');
   const is404 = relHtml === '404.html';
+
+  // Mandatory personal name purge check (full HTML, including JSON-LD & meta)
+  assert(
+    !/\b(franco|miho|agus)\b/i.test(html),
+    `${relHtml}: forbidden personal name reference (Franco/Miho/Agus) found in compiled HTML`,
+  );
 
   // Title & meta description
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
@@ -106,12 +135,23 @@ for (const relHtml of htmlFiles) {
   if (!is404) {
     assert(ldMatches.length > 0, `${relHtml}: expected at least one JSON-LD block`);
   }
+  const parsedSchemas = [];
   for (const m of ldMatches) {
     try {
-      JSON.parse(m[1]);
+      parsedSchemas.push(JSON.parse(m[1]));
     } catch (err) {
       throw new Error(`${relHtml}: invalid JSON-LD (${err.message})`);
     }
+  }
+
+  if (guideRelPaths.has(relHtml)) {
+    const hasArticle = parsedSchemas.some((s) => s['@type'] === 'Article');
+    const faqSchema = parsedSchemas.find((s) => s['@type'] === 'FAQPage');
+    assert(hasArticle, `${relHtml}: missing Article JSON-LD`);
+    assert(
+      faqSchema && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= 4,
+      `${relHtml}: missing FAQPage JSON-LD with >= 4 questions`,
+    );
   }
 
   // Internal link check
@@ -131,8 +171,11 @@ for (const relHtml of htmlFiles) {
   assert(!/teayudojapon/i.test(html), `${relHtml}: forbidden teayudojapon reference found`);
   assert(!/wa\.me|whatsapp\.com/i.test(html), `${relHtml}: forbidden WhatsApp link found`);
   assert(!/coming soon/i.test(visible), `${relHtml}: forbidden "coming soon" placeholder found`);
+  for (const rx of bannedCliches) {
+    assert(!rx.test(visible), `${relHtml}: banned AI cliché matched (${rx})`);
+  }
 }
 
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} dynamic country routes, 0 broken links, JSON-LD valid)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${GUIDES.length} guides w/ FAQPage JSON-LD, 0 broken links, 0 personal names)`,
 );

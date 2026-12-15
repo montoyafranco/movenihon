@@ -28,19 +28,50 @@ function isValidHttpsUrl(url) {
   }
 }
 
-// 1. Validate passports.json
+// 1. Validate passports.json (12 markets)
 const passports = readJson('src/data/passports.json');
-assert(Array.isArray(passports) && passports.length > 0, 'passports.json must be a non-empty array');
+assert(Array.isArray(passports) && passports.length === 12, `passports.json must contain exactly 12 markets (found ${passports.length})`);
+
+const expectedSlugs = [
+  'usa',
+  'australia',
+  'uk',
+  'canada',
+  'new-zealand',
+  'ireland',
+  'singapore',
+  'germany',
+  'netherlands',
+  'france',
+  'hong-kong',
+  'malta',
+];
 
 const validPageStatuses = new Set(['published', 'draft']);
 const validVisaStatuses = new Set(['verified_official', 'partially_verified', 'pending_official']);
 const validEditorialDepths = new Set(['basic_sheet', 'developed_guide', 'flagship_guide']);
+const validRegions = new Set(['Americas', 'Oceania', 'Europe', 'Asia']);
 const seenSlugs = new Set();
 
 for (const entry of passports) {
   assert(typeof entry.slug === 'string' && entry.slug.length > 0, 'Passport entry missing slug');
   assert(!seenSlugs.has(entry.slug), `Duplicate passport slug "${entry.slug}"`);
   seenSlugs.add(entry.slug);
+
+  assert(validRegions.has(entry.region), `${entry.slug}: invalid region "${entry.region}"`);
+  assert(typeof entry.tier_badge === 'string' && entry.tier_badge.length > 0, `${entry.slug}: missing tier_badge`);
+  assert(
+    typeof entry.card_hook === 'string' && entry.card_hook.length > 10 && entry.card_hook.length <= 120,
+    `${entry.slug}: card_hook must be 11–120 chars (got ${entry.card_hook?.length})`,
+  );
+  assert(
+    entry.wh_highlights &&
+      typeof entry.wh_highlights.quota_display === 'string' &&
+      typeof entry.wh_highlights.stay_display === 'string' &&
+      typeof entry.wh_highlights.repeat_possible === 'boolean' &&
+      typeof entry.wh_highlights.no_annual_cap === 'boolean',
+    `${entry.slug}: invalid wh_highlights`,
+  );
 
   assert(validPageStatuses.has(entry.page_status), `${entry.slug}: invalid page_status`);
   assert(validVisaStatuses.has(entry.visa_data_status), `${entry.slug}: invalid visa_data_status`);
@@ -75,19 +106,41 @@ for (const entry of passports) {
   assert(entry.digital_nomad?.min_annual_income_jpy === 10000000, `${entry.slug}: digital_nomad.min_annual_income_jpy must be 10000000`);
 }
 
+for (const slug of expectedSlugs) {
+  assert(seenSlugs.has(slug), `Missing expected market "${slug}" in passports.json`);
+}
+
 const usa = passports.find((p) => p.slug === 'usa');
 assert(usa && usa.working_holiday.eligible === false, 'Hard invariant violated: usa.working_holiday.eligible must be false');
+const singapore = passports.find((p) => p.slug === 'singapore');
+assert(singapore && singapore.working_holiday.eligible === false, 'Hard invariant violated: singapore.working_holiday.eligible must be false');
 
 // 2. Validate tokyo-costs-2027.json
 const costs = readJson('src/data/tokyo-costs-2027.json');
 assert(costs.fx_reference_meta?.as_of === '2026-12-15', 'fx_reference_meta.as_of must be 2026-12-15');
-for (const code of ['JPY', 'USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR']) {
+const requiredCurrencies = ['JPY', 'USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR', 'SGD', 'HKD'];
+for (const code of requiredCurrencies) {
   const rate = costs.fx_reference_meta?.rates_per_unit?.[code];
   assert(typeof rate === 'number' && rate > 0, `Invalid FX rate for ${code}`);
   assert(typeof costs.fx_reference_meta?.symbols?.[code] === 'string', `Missing symbol for ${code}`);
 }
 assert(costs.student_work_28h?.legal_weekly_cap_hours === 28, 'student_work_28h.legal_weekly_cap_hours must be 28');
 assert(Array.isArray(costs.landing_cushion?.housing_tiers) && costs.landing_cushion.housing_tiers.length === 3, 'housing_tiers must contain 3 tiers');
+assert(
+  typeof costs.language_school_tuition?.six_months_jpy === 'number' &&
+    typeof costs.language_school_tuition?.one_year_jpy === 'number',
+  'tokyo-costs-2027.json missing language_school_tuition numbers',
+);
+const bd = costs.tokyo_monthly_breakdown;
+assert(
+  bd &&
+    bd.food_groceries_jpy +
+      bd.transit_jpy +
+      bd.phone_utilities_misc_jpy +
+      bd.nhi_insurance_first_year_jpy ===
+      costs.landing_cushion.monthly_living_jpy,
+  'tokyo_monthly_breakdown must sum exactly to landing_cushion.monthly_living_jpy',
+);
 
 // 3. Validate affiliates.json
 const affiliates = readJson('src/data/affiliates.json');
@@ -102,4 +155,18 @@ for (const partner of affiliates) {
   assert(typeof partner.street_note === 'string' && partner.street_note.trim().length > 10, `affiliates.json partner "${partner.id}" missing honest street_note`);
 }
 
-console.log(`validate-data: OK (${passports.length} passports, 7 FX currencies, ${affiliates.length} affiliates verified)`);
+// 4. Validate guides.ts slugs match src/pages/guides/*.astro
+const guidesMod = await import('../src/data/guides.ts');
+const guides = guidesMod.GUIDES;
+assert(Array.isArray(guides) && guides.length === 6, `guides.ts must export exactly 6 guides (got ${guides?.length})`);
+for (const g of guides) {
+  const guideFile = path.join(rootDir, 'src/pages/guides', `${g.slug}.astro`);
+  assert(fs.existsSync(guideFile), `Missing guide page file: src/pages/guides/${g.slug}.astro`);
+  for (const pid of g.relatedPartners) {
+    assert(partnerIds.has(pid), `Guide "${g.slug}" references unknown partner "${pid}"`);
+  }
+}
+
+console.log(
+  `validate-data: OK (${passports.length} passports, ${requiredCurrencies.length} FX currencies, ${affiliates.length} affiliates, ${guides.length} guides verified)`,
+);
