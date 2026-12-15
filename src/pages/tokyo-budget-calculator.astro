@@ -14,7 +14,7 @@ const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
 
 <BaseLayout
   title="2027 Tokyo Budget & 28h Student Income Calculator | MoveNihon"
-  description="Calculate your real 2027 Tokyo moving budget in USD, GBP, AUD, CAD, NZD, EUR, or JPY with strict 4-bucket separation and legal 28h/week student work math."
+  description="Calculate your real 2027 Tokyo moving budget in USD, GBP, AUD, CAD, NZD, EUR, SGD, HKD, or JPY with strict 4-bucket separation, language school tuition, and 28h/week cashflow math."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Tokyo Budget Calculator', path: '/tokyo-budget-calculator' },
@@ -66,11 +66,20 @@ const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
                 </tr>
               ))}
               <tr>
-                <td class="font-bold text-ink">Monthly Living (Food, Transit, Utilities)</td>
+                <td class="font-bold text-ink">Monthly Living (Food, Transit, Utilities, Yr-1 NHI)</td>
                 <td class="font-mono tabular-nums whitespace-nowrap">
                   ¥{costs.landing_cushion.monthly_living_jpy.toLocaleString('en-US')}/mo
                 </td>
-                <td class="text-xs">Groceries, Suica commute, phone plan, basic social</td>
+                <td class="text-xs">
+                  Food ¥{costs.tokyo_monthly_breakdown.food_groceries_jpy.toLocaleString('en-US')} · Transit ¥{costs.tokyo_monthly_breakdown.transit_jpy.toLocaleString('en-US')} · Phone/Utils ¥{costs.tokyo_monthly_breakdown.phone_utilities_misc_jpy.toLocaleString('en-US')} · Yr-1 NHI ¥{costs.tokyo_monthly_breakdown.nhi_insurance_first_year_jpy.toLocaleString('en-US')}
+                </td>
+              </tr>
+              <tr>
+                <td class="font-bold text-ink">Language School Tuition (Optional)</td>
+                <td class="font-mono tabular-nums whitespace-nowrap">
+                  ¥{costs.language_school_tuition.six_months_jpy.toLocaleString('en-US')}–¥{costs.language_school_tuition.one_year_jpy.toLocaleString('en-US')}
+                </td>
+                <td class="text-xs">6-month (~¥460k) or 1-year (~¥850k) upfront tuition estimate</td>
               </tr>
               <tr>
                 <td class="font-bold text-ink">Day-1 Starter Kit</td>

@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CountryCard from '../components/CountryCard.astro';
+import SourceBadge from '../components/SourceBadge.astro';
+import passportsData from '../data/passports.json';
+import costsData from '../data/tokyo-costs-2027.json';
+import type { PassportRecord, TokyoCostsData } from '../lib/calculators';
+
+const passports = passportsData as PassportRecord[];
+const costs = costsData as TokyoCostsData;
+
+const whEligibleCount = passports.filter((p) => p.working_holiday.eligible).length;
+const repeatCount = passports.filter((p) => p.wh_highlights.repeat_possible).length;
+const noCapCount = passports.filter((p) => p.wh_highlights.no_annual_cap).length;
+const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).length;
+---
+
+<BaseLayout
+  title={`Japan Relocation Playbooks: ${passports.length} Passport Guides (2027) | MoveNihon`}
+  description={`Filter ${passports.length} verified Home Country -> Japan passport playbooks by Working Holiday eligibility, 2-year repeat rules, annual quotas, and 2027 Tokyo landing cash.`}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Countries', path: '/countries' },
+  ]}
+>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
+      <div class="flex flex-wrap items-center gap-2">
+        <SourceBadge type="official" date={costs.fx_reference_meta.as_of} />
+        <SourceBadge type="math" date={costs.fx_reference_meta.as_of} />
+      </div>
+
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        {passports.length} Passport Playbooks — 2027 Edition
+      </h1>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-ink-muted">
+        Every playbook tracks official <strong class="font-semibold text-ink">Home Country &rarr; Japan</strong> bilateral visa rules, consular bank proof thresholds, and a realistic 2-month Tokyo landing cushion in your own currency.
+      </p>
+
+      <!-- Interactive Filter Toolbar -->
+      <div
+        class="mt-7 rounded-2xl border border-slate-200 bg-surface p-4 sm:p-5"
+        data-countries-directory
+      >
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            class="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter passport playbooks"
+          >
+            <button
+              type="button"
+              data-country-filter="all"
+              aria-pressed="true"
+              class="rounded-full border border-ink bg-ink px-3.5 py-2 text-xs font-bold text-white transition-colors cursor-pointer"
+            >
+              All ({passports.length})
+            </button>
+            <button
+              type="button"
+              data-country-filter="wh-eligible"
+              aria-pressed="false"
+              class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 cursor-pointer"
+            >
+              Working Holiday Eligible ({whEligibleCount})
+            </button>
+            <button
+              type="button"
+              data-country-filter="repeat"
+              aria-pressed="false"
+              class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 cursor-pointer"
+            >
+              2-Year / Repeat Stay ({repeatCount})
+            </button>
+            <button
+              type="button"
+              data-country-filter="no-cap"
+              aria-pressed="false"
+              class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 cursor-pointer"
+            >
+              No Annual Quota Cap ({noCapCount})
+            </button>
+            <button
+              type="button"
+              data-country-filter="student-nomad"
+              aria-pressed="false"
+              class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 cursor-pointer"
+            >
+              Student &amp; Digital Nomad Route ({studentRouteCount})
+            </button>
+          </div>
+
+          <div class="relative w-full lg:w-64">
+            <label for="country-search" class="sr-only">Search by country, region, or currency</label>
+            <input
+              id="country-search"
+              type="search"
+              data-country-search
+              placeholder="Search country or currency (EUR, AUD)..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-ink focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-xs text-slate-600">
+          <span data-country-count class="font-semibold">
+            Showing {passports.length} of {passports.length} passport playbooks
+          </span>
+          <a href="/visa-checker" class="font-bold text-brand hover:text-brand-dark">
+            Open side-by-side matrix &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div
+      class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+      data-countries-grid
+    >
+      {passports.map((country) => (
+        <CountryCard country={country} costs={costs} />
+      ))}
+    </div>
+
+    <div
+      class="hidden rounded-2xl border border-slate-200 bg-white p-10 text-center"
+      data-countries-empty
+    >
+      <p class="text-lg font-extrabold text-ink">No passport playbooks match your filter.</p>
+      <p class="mt-1 text-sm text-ink-muted">
+        Try clearing the search query or switching back to all {passports.length} inbound markets.
+      </p>
+      <button
+        type="button"
+        data-countries-reset
+        class="mt-4 inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-slate-800 cursor-pointer"
+      >
+        Reset filters
+      </button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initCountriesDirectory() {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-country-filter]');
+    const searchInput = document.querySelector<HTMLInputElement>('[data-country-search]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-country-card]');
+    const countEl = document.querySelector<HTMLElement>('[data-country-count]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-countries-empty]');
+    const resetBtn = document.querySelector<HTMLButtonElement>('[data-countries-reset]');
+
+    if (!cards.length) return;
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    const applyFilters = () => {
+      let visibleCount = 0;
+      const q = searchQuery.trim().toLowerCase();
+
+      cards.forEach((card) => {
+        const isWh = card.dataset.whEligible === 'true';
+        const isRepeat = card.dataset.repeat === 'true';
+        const isNoCap = card.dataset.noCap === 'true';
+        const matchesFilter =
+          activeFilter === 'all' ||
+          (activeFilter === 'wh-eligible' && isWh) ||
+          (activeFilter === 'repeat' && isRepeat) ||
+          (activeFilter === 'no-cap' && isNoCap) ||
+          (activeFilter === 'student-nomad' && !isWh);
+
+        const haystack = [
+          card.dataset.name ?? '',
+          card.dataset.shortName ?? '',
+          card.dataset.currency ?? '',
+          card.dataset.region ?? '',
+        ].join(' ');
+        const matchesSearch = q === '' || haystack.includes(q);
+
+        const visible = matchesFilter && matchesSearch;
+        card.classList.toggle('hidden', !visible);
+        if (visible) visibleCount += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visibleCount} of ${cards.length} passport playbooks`;
+      }
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      filterButtons.forEach((btn) => {
+        const isActive = btn.dataset.countryFilter === activeFilter;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'rounded-full border border-ink bg-ink px-3.5 py-2 text-xs font-bold text-white transition-colors cursor-pointer'
+          : 'rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 cursor-pointer';
+      });
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.countryFilter ?? 'all';
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      applyFilters();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      activeFilter = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      applyFilters();
+    });
+  }
+
+  initCountriesDirectory();
+</script>

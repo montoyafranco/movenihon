@@ -6,11 +6,15 @@ export interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navLinks = [
-  { href: '/visa-checker', label: 'Visa Checker' },
-  { href: '/tokyo-budget-calculator', label: '2027 Budget' },
-  { href: '/#countries', label: 'Countries' },
-  { href: '/about', label: 'About' },
+  { href: '/countries', label: 'Countries', matchPrefixes: ['/countries', '/move-from'] },
+  { href: '/visa-checker', label: 'Visa Checker', matchPrefixes: ['/visa-checker'] },
+  { href: '/tokyo-budget-calculator', label: '2027 Budget', matchPrefixes: ['/tokyo-budget-calculator'] },
+  { href: '/guides', label: 'Guides', matchPrefixes: ['/guides'] },
+  { href: '/about', label: 'About', matchPrefixes: ['/about'] },
 ];
+
+const isLinkActive = (prefixes: string[]) =>
+  prefixes.some((prefix) => currentPath === prefix || currentPath.startsWith(`${prefix}/`));
 ---
 
 <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-surface/95 backdrop-blur-md">
@@ -24,12 +28,12 @@ const navLinks = [
 
     <nav aria-label="Primary navigation" class="hidden items-center gap-6 md:flex">
       {navLinks.map((item) => {
-        const isActive = item.href !== '/#countries' && currentPath === item.href;
+        const active = isLinkActive(item.matchPrefixes);
         return (
           <a
             href={item.href}
             class={`text-sm font-semibold transition-colors ${
-              isActive
+              active
                 ? 'text-brand'
                 : 'text-ink-muted hover:text-ink'
             }`}
@@ -64,15 +68,20 @@ const navLinks = [
     id="mobile-menu-panel"
     class="hidden border-t border-slate-200 bg-white px-4 py-4 md:hidden"
   >
-    <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
-      {navLinks.map((item) => (
-        <a
-          href={item.href}
-          class="rounded-lg px-3 py-2 text-base font-semibold text-ink hover:bg-slate-50"
-        >
-          {item.label}
-        </a>
-      ))}
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-2">
+      {navLinks.map((item) => {
+        const active = isLinkActive(item.matchPrefixes);
+        return (
+          <a
+            href={item.href}
+            class={`rounded-lg px-3 py-2 text-base font-semibold transition-colors ${
+              active ? 'bg-rose-50 text-brand' : 'text-ink hover:bg-slate-50'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
       <a
         href="/tokyo-budget-calculator"
         class="mt-1 inline-flex items-center justify-center rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"

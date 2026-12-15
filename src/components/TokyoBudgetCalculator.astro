@@ -1,10 +1,12 @@
 ---
 import costsData from '../data/tokyo-costs-2027.json';
+import passportsData from '../data/passports.json';
 import {
-  calculateLandingBudget,
-  calculateStudentWork28h,
+  calculateMonthlyCashflowGap,
+  calculateYearOneProjection,
   formatCurrency,
   type CurrencyCode,
+  type PassportRecord,
   type TokyoCostsData,
 } from '../lib/calculators';
 
@@ -13,12 +15,33 @@ export interface Props {
 }
 
 const costs = costsData as TokyoCostsData;
+const passports = passportsData as PassportRecord[];
 const { initialCurrency = 'USD' } = Astro.props;
 
-const currencies: CurrencyCode[] = ['USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR', 'JPY'];
+const currencies: CurrencyCode[] = [
+  'USD',
+  'GBP',
+  'AUD',
+  'CAD',
+  'NZD',
+  'EUR',
+  'SGD',
+  'HKD',
+  'JPY',
+];
 const symbols = costs.fx_reference_meta.symbols;
 
-const initialBudget = calculateLandingBudget(
+const passportMeta = passports.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  shortName: p.shortName,
+  flag: p.flag,
+  currency: p.currency,
+  whEligible: p.working_holiday.eligible,
+  stayDisplay: p.wh_highlights.stay_display,
+}));
+
+const initialProjection = calculateYearOneProjection(
   {
     visaPath: 'working-holiday',
     includeFlight: true,
@@ -27,19 +50,23 @@ const initialBudget = calculateLandingBudget(
     cushionMonths: costs.landing_cushion.default_cushion_months,
     includeStarterKit: true,
     currency: initialCurrency,
+    tuitionMode: 'none',
   },
   costs,
 );
 
-const initialWork = calculateStudentWork28h(
+const initialCashflow = calculateMonthlyCashflowGap(
   {
     weeklyHours: costs.student_work_28h.default_weekly_hours,
     hourlyWageJpy: costs.student_work_28h.hourly_wage_jpy.default,
-    monthlyBurnJpy: initialBudget.monthlyBurnJpy,
+    monthlyBurnJpy: initialProjection.monthlyBurnJpy,
     currency: initialCurrency,
   },
   costs,
 );
+
+const wagePresets = [1200, 1350, 1500];
+const breakdown = costs.tokyo_monthly_breakdown;
 ---
 
 <section
@@ -47,17 +74,36 @@ const initialWork = calculateStudentWork28h(
   data-budget-calculator
   data-default-currency={initialCurrency}
 >
-  <div class="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+  <!-- Country Context Banner (hydrated when ?country= is present) -->
+  <div
+    class="mb-5 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-xs"
+    data-calc-country-banner
+  >
+    <div class="flex items-center gap-2 font-semibold text-ink">
+      <span data-calc-country-flag aria-hidden="true"></span>
+      <span data-calc-country-label></span>
+    </div>
+    <a
+      href="/countries"
+      data-calc-country-link
+      class="font-bold text-brand underline hover:text-brand-dark"
+    >
+      Open country playbook &rarr;
+    </a>
+  </div>
+
+  <!-- Top Header + 9-Currency Switcher -->
+  <div class="flex flex-col gap-4 border-b border-slate-200 pb-5 lg:flex-row lg:items-end lg:justify-between">
     <div>
       <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-money-dark">
-        MoveNihon Real Math · 4-Bucket Separation
+        MoveNihon Calculator v2 · 4-Bucket Separation
       </span>
       <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-        2027 Tokyo Landing Cushion &amp; 28h Income Estimator
+        2027 Tokyo Landing Cushion, Tuition &amp; 28h Cashflow Planner
       </h2>
       <p class="mt-1 text-sm text-ink-muted">
         FX reference as of <span class="font-mono font-semibold text-ink">{costs.fx_reference_meta.as_of}</span>.
-        Out-of-pocket costs (Buckets ①–③) are strictly separated from visa liquidity (Bucket ④).
+        Out-of-pocket costs (Buckets ①–③) remain strictly separate from visa liquidity (Bucket ④).
       </p>
     </div>
 
@@ -83,12 +129,13 @@ const initialWork = calculateStudentWork28h(
   </div>
 
   <div class="mt-6 grid gap-8 lg:grid-cols-12">
-    <!-- Controls -->
+    <!-- Left Column: Controls -->
     <div class="space-y-6 lg:col-span-7">
+      <!-- 1. Visa Path -->
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-          1. Visa Path (Affects Bucket ① &amp; Bucket ④)
-        </label>
+        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+          1. Visa Path (Sets Bucket ① Fee &amp; Bucket ④ Liquidity)
+        </span>
         <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <button
             type="button"
@@ -117,10 +164,52 @@ const initialWork = calculateStudentWork28h(
         </div>
       </div>
 
+      <!-- 2. Language School Tuition Toggle -->
+      <div class="rounded-xl border border-slate-200 bg-surface p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-extrabold text-ink">
+            2. Planning to attend a Japanese language school?
+          </span>
+          <span class="font-mono text-[11px] font-semibold text-slate-500">
+            Upfront tuition toggle
+          </span>
+        </div>
+        <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <button
+            type="button"
+            data-calc-tuition="none"
+            aria-pressed="true"
+            class="rounded-xl border border-ink bg-ink px-3 py-2 text-left text-xs font-bold text-white cursor-pointer"
+          >
+            No / Working Holiday
+          </button>
+          <button
+            type="button"
+            data-calc-tuition="six-months"
+            aria-pressed="false"
+            class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-left text-xs font-bold text-ink hover:border-slate-400 cursor-pointer"
+          >
+            6 months (~¥460k)
+          </button>
+          <button
+            type="button"
+            data-calc-tuition="one-year"
+            aria-pressed="false"
+            class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-left text-xs font-bold text-ink hover:border-slate-400 cursor-pointer"
+          >
+            1 year (~¥850k)
+          </button>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          {costs.language_school_tuition.note} Choosing 6 or 12 months highlights Student COE bank balance proof in Bucket ④ (not added twice).
+        </p>
+      </div>
+
+      <!-- 3. Flight -->
       <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
         <div class="flex items-center justify-between gap-3">
           <label for="calc-include-flight" class="text-sm font-bold text-ink cursor-pointer">
-            2. Include One-Way / Return Flight
+            3. Include One-Way / Return Flight
           </label>
           <input
             id="calc-include-flight"
@@ -154,9 +243,10 @@ const initialWork = calculateStudentWork28h(
         </div>
       </div>
 
+      <!-- 4. Housing Tier -->
       <div>
         <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-          3. Initial Tokyo Housing Tier
+          4. Initial Tokyo Housing Tier
         </span>
         <div class="mt-2 grid gap-2.5">
           {costs.landing_cushion.housing_tiers.map((tier) => {
@@ -185,10 +275,11 @@ const initialWork = calculateStudentWork28h(
         </div>
       </div>
 
+      <!-- 5. Cushion Months & Starter Kit -->
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-            4. Landing Cushion Months
+            5. Landing Cushion Months
           </span>
           <div class="mt-2 grid grid-cols-3 gap-2">
             {costs.landing_cushion.cushion_months_options.map((m) => {
@@ -228,31 +319,37 @@ const initialWork = calculateStudentWork28h(
         </div>
       </div>
 
-      <!-- Optional 28h/week Student Income Module -->
-      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <div class="flex items-center justify-between gap-3">
+      <!-- 6. Visual Monthly Cashflow Gap Module (28h Legal Cap vs Monthly Burn) -->
+      <div class="rounded-2xl border border-slate-200 bg-surface p-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <label for="calc-enable-28h" class="text-sm font-extrabold text-ink cursor-pointer">
-              Optional: Estimate 28h/Week Student Part-Time Income
-            </label>
-            <p class="text-xs text-ink-muted">
-              Hard-capped at the legal ISA 28h/week limit during school terms.
-            </p>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              6. Monthly Cashflow Gap (28h Part-Time vs. Living Burn)
+            </span>
+            <h3 class="mt-1 text-base font-extrabold text-ink">
+              Can part-time work cover your Tokyo month?
+            </h3>
           </div>
-          <input
-            id="calc-enable-28h"
-            type="checkbox"
-            data-calc-enable-28h
-            class="h-4 w-4 accent-money cursor-pointer"
-          />
+          <span
+            data-calc-gap-badge
+            class={`rounded-full px-3 py-1 text-xs font-bold tabular-nums ${
+              initialCashflow.coversBasics
+                ? 'bg-emerald-100 text-emerald-950'
+                : 'bg-amber-100 text-amber-950'
+            }`}
+          >
+            {initialCashflow.coversBasics
+              ? `Covers monthly basics (+${formatCurrency(initialCashflow.netMonthlyBalanceJpy, 'JPY', symbols)}/mo buffer)`
+              : `Monthly gap: ${formatCurrency(initialCashflow.netMonthlyBalanceJpy, 'JPY', symbols)}/mo — draw from savings`}
+          </span>
         </div>
 
-        <div class="mt-4 hidden space-y-4 border-t border-slate-200 pt-4" data-calc-28h-panel>
+        <div class="mt-4 space-y-4">
           <div>
             <div class="flex justify-between text-xs">
-              <span class="font-semibold text-ink">Weekly part-time hours (legal max: 28h)</span>
+              <span class="font-semibold text-ink">Weekly part-time hours (0–28h legal Student Visa cap)</span>
               <span class="font-mono font-bold text-ink tabular-nums" data-calc-hours-display>
-                {initialWork.clampedHours}h / week
+                {initialCashflow.clampedHours}h / week
               </span>
             </div>
             <input
@@ -268,11 +365,23 @@ const initialWork = calculateStudentWork28h(
           </div>
 
           <div>
-            <div class="flex justify-between text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span class="font-semibold text-ink">Tokyo hourly wage (2027 realistic range)</span>
-              <span class="font-mono font-bold text-ink tabular-nums" data-calc-wage-display>
-                ¥{initialWork.hourlyWageJpy.toLocaleString('en-US')} / hr
-              </span>
+              <div class="flex items-center gap-1.5">
+                {wagePresets.map((preset) => (
+                  <button
+                    type="button"
+                    data-calc-wage-preset={preset}
+                    aria-pressed={preset === costs.student_work_28h.hourly_wage_jpy.default ? 'true' : 'false'}
+                    class="rounded-md border border-slate-300 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-ink hover:border-ink cursor-pointer"
+                  >
+                    ¥{preset.toLocaleString('en-US')}
+                  </button>
+                ))}
+                <span class="font-mono font-bold text-ink tabular-nums ml-1" data-calc-wage-display>
+                  ¥{initialCashflow.hourlyWageJpy.toLocaleString('en-US')}/hr
+                </span>
+              </div>
             </div>
             <input
               type="range"
@@ -286,90 +395,137 @@ const initialWork = calculateStudentWork28h(
             />
           </div>
 
-          <div class="grid gap-3 rounded-lg border border-emerald-200 bg-white p-3 sm:grid-cols-3">
+          <!-- Pure Tailwind Comparative Bars -->
+          <div class="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
             <div>
-              <span class="text-[11px] font-bold uppercase text-slate-500">Est. Monthly Gross</span>
-              <p class="font-mono text-base font-extrabold text-money-dark tabular-nums" data-calc-work-gross>
-                {formatCurrency(initialWork.monthlyGrossLocal, initialCurrency, symbols)}
-              </p>
-              <p class="font-mono text-[11px] text-slate-500 tabular-nums" data-calc-work-gross-jpy>
-                ({formatCurrency(initialWork.monthlyGrossJpy, 'JPY', symbols)})
-              </p>
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-ink">Monthly Living Burn (Rent + ¥78k Basics)</span>
+                <span class="font-mono font-bold text-ink tabular-nums" data-calc-bar-burn-label>
+                  {formatCurrency(initialCashflow.monthlyBurnLocal, initialCurrency, symbols)} ({formatCurrency(initialCashflow.monthlyBurnJpy, 'JPY', symbols)})
+                </span>
+              </div>
+              <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+                <div
+                  data-calc-bar-burn
+                  class="h-full rounded-full bg-slate-800 transition-all duration-200"
+                  style="width: 100%"
+                ></div>
+              </div>
             </div>
+
             <div>
-              <span class="text-[11px] font-bold uppercase text-slate-500">Covers Monthly Burn</span>
-              <p class="font-mono text-base font-extrabold text-ink tabular-nums" data-calc-work-coverage>
-                {initialWork.coveragePercent}%
-              </p>
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-money-dark">Est. Monthly Part-Time Income (Gross)</span>
+                <span class="font-mono font-bold text-money-dark tabular-nums" data-calc-bar-income-label>
+                  {formatCurrency(initialCashflow.monthlyIncomeLocal, initialCurrency, symbols)} ({formatCurrency(initialCashflow.monthlyIncomeJpy, 'JPY', symbols)})
+                </span>
+              </div>
+              <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+                <div
+                  data-calc-bar-income
+                  class="h-full rounded-full bg-money transition-all duration-200"
+                  style={`width: ${Math.min(100, initialCashflow.coveragePercent)}%`}
+                ></div>
+              </div>
             </div>
-            <div>
-              <span class="text-[11px] font-bold uppercase text-slate-500">Monthly Gap Needed</span>
-              <p class="font-mono text-base font-extrabold text-ink tabular-nums" data-calc-work-gap>
-                {formatCurrency(initialWork.remainingMonthlyGapLocal, initialCurrency, symbols)}
-              </p>
+
+            <div class="border-t border-slate-100 pt-2.5 text-[11px] leading-relaxed text-slate-600">
+              <strong class="text-ink">¥78k/mo living basics breakdown:</strong> Food ¥{(breakdown.food_groceries_jpy / 1000).toFixed(0)}k · Transit ¥{(breakdown.transit_jpy / 1000).toFixed(0)}k · Phone/Utils ¥{(breakdown.phone_utilities_misc_jpy / 1000).toFixed(0)}k · Yr-1 NHI ¥{(breakdown.nhi_insurance_first_year_jpy / 1000).toFixed(0)}k.
+              <span class="block mt-1">
+                <strong>Legal limit:</strong> Student Visa holders are strictly capped at <strong>28h/week</strong> across all jobs during school terms (up to 40h/week on official school breaks).
+              </span>
             </div>
           </div>
-
-          <p class="text-[11px] leading-relaxed text-slate-600">
-            <strong>Legal rule:</strong> {costs.student_work_28h.legal_note} (Up to 40h/week permitted during official school breaks.)
-          </p>
         </div>
       </div>
     </div>
 
-    <!-- Screenshot-friendly 4-Bucket Summary Card -->
+    <!-- Right Column: Screenshot-Ready Summary Card -->
     <div class="lg:col-span-5">
       <div class="sticky top-20 space-y-4">
-        <div class="rounded-2xl border-2 border-ink bg-ink p-5 text-white shadow-md">
+        <div
+          class="rounded-2xl border-2 border-ink bg-ink p-5 text-white shadow-lg"
+          data-calc-screenshot-card
+        >
           <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
-              2027 MoveNihon Summary
-            </span>
-            <span class="font-mono text-xs text-slate-300" data-calc-summary-meta>
-              {initialBudget.housingLabel} · {initialBudget.cushionMonths} mo
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold tracking-tight text-white">
+                Move<span class="text-brand">Nihon</span>.com
+              </span>
+              <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                2027 Plan
+              </span>
+            </div>
+            <span class="font-mono text-[11px] text-slate-300" data-calc-summary-meta>
+              {initialProjection.housingLabel} · {initialProjection.cushionMonths} mo
             </span>
           </div>
 
           <div class="mt-4">
             <span class="text-xs font-semibold uppercase tracking-wide text-slate-300">
-              Total Out-of-Pocket Cash Needed (① + ② + ③)
+              Total Launch Cash Needed (① + ② + ③{initialProjection.tuitionJpy > 0 ? ' + Tuition' : ''})
             </span>
             <div class="mt-1 font-mono text-3xl font-extrabold text-white tabular-nums sm:text-4xl" data-calc-total-local>
-              {formatCurrency(initialBudget.outOfPocketTotalLocal, initialCurrency, symbols)}
+              {formatCurrency(initialProjection.totalLaunchOutOfPocketLocal, initialCurrency, symbols)}
             </div>
             <div class="mt-1 font-mono text-sm font-semibold text-emerald-300 tabular-nums" data-calc-total-jpy>
-              {formatCurrency(initialBudget.outOfPocketTotalJpy, 'JPY', symbols)} JPY
+              {formatCurrency(initialProjection.totalLaunchOutOfPocketJpy, 'JPY', symbols)} JPY
             </div>
           </div>
 
-          <div class="mt-5 space-y-2.5 border-t border-slate-700 pt-4 text-sm">
+          <div class="mt-5 space-y-2.5 border-t border-slate-700 pt-4 text-xs sm:text-sm">
             <div class="flex items-center justify-between gap-2">
               <span class="text-slate-300">① Official Government Fees</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-b1>
-                {formatCurrency(initialBudget.bucket1OfficialFeesLocal, initialCurrency, symbols)}
+                {formatCurrency(initialProjection.bucket1OfficialFeesLocal, initialCurrency, symbols)}
               </span>
             </div>
             <div class="flex items-center justify-between gap-2">
               <span class="text-slate-300">② Pre-Departure Setup</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-b2>
-                {formatCurrency(initialBudget.bucket2PreDepartureLocal, initialCurrency, symbols)}
+                {formatCurrency(initialProjection.bucket2PreDepartureLocal, initialCurrency, symbols)}
               </span>
             </div>
             <div class="flex items-center justify-between gap-2">
               <span class="text-slate-300">③ Tokyo Landing Cushion</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-b3>
-                {formatCurrency(initialBudget.bucket3LandingCushionLocal, initialCurrency, symbols)}
+                {formatCurrency(initialProjection.bucket3LandingCushionLocal, initialCurrency, symbols)}
+              </span>
+            </div>
+            <div class="hidden items-center justify-between gap-2 border-t border-slate-800 pt-2" data-calc-tuition-row>
+              <span class="text-emerald-300" data-calc-tuition-label>Language School Tuition</span>
+              <span class="font-mono font-bold text-emerald-300 tabular-nums" data-calc-tuition-val>
+                {formatCurrency(initialProjection.tuitionLocal, initialCurrency, symbols)}
               </span>
             </div>
           </div>
 
-          <div class="mt-4 rounded-xl bg-slate-800/90 p-3 text-xs">
+          <div class="mt-4 rounded-xl bg-slate-800/90 p-3 text-xs space-y-1.5">
             <div class="flex items-center justify-between text-slate-300">
-              <span>Ongoing Tokyo monthly burn</span>
+              <span>Ongoing monthly burn</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-monthly-burn>
-                {formatCurrency(initialBudget.monthlyBurnLocal, initialCurrency, symbols)}/mo ({formatCurrency(initialBudget.monthlyBurnJpy, 'JPY', symbols)})
+                {formatCurrency(initialProjection.monthlyBurnLocal, initialCurrency, symbols)}/mo ({formatCurrency(initialProjection.monthlyBurnJpy, 'JPY', symbols)})
               </span>
             </div>
+            <div class="flex items-center justify-between text-slate-400">
+              <span>28h income offset</span>
+              <span class="font-mono font-semibold text-emerald-300 tabular-nums" data-calc-summary-income>
+                {formatCurrency(initialCashflow.monthlyIncomeLocal, initialCurrency, symbols)}/mo ({initialCashflow.coveragePercent}%)
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-700 pt-3">
+            <span class="font-mono text-[11px] text-slate-400">
+              FX ref: {costs.fx_reference_meta.as_of}
+            </span>
+            <button
+              type="button"
+              data-calc-copy-link
+              class="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20 cursor-pointer"
+            >
+              <span data-calc-copy-text>Copy shareable scenario link</span>
+            </button>
           </div>
         </div>
 
@@ -381,19 +537,19 @@ const initialWork = calculateStudentWork28h(
             </span>
           </div>
           <p class="mt-1.5 font-mono text-sm font-bold text-ink tabular-nums" data-calc-b4-range>
-            {initialBudget.bucket4ProofOfFunds.minLocal !== null
-              ? `${formatCurrency(initialBudget.bucket4ProofOfFunds.minLocal, initialCurrency, symbols)}${
-                  initialBudget.bucket4ProofOfFunds.maxLocal !== null
-                    ? ` – ${formatCurrency(initialBudget.bucket4ProofOfFunds.maxLocal, initialCurrency, symbols)}`
+            {initialProjection.bucket4ProofOfFunds.minLocal !== null
+              ? `${formatCurrency(initialProjection.bucket4ProofOfFunds.minLocal, initialCurrency, symbols)}${
+                  initialProjection.bucket4ProofOfFunds.maxLocal !== null
+                    ? ` – ${formatCurrency(initialProjection.bucket4ProofOfFunds.maxLocal, initialCurrency, symbols)}`
                     : '+'
                 }`
               : 'Varies by embassy'}
           </p>
           <p class="mt-1 text-xs font-semibold text-amber-950" data-calc-b4-label>
-            {initialBudget.bucket4ProofOfFunds.label}
+            {initialProjection.bucket4ProofOfFunds.label}
           </p>
           <p class="mt-1 text-xs leading-relaxed text-amber-900">
-            Never added to your move expense above — you keep this balance in your bank account to satisfy visa checks.
+            Never summed into your move expense above — you keep this liquid balance in your bank account to satisfy visa checks.
           </p>
         </div>
       </div>
@@ -401,50 +557,152 @@ const initialWork = calculateStudentWork28h(
   </div>
 
   <script type="application/json" data-movenihon-calc-costs set:html={JSON.stringify(costs)} />
+  <script type="application/json" data-movenihon-calc-passports set:html={JSON.stringify(passportMeta)} />
 </section>
 
 <script>
   import {
-    calculateLandingBudget,
-    calculateStudentWork28h,
+    calculateMonthlyCashflowGap,
+    calculateYearOneProjection,
     formatCurrency,
     type CurrencyCode,
     type HousingTierId,
     type TokyoCostsData,
+    type TuitionMode,
     type VisaPath,
   } from '../lib/calculators';
 
-  const VALID_CURRENCIES: CurrencyCode[] = ['JPY', 'USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR'];
+  interface PassportMetaItem {
+    slug: string;
+    name: string;
+    shortName: string;
+    flag: string;
+    currency: CurrencyCode;
+    whEligible: boolean;
+    stayDisplay: string;
+  }
+
+  const VALID_CURRENCIES: CurrencyCode[] = [
+    'JPY',
+    'USD',
+    'GBP',
+    'AUD',
+    'CAD',
+    'NZD',
+    'EUR',
+    'SGD',
+    'HKD',
+  ];
+  const VALID_VISAS: VisaPath[] = ['working-holiday', 'student', 'digital-nomad'];
+  const VALID_HOUSING: HousingTierId[] = [
+    'budget-sharehouse',
+    'standard-sharehouse',
+    'furnished-apartment',
+  ];
+  const VALID_TUITION: TuitionMode[] = ['none', 'six-months', 'one-year'];
 
   function initTokyoBudgetCalculators() {
     const roots = document.querySelectorAll<HTMLElement>('[data-budget-calculator]');
     roots.forEach((root) => {
       const costsEl = root.querySelector<HTMLScriptElement>('script[data-movenihon-calc-costs]');
+      const passportsEl = root.querySelector<HTMLScriptElement>('script[data-movenihon-calc-passports]');
       if (!costsEl?.textContent) return;
+
       const costs = JSON.parse(costsEl.textContent) as TokyoCostsData;
+      const passportMeta = passportsEl?.textContent
+        ? (JSON.parse(passportsEl.textContent) as PassportMetaItem[])
+        : [];
       const symbols = costs.fx_reference_meta.symbols;
 
       const params = new URLSearchParams(window.location.search);
+      const urlCountry = params.get('country')?.toLowerCase() ?? '';
+      const matchedCountry = passportMeta.find((p) => p.slug === urlCountry) ?? null;
+
       const urlCurr = params.get('currency')?.toUpperCase() as CurrencyCode | undefined;
       const defaultCurr = (root.dataset.defaultCurrency as CurrencyCode) || 'USD';
+      const initialCurrency: CurrencyCode =
+        urlCurr && VALID_CURRENCIES.includes(urlCurr)
+          ? urlCurr
+          : matchedCountry && VALID_CURRENCIES.includes(matchedCountry.currency)
+            ? matchedCountry.currency
+            : defaultCurr;
+
+      const urlVisa = params.get('visa') as VisaPath | null;
+      const initialVisa: VisaPath =
+        urlVisa && VALID_VISAS.includes(urlVisa)
+          ? urlVisa
+          : matchedCountry
+            ? matchedCountry.whEligible
+              ? 'working-holiday'
+              : 'student'
+            : 'working-holiday';
+
+      const urlHousing = params.get('housing') as HousingTierId | null;
+      const initialHousing: HousingTierId =
+        urlHousing && VALID_HOUSING.includes(urlHousing) ? urlHousing : 'standard-sharehouse';
+
+      const urlMonths = Number(params.get('months'));
+      const initialMonths =
+        Number.isFinite(urlMonths) && urlMonths >= 1 && urlMonths <= 3
+          ? Math.round(urlMonths)
+          : costs.landing_cushion.default_cushion_months;
+
+      const urlHours = Number(params.get('hours'));
+      const initialHours =
+        params.has('hours') && Number.isFinite(urlHours) && urlHours >= 0 && urlHours <= 28
+          ? Math.round(urlHours)
+          : costs.student_work_28h.default_weekly_hours;
+
+      const urlWage = Number(params.get('wage'));
+      const initialWage =
+        Number.isFinite(urlWage) &&
+        urlWage >= costs.student_work_28h.hourly_wage_jpy.min &&
+        urlWage <= costs.student_work_28h.hourly_wage_jpy.max
+          ? Math.round(urlWage)
+          : costs.student_work_28h.hourly_wage_jpy.default;
+
+      const urlTuition = params.get('tuition') as TuitionMode | null;
+      const initialTuition: TuitionMode =
+        urlTuition && VALID_TUITION.includes(urlTuition) ? urlTuition : 'none';
 
       const state = {
-        currency: (urlCurr && VALID_CURRENCIES.includes(urlCurr) ? urlCurr : defaultCurr) as CurrencyCode,
-        visaPath: 'working-holiday' as VisaPath,
+        countrySlug: matchedCountry?.slug ?? '',
+        currency: initialCurrency,
+        visaPath: initialVisa,
+        tuitionMode: initialTuition,
         includeFlight: true,
         flightJpy: costs.pre_departure.flight_jpy.default,
-        housingTierId: 'standard-sharehouse' as HousingTierId,
-        cushionMonths: costs.landing_cushion.default_cushion_months,
+        housingTierId: initialHousing,
+        cushionMonths: initialMonths,
         includeStarterKit: true,
-        enable28h: false,
-        weeklyHours: costs.student_work_28h.default_weekly_hours,
-        hourlyWageJpy: costs.student_work_28h.hourly_wage_jpy.default,
+        weeklyHours: initialHours,
+        hourlyWageJpy: initialWage,
       };
+
+      const countryBannerEl = root.querySelector<HTMLElement>('[data-calc-country-banner]');
+      const countryFlagEl = root.querySelector<HTMLElement>('[data-calc-country-flag]');
+      const countryLabelEl = root.querySelector<HTMLElement>('[data-calc-country-label]');
+      const countryLinkEl = root.querySelector<HTMLAnchorElement>('[data-calc-country-link]');
+
+      if (matchedCountry && countryBannerEl) {
+        countryBannerEl.classList.remove('hidden');
+        countryBannerEl.classList.add('flex');
+        if (countryFlagEl) countryFlagEl.textContent = matchedCountry.flag;
+        if (countryLabelEl) {
+          countryLabelEl.textContent = `Preloaded for ${matchedCountry.name} (${matchedCountry.currency}) · ${matchedCountry.stayDisplay}`;
+        }
+        if (countryLinkEl) {
+          countryLinkEl.href = `/move-from/${matchedCountry.slug}`;
+          countryLinkEl.textContent = `Open ${matchedCountry.shortName} playbook →`;
+        }
+      }
 
       const currencyBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-currency]');
       const visaBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-visa]');
+      const tuitionBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-tuition]');
       const housingBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-housing]');
       const monthBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-months]');
+      const wagePresetBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-wage-preset]');
 
       const includeFlightEl = root.querySelector<HTMLInputElement>('[data-calc-include-flight]');
       const flightWrapEl = root.querySelector<HTMLElement>('[data-calc-flight-wrap]');
@@ -452,12 +710,19 @@ const initialWork = calculateStudentWork28h(
       const flightDisplayEl = root.querySelector<HTMLElement>('[data-calc-flight-display]');
       const starterKitEl = root.querySelector<HTMLInputElement>('[data-calc-starter-kit]');
 
-      const enable28hEl = root.querySelector<HTMLInputElement>('[data-calc-enable-28h]');
-      const panel28hEl = root.querySelector<HTMLElement>('[data-calc-28h-panel]');
       const hoursSliderEl = root.querySelector<HTMLInputElement>('[data-calc-hours-slider]');
       const hoursDisplayEl = root.querySelector<HTMLElement>('[data-calc-hours-display]');
       const wageSliderEl = root.querySelector<HTMLInputElement>('[data-calc-wage-slider]');
       const wageDisplayEl = root.querySelector<HTMLElement>('[data-calc-wage-display]');
+
+      if (hoursSliderEl) hoursSliderEl.value = String(state.weeklyHours);
+      if (wageSliderEl) wageSliderEl.value = String(state.hourlyWageJpy);
+
+      const gapBadgeEl = root.querySelector<HTMLElement>('[data-calc-gap-badge]');
+      const barBurnLabelEl = root.querySelector<HTMLElement>('[data-calc-bar-burn-label]');
+      const barIncomeLabelEl = root.querySelector<HTMLElement>('[data-calc-bar-income-label]');
+      const barBurnEl = root.querySelector<HTMLElement>('[data-calc-bar-burn]');
+      const barIncomeEl = root.querySelector<HTMLElement>('[data-calc-bar-income]');
 
       const summaryMetaEl = root.querySelector<HTMLElement>('[data-calc-summary-meta]');
       const totalLocalEl = root.querySelector<HTMLElement>('[data-calc-total-local]');
@@ -465,14 +730,29 @@ const initialWork = calculateStudentWork28h(
       const b1El = root.querySelector<HTMLElement>('[data-calc-b1]');
       const b2El = root.querySelector<HTMLElement>('[data-calc-b2]');
       const b3El = root.querySelector<HTMLElement>('[data-calc-b3]');
+      const tuitionRowEl = root.querySelector<HTMLElement>('[data-calc-tuition-row]');
+      const tuitionLabelEl = root.querySelector<HTMLElement>('[data-calc-tuition-label]');
+      const tuitionValEl = root.querySelector<HTMLElement>('[data-calc-tuition-val]');
       const monthlyBurnEl = root.querySelector<HTMLElement>('[data-calc-monthly-burn]');
+      const summaryIncomeEl = root.querySelector<HTMLElement>('[data-calc-summary-income]');
       const b4RangeEl = root.querySelector<HTMLElement>('[data-calc-b4-range]');
       const b4LabelEl = root.querySelector<HTMLElement>('[data-calc-b4-label]');
 
-      const workGrossEl = root.querySelector<HTMLElement>('[data-calc-work-gross]');
-      const workGrossJpyEl = root.querySelector<HTMLElement>('[data-calc-work-gross-jpy]');
-      const workCoverageEl = root.querySelector<HTMLElement>('[data-calc-work-coverage]');
-      const workGapEl = root.querySelector<HTMLElement>('[data-calc-work-gap]');
+      const copyBtnEl = root.querySelector<HTMLButtonElement>('[data-calc-copy-link]');
+      const copyTextEl = root.querySelector<HTMLElement>('[data-calc-copy-text]');
+
+      const buildShareUrl = () => {
+        const q = new URLSearchParams();
+        if (state.countrySlug) q.set('country', state.countrySlug);
+        q.set('currency', state.currency);
+        q.set('visa', state.visaPath);
+        q.set('housing', state.housingTierId);
+        q.set('months', String(state.cushionMonths));
+        q.set('hours', String(state.weeklyHours));
+        q.set('wage', String(state.hourlyWageJpy));
+        q.set('tuition', state.tuitionMode);
+        return `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+      };
 
       const syncButtons = () => {
         currencyBtns.forEach((btn) => {
@@ -491,6 +771,14 @@ const initialWork = calculateStudentWork28h(
             : 'rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-left text-sm font-bold text-ink hover:bg-white cursor-pointer';
         });
 
+        tuitionBtns.forEach((btn) => {
+          const active = btn.dataset.calcTuition === state.tuitionMode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'rounded-xl border border-ink bg-ink px-3 py-2 text-left text-xs font-bold text-white cursor-pointer'
+            : 'rounded-xl border border-slate-300 bg-white px-3 py-2 text-left text-xs font-bold text-ink hover:border-slate-400 cursor-pointer';
+        });
+
         housingBtns.forEach((btn) => {
           const active = btn.dataset.calcHousing === state.housingTierId;
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -506,6 +794,14 @@ const initialWork = calculateStudentWork28h(
             ? 'rounded-lg border border-ink bg-ink py-2 text-center font-mono text-sm font-bold text-white cursor-pointer'
             : 'rounded-lg border border-slate-300 bg-slate-50 py-2 text-center font-mono text-sm font-bold text-ink hover:bg-white cursor-pointer';
         });
+
+        wagePresetBtns.forEach((btn) => {
+          const active = Number(btn.dataset.calcWagePreset) === state.hourlyWageJpy;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'rounded-md border border-ink bg-ink px-2 py-0.5 font-mono text-[11px] font-bold text-white cursor-pointer'
+            : 'rounded-md border border-slate-300 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-ink hover:border-ink cursor-pointer';
+        });
       };
 
       const render = (emitAnalytics: boolean) => {
@@ -517,50 +813,77 @@ const initialWork = calculateStudentWork28h(
         if (flightDisplayEl) {
           flightDisplayEl.textContent = formatCurrency(state.flightJpy, 'JPY', symbols);
         }
-        if (panel28hEl) {
-          panel28hEl.classList.toggle('hidden', !state.enable28h);
-        }
 
-        const budget = calculateLandingBudget(
+        const effectiveVisaForFunds: VisaPath =
+          state.tuitionMode !== 'none' && state.visaPath !== 'student'
+            ? 'student'
+            : state.visaPath;
+
+        const projection = calculateYearOneProjection(
           {
-            visaPath: state.visaPath,
+            visaPath: effectiveVisaForFunds,
             includeFlight: state.includeFlight,
             flightJpy: state.flightJpy,
             housingTierId: state.housingTierId,
             cushionMonths: state.cushionMonths,
             includeStarterKit: state.includeStarterKit,
             currency: state.currency,
+            tuitionMode: state.tuitionMode,
           },
           costs,
         );
 
-        const work = calculateStudentWork28h(
+        const cashflow = calculateMonthlyCashflowGap(
           {
             weeklyHours: state.weeklyHours,
             hourlyWageJpy: state.hourlyWageJpy,
-            monthlyBurnJpy: budget.monthlyBurnJpy,
+            monthlyBurnJpy: projection.monthlyBurnJpy,
             currency: state.currency,
           },
           costs,
         );
 
         if (summaryMetaEl) {
-          summaryMetaEl.textContent = `${budget.housingLabel} · ${budget.cushionMonths} mo`;
+          summaryMetaEl.textContent = `${projection.housingLabel} · ${projection.cushionMonths} mo`;
         }
         if (totalLocalEl) {
-          totalLocalEl.textContent = formatCurrency(budget.outOfPocketTotalLocal, state.currency, symbols);
+          totalLocalEl.textContent = formatCurrency(
+            projection.totalLaunchOutOfPocketLocal,
+            state.currency,
+            symbols,
+          );
         }
         if (totalJpyEl) {
-          totalJpyEl.textContent = `${formatCurrency(budget.outOfPocketTotalJpy, 'JPY', symbols)} JPY`;
+          totalJpyEl.textContent = `${formatCurrency(projection.totalLaunchOutOfPocketJpy, 'JPY', symbols)} JPY`;
         }
-        if (b1El) b1El.textContent = formatCurrency(budget.bucket1OfficialFeesLocal, state.currency, symbols);
-        if (b2El) b2El.textContent = formatCurrency(budget.bucket2PreDepartureLocal, state.currency, symbols);
-        if (b3El) b3El.textContent = formatCurrency(budget.bucket3LandingCushionLocal, state.currency, symbols);
+        if (b1El) b1El.textContent = formatCurrency(projection.bucket1OfficialFeesLocal, state.currency, symbols);
+        if (b2El) b2El.textContent = formatCurrency(projection.bucket2PreDepartureLocal, state.currency, symbols);
+        if (b3El) b3El.textContent = formatCurrency(projection.bucket3LandingCushionLocal, state.currency, symbols);
+
+        if (tuitionRowEl) {
+          const showTuition = projection.tuitionJpy > 0;
+          tuitionRowEl.classList.toggle('hidden', !showTuition);
+          tuitionRowEl.classList.toggle('flex', showTuition);
+          if (tuitionLabelEl) {
+            tuitionLabelEl.textContent =
+              state.tuitionMode === 'one-year'
+                ? 'Language School Tuition (1 yr)'
+                : 'Language School Tuition (6 mo)';
+          }
+          if (tuitionValEl) {
+            tuitionValEl.textContent = formatCurrency(projection.tuitionLocal, state.currency, symbols);
+          }
+        }
+
         if (monthlyBurnEl) {
-          monthlyBurnEl.textContent = `${formatCurrency(budget.monthlyBurnLocal, state.currency, symbols)}/mo (${formatCurrency(budget.monthlyBurnJpy, 'JPY', symbols)})`;
+          monthlyBurnEl.textContent = `${formatCurrency(projection.monthlyBurnLocal, state.currency, symbols)}/mo (${formatCurrency(projection.monthlyBurnJpy, 'JPY', symbols)})`;
         }
+        if (summaryIncomeEl) {
+          summaryIncomeEl.textContent = `${formatCurrency(cashflow.monthlyIncomeLocal, state.currency, symbols)}/mo (${cashflow.coveragePercent}%)`;
+        }
+
         if (b4RangeEl) {
-          const b4 = budget.bucket4ProofOfFunds;
+          const b4 = projection.bucket4ProofOfFunds;
           if (b4.minLocal !== null) {
             const minStr = formatCurrency(b4.minLocal, state.currency, symbols);
             const maxStr = b4.maxLocal !== null ? ` – ${formatCurrency(b4.maxLocal, state.currency, symbols)}` : '+';
@@ -573,19 +896,42 @@ const initialWork = calculateStudentWork28h(
             b4RangeEl.textContent = 'Varies by embassy';
           }
         }
-        if (b4LabelEl) b4LabelEl.textContent = budget.bucket4ProofOfFunds.label;
+        if (b4LabelEl) b4LabelEl.textContent = projection.bucket4ProofOfFunds.label;
 
-        if (hoursDisplayEl) hoursDisplayEl.textContent = `${work.clampedHours}h / week`;
-        if (wageDisplayEl) wageDisplayEl.textContent = `¥${work.hourlyWageJpy.toLocaleString('en-US')} / hr`;
-        if (workGrossEl) workGrossEl.textContent = formatCurrency(work.monthlyGrossLocal, state.currency, symbols);
-        if (workGrossJpyEl) workGrossJpyEl.textContent = `(${formatCurrency(work.monthlyGrossJpy, 'JPY', symbols)})`;
-        if (workCoverageEl) workCoverageEl.textContent = `${work.coveragePercent}%`;
-        if (workGapEl) workGapEl.textContent = formatCurrency(work.remainingMonthlyGapLocal, state.currency, symbols);
+        if (hoursDisplayEl) hoursDisplayEl.textContent = `${cashflow.clampedHours}h / week`;
+        if (wageDisplayEl) wageDisplayEl.textContent = `¥${cashflow.hourlyWageJpy.toLocaleString('en-US')}/hr`;
+
+        if (gapBadgeEl) {
+          if (cashflow.coversBasics) {
+            gapBadgeEl.className =
+              'rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-950 tabular-nums';
+            gapBadgeEl.textContent = `Covers monthly basics (+${formatCurrency(cashflow.netMonthlyBalanceJpy, 'JPY', symbols)}/mo buffer)`;
+          } else {
+            gapBadgeEl.className =
+              'rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950 tabular-nums';
+            gapBadgeEl.textContent = `Monthly gap: ${formatCurrency(cashflow.netMonthlyBalanceJpy, 'JPY', symbols)}/mo — draw from savings`;
+          }
+        }
+
+        if (barBurnLabelEl) {
+          barBurnLabelEl.textContent = `${formatCurrency(cashflow.monthlyBurnLocal, state.currency, symbols)} (${formatCurrency(cashflow.monthlyBurnJpy, 'JPY', symbols)})`;
+        }
+        if (barIncomeLabelEl) {
+          barIncomeLabelEl.textContent = `${formatCurrency(cashflow.monthlyIncomeLocal, state.currency, symbols)} (${formatCurrency(cashflow.monthlyIncomeJpy, 'JPY', symbols)})`;
+        }
+        const maxVal = Math.max(cashflow.monthlyBurnJpy, cashflow.monthlyIncomeJpy, 1);
+        if (barBurnEl) {
+          barBurnEl.style.width = `${Math.round((cashflow.monthlyBurnJpy / maxVal) * 100)}%`;
+        }
+        if (barIncomeEl) {
+          barIncomeEl.style.width = `${Math.round((cashflow.monthlyIncomeJpy / maxVal) * 100)}%`;
+        }
 
         if (emitAnalytics && typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
           (window as unknown as { gtag: Function }).gtag('event', 'budget_calculated', {
             currency: state.currency,
-            budget_band: budget.budgetBand,
+            budget_band: projection.categoricalBudgetBand,
+            tuition_mode: state.tuitionMode,
             page_path: window.location.pathname,
           });
         }
@@ -606,6 +952,22 @@ const initialWork = calculateStudentWork28h(
           const visa = btn.dataset.calcVisa as VisaPath | undefined;
           if (visa) {
             state.visaPath = visa;
+            if (visa !== 'student' && state.tuitionMode !== 'none') {
+              state.tuitionMode = 'none';
+            }
+            render(true);
+          }
+        });
+      });
+
+      tuitionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.calcTuition as TuitionMode | undefined;
+          if (mode) {
+            state.tuitionMode = mode;
+            if (mode !== 'none') {
+              state.visaPath = 'student';
+            }
             render(true);
           }
         });
@@ -631,6 +993,17 @@ const initialWork = calculateStudentWork28h(
         });
       });
 
+      wagePresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = Number(btn.dataset.calcWagePreset);
+          if (Number.isFinite(preset)) {
+            state.hourlyWageJpy = preset;
+            if (wageSliderEl) wageSliderEl.value = String(preset);
+            render(true);
+          }
+        });
+      });
+
       includeFlightEl?.addEventListener('change', () => {
         state.includeFlight = includeFlightEl.checked;
         render(true);
@@ -646,11 +1019,6 @@ const initialWork = calculateStudentWork28h(
         render(true);
       });
 
-      enable28hEl?.addEventListener('change', () => {
-        state.enable28h = enable28hEl.checked;
-        render(true);
-      });
-
       hoursSliderEl?.addEventListener('input', () => {
         state.weeklyHours = Number(hoursSliderEl.value);
         render(false);
@@ -659,6 +1027,31 @@ const initialWork = calculateStudentWork28h(
       wageSliderEl?.addEventListener('input', () => {
         state.hourlyWageJpy = Number(wageSliderEl.value);
         render(false);
+      });
+
+      copyBtnEl?.addEventListener('click', async () => {
+        const shareUrl = buildShareUrl();
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(shareUrl);
+          } else {
+            window.history.replaceState(null, '', shareUrl);
+          }
+          if (copyTextEl) {
+            copyTextEl.textContent = 'Link copied!';
+            window.setTimeout(() => {
+              if (copyTextEl) copyTextEl.textContent = 'Copy shareable scenario link';
+            }, 2200);
+          }
+        } catch {
+          window.history.replaceState(null, '', shareUrl);
+          if (copyTextEl) {
+            copyTextEl.textContent = 'URL updated!';
+            window.setTimeout(() => {
+              if (copyTextEl) copyTextEl.textContent = 'Copy shareable scenario link';
+            }, 2200);
+          }
+        }
       });
 
       render(false);

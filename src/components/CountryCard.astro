@@ -1,0 +1,116 @@
+---
+import {
+  evaluatePassportPaths,
+  formatCurrency,
+  type PassportRecord,
+  type TokyoCostsData,
+} from '../lib/calculators';
+
+export interface Props {
+  country: PassportRecord;
+  costs: TokyoCostsData;
+}
+
+const { country, costs } = Astro.props;
+const symbols = costs.fx_reference_meta.symbols;
+const evalData = evaluatePassportPaths(country, costs);
+const isWhEligible = country.working_holiday.eligible;
+const isVerified = country.visa_data_status === 'verified_official';
+---
+
+<a
+  href={`/move-from/${country.slug}`}
+  data-country-card
+  data-name={country.name.toLowerCase()}
+  data-short-name={country.shortName.toLowerCase()}
+  data-slug={country.slug}
+  data-currency={country.currency.toLowerCase()}
+  data-region={country.region.toLowerCase()}
+  data-wh-eligible={isWhEligible ? 'true' : 'false'}
+  data-repeat={country.wh_highlights.repeat_possible ? 'true' : 'false'}
+  data-no-cap={country.wh_highlights.no_annual_cap ? 'true' : 'false'}
+  class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white no-underline shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_40px_rgba(15,23,42,0.10)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+>
+  <div class={`h-1 w-full ${isWhEligible ? 'bg-money' : 'bg-brand'}`} aria-hidden="true"></div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <!-- Cabecera de impacto -->
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-2xl leading-none shrink-0" aria-hidden="true">{country.flag}</span>
+        <div class="min-w-0">
+          <h3 class="truncate text-lg font-extrabold tracking-tight text-ink transition-colors group-hover:text-brand">
+            {country.name}
+          </h3>
+          <div class="mt-0.5 flex items-center gap-1.5">
+            <span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+              {country.currency}
+            </span>
+            <span class="text-[11px] font-medium text-slate-500">{country.region}</span>
+          </div>
+        </div>
+      </div>
+
+      <span
+        class={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-tight ${
+          isWhEligible
+            ? 'bg-emerald-100 text-emerald-950'
+            : 'bg-rose-100 text-rose-950'
+        }`}
+      >
+        {country.tier_badge}
+      </span>
+    </div>
+
+    <!-- 3 Métricas Escaneables -->
+    <div class="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-slate-100 bg-surface/90 p-3 text-center">
+      <div>
+        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          Visa Path
+        </span>
+        <span class="mt-1 block text-xs font-extrabold text-ink">
+          {country.wh_highlights.stay_display}
+        </span>
+      </div>
+      <div class="border-x border-slate-200/80 px-1">
+        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          Quota / Cap
+        </span>
+        <span class="mt-1 block text-xs font-extrabold text-ink">
+          {country.wh_highlights.quota_display}
+        </span>
+      </div>
+      <div>
+        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          Day-1 Est.
+        </span>
+        <span class="mt-1 block font-mono text-xs font-bold text-money-dark tabular-nums">
+          ~{formatCurrency(evalData.estimatedLandingLocal, country.currency, symbols)}
+        </span>
+      </div>
+    </div>
+
+    <!-- Hook Editorial -->
+    <p class="mt-4 flex-1 text-xs leading-relaxed text-ink-muted line-clamp-2">
+      {country.card_hook}
+    </p>
+
+    <!-- Pie de Card -->
+    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs">
+      <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
+        <span
+          class={`h-2 w-2 rounded-full ${isVerified ? 'bg-emerald-500' : 'bg-amber-500'}`}
+          aria-hidden="true"
+        ></span>
+        <span>{isVerified ? 'Verified Official' : 'Partially Verified'}</span>
+      </span>
+
+      <span class="inline-flex items-center gap-1 font-bold text-ink transition-colors group-hover:text-brand">
+        <span>Explore 2027 Guide</span>
+        <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover:translate-x-1">
+          &rarr;
+        </span>
+      </span>
+    </div>
+  </div>
+</a>

@@ -39,7 +39,7 @@ const symbols = costs.fx_reference_meta.symbols;
   </div>
 
   <div
-    class="mt-4 flex flex-wrap gap-2"
+    class="mt-4 flex gap-2 overflow-x-auto pb-1.5 scrollbar-none sm:flex-wrap sm:overflow-visible sm:pb-0"
     role="group"
     aria-label="Passport selector"
   >
@@ -50,7 +50,7 @@ const symbols = costs.fx_reference_meta.symbols;
           type="button"
           data-passport-btn={country.slug}
           aria-pressed={isActive ? 'true' : 'false'}
-          class={`inline-flex min-h-[42px] items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-bold transition-all cursor-pointer ${
+          class={`inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-bold transition-all cursor-pointer ${
             isActive
               ? 'border-ink bg-ink text-white shadow-xs'
               : 'border-slate-300 bg-slate-50 text-ink hover:border-slate-400 hover:bg-white'
@@ -65,7 +65,7 @@ const symbols = costs.fx_reference_meta.symbols;
       type="button"
       data-passport-btn="other"
       aria-pressed="false"
-      class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-slate-400 hover:bg-white cursor-pointer"
+      class="inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-slate-400 hover:bg-white cursor-pointer"
     >
       <span aria-hidden="true">🌍</span>
       <span>Other passport</span>
@@ -248,8 +248,8 @@ const symbols = costs.fx_reference_meta.symbols;
           const active = btn.dataset.passportBtn === slug;
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
           btn.className = active
-            ? 'inline-flex min-h-[42px] items-center gap-2 rounded-full border border-ink bg-ink px-3.5 py-2 text-sm font-bold text-white shadow-xs transition-all cursor-pointer'
-            : 'inline-flex min-h-[42px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-slate-400 hover:bg-white cursor-pointer';
+            ? 'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-ink bg-ink px-3.5 py-2 text-sm font-bold text-white shadow-xs transition-all cursor-pointer'
+            : 'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-slate-400 hover:bg-white cursor-pointer';
         });
 
         if (flagEl) flagEl.textContent = result.flag;
