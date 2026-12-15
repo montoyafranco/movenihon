@@ -79,8 +79,12 @@ const breakdown = costs.tokyo_monthly_breakdown;
     class="mb-5 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-xs"
     data-calc-country-banner
   >
-    <div class="flex items-center gap-2 font-semibold text-ink">
-      <span data-calc-country-flag aria-hidden="true"></span>
+    <div class="flex items-center gap-2.5 font-semibold text-ink">
+      <span
+        data-calc-country-flag
+        class="inline-flex h-5 w-5 items-center justify-center rounded-full ring-1 ring-black/10 shadow-xs overflow-hidden shrink-0"
+        aria-hidden="true"
+      ></span>
       <span data-calc-country-label></span>
     </div>
     <a
@@ -571,6 +575,7 @@ const breakdown = costs.tokyo_monthly_breakdown;
     type TuitionMode,
     type VisaPath,
   } from '../lib/calculators';
+  import { getFlagSvg, resolveFlagCode } from '../lib/flags';
 
   interface PassportMetaItem {
     slug: string;
@@ -687,7 +692,7 @@ const breakdown = costs.tokyo_monthly_breakdown;
       if (matchedCountry && countryBannerEl) {
         countryBannerEl.classList.remove('hidden');
         countryBannerEl.classList.add('flex');
-        if (countryFlagEl) countryFlagEl.textContent = matchedCountry.flag;
+        if (countryFlagEl) countryFlagEl.innerHTML = getFlagSvg(resolveFlagCode(matchedCountry.slug));
         if (countryLabelEl) {
           countryLabelEl.textContent = `Preloaded for ${matchedCountry.name} (${matchedCountry.currency}) · ${matchedCountry.stayDisplay}`;
         }

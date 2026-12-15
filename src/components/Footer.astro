@@ -1,5 +1,6 @@
 ---
 import passportsData from '../data/passports.json';
+import FlagIcon from './FlagIcon.astro';
 import { GUIDES } from '../data/guides';
 import type { PassportRecord } from '../lib/calculators';
 
@@ -60,9 +61,9 @@ const passports = passportsData as PassportRecord[];
             <li>
               <a
                 href={`/move-from/${country.slug}`}
-                class="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                class="inline-flex items-center gap-2 hover:text-white transition-colors"
               >
-                <span aria-hidden="true">{country.flag}</span>
+                <FlagIcon code={country.slug} size="sm" class="ring-white/20" />
                 <span>{country.shortName}</span>
               </a>
             </li>

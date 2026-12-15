@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PassportQuickSelector from '../components/PassportQuickSelector.astro';
 import SourceBadge from '../components/SourceBadge.astro';
+import FlagIcon from '../components/FlagIcon.astro';
 import passportsData from '../data/passports.json';
 import costsData from '../data/tokyo-costs-2027.json';
 import {
@@ -76,8 +77,10 @@ const symbols = costs.fx_reference_meta.symbols;
             return (
               <tr>
                 <td class="font-bold text-ink whitespace-nowrap">
-                  <span class="mr-1.5" aria-hidden="true">{country.flag}</span>
-                  {country.shortName}
+                  <span class="inline-flex items-center gap-2">
+                    <FlagIcon code={country.slug} size="sm" />
+                    <span>{country.shortName}</span>
+                  </span>
                 </td>
                 <td class="whitespace-nowrap">
                   {country.visa_data_status === 'verified_official' ? (

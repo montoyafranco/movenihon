@@ -1,0 +1,25 @@
+---
+import { getFlagSvg, type FlagCode } from '../lib/flags';
+
+export interface Props {
+  code: FlagCode | string;
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { code, size = 'md', class: extraClass = '' } = Astro.props;
+
+const sizeClasses: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'h-5 w-5',
+  md: 'h-9 w-9',
+  lg: 'h-12 w-12',
+};
+
+const svg = getFlagSvg(code);
+---
+
+<span
+  class={`inline-flex items-center justify-center rounded-full ring-1 ring-black/10 shadow-xs overflow-hidden shrink-0 ${sizeClasses[size]} ${extraClass}`}
+  aria-hidden="true"
+  set:html={svg}
+/>
