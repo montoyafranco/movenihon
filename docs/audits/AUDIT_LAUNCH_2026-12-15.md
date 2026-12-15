@@ -25,7 +25,7 @@
 
 ## 2. Indexable Routes Built (`dist/`)
 
-- `/` (`index.html`) — Hero + `PassportQuickSelector` + 4-Layer Evidence Strip + Core Tools + Dynamic Country Grid + Franco & Miho block
+- `/` (`index.html`) — Hero + `PassportQuickSelector` + 4-Layer Evidence Strip + Core Tools + Dynamic Country Grid + editorial methodology block
 - `/visa-checker` (`visa-checker.html`) — Interactive Passport Matcher + Full Comparison Matrix
 - `/tokyo-budget-calculator` (`tokyo-budget-calculator.html`) — 4-Bucket Calculator (`?currency=` support, 7 currencies, optional 28h/week Student Income module)
 - `/move-from/usa` (`move-from/usa.html`)

@@ -16,6 +16,7 @@ export interface Props {
   publishedAt?: string;
   modifiedAt?: string;
   breadcrumbs?: BreadcrumbItem[];
+  extraJsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   publishedAt = '2026-12-15',
   modifiedAt = '2026-12-15',
   breadcrumbs,
+  extraJsonLd = [],
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://movenihon.com';
@@ -114,6 +116,12 @@ if (!shouldNoIndex && cleanPath !== '/' && resolvedBreadcrumbs.length > 0) {
       item: `${siteUrl}${crumb.path === '/' ? '' : crumb.path}`,
     })),
   });
+}
+
+for (const customBlock of extraJsonLd) {
+  if (customBlock && typeof customBlock === 'object') {
+    jsonLdBlocks.push(customBlock);
+  }
 }
 ---
 

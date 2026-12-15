@@ -9,12 +9,12 @@
 
 - **Brand:** MoveNihon (`https://movenihon.com`)
 - **Taglines:** *"Stop dreaming about Japan. Make the move."* / *"Real numbers for people actually making the move."*
-- **Editorial Attribution:** **`MoveNihon Editorial Team`** (operated from Tokyo by Franco & Miho starting Jan 2027). Strictly prohibited to invent fake personas or fabricated user testimonials.
+- **Editorial Attribution:** **`MoveNihon Editorial Team`** (independent editorial desk focused on relocation into Japan). Strictly prohibited to invent fake personas, personal founder narratives, or fabricated user testimonials.
 - **Commercial Transparency (FTC / UK ASA / EU compliant):**
   - Positioning: **`Zero school agency bias — independent platform`**.
   - Every partner/affiliate block carries a clear disclosure (*"Independent guide — some links may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math."*).
   - All partner URLs live centrally in `src/data/affiliates.json` and render exclusively through `<PartnerLink id="..." />`.
-- **Target Audience:** Young English-speaking movers worldwide (Phase A focus: **USA, UK, Australia, Canada, New Zealand, Ireland** + global fallback) evaluating Student Visa, Working Holiday, or Digital Nomad paths into Japan in 2027+.
+- **Target Audience:** Young English-speaking movers worldwide across 12 strategic inbound markets (`usa`, `australia`, `uk`, `canada`, `new-zealand`, `ireland`, `singapore`, `germany`, `netherlands`, `france`, `hong-kong`, `malta` + global fallback) evaluating Student Visa, Working Holiday, or Digital Nomad paths into Japan in 2027+.
 - **Language & Tone:** 100% natural native English (US/International neutral). Direct, warm, practical, zero tourist fluff, zero robotic "AI wrapper" tone.
 - **Technical Stack:** Astro `^5.18.2` + Tailwind CSS `^4.3.5` (`@tailwindcss/vite`) + `@astrojs/sitemap` + TypeScript + **vanilla JS (`<script is:inline>`)**. **ZERO React/Vue/Svelte.**
 
@@ -27,7 +27,7 @@
    - If `PUBLIC_IS_STAGING === 'true'`: inject `<meta name="robots" content="noindex, nofollow">` and serve `Disallow: /` in `robots.txt`.
    - In production (`PUBLIC_IS_STAGING !== 'true'`): open indexing + `Sitemap: https://movenihon.com/sitemap-index.xml`.
 3. **Phase A Route Map (MVP Indexable Core):**
-   - `/` — Above-the-fold Hero + `PassportQuickSelector` + 4-Layer Trust Strip + core tool cards + Franco & Miho founder section.
+   - `/` — Above-the-fold Hero + `PassportQuickSelector` + Featured Country Cards + 4-Layer Trust Strip + core tool cards + Survival Guides + MoveNihon Editorial Team methodology block.
    - `/visa-checker` — Interactive passport-to-visa matcher + side-by-side comparison matrix across the 6 core passports.
    - `/tokyo-budget-calculator` — Interactive 2027 Day-1 Landing Cushion & 28-Hour Student Part-Time Income Estimator with multi-currency toggle (`JPY`, `USD`, `GBP`, `AUD`, `CAD`, `NZD`, `EUR`) and 4-bucket financial separation.
    - `/move-from/[country]` — Statically generated from `src/data/passports.json` (`usa`, `uk`, `australia`, `canada`, `new-zealand`, `ireland`). Never hardcode country counts in UI or copy; derive dynamically from `passports.json`.
