@@ -1,0 +1,58 @@
+[
+  {
+    "id": "wise",
+    "name": "Wise",
+    "category": "money",
+    "url": "https://wise.com/",
+    "tagline": "Multi-currency JPY account & low-spread wire transfers for tuition and move-in fees.",
+    "street_note": "Pro: Transparent mid-market FX for sending school tuition or initial sharehouse deposits from abroad. Con: Not a replacement for a domestic Japanese bank account (Yucho/Sony Bank) needed for part-time payroll."
+  },
+  {
+    "id": "mobal",
+    "name": "Mobal",
+    "category": "sim",
+    "url": "https://www.mobal.com/japan-sim-card/",
+    "tagline": "Japanese voice + data SIM with a real 080/090 number before landing.",
+    "street_note": "Pro: Gives you an authentic Japanese phone number on arrival for bank accounts and ward office forms without a Japanese credit card. Con: Monthly data rates are higher than domestic MVNOs like IIJmio once you have a Residence Card."
+  },
+  {
+    "id": "sakura-mobile",
+    "name": "Sakura Mobile",
+    "category": "sim",
+    "url": "https://www.sakuramobile.jp/",
+    "tagline": "English-supported long-term SIM and pocket Wi-Fi pickup at major Japanese airports.",
+    "street_note": "Pro: Smooth English support and airport pickup at Narita/Haneda/Kansai. Con: Data plans cost more per GB than local Japanese carriers after month 3."
+  },
+  {
+    "id": "oakhouse",
+    "name": "Oakhouse",
+    "category": "housing",
+    "url": "https://www.oakhouse.jp/eng/",
+    "tagline": "Large Tokyo sharehouses & social residences with online booking from abroad.",
+    "street_note": "Pro: No Japanese guarantor, no key money (reikin), utilities included, easy to book before your flight. Con: Popular central Tokyo rooms fill fast before April and October intakes; check commute times carefully."
+  },
+  {
+    "id": "sakura-house",
+    "name": "Sakura House",
+    "category": "housing",
+    "url": "https://www.sakura-house.com/",
+    "tagline": "Foreigner-friendly Tokyo monthly rooms, sharehouses, and studios.",
+    "street_note": "Pro: Low barrier for first-month landings with English contracts and flexible short extensions. Con: Buildings vary widely in age — inspect exact room photos and station distance."
+  },
+  {
+    "id": "gg-house",
+    "name": "GG House",
+    "category": "housing",
+    "url": "https://gghouse.co.jp/en/",
+    "tagline": "Budget-tier furnished private rooms across Tokyo commuter lines.",
+    "street_note": "Pro: One of the lowest move-in costs for private lockable rooms on the 23-ward fringe. Con: Compact room sizes and stricter house-rule enforcement in shared kitchens."
+  },
+  {
+    "id": "safetywing",
+    "name": "SafetyWing",
+    "category": "insurance",
+    "url": "https://safetywing.com/nomad-insurance",
+    "tagline": "Flexible subscription travel medical coverage for landing weeks and remote stays.",
+    "street_note": "Pro: Easy monthly cover for the gap before Japanese National Health Insurance (NHI) activates. Con: Does NOT replace mandatory Japanese NHI for long-term residents (Student/WH), and verify policy caps carefully if using it for Digital Nomad ¥10M+ requirements."
+  }
+]

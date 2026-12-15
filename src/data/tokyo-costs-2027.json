@@ -1,0 +1,90 @@
+{
+  "fx_reference_meta": {
+    "as_of": "2026-12-15",
+    "base": "JPY",
+    "source_note": "Mid-market reference rates against JPY as of 2026-12-15 for budgeting only; bank/card spreads apply.",
+    "rates_per_unit": {
+      "JPY": 1,
+      "USD": 161.8,
+      "GBP": 207.8,
+      "AUD": 104.5,
+      "CAD": 112.1,
+      "NZD": 86.6,
+      "EUR": 174.0
+    },
+    "symbols": {
+      "JPY": "¥",
+      "USD": "$",
+      "GBP": "£",
+      "AUD": "A$",
+      "CAD": "C$",
+      "NZD": "NZ$",
+      "EUR": "€"
+    }
+  },
+  "official_fees_default_jpy": {
+    "working-holiday": 0,
+    "student": 3000,
+    "digital-nomad": 3000,
+    "note": "Reference single-entry visa issuance fee (~¥3,000). Many nationalities (US, AU, CA, NZ, IE) are fee-exempt for specific categories; always confirm with your local Embassy of Japan."
+  },
+  "pre_departure": {
+    "flight_jpy": {
+      "min": 90000,
+      "max": 320000,
+      "default": 180000,
+      "step": 5000
+    },
+    "insurance_monthly_jpy": 9000,
+    "insurance_initial_months": 2,
+    "sim_setup_jpy": 6500
+  },
+  "landing_cushion": {
+    "housing_tiers": [
+      {
+        "id": "budget-sharehouse",
+        "label": "Budget Sharehouse",
+        "monthly_jpy": 58000,
+        "move_in_fee_jpy": 30000,
+        "description": "Shared kitchen/bath, outer 23-ward or commuter line (25–40 min to Shinjuku/Shibuya). Utilities usually bundled."
+      },
+      {
+        "id": "standard-sharehouse",
+        "label": "Standard Sharehouse",
+        "monthly_jpy": 78000,
+        "move_in_fee_jpy": 45000,
+        "description": "Private room in modern social sharehouse with better transit access and reliable Wi-Fi. Utilities + common fee included."
+      },
+      {
+        "id": "furnished-apartment",
+        "label": "Furnished 1R / 1K Apartment",
+        "monthly_jpy": 115000,
+        "move_in_fee_jpy": 95000,
+        "description": "Private furnished monthly/foreigner-friendly studio (no traditional 4–5x key money, but higher initial contract & cleaning fee)."
+      }
+    ],
+    "monthly_living_jpy": 78000,
+    "day1_starter_kit_jpy": 28000,
+    "cushion_months_options": [1, 2, 3],
+    "default_cushion_months": 2
+  },
+  "student_work_28h": {
+    "hourly_wage_jpy": {
+      "min": 1200,
+      "max": 1500,
+      "default": 1300,
+      "step": 50
+    },
+    "legal_weekly_cap_hours": 28,
+    "default_weekly_hours": 20,
+    "weeks_per_month": 4.33,
+    "vacation_weekly_cap_hours": 40,
+    "legal_note": "Requires ISA 'Permission to Engage in Activity Other Than That Permitted' (資格外活動許可). Strict 28h/week cap across ALL jobs combined during school terms; adult entertainment sectors (風俗営業) are strictly prohibited."
+  },
+  "proof_of_funds_reference": {
+    "student_min_jpy": 1500000,
+    "student_max_jpy": 2000000,
+    "digital_nomad_annual_income_jpy": 10000000,
+    "note": "Embassy/Immigration Proof of Funds is required bank liquidity to qualify for the visa — NOT an out-of-pocket expense. Student Visa COE sponsors typically expect ¥1.5M–¥2.0M+ per year of study depending on school and guarantor."
+  }
+}

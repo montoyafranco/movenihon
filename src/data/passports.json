@@ -1,0 +1,344 @@
+[
+  {
+    "slug": "usa",
+    "name": "United States",
+    "shortName": "USA",
+    "flag": "🇺🇸",
+    "currency": "USD",
+    "currencySymbol": "$",
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "developed_guide",
+    "last_verified": "2026-12-15",
+    "working_holiday": {
+      "eligible": false,
+      "age_range": null,
+      "max_stay": null,
+      "repeat_rule": null,
+      "official_fee_local": null,
+      "official_fee_currency": null,
+      "proof_of_funds_local": null,
+      "proof_of_funds_currency": null,
+      "note": "The United States does not have a Working Holiday agreement with Japan. US citizens moving to Japan long-term typically use the Student Visa (language school or university, with legal 28h/week part-time work permission) or the 6-month Digital Nomad Visa."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "US citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Apply to a Tokyo language school 6–7 months before your target intake (January, April, July, or October) so the school can file your COE on time, or verify ¥10M+ income documentation for the Digital Nomad path.",
+    "street_note": "Most US movers are surprised that Japan has no Working Holiday visa for Americans and underestimate the 6-month COE lead time for language schools. Starting school paperwork early also avoids peak April move-in rent surges.",
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "authority": "Ministry of Foreign Affairs of Japan (MOFA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA) & Embassy of Japan in the US",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "uk",
+    "name": "United Kingdom",
+    "shortName": "UK",
+    "flag": "🇬🇧",
+    "currency": "GBP",
+    "currencySymbol": "£",
+    "page_status": "published",
+    "visa_data_status": "partially_verified",
+    "editorial_depth": "developed_guide",
+    "last_verified": "2026-12-15",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year per visa (up to 2 years total)",
+      "repeat_rule": "Up to twice in a lifetime (consecutively or on two separate occasions)",
+      "official_fee_local": null,
+      "official_fee_currency": "GBP",
+      "proof_of_funds_local": null,
+      "proof_of_funds_currency": "GBP",
+      "note": "UK citizens aged 18–30 can join Japan's Working Holiday scheme up to twice in a lifetime (1 year per stay, up to 2 years total). Current GBP consular fee and exact minimum bank statement threshold must be confirmed on the Embassy of Japan in the UK's current checklist before booking."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "UK citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Confirm the current fiscal-year consular fee and bank statement checklist on the Embassy of Japan in the UK portal, then line up your 1-year itinerary and letter of reason.",
+    "street_note": "With the UK now eligible for two Working Holiday stays, many Brits land on a WH visa first to test Tokyo life and work flexibly without the 28-hour student cap before deciding whether to enroll in a language school or pursue a work visa.",
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.uk.emb-japan.go.jp/itpr_en/working_holiday.html",
+        "authority": "Embassy of Japan in the UK",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "australia",
+    "name": "Australia",
+    "shortName": "Australia",
+    "flag": "🇦🇺",
+    "currency": "AUD",
+    "currencySymbol": "A$",
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "developed_guide",
+    "last_verified": "2026-12-15",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "Initial 6 months, extendable twice in Japan up to 18 months total",
+      "repeat_rule": "Once in a lifetime (initial 6-month stay extendable twice inside Japan)",
+      "official_fee_local": 0,
+      "official_fee_currency": "AUD",
+      "proof_of_funds_local": 2500,
+      "proof_of_funds_currency": "AUD",
+      "note": "Free of charge for Australian citizens aged 18–30. Issued once in a lifetime for an initial 6-month stay, extendable twice inside Japan (up to 18 months total, at ISA discretion). Official minimum funds: A$2,500 single (A$3,500 married/de-facto couple) plus return/onward ticket funds."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Australian citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Check your state's Japanese Consulate-General jurisdiction, prepare a recent bank statement showing at least A$2,500 plus return flight funds, and plan your 6-month extension calendar in Japan.",
+    "street_note": "Australia's 6+6+6 month extension structure trips up newcomers who assume they get a full year stamped at Narita/Haneda. Put your first ISA extension renewal on your calendar at month 4.",
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.au.emb-japan.go.jp/itpr_en/visa_working_holiday_en.html",
+        "authority": "Embassy of Japan in Australia",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "canada",
+    "name": "Canada",
+    "shortName": "Canada",
+    "flag": "🇨🇦",
+    "currency": "CAD",
+    "currencySymbol": "C$",
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "developed_guide",
+    "last_verified": "2026-12-15",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year per visa (up to 2 years total)",
+      "repeat_rule": "Twice in a lifetime (since Dec 1, 2024 — two separate 1-year stays or one consecutive 2-year stay)",
+      "official_fee_local": 0,
+      "official_fee_currency": "CAD",
+      "proof_of_funds_local": 3500,
+      "proof_of_funds_currency": "CAD",
+      "note": "Issued free of charge to Canadian citizens aged 18–30 residing in Canada. Since Dec 1, 2024, Canadians may participate twice in a lifetime (two separate 1-year stays or one continuous 2-year stay). Requires minimum C$3,500 single (C$4,500 married couple) plus return ticket funds, plus a physician's health note."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Canadian citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Identify your provincial Japanese Consulate-General (Ottawa, Toronto, Vancouver, Calgary, or Montreal), book your physician health note, and assemble your C$3,500+ bank statement.",
+    "street_note": "Canada is one of the few embassies requiring a signed physician's health note for the Working Holiday packet — book your GP appointment early so it doesn't stall your departure window.",
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.ca.emb-japan.go.jp",
+        "authority": "Embassy of Japan in Canada",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "new-zealand",
+    "name": "New Zealand",
+    "shortName": "New Zealand",
+    "flag": "🇳🇿",
+    "currency": "NZD",
+    "currencySymbol": "NZ$",
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "developed_guide",
+    "last_verified": "2026-12-15",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year per visa (up to 2 years total)",
+      "repeat_rule": "Twice in a lifetime (since Dec 2024, provided the first WH visa was on a New Zealand passport)",
+      "official_fee_local": 0,
+      "official_fee_currency": "NZD",
+      "proof_of_funds_local": 4000,
+      "proof_of_funds_currency": "NZD",
+      "note": "Exempt from visa issuance fees for New Zealand citizens aged 18–30. Since Dec 2024, NZ passport holders can apply up to twice in a lifetime (12 months per stay). Official bank statement (max 2 weeks old): NZ$4,000 without a paid return ticket, or NZ$3,000 with proof of a paid return ticket."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "New Zealand citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Pull a fresh NZ bank statement less than 14 days old showing NZ$4,000 (or NZ$3,000 with a paid return flight) — credit cards and loans are not accepted.",
+    "street_note": "The NZD/JPY rate means NZ$4,000 covers embassy liquidity rules, not a comfortable 3-month Tokyo cushion. Use the 2027 budget calculator to size your actual landing cash in NZD before booking.",
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.nz.emb-japan.go.jp/itpr_en/vis_working_holiday.html",
+        "authority": "Embassy of Japan in New Zealand",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "ireland",
+    "name": "Ireland",
+    "shortName": "Ireland",
+    "flag": "🇮🇪",
+    "currency": "EUR",
+    "currencySymbol": "€",
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "developed_guide",
+    "last_verified": "2026-12-15",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year per visa (up to 2 years total)",
+      "repeat_rule": "Twice in a lifetime (up to two separate 1-year stays)",
+      "official_fee_local": 0,
+      "official_fee_currency": "EUR",
+      "proof_of_funds_local": 3200,
+      "proof_of_funds_currency": "EUR",
+      "note": "Issued free of charge to Irish citizens aged 18–30. Eligible participants can apply up to twice in a lifetime (two separate 1-year stays). Official proof of clear funds: €3,200 with an onward ticket, or €1,600 with a return ticket (€2,300 combined for a married couple applying together)."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Irish citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Confirm the current Embassy of Japan in Dublin intake window and prepare clear bank statements showing €3,200 (or €1,600 alongside a return ticket).",
+    "street_note": "Ireland's €1,600 / €3,200 embassy threshold is much lower than real Tokyo move-in costs. Treat the embassy number strictly as legal liquidity (Bucket ④) and budget at least 2 months of Tokyo cushion separately.",
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.ie.emb-japan.go.jp/itpr_en/00_000070.html",
+        "authority": "Embassy of Japan in Ireland",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-15",
+        "direction": "country->JP"
+      }
+    }
+  }
+]
