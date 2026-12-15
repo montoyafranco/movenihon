@@ -1,6 +1,16 @@
-export type CurrencyCode = 'JPY' | 'USD' | 'GBP' | 'AUD' | 'CAD' | 'NZD' | 'EUR';
+export type CurrencyCode =
+  | 'JPY'
+  | 'USD'
+  | 'GBP'
+  | 'AUD'
+  | 'CAD'
+  | 'NZD'
+  | 'EUR'
+  | 'SGD'
+  | 'HKD';
 export type VisaPath = 'working-holiday' | 'student' | 'digital-nomad';
 export type HousingTierId = 'budget-sharehouse' | 'standard-sharehouse' | 'furnished-apartment';
+export type TuitionMode = 'none' | 'six-months' | 'one-year';
 
 export interface FieldSource {
   url: string;
@@ -14,8 +24,17 @@ export interface PassportRecord {
   name: string;
   shortName: string;
   flag: string;
+  region: 'Americas' | 'Oceania' | 'Europe' | 'Asia';
   currency: CurrencyCode;
   currencySymbol: string;
+  tier_badge: string;
+  card_hook: string;
+  wh_highlights: {
+    quota_display: string;
+    stay_display: string;
+    repeat_possible: boolean;
+    no_annual_cap: boolean;
+  };
   page_status: string;
   visa_data_status: string;
   editorial_depth: string;
@@ -81,6 +100,18 @@ export interface TokyoCostsData {
     day1_starter_kit_jpy: number;
     cushion_months_options: number[];
     default_cushion_months: number;
+  };
+  tokyo_monthly_breakdown: {
+    food_groceries_jpy: number;
+    transit_jpy: number;
+    phone_utilities_misc_jpy: number;
+    nhi_insurance_first_year_jpy: number;
+  };
+  language_school_tuition: {
+    six_months_jpy: number;
+    one_year_jpy: number;
+    upfront_typical_pct: number;
+    note: string;
   };
   student_work_28h: {
     hourly_wage_jpy: { min: number; max: number; default: number; step: number };
@@ -156,6 +187,43 @@ export interface StudentWorkResult {
   remainingMonthlyGapLocal: number;
 }
 
+export interface MonthlyCashflowGapInput {
+  weeklyHours: number;
+  hourlyWageJpy: number;
+  monthlyBurnJpy: number;
+  currency: CurrencyCode;
+  initialSavingsJpy?: number;
+}
+
+export interface MonthlyCashflowGapResult {
+  currency: CurrencyCode;
+  clampedHours: number;
+  capWasApplied: boolean;
+  hourlyWageJpy: number;
+  monthlyBurnJpy: number;
+  monthlyBurnLocal: number;
+  monthlyIncomeJpy: number;
+  monthlyIncomeLocal: number;
+  netMonthlyBalanceJpy: number;
+  netMonthlyBalanceLocal: number;
+  coversBasics: boolean;
+  coveragePercent: number;
+  runwayMonths: number | null;
+}
+
+export interface YearOneProjectionInput extends LandingBudgetInput {
+  tuitionMode: TuitionMode;
+}
+
+export interface YearOneProjectionResult extends LandingBudgetResult {
+  tuitionMode: TuitionMode;
+  tuitionJpy: number;
+  tuitionLocal: number;
+  totalLaunchOutOfPocketJpy: number;
+  totalLaunchOutOfPocketLocal: number;
+  categoricalBudgetBand: '<3k' | '3k-6k' | '6k+';
+}
+
 export interface PassportEvaluation {
   slug: string;
   name: string;
@@ -213,10 +281,11 @@ export function formatCurrency(
   symbols: Record<string, string>,
 ): string {
   const symbol = symbols[currency] ?? `${currency} `;
-  const formatted = new Intl.NumberFormat('en-US', {
+  const sign = amount < 0 ? '-' : '';
+  const absFormatted = new Intl.NumberFormat('en-US', {
     maximumFractionDigits: 0,
-  }).format(Math.round(amount));
-  return `${symbol}${formatted}`;
+  }).format(Math.abs(Math.round(amount)));
+  return `${sign}${symbol}${absFormatted}`;
 }
 
 export function calculateLandingBudget(
@@ -355,6 +424,87 @@ export function calculateStudentWork28h(
   };
 }
 
+export function calculateMonthlyCashflowGap(
+  input: MonthlyCashflowGapInput,
+  costsData: TokyoCostsData,
+): MonthlyCashflowGapResult {
+  const rates = costsData.fx_reference_meta.rates_per_unit;
+  const work = calculateStudentWork28h(
+    {
+      weeklyHours: input.weeklyHours,
+      hourlyWageJpy: input.hourlyWageJpy,
+      monthlyBurnJpy: input.monthlyBurnJpy,
+      currency: input.currency,
+    },
+    costsData,
+  );
+
+  const monthlyIncomeJpy = work.monthlyGrossJpy;
+  const monthlyBurnJpy = Math.max(0, Math.round(input.monthlyBurnJpy));
+  const netMonthlyBalanceJpy = monthlyIncomeJpy - monthlyBurnJpy;
+  const coversBasics = netMonthlyBalanceJpy >= 0;
+  const coveragePercent =
+    monthlyBurnJpy > 0 ? Math.round((monthlyIncomeJpy / monthlyBurnJpy) * 100) : 0;
+
+  let runwayMonths: number | null = null;
+  if (!coversBasics && typeof input.initialSavingsJpy === 'number' && input.initialSavingsJpy >= 0) {
+    const monthlyDeficit = Math.abs(netMonthlyBalanceJpy);
+    runwayMonths = monthlyDeficit > 0 ? Math.floor(input.initialSavingsJpy / monthlyDeficit) : null;
+  }
+
+  return {
+    currency: input.currency,
+    clampedHours: work.clampedHours,
+    capWasApplied: work.capWasApplied,
+    hourlyWageJpy: work.hourlyWageJpy,
+    monthlyBurnJpy,
+    monthlyBurnLocal: convertFromJpy(monthlyBurnJpy, input.currency, rates),
+    monthlyIncomeJpy,
+    monthlyIncomeLocal: convertFromJpy(monthlyIncomeJpy, input.currency, rates),
+    netMonthlyBalanceJpy,
+    netMonthlyBalanceLocal: convertFromJpy(netMonthlyBalanceJpy, input.currency, rates),
+    coversBasics,
+    coveragePercent,
+    runwayMonths,
+  };
+}
+
+export function calculateYearOneProjection(
+  input: YearOneProjectionInput,
+  costsData: TokyoCostsData,
+): YearOneProjectionResult {
+  const rates = costsData.fx_reference_meta.rates_per_unit;
+  const base = calculateLandingBudget(input, costsData);
+
+  let tuitionJpy = 0;
+  if (input.tuitionMode === 'six-months') {
+    tuitionJpy = costsData.language_school_tuition.six_months_jpy;
+  } else if (input.tuitionMode === 'one-year') {
+    tuitionJpy = costsData.language_school_tuition.one_year_jpy;
+  }
+
+  // Strict 4-bucket invariant preserved: Bucket 4 Proof of Funds is never summed here.
+  const totalLaunchOutOfPocketJpy = base.outOfPocketTotalJpy + tuitionJpy;
+  const usdEquivalent = convertFromJpy(totalLaunchOutOfPocketJpy, 'USD', rates);
+
+  let categoricalBudgetBand: YearOneProjectionResult['categoricalBudgetBand'] = '6k+';
+  if (usdEquivalent < 3000) {
+    categoricalBudgetBand = '<3k';
+  } else if (usdEquivalent <= 6000) {
+    categoricalBudgetBand = '3k-6k';
+  }
+
+  return {
+    ...base,
+    tuitionMode: input.tuitionMode,
+    tuitionJpy,
+    tuitionLocal: convertFromJpy(tuitionJpy, input.currency, rates),
+    totalLaunchOutOfPocketJpy,
+    totalLaunchOutOfPocketLocal: convertFromJpy(totalLaunchOutOfPocketJpy, input.currency, rates),
+    categoricalBudgetBand,
+  };
+}
+
 export function evaluatePassportPaths(
   passport: PassportRecord | null,
   costsData: TokyoCostsData,
@@ -488,6 +638,6 @@ export function evaluatePassportPaths(
       rates,
     ),
     guideUrl: `/move-from/${passport.slug}`,
-    calculatorUrl: `/tokyo-budget-calculator?currency=${passport.currency}`,
+    calculatorUrl: `/tokyo-budget-calculator?country=${passport.slug}&currency=${passport.currency}`,
   };
 }

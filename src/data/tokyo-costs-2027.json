@@ -10,7 +10,9 @@
       "AUD": 104.5,
       "CAD": 112.1,
       "NZD": 86.6,
-      "EUR": 174.0
+      "EUR": 174.0,
+      "SGD": 121.6,
+      "HKD": 20.8
     },
     "symbols": {
       "JPY": "¥",
@@ -19,14 +21,16 @@
       "AUD": "A$",
       "CAD": "C$",
       "NZD": "NZ$",
-      "EUR": "€"
+      "EUR": "€",
+      "SGD": "S$",
+      "HKD": "HK$"
     }
   },
   "official_fees_default_jpy": {
     "working-holiday": 0,
     "student": 3000,
     "digital-nomad": 3000,
-    "note": "Reference single-entry visa issuance fee (~¥3,000). Many nationalities (US, AU, CA, NZ, IE) are fee-exempt for specific categories; always confirm with your local Embassy of Japan."
+    "note": "Reference single-entry visa issuance fee (~¥3,000). Many nationalities (US, AU, CA, NZ, IE, DE, NL, FR) are fee-exempt for specific categories; always confirm with your local Embassy of Japan."
   },
   "pre_departure": {
     "flight_jpy": {
@@ -67,6 +71,18 @@
     "day1_starter_kit_jpy": 28000,
     "cushion_months_options": [1, 2, 3],
     "default_cushion_months": 2
+  },
+  "tokyo_monthly_breakdown": {
+    "food_groceries_jpy": 40000,
+    "transit_jpy": 12000,
+    "phone_utilities_misc_jpy": 16000,
+    "nhi_insurance_first_year_jpy": 10000
+  },
+  "language_school_tuition": {
+    "six_months_jpy": 460000,
+    "one_year_jpy": 850000,
+    "upfront_typical_pct": 100,
+    "note": "Typical Tokyo language school tuition range; varies by institution and includes admission/materials fees."
   },
   "student_work_28h": {
     "hourly_wage_jpy": {
