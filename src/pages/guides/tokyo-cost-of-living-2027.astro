@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'tokyo-cost-of-living-2027')!;
+
+const tocItems = [
+  { id: 'monthly-tiers', label: '2027 Monthly Cost Tiers (JPY + FX)' },
+  { id: 'ward-geography', label: 'Outer Wards vs. Central Tokyo Rent' },
+  { id: 'year-two-tax', label: 'The Year-2 Juminzei & NHI Tax Spike' },
+  { id: 'part-time-offset', label: 'How Much 28h/Week Work Actually Covers' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What is a realistic minimum monthly budget for a single person in Tokyo in 2027?',
+    answer:
+      'A single resident in an outer-ward sharehouse can live on roughly ¥136,000/month (~$840 USD / £655 GBP / A$1,300 AUD) covering rent, groceries, transit, phone, and Year-1 National Health Insurance. A more comfortable balanced baseline with occasional dining out runs ¥170,000–¥185,000/month.',
+  },
+  {
+    question: 'Why does Tokyo cost of living jump in Year 2?',
+    answer:
+      'Two resident bills are calculated on your prior calendar year Japanese income: municipal residence tax (Juminzei, roughly 10% of taxable prior-year income) and National Health Insurance (NHI). Year 1 starts low because your prior-year Japan income was ¥0, then jumps from June of Year 2 once you earn local wages.',
+  },
+  {
+    question: 'Which Tokyo wards offer the best rent-to-commute ratio for newcomers?',
+    answer:
+      'Adachi-ku (Kita-Senju), Nerima-ku, Itabashi-ku, and Katsushika-ku offer private sharehouse rooms around ¥58,000–¥78,000/month with 20–35 minute rail commutes into Ikebukuro, Ueno, or Shinjuku. By contrast, private rooms in Shibuya or Minato often cost 45–80% more.',
+  },
+  {
+    question: 'Does a 28-hour/week part-time job cover all Tokyo expenses on a Student Visa?',
+    answer:
+      'At ¥1,300/hour for 28 hours/week, gross pay averages ¥157,600/month. That covers a Budget or Standard Sharehouse baseline (¥136,000–¥156,000/month) before taxes, but leaves zero margin for school tuition, travel, or unexpected bills—you still need savings.',
+  },
+  {
+    question: 'Should I budget in JPY or my home currency?',
+    answer:
+      'Always build your Tokyo monthly budget in JPY and convert your savings at a dated mid-market reference rate. Home-currency comparisons shift quickly with FX swings and mask local deposit and tax obligations billed strictly in yen.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="math"
+          badgeLabel="MoveNihon Real Math · 2027"
+        />
+
+        <QuickSummaryCard
+          metricLabel="Balanced Baseline"
+          metricValue="¥156,000 / mo"
+          bullets={[
+            'Budget baseline (outer-ward sharehouse): ¥136,000/mo (~$840 USD / £655 GBP / A$1,300 AUD).',
+            'Balanced sharehouse baseline: ¥156,000/mo (~$965 USD / £750 GBP / A$1,495 AUD) before upfront move-in fees.',
+            'Private 1R/1K apartment baseline: ¥218,000/mo+ once utilities, internet, and social spending are included.',
+            'Year-2 warning: residence tax (Juminzei) and higher NHI premiums start hitting from June after your first tax year.',
+          ]}
+        />
+
+        <TableOfContents items={tocItems} variant="mobile" />
+
+        <div class="guide-prose mt-6">
+          <p>
+            A realistic single-person budget in Tokyo in 2027 runs between <strong>¥136,000 and ¥218,000 per month</strong>, depending almost entirely on whether you book a sharehouse room or rent a private studio. Food, transit, and mobile service stay predictable; housing and Year-2 local taxes drive the big swings.
+          </p>
+          <p>
+            Too many relocation budgets copy 14-day tourist spending or showcase Shibuya apartments that require ¥500,000+ just to collect keys. Below is the actual monthly burn for residents staying 6 to 24 months, modeled at MoveNihon&apos;s December 15, 2026 mid-market reference rates (<code>1 USD = ¥161.8</code>, <code>1 GBP = ¥207.8</code>, <code>1 AUD = ¥104.5</code>).
+          </p>
+
+          <h2 id="monthly-tiers">1. 2027 Monthly Cost Tiers (JPY + Home Currency)</h2>
+          <p>
+            These three monthly operating tiers exclude one-off flight tickets, upfront move-in fees, and language school tuition. Each tier uses MoveNihon&apos;s baseline <strong>¥78,000/month</strong> essentials block for the Budget and Balanced rows (¥40,000 groceries, ¥12,000 commuter transit, ¥16,000 phone/misc, ¥10,000 Year-1 NHI).
+          </p>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Monthly Tier</th>
+                  <th>Housing Type</th>
+                  <th>Living + Utilities</th>
+                  <th>Total JPY / mo</th>
+                  <th>USD / GBP / AUD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Budget</td>
+                  <td>Outer-ward sharehouse (¥58,000, utils incl.)</td>
+                  <td>¥78,000 (frugal groceries + transit)</td>
+                  <td class="font-mono font-bold text-ink tabular-nums">¥136,000</td>
+                  <td class="font-mono text-xs tabular-nums">$841 / £654 / A$1,301</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Balanced</td>
+                  <td>Standard private-room sharehouse (¥78,000, utils incl.)</td>
+                  <td>¥78,000 (groceries, Suica, phone, Yr-1 NHI)</td>
+                  <td class="font-mono font-bold text-ink tabular-nums">¥156,000</td>
+                  <td class="font-mono text-xs tabular-nums">$964 / £751 / A$1,493</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Comfortable</td>
+                  <td>Furnished 1R/1K studio (¥115,000 + ¥15,000 utils/net)</td>
+                  <td>¥88,000 (dining out, gym, social buffer)</td>
+                  <td class="font-mono font-bold text-ink tabular-nums">¥218,000</td>
+                  <td class="font-mono text-xs tabular-nums">$1,347 / £1,049 / A$2,086</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <CalloutBox type="math" title="MoveNihon Real Math — Don't Confuse Monthly Burn With Day-1 Cash">
+            <p>
+              Monthly living costs tell only half the story. Landing in Tokyo also requires upfront move-in fees (¥30,000–¥95,000), a Day-1 starter kit (¥28,000 for bedding and ward setup), and your initial flight—putting total 2-month launch cash around <strong>¥592,500 (~$3,662 USD)</strong> on a balanced sharehouse plan.
+            </p>
+          </CalloutBox>
+
+          <h2 id="ward-geography">2. Outer Wards vs. Central Tokyo Rent</h2>
+          <p>
+            Rent moves your budget faster than skipping daily coffee ever will. A private room in an Adachi-ku, Nerima-ku, or Itabashi-ku sharehouse runs <strong>¥58,000–¥82,000/month</strong> with electricity, gas, water, and fiber Wi-Fi included, while comparable space inside Shibuya-ku or Minato-ku easily hits ¥110,000–¥155,000/month.
+          </p>
+          <p>
+            Japan&apos;s commuter rail network makes outer 23-ward neighborhoods practical for daily life. Living near Kita-Senju (Adachi-ku), Nerima, or Akabane adds roughly 15–20 minutes on the train compared to Shinjuku, yet frees ¥35,000+ every month.
+          </p>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Tokyo Area</th>
+                  <th>Typical Private Sharehouse Room</th>
+                  <th>Typical 1R/1K Studio</th>
+                  <th>Commute to Shinjuku / Tokyo Station</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Adachi-ku / Katsushika-ku</td>
+                  <td class="font-mono tabular-nums">¥55,000–¥72,000</td>
+                  <td class="font-mono tabular-nums">¥72,000–¥92,000</td>
+                  <td>25–38 min (Kita-Senju / Ayase hubs)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Nerima-ku / Itabashi-ku</td>
+                  <td class="font-mono tabular-nums">¥62,000–¥82,000</td>
+                  <td class="font-mono tabular-nums">¥80,000–¥105,000</td>
+                  <td>18–30 min to Ikebukuro / Shinjuku</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Suginami-ku / Nakano-ku</td>
+                  <td class="font-mono tabular-nums">¥76,000–¥96,000</td>
+                  <td class="font-mono tabular-nums">¥95,000–¥125,000</td>
+                  <td>8–18 min on JR Chuo / Marunouchi</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Shibuya-ku / Minato-ku</td>
+                  <td class="font-mono tabular-nums">¥98,000–¥135,000+</td>
+                  <td class="font-mono tabular-nums">¥130,000–¥190,000+</td>
+                  <td>0–12 min (highest competition &amp; key money)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="year-two-tax">3. The Year-2 Juminzei &amp; NHI Tax Spike</h2>
+          <p>
+            Newcomers frequently underestimate Year-2 municipal bills because Year 1 feels unusually cheap. During your first 12 months in Japan, your prior-year Japanese taxable income was ¥0, so your National Health Insurance (NHI) premium sits at the minimum statutory reduction and residence tax (<em>Juminzei</em>) is ¥0.
+          </p>
+
+          <CalloutBox type="warning" title="Budget Watch — June Year-2 Residence Tax Bill">
+            <p>
+              Municipal residence tax (roughly 10% of prior-year net taxable Japanese income) is assessed each June. If you work part-time or full-time during Year 1, expect new <strong>Juminzei slips + adjusted NHI</strong> to add ¥12,000–¥28,000/month to your Year-2 cashflow from June onward.
+            </p>
+          </CalloutBox>
+
+          <p>
+            If you stay only 12 months on a Working Holiday and leave before January 1 of the following year, you generally avoid the next June cycle—confirm deregistration at your ward office before flying out. If you stay 18–24 months on a Working Holiday or Student Visa, ring-fence 8–10% of local earnings in a separate sub-account so June tax slips never ambush your rent.
+          </p>
+
+          <h2 id="part-time-offset">4. How Much 28h/Week Work Actually Covers</h2>
+          <p>
+            Under Japan&apos;s Student Visa rules, part-time work is strictly capped at <strong>28 hours per week</strong> during school terms (up to 40 hours/week on official long breaks) once ISA grants work permission. Working Holiday holders face no 28-hour cap, though adult entertainment venues (<em>fuzoku</em>) remain strictly off-limits for both visas.
+          </p>
+          <p>
+            At Tokyo&apos;s realistic 2027 entry wage range of <strong>¥1,200–¥1,400/hour</strong>, working 20 hours/week yields roughly <strong>¥112,580/month</strong> gross—enough to cover 72% of a Balanced ¥156,000/month lifestyle, leaving a ~¥43,400/month savings gap. Pushing to the full 28h cap at ¥1,300/hour yields ~¥157,612/month gross, barely breaking even on living costs while still leaving tuition and emergencies uncovered.
+          </p>
+
+          <CalloutBox type="street" title="Tokyo Street Note — Don't Wire Home Savings Through Retail Bank Spreads">
+            <p>
+              Losing 3–5% on retail bank wire markups when moving ¥1,000,000 for rent and tuition silently burns ¥30,000–¥50,000—nearly a full month of groceries. Compare mid-market transfer providers against your home bank before sending your first deposit.
+            </p>
+          </CalloutBox>
+
+          <h3>Practical Tools to Keep 2027 Tokyo Costs Predictable</h3>
+          <p>
+            <em>Commercial note:</em> Some links below may earn a referral fee at no extra cost to you. Partner choices never alter our math or cost assumptions.
+          </p>
+
+          <div class="not-prose my-6 grid gap-4 sm:grid-cols-3">
+            <PartnerLink id="wise" ctaText="Check JPY FX rates" />
+            <PartnerLink id="oakhouse" ctaText="Compare standard rooms" />
+            <PartnerLink id="gg-house" ctaText="Check budget rooms" />
+          </div>
+
+          <div class="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+            <h3 class="text-lg font-extrabold text-ink">Model Your Own Currency &amp; Ward Tier</h3>
+            <p class="mt-1 text-sm text-ink-muted">
+              Switch between 9 currencies, add optional language school tuition, and test how many hours per week you need to work to close your monthly gap.
+            </p>
+            <a
+              href="/tokyo-budget-calculator"
+              class="mt-4 inline-flex items-center justify-center rounded-xl bg-money px-5 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-money-dark"
+            >
+              Open 2027 Tokyo Budget Calculator &rarr;
+            </a>
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <TableOfContents items={tocItems} variant="desktop" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

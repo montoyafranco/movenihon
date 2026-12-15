@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'japan-sim-esim-phone-number')!;
+
+const tocItems = [
+  { id: 'esim-trap', label: 'Why Tourist Data eSIMs Break Down Past Day 14' },
+  { id: 'sim-comparison', label: '070/080/090 Voice SIMs vs. Travel eSIM vs. Local MVNO' },
+  { id: 'mobal-vs-sakura', label: 'Mobal vs. Sakura Mobile: Honest Price & Setup Tradeoffs' },
+  { id: 'when-to-switch', label: 'When to Switch to a Domestic Carrier (Month 2–3)' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Do I actually need a Japanese 070, 080, or 090 phone number?',
+    answer:
+      'Yes, if you are staying longer than 90 days on a Working Holiday or Student Visa. Japanese banks, ward office forms, apartment guarantors, part-time employers, ticket apps (Lawson/eplus), and delivery drivers require a domestic 070/080/090 voice and SMS number.',
+  },
+  {
+    question: 'Can I buy a cheap Japanese MVNO SIM like IIJmio or Rakuten Mobile on Day 1?',
+    answer:
+      'Usually not right off the plane. Domestic Japanese carriers require an active Japanese Residence Card with your registered ward address printed on the back, plus a domestic Japanese bank account or Japanese-issued credit card for monthly billing.',
+  },
+  {
+    question: 'Does a data-only travel eSIM work for Digital Nomads?',
+    answer:
+      'Yes, if you are on the 6-month Digital Nomad Visa without a Residence Card. Because Digital Nomads cannot open Japanese bank accounts or sign regular domestic mobile contracts anyway, a data eSIM plus dual-SIM home roaming works fine for 6 months.',
+  },
+  {
+    question: 'What is the main downside of Mobal or Sakura Mobile?',
+    answer:
+      'Per-gigabyte data pricing is noticeably higher than local domestic MVNOs. You pay a convenience premium for English support, zero Japanese credit card requirement, and receiving a real 070/080/090 number on arrival—so pick a modest data tier or switch later once settled.',
+  },
+  {
+    question: 'Can I keep my Japanese phone number if I switch carriers later?',
+    answer:
+      'Check MNP (Mobile Number Portability) support before choosing a plan. Some arrival-SIM plans restrict MNP port-out or charge transfer fees, whereas standard domestic resident voice contracts allow free MNP number transfers once you have your Residence Card and local payment method.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="street"
+          badgeLabel="Day-1 Tokyo Logistics · 2027"
+        />
+
+        <QuickSummaryCard
+          metricLabel="Day-1 SIM Budget"
+          metricValue="¥4,000–¥7,920"
+          bullets={[
+            'Data-only tourist eSIMs work for 14-day trips—they fail in Week 1 for long-term movers because banks, employers, and apps demand a 070/080/090 SMS/voice number.',
+            'Local Japanese MVNOs (IIJmio, LINEMO, Rakuten) are cheaper (¥990–¥2,980/mo) but normally block signup until you have your Residence Card + registered address + local card/bank.',
+            'Arrival voice providers (Mobal, Sakura Mobile) bridge Day 1 to Month 3 with foreign cards and zero Japanese paperwork.',
+            'Smart play: buy a low-GB voice+SMS plan for Day 1 so your bank and ward paperwork fly through, then evaluate switching once local billing is active.',
+          ]}
+        />
+
+        <TableOfContents items={tocItems} variant="mobile" />
+
+        <div class="guide-prose mt-6">
+          <p>
+            A tourist data-only eSIM gets you Google Maps at Haneda Airport, then hits a brick wall 48 hours later. The moment you try to open a Japan Post Bank account, confirm a sharehouse delivery, apply for a part-time shift, or register for SMS two-factor authentication, every form demands an active <strong>Japanese 070, 080, or 090 voice number</strong>.
+          </p>
+          <p>
+            Understanding why Japanese carriers lock out Day-1 arrivals—and how to bridge Weeks 1–8 without overpaying for mobile data—saves days of administrative loops.
+          </p>
+
+          <h2 id="esim-trap">1. Why Tourist Data eSIMs Break Down Past Day 14</h2>
+          <p>
+            Most travel eSIMs sold online route data over international roaming agreements (often via Hong Kong or Singapore gateways) with <strong>zero Japanese phone number</strong> and zero SMS capability. For a 2-week holiday, that is ideal. For a Working Holiday or Student Visa resident, five daily bottlenecks appear immediately:
+          </p>
+          <ul>
+            <li><strong>Japanese bank accounts:</strong> Japan Post Bank (Yucho), Sony Bank, and megabanks require a domestic 070/080/090 number for account opening and SMS security tokens.</li>
+            <li><strong>Part-time job callbacks:</strong> Managers at cafes, convenience stores, and English schools still phone candidates directly rather than messaging on WhatsApp.</li>
+            <li><strong>Package &amp; furniture deliveries:</strong> Yamato Transport and Sagawa re-delivery systems ask for a Japanese phone number.</li>
+            <li><strong>Mobile PayPay &amp; concert tickets:</strong> Japanese apps verify residency via domestic SMS codes; foreign numbers fail validation.</li>
+          </ul>
+
+          <CalloutBox type="official" title="Official Telecom Rule — Voice SIM KYC Verification">
+            <p>
+              Under Japan&apos;s Act on Prevention of Transfer of Criminal Proceeds and mobile anti-fraud laws, any carrier issuing a Japanese 070/080/090 voice number must verify government ID (passport for short-stay/arrival providers, or a Residence Card with registered ward address for standard domestic carriers).
+            </p>
+          </CalloutBox>
+
+          <h2 id="sim-comparison">2. 070/080/090 Voice SIMs vs. Travel eSIM vs. Local MVNO</h2>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Option</th>
+                  <th>070/080/090 Voice + SMS</th>
+                  <th>Works on Day 1 (Foreign Card)</th>
+                  <th>Typical Monthly Price</th>
+                  <th>Best Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Tourist Data eSIM</td>
+                  <td>No (data only)</td>
+                  <td>Yes</td>
+                  <td class="font-mono tabular-nums">¥1,500–¥3,500</td>
+                  <td>Short trips &amp; 6-mo Digital Nomads (no Residence Card)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Arrival Voice SIM (Mobal / Sakura)</td>
+                  <td>Yes</td>
+                  <td>Yes (passport + home card)</td>
+                  <td class="font-mono tabular-nums">¥3,200–¥6,500+</td>
+                  <td>Working Holiday &amp; Student Visa Weeks 1–12</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Domestic MVNO (IIJmio / LINEMO / Rakuten)</td>
+                  <td>Yes</td>
+                  <td>Rarely (needs Zairyu + ward address + local payment)</td>
+                  <td class="font-mono tabular-nums">¥990–¥3,278</td>
+                  <td>Long-term residents once bank &amp; ward registration finish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="mobal-vs-sakura">3. Mobal vs. Sakura Mobile: Honest Price &amp; Setup Tradeoffs</h2>
+          <p>
+            Mobal gives you an active 070/080/090 Japanese voice number before you land—which most Japanese banks and part-time employers require on day one. Its per-GB data rate is higher than a budget tourist eSIM or domestic MVNO, so pick it for the phone number on a modest data allowance and switch later only if you need heavy mobile data.
+          </p>
+          <p>
+            Sakura Mobile solves the same Day-1 problem with straightforward English customer support and airport pickup counters at Narita, Haneda, and Kansai. Like Mobal, its ongoing per-GB pricing is higher than local carriers once you pass Month 3, making it an onboarding bridge rather than a 2-year bargain.
+          </p>
+
+          <CalloutBox type="math" title="MoveNihon Real Math — Don't Overbuy Data on Arrival SIMs">
+            <p>
+              Most Tokyo sharehouses, language schools, and commuter cafes include fast Wi-Fi. Picking a <strong>5GB–10GB voice plan</strong> instead of an unlimited arrival plan saves ¥2,000–¥3,500 every month while still giving you the exact same 070/080/090 number needed for banking and ward forms.
+            </p>
+          </CalloutBox>
+
+          <div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
+            <PartnerLink id="mobal" ctaText="Check Mobal Voice+Data SIM" />
+            <PartnerLink id="sakura-mobile" ctaText="Check Sakura Mobile Plans" />
+          </div>
+
+          <h2 id="when-to-switch">4. When to Switch to a Domestic Carrier (Month 2–3)</h2>
+          <p>
+            Once you have completed your ward office address registration, opened a Japanese bank account (or received a Japanese debit/credit card), and confirmed your smartphone is carrier-unlocked, domestic MVNOs cut monthly bills dramatically—often ¥1,000–¥2,200/month for 10GB–20GB with voice.
+          </p>
+
+          <CalloutBox type="street" title="Tokyo Street Note — Check 5 Things Before Flying">
+            <p>
+              Verify your phone is <strong>SIM-unlocked</strong>, supports Japanese LTE bands (especially Docomo Band 1 / Band 19), and check whether your arrival SIM charges an early-cancellation or MNP port-out fee before signing up. Also remember: if you are on a 6-month Digital Nomad Visa, you will not receive a Residence Card, so skip domestic MVNOs entirely and stick with an eSIM or arrival plan.
+            </p>
+          </CalloutBox>
+
+          <div class="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+            <h3 class="text-lg font-extrabold text-ink">Include SIM Setup in Your Landing Budget</h3>
+            <p class="mt-1 text-sm text-ink-muted">
+              Our 2027 Tokyo Budget Calculator includes ¥6,500 in Bucket ② for initial SIM/eSIM setup and ¥16,000/month in ongoing phone, utilities, and miscellaneous basics.
+            </p>
+            <a
+              href="/tokyo-budget-calculator"
+              class="mt-4 inline-flex items-center justify-center rounded-xl bg-money px-5 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-money-dark"
+            >
+              Run Your 2027 Budget Scenario &rarr;
+            </a>
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <TableOfContents items={tocItems} variant="desktop" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

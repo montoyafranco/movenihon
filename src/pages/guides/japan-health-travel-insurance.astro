@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'japan-health-travel-insurance')!;
+
+const tocItems = [
+  { id: 'nhi-mandatory', label: 'National Health Insurance (NHI): Mandatory for >3 Months' },
+  { id: 'year1-vs-year2', label: 'What NHI Costs in Year 1 vs. Year 2' },
+  { id: 'what-nhi-misses', label: 'What NHI Does NOT Cover (Flights, Repatriation & Gap Weeks)' },
+  { id: 'travel-insurance-fit', label: 'Where Travel Medical Cover Fits (And Digital Nomad Rules)' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Is Japanese National Health Insurance (NHI) mandatory on a Working Holiday or Student Visa?',
+    answer:
+      'Yes. Anyone holding a Residence Card (staying more than 3 months) who is not enrolled in employer-sponsored Shakai Hoken must enroll in municipal National Health Insurance (Kokumin Kenko Hoken / NHI) when registering their address at the ward office.',
+  },
+  {
+    question: 'Can I skip NHI if I already bought international travel or expat insurance?',
+    answer:
+      'No. Private travel or expat insurance never exempts you from mandatory NHI enrollment under Japanese law. If you delay registering at City Hall, municipal offices retroactively bill NHI premiums back to your arrival date.',
+  },
+  {
+    question: 'How much does NHI cost for a newcomer in Tokyo?',
+    answer:
+      'During Year 1 (when your prior-year Japanese taxable income was ¥0), statutory income reductions generally place single-resident NHI premiums around ¥2,000–¥10,000/month depending on your ward and exact assessment. In Year 2, premiums rise based on your prior-year Japan income.',
+  },
+  {
+    question: 'What percentage of doctor bills does Japanese NHI pay?',
+    answer:
+      'NHI covers 70% of standard medical and dental treatment costs at Japanese clinics and hospitals; you pay the remaining 30% out of pocket at the reception desk, subject to monthly high-cost medical expense caps (Kogaku Ryoyohi Seido).',
+  },
+  {
+    question: 'Does SafetyWing satisfy Japan\'s Digital Nomad Visa insurance rule?',
+    answer:
+      'Digital Nomad applicants must prove private medical insurance covering death, injury, and illness with at least ¥10,000,000 in treatment coverage for their stay (since they cannot enroll in NHI). Always inspect exact policy benefit limits and embassy-accepted certificate wording before relying on any specific plan.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="official"
+          badgeLabel="Statutory NHI + Travel Cover Rules"
+        />
+
+        <QuickSummaryCard
+          metricLabel="NHI Copay Split"
+          metricValue="70% Gov / 30% You"
+          bullets={[
+            'Working Holiday and Student Visa holders (>3 months) are legally required to join Japanese National Health Insurance (NHI) at their ward office.',
+            'Private travel insurance does NOT replace NHI—keep travel coverage only for flights, luggage, repatriation, and the first 1–2 weeks before ward enrollment.',
+            'Year-1 NHI premiums are low because prior-year Japan income was ¥0; expect premiums to adjust upward in Year 2 if you work locally.',
+            'Digital Nomad Visa holders (6 months, no Residence Card) cannot join NHI and must hold private medical insurance with ¥10,000,000+ coverage.',
+          ]}
+        />
+
+        <TableOfContents items={tocItems} variant="mobile" />
+
+        <div class="guide-prose mt-6">
+          <p>
+            One of the sharpest misconceptions among newcomers moving to Japan is assuming private travel insurance replaces Japan&apos;s public healthcare system—or vice versa. In reality, <strong>National Health Insurance (NHI)</strong> and <strong>travel medical insurance</strong> solve two completely different problems.
+          </p>
+
+          <h2 id="nhi-mandatory">1. National Health Insurance (NHI): Mandatory for &gt;3 Months</h2>
+          <p>
+            When you enter Japan on a Working Holiday or Student Visa, you receive a Residence Card and must register your address at your municipal ward office within 14 days. During that same visit, the ward clerk enrolls you in <strong>National Health Insurance (<em>Kokumin Kenko Hoken</em>)</strong> unless a full-time Japanese employer enrolls you in company insurance (<em>Shakai Hoken</em>).
+          </p>
+
+          <CalloutBox type="official" title="Official Legal Rule — Private Travel Cover Cannot Opt You Out of NHI">
+            <p>
+              Under Japan&apos;s National Health Insurance Act, enrollment is mandatory for foreign residents registered for over 3 months. Showing an international travel insurance policy at City Hall does <strong>not</strong> waive NHI premiums, and delaying enrollment results in back-dated bills from your arrival date.
+            </p>
+          </CalloutBox>
+
+          <p>
+            Once enrolled, NHI pays <strong>70% of covered medical, prescription, and basic dental expenses</strong> directly at clinics across Japan; you pay 30% at the counter. Japan also caps monthly out-of-pocket inpatient/major procedure bills through the High-Cost Medical Expense Benefit (<em>Kogaku Ryoyohi Seido</em>).
+          </p>
+
+          <h2 id="year1-vs-year2">2. What NHI Costs in Year 1 vs. Year 2</h2>
+          <p>
+            NHI premiums are calculated based on your previous calendar year&apos;s taxable income earned inside Japan, plus a flat per-capita household component set by your Tokyo ward.
+          </p>
+          <ul>
+            <li><strong>Year 1 (Prior-year Japan income = ¥0):</strong> Newcomers automatically qualify for statutory low-income reductions (often 70% off the base fee), keeping Tokyo monthly premiums roughly <strong>¥2,000–¥10,000/month</strong> (MoveNihon budgets ¥10,000/month conservatively).</li>
+            <li><strong>Year 2 (Starting June after Year-1 earnings):</strong> Once you earn wages in Japan, your June assessment reflects that income. Working 20–28 hours/week typically nudges Year-2 NHI up alongside municipal residence tax (<em>Juminzei</em>).</li>
+          </ul>
+
+          <h2 id="what-nhi-misses">3. What NHI Does NOT Cover</h2>
+          <p>
+            Because NHI covers domestic Japanese clinics so well, many movers drop private insurance altogether—or never buy it before flying. That leaves four real gaps:
+          </p>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Risk / Event</th>
+                  <th>Covered by Japanese NHI?</th>
+                  <th>Covered by Travel Medical Cover?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Clinic visit or hospitalization after ward registration</td>
+                  <td>Yes (70% covered; 30% copay)</td>
+                  <td>Secondary / check waiting periods</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Flight transit &amp; Weeks 1–2 before ward enrollment</td>
+                  <td>No (only active after registration / arrival date)</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Emergency medical evacuation / repatriation home</td>
+                  <td>No</td>
+                  <td>Yes (check policy ceiling)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Lost luggage / flight delays / side trips outside Japan</td>
+                  <td>No</td>
+                  <td>Yes (depends on plan tier)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="travel-insurance-fit">4. Where Travel Medical Cover Fits (And Digital Nomad Rules)</h2>
+          <p>
+            For <strong>Working Holiday and Student Visa movers</strong>, flexible subscription cover like SafetyWing makes sense specifically for your flight over, emergency repatriation protection, and the initial weeks before you finish ward registration and receive your NHI card/MyNumber link. Once you are settled and enrolled in NHI, cancel ongoing travel subscriptions if you no longer need evacuation or side-trip coverage—never pay for two overlapping policies by accident.
+          </p>
+          <p>
+            For <strong>6-month Digital Nomad Visa applicants</strong>, the rule flips: you do not get a Residence Card and <strong>cannot</strong> join NHI. ISA strictly requires private medical insurance providing at least <strong>¥10,000,000</strong> in treatment coverage for the entire stay—verify that your policy wording and USD/JPY limits clearly satisfy embassy document checks before applying.
+          </p>
+
+          <div class="not-prose my-6 max-w-md">
+            <PartnerLink id="safetywing" ctaText="Review landing & transit medical cover" />
+          </div>
+
+          <CalloutBox type="street" title="Tokyo Street Note — Don't Forget Your Ward Deregistration">
+            <p>
+              When leaving Japan permanently at the end of a Working Holiday or language school program, visit your ward office 14 days before your flight to file a moving-out notice (<em>Tenshutsu Todoke</em>) and settle your final NHI slips—stopping future monthly bills cleanly.
+            </p>
+          </CalloutBox>
+
+          <div class="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+            <h3 class="text-lg font-extrabold text-ink">See Both Insurance Layers Inside Your 2027 Budget</h3>
+            <p class="mt-1 text-sm text-ink-muted">
+              Our 2027 Tokyo Budget Calculator keeps pre-departure landing insurance (Bucket ②) separate from ongoing monthly Year-1 NHI inside your ¥78,000/month living basics (Bucket ③).
+            </p>
+            <a
+              href="/tokyo-budget-calculator"
+              class="mt-4 inline-flex items-center justify-center rounded-xl bg-money px-5 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-money-dark"
+            >
+              Verify Your Insurance &amp; Launch Budget &rarr;
+            </a>
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <TableOfContents items={tocItems} variant="desktop" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

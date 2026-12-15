@@ -1,0 +1,42 @@
+---
+export interface Props {
+  type: 'official' | 'math' | 'street' | 'warning';
+  title?: string;
+}
+
+const { type, title } = Astro.props;
+
+const styles = {
+  official: {
+    defaultTitle: 'Official Primary Rule',
+    wrapper: 'border-emerald-200 bg-emerald-50/70 text-emerald-950',
+    badge: 'bg-emerald-100 text-emerald-900',
+  },
+  math: {
+    defaultTitle: 'MoveNihon Real Math',
+    wrapper: 'border-sky-200 bg-sky-50/70 text-sky-950',
+    badge: 'bg-sky-100 text-sky-900',
+  },
+  street: {
+    defaultTitle: 'Tokyo Street Note',
+    wrapper: 'border-amber-200 bg-amber-50/70 text-amber-950',
+    badge: 'bg-amber-100 text-amber-900',
+  },
+  warning: {
+    defaultTitle: 'Watch Out — Common Trap',
+    wrapper: 'border-rose-200 bg-rose-50/70 text-rose-950',
+    badge: 'bg-rose-100 text-rose-900',
+  },
+}[type];
+---
+
+<aside class={`my-6 rounded-xl border p-4 sm:p-5 ${styles.wrapper}`}>
+  <div class="flex items-center gap-2">
+    <span class={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${styles.badge}`}>
+      {title ?? styles.defaultTitle}
+    </span>
+  </div>
+  <div class="mt-2.5 text-sm leading-relaxed [&>p]:mb-0">
+    <slot />
+  </div>
+</aside>

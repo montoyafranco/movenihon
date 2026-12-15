@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'japan-language-schools-without-agency-bias')!;
+
+const tocItems = [
+  { id: 'agency-model', label: 'How "Free" School Agencies Actually Make Money' },
+  { id: 'direct-vs-agency', label: 'Applying Direct vs. Using an Agency' },
+  { id: 'real-tuition-costs', label: '2027 Tuition, Intakes & COE Lead Times' },
+  { id: 'legal-work-attendance', label: '28h/Week Work Cap & 80% Attendance Rule' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Why are Japanese language school placement agencies free for students?',
+    answer:
+      'Placement agencies receive referral commissions—typically 10% to 20% of your first-year tuition—directly from partner schools. Because schools that pay higher commissions or have open seats get promoted hardest, agency recommendations rarely cover every reputable school in Tokyo.',
+  },
+  {
+    question: 'How much does a Tokyo Japanese language school cost in 2027?',
+    answer:
+      'Including admission, screening, and materials fees, expect roughly ¥440,000–¥490,000 for 6 months (reference baseline: ¥460,000) and ¥800,000–¥920,000 for 1 full year (reference baseline: ¥850,000). Most schools require 6 or 12 months of tuition upfront once your COE is approved.',
+  },
+  {
+    question: 'When should I apply for a Japan Student Visa COE?',
+    answer:
+      'Japanese language schools have four intakes: January, April, July, and October. Application deadlines close 5 to 7 months before classes start—for example, October–November for the April intake, or April–May for the October intake.',
+  },
+  {
+    question: 'Can I work full-time on a Student Visa?',
+    answer:
+      'No. You must obtain ISA work permission (資格外活動許可) and respect a hard 28-hour/week limit across all jobs combined during school terms (up to 40 hours/week during official school breaks). Exceeding 28 hours risks visa non-renewal or revocation.',
+  },
+  {
+    question: 'What happens if my language school attendance drops below 80%?',
+    answer:
+      'Immigration Services Agency (ISA) monitors attendance closely. Dropping below 80% without documented medical cause triggers warnings and often leads to rejection when renewing your Student Visa or switching to a work visa later.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="official"
+          badgeLabel="ISA Rules + Unbiased School Math"
+        />
+
+        <QuickSummaryCard
+          metricLabel="1-Yr Tuition Ref"
+          metricValue="¥850,000"
+          bullets={[
+            'Most "free" Japan study agencies earn 10–20% commission from partner schools—always check if a school accepts direct applications too.',
+            'Reference Tokyo tuition + fees: ~¥460,000 for 6 months or ~¥850,000 for 1 year, typically paid upfront upon COE approval.',
+            'COE deadlines close 5–7 months before each intake (January, April, July, October).',
+            'Student Visa holders face a strict 28h/week work cap and must maintain >= 80% class attendance.',
+          ]}
+        />
+
+        <TableOfContents items={tocItems} variant="mobile" />
+
+        <div class="guide-prose mt-6">
+          <p>
+            If your passport does not qualify for Working Holiday—like the United States or Singapore—or you are over 30, a <strong>Student Visa via an accredited Japanese language school</strong> is the most accessible 1-to-2-year route into Japan. The catch is that most English websites explaining this path are paid sales desks for the schools themselves.
+          </p>
+          <p>
+            MoveNihon takes zero commissions from Japanese language schools. Here is how the business model works behind the scenes, what tuition and bank proofs actually look like for 2027, and when applying directly saves you from the wrong campus.
+          </p>
+
+          <h2 id="agency-model">1. How &quot;Free&quot; School Agencies Actually Make Money</h2>
+          <p>
+            Placement agencies rarely charge applicants a service fee because schools pay them a referral commission once you enroll—commonly <strong>10% to 20% of your first-year tuition</strong> (roughly ¥85,000–¥170,000 per student). That incentive creates two predictable blind spots:
+          </p>
+          <ul>
+            <li><strong>Selective shortlists:</strong> Agencies almost never recommend non-partner schools, university <em>Bekka</em> programs, or lower-fee public-adjacent institutes that refuse to pay referral fees.</li>
+            <li><strong>Downplayed cashflow pressure:</strong> Sales advisors routinely pitch 28h/week part-time work as an easy way to cover rent and tuition, glossing over the first 6–8 weeks before you pass a job interview in Japanese.</li>
+          </ul>
+
+          <CalloutBox type="warning" title="When an Agency Still Makes Sense—And When It Doesn't">
+            <p>
+              <strong>Use an agency</strong> if you need hand-holding translating complex guarantor paperwork or want one portal to compare 3 partner schools. <strong>Skip the agency and apply direct</strong> if you already picked a reputable school, want university <em>Bekka</em> options, or feel pushed toward a campus solely because it has &quot;open seats right now.&quot;
+            </p>
+          </CalloutBox>
+
+          <h2 id="direct-vs-agency">2. Applying Direct vs. Using an Agency</h2>
+          <p>
+            Accredited schools with English admissions staff handle your Certificate of Eligibility (COE) filing with ISA regardless of whether you contact them directly or through a broker. Tuition is the same either way—Japanese schools do not charge extra when you apply direct.
+          </p>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Factor</th>
+                  <th>Direct to School Admissions</th>
+                  <th>Free Placement Agency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Tuition Price</td>
+                  <td>Standard published school invoice</td>
+                  <td>Same published invoice (commission paid by school)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">School Catalog Access</td>
+                  <td>Any ISA-accredited school or university <em>Bekka</em></td>
+                  <td>Only schools under commercial agency contract</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">COE Paperwork Review</td>
+                  <td>Handled by school&apos;s visa officer</td>
+                  <td>Pre-screened by agency, then reviewed by school</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Housing Push</td>
+                  <td>Optional dorm list or independent sharehouse</td>
+                  <td>Often bundled with partner dorms at higher markups</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="real-tuition-costs">3. 2027 Tuition, Intakes &amp; COE Lead Times</h2>
+          <p>
+            Tokyo language school tuition is not paid like a monthly gym membership. Once ISA approves your COE (roughly 4–6 weeks before classes start), schools issue an invoice requiring <strong>6 months (~¥460,000) or 12 months (~¥850,000) upfront</strong> via international bank transfer before mailing your COE for embassy visa stamping.
+          </p>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Target Intake</th>
+                  <th>Typical Application Cutoff</th>
+                  <th>Expected COE Approval Window</th>
+                  <th>Upfront Tuition Budget Ref</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">April 2027 (Main)</td>
+                  <td>October – November 2026</td>
+                  <td>Late February 2027</td>
+                  <td class="font-mono tabular-nums">¥460,000 (6 mo) / ¥850,000 (1 yr)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">July 2027</td>
+                  <td>January – February 2027</td>
+                  <td>Late May 2027</td>
+                  <td class="font-mono tabular-nums">¥460,000 (6 mo) / ¥850,000 (1 yr)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">October 2027</td>
+                  <td>April – May 2027</td>
+                  <td>Late August 2027</td>
+                  <td class="font-mono tabular-nums">¥460,000 (6 mo) / ¥850,000 (1 yr)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">January 2028</td>
+                  <td>July – August 2027</td>
+                  <td>Late November 2027</td>
+                  <td class="font-mono tabular-nums">¥460,000 (6 mo) / ¥850,000 (1 yr)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <CalloutBox type="math" title="Bucket 4 Reality — COE Proof of Funds Is Not Tuition">
+            <p>
+              To sponsor a 1-year Student COE, schools and ISA typically require bank statements showing <strong>¥1,500,000–¥2,000,000+</strong> in liquid savings (from you or a financial sponsor). That balance is legal liquidity proof—not an extra fee—but you must show clean, non-erratic bank history 6 months before arrival.
+            </p>
+          </CalloutBox>
+
+          <h2 id="legal-work-attendance">4. 28h/Week Work Cap &amp; 80% Attendance Rule</h2>
+          <p>
+            Two rules govern your entire stay on a Student Visa, and ISA treats both mechanically:
+          </p>
+
+          <CalloutBox type="official" title="Official ISA Rule — 28 Hours & Attendance">
+            <p>
+              You cannot work at all until you hold <em>Permission to Engage in Activity Other Than That Permitted</em> (資格外活動許可)—apply for it right at Narita/Haneda immigration on arrival. During school terms, work is capped at <strong>28 hours/week across all employers combined</strong> (up to 40h/week only during official long vacations), and adult entertainment venues (<em>fuzoku</em>) are strictly banned.
+            </p>
+          </CalloutBox>
+
+          <p>
+            Meanwhile, schools report attendance monthly to ISA. Keep attendance above <strong>85–90%</strong> (80% is the hard danger threshold); dipping below 80% makes visa extensions and future work-visa conversions dramatically harder. Check your exact nationality&apos;s alternatives first on our <a href="/visa-checker">Passport Visa Checker</a>—if you qualify for Working Holiday, you avoid tuition and the 28-hour cap altogether during Year 1.
+          </p>
+
+          <h3>Smart Infrastructure for Direct Applicants</h3>
+          <p>
+            <em>Commercial note:</em> Some links below may earn a commission at no extra cost to you. MoveNihon never takes commissions from language schools.
+          </p>
+
+          <div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
+            <PartnerLink id="wise" ctaText="Wire tuition at mid-market FX" />
+            <PartnerLink id="oakhouse" ctaText="Compare non-dorm sharehouses" />
+          </div>
+
+          <div class="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+            <h3 class="text-lg font-extrabold text-ink">Price Out 6-Month vs. 1-Year School Launch Cash</h3>
+            <p class="mt-1 text-sm text-ink-muted">
+              Toggle 6-month (¥460k) or 1-year (¥850k) tuition inside Calculator v2 and check how much savings you still need alongside 28h part-time work.
+            </p>
+            <a
+              href="/tokyo-budget-calculator?visa=student&tuition=six-months"
+              class="mt-4 inline-flex items-center justify-center rounded-xl bg-money px-5 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-money-dark"
+            >
+              Load Student Visa Tuition Scenario &rarr;
+            </a>
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <TableOfContents items={tocItems} variant="desktop" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'banking-wise-money-japan')!;
+
+const tocItems = [
+  { id: 'exact-sequence', label: 'The Exact Day-1 to Week-2 Admin Sequence' },
+  { id: 'six-month-rule', label: 'Why Megabanks Reject Newcomers (The 6-Month Rule)' },
+  { id: 'best-first-accounts', label: 'Japan Post Bank (Yucho) vs. Sony Bank vs. Wise' },
+  { id: 'moving-cash-cheaply', label: 'Moving Tuition & Savings Without Bank FX Spreads' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Can I open a Japanese bank account before arriving in Japan?',
+    answer:
+      'No. You must land on a long-term visa (Working Holiday or Student Visa), receive your Residence Card (Zairyu Card), register a residential address at your local ward office, and usually provide a Japanese phone number before any retail Japanese bank will open an account.',
+  },
+  {
+    question: 'Why do MUFG, SMBC, or Mizuho reject newcomers during their first 6 months?',
+    answer:
+      'Under Japan\'s Foreign Exchange and Foreign Trade Act (FEFTA), residents who have lived in Japan for under 6 months and are not yet employed locally are treated as non-residents for certain banking transfers, leading megabanks to restrict features or decline applications unless an employer sponsors the account.',
+  },
+  {
+    question: 'Does Wise replace a Japanese bank account?',
+    answer:
+      'No. Wise gives you low-spread FX conversion and multi-currency cards for funding your move, paying language school tuition, or wiring rent deposits—but most Japanese part-time employers, National Health Insurance autopay, and phone carriers still require a domestic Japanese bank account like Japan Post Bank (Yucho) or Sony Bank.',
+  },
+  {
+    question: 'Do I still need a personal seal (hanko) to open a bank account in 2027?',
+    answer:
+      'Increasingly no. Japan Post Bank (Yucho) and Sony Bank allow signature-based onboarding without a hanko for foreign residents, though a few traditional branches or older employers still ask for one (a simple katakana hanko costs ¥1,000–¥2,000 in Tokyo).',
+  },
+  {
+    question: 'How much cash should I carry when landing at Narita or Haneda?',
+    answer:
+      'Bring ¥30,000–¥50,000 in JPY cash or withdraw it right at a 7-Bank (7-Eleven) ATM using a multi-currency debit card. Japan is far more cashless than a decade ago, but ward fees, clinic copays, and small ramen shops still take yen cash.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="street"
+          badgeLabel="Admin Sequence · Tokyo 2027"
+        />
+
+        <QuickSummaryCard
+          metricLabel="Bank Onboarding Order"
+          metricValue="4 Strict Steps"
+          bullets={[
+            'Follow the strict order: (1) Zairyu Card at airport → (2) Ward office address registration → (3) 070/080/090 Japanese number → (4) Bank application.',
+            'Megabanks (MUFG, SMBC, Mizuho) often reject non-employed newcomers under the 6-month FEFTA non-resident rule.',
+            'Japan Post Bank (Yucho) and Sony Bank (English app) are the standard Day-10 starter accounts for Working Holiday and Student Visa holders.',
+            'Use Wise for converting home currency to JPY for tuition and move-in costs—do not expect it to replace a domestic payroll bank account.',
+          ]}
+        />
+
+        <TableOfContents items={tocItems} variant="mobile" />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Every week, newcomers walk into a major Tokyo bank branch on Day 3 and leave empty-handed because they skipped one prerequisite in Japan&apos;s strict administrative chain. Japanese banking is not hard once you follow the exact sequence—but doing steps out of order wastes days.
+          </p>
+
+          <h2 id="exact-sequence">1. The Exact Day-1 to Week-2 Admin Sequence</h2>
+          <p>
+            Do not queue at a bank branch until steps 1 through 3 are physically in your hand:
+          </p>
+          <ol class="list-decimal pl-5 space-y-2 mb-4">
+            <li><strong>Clear Airport Immigration (Day 1):</strong> Receive your Residence Card (<em>Zairyu Card</em>) at Narita, Haneda, or Kansai. If you are on a Student Visa, request your 28h/week work permit stamp right at the booth.</li>
+            <li><strong>Register Your Address at City Hall / Ward Office (Days 2–7):</strong> Bring your passport, Residence Card, and sharehouse/apartment lease. The clerk prints your Tokyo address onto the back of your card and enrolls you in National Health Insurance.</li>
+            <li><strong>Activate Your Japanese 070/080/090 Phone Number (Days 1–7):</strong> Banks require a domestic phone number to verify your application and SMS alerts.</li>
+            <li><strong>Apply for Your First Japanese Bank Account (Days 7–14):</strong> Bring your Residence Card (with printed address), passport, Student/WH proof, and Japanese phone number.</li>
+          </ol>
+
+          <CalloutBox type="official" title="Official Border Rule — Digital Nomads Cannot Open Resident Banks">
+            <p>
+              Japan&apos;s 6-month Digital Nomad Visa does <strong>not</strong> issue a Residence Card (<em>Zairyu Card</em>) and does not allow ward address registration. Digital Nomads rely on foreign multi-currency accounts and international cards throughout their 6-month stay.
+            </p>
+          </CalloutBox>
+
+          <h2 id="six-month-rule">2. Why Megabanks Reject Newcomers (The 6-Month Rule)</h2>
+          <p>
+            Under Japan&apos;s Foreign Exchange and Foreign Trade Act (FEFTA), foreign nationals who have lived in Japan for less than 6 months and are not yet employed by a Japanese company are classified as &quot;non-residents&quot; for certain cross-border banking rules. Because compliance checks are costly, megabanks like MUFG, SMBC, and Mizuho routinely turn away newly arrived Working Holiday makers and language students—or issue restricted accounts that cannot receive overseas wires.
+          </p>
+
+          <h2 id="best-first-accounts">3. Japan Post Bank (Yucho) vs. Sony Bank vs. Wise</h2>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>Available in First 6 Months?</th>
+                  <th>Domestic JPY Payroll &amp; Utility Autopay</th>
+                  <th>FX / Overseas Wire Efficiency</th>
+                  <th>Key Limitation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Japan Post Bank (Yucho)</td>
+                  <td>Yes (via branch or app)</td>
+                  <td>Yes (widely accepted by employers)</td>
+                  <td>Poor (high fees on international wires)</td>
+                  <td>First 6 months restrict international wire features</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Sony Bank</td>
+                  <td>Yes (via English app + Zairyu Card)</td>
+                  <td>Yes (check specific employer support)</td>
+                  <td>Good multi-currency &amp; incoming FX rates</td>
+                  <td>Strict exact-name matching on IDs; digital-only (no branch counter)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Wise</td>
+                  <td>Yes (open before leaving home)</td>
+                  <td>Limited (cannot replace domestic bank for many payrolls)</td>
+                  <td>Excellent (mid-market rate + transparent fee)</td>
+                  <td>Not a licensed Japanese domestic savings bank</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="moving-cash-cheaply">4. Moving Tuition &amp; Savings Without Bank FX Spreads</h2>
+          <p>
+            Traditional home-country banks often advertise &quot;$0 wire fee&quot; while hiding a 3% to 4.5% markup inside the JPY exchange rate. On a ¥850,000 language school tuition transfer plus ¥400,000 in initial Tokyo rent cushion, a 3.5% FX spread quietly costs <strong>¥43,750 (~$270 USD)</strong>.
+          </p>
+          <p>
+            Wise solves that transfer layer cleanly: you convert USD, GBP, AUD, CAD, NZD, EUR, SGD, or HKD at the mid-market rate with upfront fees and send JPY directly to your school&apos;s bank or sharehouse provider, or withdraw JPY cash at 7-Bank ATMs on arrival. Just remember the boundary: <strong>Wise is your FX bridge, not a substitute for opening Yucho or Sony Bank once you register your Tokyo address.</strong>
+          </p>
+
+          <div class="not-prose my-6 max-w-md">
+            <PartnerLink id="wise" ctaText="Compare Wise JPY transfer rates" />
+          </div>
+
+          <CalloutBox type="street" title="Tokyo Street Note — Cash Still Matters in Month 1">
+            <p>
+              Keep ¥30,000–¥40,000 in physical yen notes during Week 1 for ward office certificates, initial IC card loading (if not using Apple Wallet Suica/PASMO), and coin-operated laundromats in budget sharehouses.
+            </p>
+          </CalloutBox>
+
+          <div class="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+            <h3 class="text-lg font-extrabold text-ink">Check Your Landing Cash in Your Own Currency</h3>
+            <p class="mt-1 text-sm text-ink-muted">
+              Our calculator converts 2027 Tokyo out-of-pocket costs across 9 currencies at dated mid-market reference rates—and keeps embassy liquidity strictly separate.
+            </p>
+            <a
+              href="/tokyo-budget-calculator"
+              class="mt-4 inline-flex items-center justify-center rounded-xl bg-money px-5 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-money-dark"
+            >
+              Open 9-Currency Calculator v2 &rarr;
+            </a>
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <TableOfContents items={tocItems} variant="desktop" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

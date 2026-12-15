@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'tokyo-sharehouses-vs-apartments')!;
+
+const tocItems = [
+  { id: 'move-in-trap', label: 'The 5x Apartment Move-In Cost Trap' },
+  { id: 'side-by-side', label: 'Sharehouse vs. Furnished 1K vs. Standard Lease' },
+  { id: 'partner-tradeoffs', label: 'Oakhouse vs. Sakura House vs. GG House' },
+  { id: 'when-apartment-wins', label: 'When Renting a Private Apartment Makes Sense' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'How much upfront cash do I need for a normal Tokyo apartment?',
+    answer:
+      'A standard ¥90,000/month Tokyo apartment routinely requires ¥380,000–¥540,000 upfront before counting furniture or appliances, due to security deposit (shikikin), non-refundable key money (reikin), agency commission, guarantor company fees, lock change, and fire insurance.',
+  },
+  {
+    question: 'Can I register my address at City Hall (ward office) from a sharehouse?',
+    answer:
+      'Yes, provided the sharehouse operator signs a fixed-term or regular lease agreement for a minimum stay (usually 1+ month) and allows resident registration (住民票). Always confirm ward registration eligibility in writing before paying a booking deposit.',
+  },
+  {
+    question: 'What is the cheapest way to land in Tokyo without a Japanese guarantor?',
+    answer:
+      'Booking a private room in a foreigner-friendly sharehouse before landing skips Japanese guarantor requirements, utility setup delays, and furniture shopping—usually putting total move-in outlay around ¥95,000–¥135,000 including your first month.',
+  },
+  {
+    question: 'How does GG House compare to Oakhouse or Sakura House?',
+    answer:
+      'GG House focuses on low upfront costs and budget outer-ward commuter rooms (around ¥50,000–¥68,000/mo), whereas Oakhouse offers larger social residences with stronger shared workspaces, and Sakura House specializes in flexible short-to-medium English contracts across central and outer wards.',
+  },
+  {
+    question: 'When should I switch from a sharehouse to a private Tokyo apartment?',
+    answer:
+      'Wait 3 to 6 months until you hold a Japanese bank account, a local 070/080/090 phone number, and local pay slips or a longer visa—your approval rate improves sharply and you avoid rushing into a 2-year lease in the wrong ward.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="math"
+          badgeLabel="Tokyo Housing Math · 2027"
+        />
+
+        <QuickSummaryCard
+          metricLabel="Sharehouse Move-In"
+          metricValue="¥88k–¥123k"
+          bullets={[
+            'Standard Tokyo 2-year apartments demand 4–6x monthly rent upfront (reikin, shikikin, guarantor, agency fee, insurance) plus ¥120k+ in appliances.',
+            'Foreigner-friendly sharehouses let you land with ¥0 key money, bundled utilities, and zero Japanese guarantor.',
+            'Confirm Juminhyo (ward office address registration) eligibility before paying any sharehouse deposit.',
+            'Rent a private 1K only after Month 3+ if you stay 18–24 months, work remotely full-time, or split rent with a partner.',
+          ]}
+        />
+
+        <TableOfContents items={tocItems} variant="mobile" />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Advertised Tokyo rent numbers deceive first-time movers. Seeing a ¥85,000/month studio on a listing site makes it look affordable until the invoice arrives for <strong>¥430,000+ in move-in fees</strong>—before you have bought a refrigerator, washing machine, or mattress.
+          </p>
+          <p>
+            For the first 2 to 6 months in Japan, a sharehouse is usually a cashflow shield rather than a compromise. Here is the exact math separating traditional leases, furnished monthly studios, and Tokyo sharehouses in 2027.
+          </p>
+
+          <h2 id="move-in-trap">1. The 5x Apartment Move-In Cost Trap</h2>
+          <p>
+            Traditional Japanese rental contracts assume a 2-year stay, a Japanese emergency contact, and local income verification. When you land on Day 1 without a Japanese bank account or local credit history, landlords either reject the application outright or add extra guarantor layers.
+          </p>
+          <p>
+            Even on a modest <strong>¥90,000/month</strong> unfurnished 1K apartment, standard initial charges stack rapidly:
+          </p>
+          <ul>
+            <li><strong>First month&apos;s rent + management fee:</strong> ¥90,000–¥98,000</li>
+            <li><strong>Security deposit (<em>Shikikin</em>):</strong> ¥90,000 (1 month, partly refundable minus cleaning)</li>
+            <li><strong>Key money (<em>Reikin</em>):</strong> ¥90,000 (1 month gift to landlord—strictly non-refundable)</li>
+            <li><strong>Real estate agency fee + tax:</strong> ¥99,000 (up to 1.1 months)</li>
+            <li><strong>Guarantor company + fire insurance + lock change:</strong> ¥75,000–¥105,000</li>
+            <li><strong>Empty-box appliance setup (fridge, washer, AC check, bed, desk):</strong> ¥120,000–¥180,000</li>
+          </ul>
+
+          <CalloutBox type="math" title="MoveNihon Real Math — ¥570,000+ Before Month 2">
+            <p>
+              Even before buying groceries, an unfurnished ¥90,000/month Tokyo studio typically absorbs <strong>¥560,000–¥650,000 (~$3,460–$4,015 USD)</strong> in cash during Week 1. A standard sharehouse private room (¥78,000 rent + ¥45,000 move-in fee, furnished with Wi-Fi) launches at <strong>¥123,000 (~$760 USD)</strong>.
+            </p>
+          </CalloutBox>
+
+          <h2 id="side-by-side">2. Sharehouse vs. Furnished 1K vs. Standard Lease</h2>
+
+          <div class="guide-table-wrap my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Cost / Rule</th>
+                  <th>Budget / Standard Sharehouse</th>
+                  <th>Furnished Monthly 1R/1K</th>
+                  <th>Traditional 2-Year Lease</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Day-1 Cash (Rent + Fees)</td>
+                  <td class="font-mono tabular-nums">¥88,000–¥123,000</td>
+                  <td class="font-mono tabular-nums">¥195,000–¥235,000</td>
+                  <td class="font-mono tabular-nums">¥440,000–¥560,000+</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Furniture &amp; Appliances</td>
+                  <td>Included (bed, desk, fridge, washer)</td>
+                  <td>Included</td>
+                  <td>Unfurnished (+¥120k–¥180k)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Utilities &amp; Fiber Wi-Fi</td>
+                  <td>Bundled in monthly fee</td>
+                  <td>Sometimes capped / +¥12k–¥15k</td>
+                  <td>Separate bills (+¥12k–¥18k/mo)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Japanese Guarantor</td>
+                  <td>Not required</td>
+                  <td>Usually waived for foreigner plans</td>
+                  <td>Mandatory (guarantor firm + local contact)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Early Exit Penalty</td>
+                  <td>Low (typically 1-month notice)</td>
+                  <td>Moderate (short-term minimum)</td>
+                  <td>High (1–2 mo penalty if under 1 year)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <CalloutBox type="official" title="Official Ward Rule — Confirm Juminhyo Registration First">
+            <p>
+              To open a Japanese bank account and enroll in National Health Insurance, you must register your address (住民票 / <em>Juminhyo</em>) at your municipal ward office within 14 days of moving in. Do <strong>not</strong> book tourist hostels or short-term vacation rentals that refuse resident registration—verify <em>Juminhyo</em> support before paying.
+            </p>
+          </CalloutBox>
+
+          <h2 id="partner-tradeoffs">3. Oakhouse vs. Sakura House vs. GG House</h2>
+          <p>
+            Not every foreigner-friendly housing provider fits the same move. Here is the honest breakdown of the three main Tokyo operators so you avoid overpaying or landing in a room you hate:
+          </p>
+          <ul>
+            <li><strong>Oakhouse:</strong> Best for movers wanting modern &quot;Social Residence&quot; buildings with coworking lounges, gyms, and easy online booking from abroad. <em>When NOT to pick it:</em> If you are an ultra-light sleeper who dislikes large shared kitchens, or you waited until March for an April intake when central rooms sell out.</li>
+            <li><strong>Sakura House:</strong> Best for flexible month-to-month landing stays across 100+ central and mid-ring locations with responsive English support. <em>When NOT to pick it:</em> If you expect uniform new-build interiors—many buildings are older conversions, so inspect room dimensions and photos carefully.</li>
+            <li><strong>GG House:</strong> Best for strict budget protection along outer 23-ward commuter lines (Adachi, Katsushika, Nerima) with private lockable rooms around ¥50,000–¥68,000/month. <em>When NOT to pick it:</em> If you work remotely 8 hours a day from your bedroom—rooms are compact and house rules are strict.</li>
+          </ul>
+
+          <CalloutBox type="street" title="Tokyo Street Note — Never Sign a 2-Year Lease Sight Unseen">
+            <p>
+              Thin wooden-frame walls (<em>mokuzo</em>), dark north-facing ground floors, and hidden 20-minute uphill walks to the station rarely show up in listing photos. Landing in a 2-to-3-month sharehouse lets you inspect neighborhoods in person at night and during morning rush hour before locking yourself into a long lease.
+            </p>
+          </CalloutBox>
+
+          <div class="not-prose my-6 grid gap-4 sm:grid-cols-3">
+            <PartnerLink id="oakhouse" ctaText="Browse Oakhouse" />
+            <PartnerLink id="sakura-house" ctaText="Browse Sakura House" />
+            <PartnerLink id="gg-house" ctaText="Browse GG House" />
+          </div>
+
+          <h2 id="when-apartment-wins">4. When Renting a Private Apartment Makes Sense</h2>
+          <p>
+            Sharehouses are not ideal for everyone. Skip sharehouses—or move out by Month 4—if any of these three conditions apply to you:
+          </p>
+          <ul>
+            <li><strong>You work full-time remote (Digital Nomad or remote contractor):</strong> Taking client video calls from a 9 m² room or shared lounge wears thin fast; a furnished monthly 1R/1K studio (~¥115,000/mo + ¥95,000 contract fee) protects your sleep and call privacy.</li>
+            <li><strong>You are moving as a couple:</strong> Two sharehouse rooms often cost ¥150,000+/month combined—at that point, splitting a foreigner-friendly 1LDK or 2DK apartment becomes competitive.</li>
+            <li><strong>You are staying 2+ years with local income:</strong> Once you have a Japanese bank account, local phone number, and employment contract, moving into a standard zero-<em>reikin</em> apartment lowers your per-square-meter rent over Years 1–2.</li>
+          </ul>
+
+          <div class="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+            <h3 class="text-lg font-extrabold text-ink">Compare Housing Tiers in Your Currency</h3>
+            <p class="mt-1 text-sm text-ink-muted">
+              Toggle between Budget Sharehouse, Standard Sharehouse, and Furnished 1R/1K inside our 2027 Tokyo Budget Calculator to see the exact upfront difference.
+            </p>
+            <a
+              href="/tokyo-budget-calculator"
+              class="mt-4 inline-flex items-center justify-center rounded-xl bg-money px-5 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-money-dark"
+            >
+              Compare Housing Tiers in Calculator v2 &rarr;
+            </a>
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <TableOfContents items={tocItems} variant="desktop" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
