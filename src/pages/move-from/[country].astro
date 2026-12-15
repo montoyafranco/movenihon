@@ -1,0 +1,380 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourceBadge from '../../components/SourceBadge.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import passportsData from '../../data/passports.json';
+import costsData from '../../data/tokyo-costs-2027.json';
+import {
+  calculateLandingBudget,
+  formatCurrency,
+  type PassportRecord,
+  type TokyoCostsData,
+  type VisaPath,
+} from '../../lib/calculators';
+
+export function getStaticPaths() {
+  const passports = passportsData as PassportRecord[];
+  return passports.map((passport) => ({
+    params: { country: passport.slug },
+    props: { passport },
+  }));
+}
+
+interface Props {
+  passport: PassportRecord;
+}
+
+const { passport } = Astro.props;
+const costs = costsData as TokyoCostsData;
+const symbols = costs.fx_reference_meta.symbols;
+
+const defaultVisaPath: VisaPath = passport.working_holiday.eligible ? 'working-holiday' : 'student';
+const budget2Mo = calculateLandingBudget(
+  {
+    visaPath: defaultVisaPath,
+    includeFlight: true,
+    flightJpy: costs.pre_departure.flight_jpy.default,
+    housingTierId: 'standard-sharehouse',
+    cushionMonths: 2,
+    includeStarterKit: true,
+    currency: passport.currency,
+  },
+  costs,
+);
+
+const feeDisplay = !passport.working_holiday.eligible
+  ? 'Not applicable'
+  : passport.working_holiday.official_fee_local === null
+    ? 'Unverified — Confirm with Embassy'
+    : passport.working_holiday.official_fee_local === 0
+      ? 'Free (0)'
+      : formatCurrency(
+          passport.working_holiday.official_fee_local,
+          passport.currency,
+          symbols,
+        );
+
+const fundsDisplay = !passport.working_holiday.eligible
+  ? 'Not applicable'
+  : passport.working_holiday.proof_of_funds_local === null
+    ? 'Unverified — Confirm with Embassy'
+    : formatCurrency(
+        passport.working_holiday.proof_of_funds_local,
+        passport.currency,
+        symbols,
+      );
+
+const whHasNulls =
+  passport.working_holiday.eligible &&
+  (passport.working_holiday.official_fee_local === null ||
+    passport.working_holiday.proof_of_funds_local === null);
+---
+
+<BaseLayout
+  title={`Move to Japan from ${passport.name} (2027 Guide) | MoveNihon`}
+  description={`Official 2027 Japan visa rules, primary embassy sources, and Tokyo landing budget in ${passport.currency} for ${passport.name} citizens.`}
+  isGuide={true}
+  publishedAt="2026-12-15"
+  modifiedAt="2026-12-15"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Visa Checker', path: '/visa-checker' },
+    { name: `Move from ${passport.shortName}`, path: `/move-from/${passport.slug}` },
+  ]}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <!-- Header -->
+    <div class="border-b border-slate-200 pb-6">
+      <div class="flex flex-wrap items-center gap-2">
+        <SourceBadge
+          type={passport.visa_data_status === 'verified_official' ? 'official' : 'unverified'}
+          date={passport.last_verified}
+        />
+        <SourceBadge type="math" date={costs.fx_reference_meta.as_of} />
+      </div>
+
+      <h1 class="mt-4 flex items-center gap-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <span aria-hidden="true">{passport.flag}</span>
+        <span>Moving to Japan from {passport.name} (2027)</span>
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">
+        Direction: <strong class="font-semibold text-ink">{passport.name} Passport &rarr; Japan</strong>. Below is your verified visa eligibility matrix, traced primary government sources, and a realistic 2027 Tokyo landing budget in <span class="font-mono font-semibold text-ink">{passport.currency}</span> and <span class="font-mono font-semibold text-ink">JPY</span>.
+      </p>
+    </div>
+
+    <!-- Recommended First Step -->
+    <div class="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-brand">Recommended First Step</h2>
+      <p class="mt-1.5 text-sm leading-relaxed font-medium text-ink">
+        {passport.recommended_first_step}
+      </p>
+    </div>
+
+    <!-- Official Visa Matrix -->
+    <section class="mt-10">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl font-extrabold tracking-tight text-ink">
+          Official Visa Pathways ({passport.shortName} &rarr; Japan)
+        </h2>
+        {whHasNulls && (
+          <SourceBadge type="unverified" label="Some consular figures require Embassy check" />
+        )}
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Working Holiday -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-ink">1. Working Holiday Visa</h3>
+            <span
+              class={`rounded-full px-3 py-1 text-xs font-bold ${
+                passport.working_holiday.eligible
+                  ? 'bg-emerald-100 text-emerald-900'
+                  : 'bg-rose-100 text-rose-900'
+              }`}
+            >
+              {passport.working_holiday.eligible ? 'Eligible' : 'Not Eligible'}
+            </span>
+          </div>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+            {passport.working_holiday.note}
+          </p>
+
+          {passport.working_holiday.eligible && (
+            <dl class="mt-4 grid gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-2">
+              <div>
+                <dt class="font-bold uppercase tracking-wide text-slate-500">Age Limit</dt>
+                <dd class="mt-0.5 font-semibold text-ink">{passport.working_holiday.age_range}</dd>
+              </div>
+              <div>
+                <dt class="font-bold uppercase tracking-wide text-slate-500">Max Stay</dt>
+                <dd class="mt-0.5 font-semibold text-ink">{passport.working_holiday.max_stay}</dd>
+              </div>
+              <div>
+                <dt class="font-bold uppercase tracking-wide text-slate-500">Repeat Rule</dt>
+                <dd class="mt-0.5 font-semibold text-ink">{passport.working_holiday.repeat_rule}</dd>
+              </div>
+              <div>
+                <dt class="font-bold uppercase tracking-wide text-slate-500">Consular Visa Fee</dt>
+                <dd class="mt-0.5 font-mono font-bold text-ink">
+                  {feeDisplay}
+                  {passport.working_holiday.official_fee_local === null && (
+                    <span class="ml-1.5 inline-block rounded bg-rose-100 px-1.5 py-0.5 font-sans text-[10px] font-bold text-rose-900">
+                      Confirm with Embassy
+                    </span>
+                  )}
+                </dd>
+              </div>
+              <div class="sm:col-span-2">
+                <dt class="font-bold uppercase tracking-wide text-slate-500">
+                  Official Embassy Proof of Funds (Liquidity — Bucket ④)
+                </dt>
+                <dd class="mt-0.5 font-mono font-bold text-ink">
+                  {fundsDisplay}
+                  {passport.working_holiday.proof_of_funds_local === null && (
+                    <span class="ml-1.5 inline-block rounded bg-rose-100 px-1.5 py-0.5 font-sans text-[10px] font-bold text-rose-900">
+                      Confirm with Embassy
+                    </span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+          )}
+        </div>
+
+        <!-- Student Visa -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-ink">2. Student Visa (Language School / University)</h3>
+            <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">
+              Eligible · {passport.student_visa.work_cap_weekly_hours}h/wk Work Cap
+            </span>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+            {passport.student_visa.note}
+          </p>
+        </div>
+
+        <!-- Digital Nomad -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-ink">3. Digital Nomad Visa (Designated Activities)</h3>
+            <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">
+              Eligible · {passport.digital_nomad.max_stay}
+            </span>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+            {passport.digital_nomad.note}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Government Sources -->
+    <section class="mt-10">
+      <h2 class="text-xl font-extrabold tracking-tight text-ink">
+        Verified Primary Government Sources
+      </h2>
+      <div class="mt-4 guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Pathway</th>
+              <th>Primary Authority</th>
+              <th>Direction</th>
+              <th>Checked</th>
+              <th>Official Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold text-ink">Working Holiday</td>
+              <td>{passport.field_sources.working_holiday.authority}</td>
+              <td class="font-mono text-xs">{passport.field_sources.working_holiday.direction}</td>
+              <td class="font-mono text-xs">{passport.field_sources.working_holiday.checked_at}</td>
+              <td>
+                <a
+                  href={passport.field_sources.working_holiday.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-brand underline"
+                >
+                  Official page &rarr;
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-bold text-ink">Student Visa &amp; 28h Rule</td>
+              <td>{passport.field_sources.student_visa.authority}</td>
+              <td class="font-mono text-xs">{passport.field_sources.student_visa.direction}</td>
+              <td class="font-mono text-xs">{passport.field_sources.student_visa.checked_at}</td>
+              <td>
+                <a
+                  href={passport.field_sources.student_visa.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-brand underline"
+                >
+                  Official page &rarr;
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-bold text-ink">Digital Nomad</td>
+              <td>{passport.field_sources.digital_nomad.authority}</td>
+              <td class="font-mono text-xs">{passport.field_sources.digital_nomad.direction}</td>
+              <td class="font-mono text-xs">{passport.field_sources.digital_nomad.checked_at}</td>
+              <td>
+                <a
+                  href={passport.field_sources.digital_nomad.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-brand underline"
+                >
+                  Official page &rarr;
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reference 4-Bucket Budget Snapshot -->
+    <section class="mt-10 rounded-2xl border border-emerald-200 bg-white p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <SourceBadge type="math" date={costs.fx_reference_meta.as_of} />
+          <h2 class="mt-2.5 text-xl font-extrabold text-ink">
+            2027 Tokyo 2-Month Landing Snapshot in {passport.currency}
+          </h2>
+          <p class="mt-1 text-sm text-ink-muted">
+            Standard sharehouse + flight + 2 months living expenses ({defaultVisaPath === 'working-holiday' ? 'Working Holiday' : 'Student Visa'} baseline).
+          </p>
+        </div>
+        <a
+          href={`/tokyo-budget-calculator?currency=${passport.currency}`}
+          class="inline-flex items-center justify-center rounded-xl bg-money px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-money-dark"
+        >
+          Customize in {passport.currency} &rarr;
+        </a>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+          <span class="text-xs font-bold text-slate-500">① Official Fees</span>
+          <p class="mt-1 font-mono text-lg font-extrabold text-ink tabular-nums">
+            {formatCurrency(budget2Mo.bucket1OfficialFeesLocal, passport.currency, symbols)}
+          </p>
+          <p class="font-mono text-xs text-slate-500 tabular-nums">
+            ({formatCurrency(budget2Mo.bucket1OfficialFeesJpy, 'JPY', symbols)})
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+          <span class="text-xs font-bold text-slate-500">② Pre-Departure Setup</span>
+          <p class="mt-1 font-mono text-lg font-extrabold text-ink tabular-nums">
+            {formatCurrency(budget2Mo.bucket2PreDepartureLocal, passport.currency, symbols)}
+          </p>
+          <p class="font-mono text-xs text-slate-500 tabular-nums">
+            ({formatCurrency(budget2Mo.bucket2PreDepartureJpy, 'JPY', symbols)})
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+          <span class="text-xs font-bold text-slate-500">③ 2-Mo Landing Cushion</span>
+          <p class="mt-1 font-mono text-lg font-extrabold text-ink tabular-nums">
+            {formatCurrency(budget2Mo.bucket3LandingCushionLocal, passport.currency, symbols)}
+          </p>
+          <p class="font-mono text-xs text-slate-500 tabular-nums">
+            ({formatCurrency(budget2Mo.bucket3LandingCushionJpy, 'JPY', symbols)})
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-3 rounded-xl bg-ink p-4 text-white sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+            Total Out-of-Pocket Estimate (① + ② + ③)
+          </span>
+          <div class="font-mono text-2xl font-extrabold tabular-nums">
+            {formatCurrency(budget2Mo.outOfPocketTotalLocal, passport.currency, symbols)}
+            <span class="ml-2 text-sm font-semibold text-slate-300">
+              ({formatCurrency(budget2Mo.outOfPocketTotalJpy, 'JPY', symbols)})
+            </span>
+          </div>
+        </div>
+        <div class="rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+          <strong>④ Proof of Funds (Liquidity):</strong> kept separate in your bank account, never summed into expenses.
+        </div>
+      </div>
+    </section>
+
+    <!-- Tokyo Street Note -->
+    <section class="mt-10 rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
+      <SourceBadge type="street" />
+      <h2 class="mt-3 text-lg font-extrabold text-ink">
+        Tokyo Street Note for {passport.shortName} Movers
+      </h2>
+      <p class="mt-1.5 text-sm leading-relaxed text-amber-950">
+        {passport.street_note}
+      </p>
+    </section>
+
+    <!-- Day-1 Setup Checklist with Partners -->
+    <section class="mt-10">
+      <h2 class="text-2xl font-extrabold tracking-tight text-ink">
+        Day-1 Tokyo Setup Checklist
+      </h2>
+      <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+        Independent guide — some links below may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math.
+      </p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <PartnerLink id="wise" ctaText={`Prepare ${passport.currency} to JPY`} />
+        <PartnerLink id="mobal" ctaText="Get 080/090 SIM" />
+        <PartnerLink id="oakhouse" ctaText="Explore sharehouses" />
+        <PartnerLink id="safetywing" ctaText="Review landing cover" />
+      </div>
+    </section>
+  </article>
+</BaseLayout>

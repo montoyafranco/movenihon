@@ -1,0 +1,42 @@
+---
+export interface Props {
+  type: 'official' | 'math' | 'street' | 'unverified';
+  date?: string;
+  label?: string;
+}
+
+const { type, date, label } = Astro.props;
+
+const config = {
+  official: {
+    defaultLabel: 'Official Primary Source',
+    classes: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    dot: 'bg-emerald-600',
+  },
+  math: {
+    defaultLabel: 'MoveNihon Real Math',
+    classes: 'border-sky-200 bg-sky-50 text-sky-900',
+    dot: 'bg-sky-600',
+  },
+  street: {
+    defaultLabel: 'Tokyo Street Note',
+    classes: 'border-amber-200 bg-amber-50 text-amber-900',
+    dot: 'bg-amber-600',
+  },
+  unverified: {
+    defaultLabel: 'Unverified — Confirm with Embassy',
+    classes: 'border-rose-200 bg-rose-50 text-rose-900',
+    dot: 'bg-rose-600',
+  },
+}[type];
+
+const displayLabel = label ?? config.defaultLabel;
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold leading-none ${config.classes}`}
+>
+  <span class={`h-1.5 w-1.5 rounded-full ${config.dot}`} aria-hidden="true"></span>
+  <span>{displayLabel}</span>
+  {date && <span class="font-mono text-[11px] opacity-80">· {date}</span>}
+</span>

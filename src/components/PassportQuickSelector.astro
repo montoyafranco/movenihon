@@ -1,0 +1,335 @@
+---
+import passportsData from '../data/passports.json';
+import costsData from '../data/tokyo-costs-2027.json';
+import {
+  evaluatePassportPaths,
+  formatCurrency,
+  type PassportRecord,
+  type TokyoCostsData,
+} from '../lib/calculators';
+
+export interface Props {
+  initialSlug?: string;
+  heading?: string;
+}
+
+const passports = passportsData as PassportRecord[];
+const costs = costsData as TokyoCostsData;
+
+const {
+  initialSlug = passports[0]?.slug ?? 'usa',
+  heading = 'Select your passport to check Japan 2027 paths',
+} = Astro.props;
+
+const initialRecord = passports.find((p) => p.slug === initialSlug) ?? passports[0] ?? null;
+const initialEval = evaluatePassportPaths(initialRecord, costs);
+const symbols = costs.fx_reference_meta.symbols;
+---
+
+<section
+  class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+  data-passport-selector
+  data-initial-slug={initialEval.slug}
+>
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <h2 class="text-lg font-extrabold tracking-tight text-ink sm:text-xl">{heading}</h2>
+    <span class="text-xs font-medium text-slate-500">
+      Verified against MOFA &amp; ISA · {costs.fx_reference_meta.as_of}
+    </span>
+  </div>
+
+  <div
+    class="mt-4 flex flex-wrap gap-2"
+    role="group"
+    aria-label="Passport selector"
+  >
+    {passports.map((country) => {
+      const isActive = country.slug === initialEval.slug;
+      return (
+        <button
+          type="button"
+          data-passport-btn={country.slug}
+          aria-pressed={isActive ? 'true' : 'false'}
+          class={`inline-flex min-h-[42px] items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-bold transition-all cursor-pointer ${
+            isActive
+              ? 'border-ink bg-ink text-white shadow-xs'
+              : 'border-slate-300 bg-slate-50 text-ink hover:border-slate-400 hover:bg-white'
+          }`}
+        >
+          <span aria-hidden="true">{country.flag}</span>
+          <span>{country.shortName}</span>
+        </button>
+      );
+    })}
+    <button
+      type="button"
+      data-passport-btn="other"
+      aria-pressed="false"
+      class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-slate-400 hover:bg-white cursor-pointer"
+    >
+      <span aria-hidden="true">🌍</span>
+      <span>Other passport</span>
+    </button>
+  </div>
+
+  <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5" data-pqs-card>
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl" data-pqs-flag aria-hidden="true">{initialEval.flag}</span>
+        <div>
+          <h3 class="text-base font-extrabold text-ink sm:text-lg" data-pqs-name>{initialEval.name}</h3>
+          <p class="text-xs text-slate-500" data-pqs-direction>Inbound Direction: Passport &rarr; Japan</p>
+        </div>
+      </div>
+      <span
+        data-pqs-status-badge
+        class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
+          initialEval.visaDataStatus === 'verified_official'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+            : 'border-rose-200 bg-rose-50 text-rose-900'
+        }`}
+      >
+        {initialEval.visaDataStatus === 'verified_official'
+          ? `Official Primary Source · ${initialEval.lastVerified}`
+          : 'Confirm Consular Checklist with Embassy'}
+      </span>
+    </div>
+
+    <div class="mt-4 grid gap-3 md:grid-cols-3">
+      <div class="rounded-lg border border-slate-200 bg-white p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Working Holiday</span>
+          <span
+            data-pqs-wh-pill
+            class={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+              initialEval.workingHoliday.eligible === true
+                ? 'bg-emerald-100 text-emerald-900'
+                : initialEval.workingHoliday.eligible === false
+                  ? 'bg-rose-100 text-rose-900'
+                  : 'bg-amber-100 text-amber-900'
+            }`}
+          >
+            {initialEval.workingHoliday.eligible === true
+              ? 'Eligible'
+              : initialEval.workingHoliday.eligible === false
+                ? 'Not Eligible'
+                : 'Check MOFA'}
+          </span>
+        </div>
+        <p class="mt-2 text-sm font-bold text-ink" data-pqs-wh-headline>
+          {initialEval.workingHoliday.headline}
+        </p>
+        <p class="mt-1 text-xs leading-relaxed text-ink-muted" data-pqs-wh-detail>
+          {initialEval.workingHoliday.detail}
+        </p>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 bg-white p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Student Visa</span>
+          <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900">
+            Eligible
+          </span>
+        </div>
+        <p class="mt-2 text-sm font-bold text-ink" data-pqs-student-stay>
+          {initialEval.studentVisa.maxStay}
+        </p>
+        <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+          Legal part-time work up to <strong class="font-semibold text-ink">28h/week</strong> during terms with ISA permission (資格外活動許可).
+        </p>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 bg-white p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Digital Nomad</span>
+          <span
+            data-pqs-dn-pill
+            class={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+              initialEval.digitalNomad.eligible === true
+                ? 'bg-emerald-100 text-emerald-900'
+                : 'bg-amber-100 text-amber-900'
+            }`}
+          >
+            {initialEval.digitalNomad.eligible === true ? 'Eligible' : 'Verify List'}
+          </span>
+        </div>
+        <p class="mt-2 text-sm font-bold text-ink" data-pqs-dn-stay>
+          {initialEval.digitalNomad.maxStay} (non-extendable)
+        </p>
+        <p class="mt-1 text-xs leading-relaxed text-ink-muted" data-pqs-dn-note>
+          {initialEval.digitalNomad.note}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-4 flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-money-dark">
+          2-Month Tokyo Landing Estimate (Buckets ① + ② + ③)
+        </span>
+        <div class="mt-1 flex flex-wrap items-baseline gap-2.5">
+          <span class="font-mono text-2xl font-extrabold text-ink tabular-nums" data-pqs-local-total>
+            {formatCurrency(initialEval.estimatedLandingLocal, initialEval.currency, symbols)}
+          </span>
+          <span class="font-mono text-sm font-semibold text-ink-muted tabular-nums" data-pqs-jpy-total>
+            ({formatCurrency(initialEval.estimatedLandingJpy, 'JPY', symbols)})
+          </span>
+        </div>
+        <p class="mt-1 text-xs text-slate-600">
+          Standard sharehouse + flight + 2 months living. Excludes Proof of Funds liquidity (Bucket ④). FX ref: {costs.fx_reference_meta.as_of}.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <a
+          href={initialEval.guideUrl}
+          data-pqs-guide-link
+          class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-slate-50"
+        >
+          <span data-pqs-guide-text>Open {initialEval.name} Guide</span>
+        </a>
+        <a
+          href={initialEval.calculatorUrl}
+          data-pqs-calc-link
+          class="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
+        >
+          <span data-pqs-calc-text>Customize in {initialEval.currency}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-movenihon-passports set:html={JSON.stringify(passports)} />
+  <script type="application/json" data-movenihon-costs set:html={JSON.stringify(costs)} />
+</section>
+
+<script>
+  import {
+    evaluatePassportPaths,
+    formatCurrency,
+    type PassportRecord,
+    type TokyoCostsData,
+  } from '../lib/calculators';
+
+  function initPassportSelectors() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-passport-selector]');
+    roots.forEach((root) => {
+      const passportsEl = root.querySelector<HTMLScriptElement>('script[data-movenihon-passports]');
+      const costsEl = root.querySelector<HTMLScriptElement>('script[data-movenihon-costs]');
+      if (!passportsEl?.textContent || !costsEl?.textContent) return;
+
+      const passports = JSON.parse(passportsEl.textContent) as PassportRecord[];
+      const costs = JSON.parse(costsEl.textContent) as TokyoCostsData;
+      const symbols = costs.fx_reference_meta.symbols;
+
+      const buttons = root.querySelectorAll<HTMLButtonElement>('[data-passport-btn]');
+      const flagEl = root.querySelector<HTMLElement>('[data-pqs-flag]');
+      const nameEl = root.querySelector<HTMLElement>('[data-pqs-name]');
+      const statusBadgeEl = root.querySelector<HTMLElement>('[data-pqs-status-badge]');
+      const whPillEl = root.querySelector<HTMLElement>('[data-pqs-wh-pill]');
+      const whHeadlineEl = root.querySelector<HTMLElement>('[data-pqs-wh-headline]');
+      const whDetailEl = root.querySelector<HTMLElement>('[data-pqs-wh-detail]');
+      const studentStayEl = root.querySelector<HTMLElement>('[data-pqs-student-stay]');
+      const dnPillEl = root.querySelector<HTMLElement>('[data-pqs-dn-pill]');
+      const dnStayEl = root.querySelector<HTMLElement>('[data-pqs-dn-stay]');
+      const dnNoteEl = root.querySelector<HTMLElement>('[data-pqs-dn-note]');
+      const localTotalEl = root.querySelector<HTMLElement>('[data-pqs-local-total]');
+      const jpyTotalEl = root.querySelector<HTMLElement>('[data-pqs-jpy-total]');
+      const guideLinkEl = root.querySelector<HTMLAnchorElement>('[data-pqs-guide-link]');
+      const guideTextEl = root.querySelector<HTMLElement>('[data-pqs-guide-text]');
+      const calcLinkEl = root.querySelector<HTMLAnchorElement>('[data-pqs-calc-link]');
+      const calcTextEl = root.querySelector<HTMLElement>('[data-pqs-calc-text]');
+
+      const render = (slug: string, emitEvent: boolean) => {
+        const record = slug === 'other' ? null : passports.find((p) => p.slug === slug) ?? null;
+        const result = evaluatePassportPaths(record, costs);
+
+        buttons.forEach((btn) => {
+          const active = btn.dataset.passportBtn === slug;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'inline-flex min-h-[42px] items-center gap-2 rounded-full border border-ink bg-ink px-3.5 py-2 text-sm font-bold text-white shadow-xs transition-all cursor-pointer'
+            : 'inline-flex min-h-[42px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-slate-400 hover:bg-white cursor-pointer';
+        });
+
+        if (flagEl) flagEl.textContent = result.flag;
+        if (nameEl) nameEl.textContent = result.name;
+
+        if (statusBadgeEl) {
+          if (result.visaDataStatus === 'verified_official') {
+            statusBadgeEl.className =
+              'inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-900';
+            statusBadgeEl.textContent = `Official Primary Source · ${result.lastVerified}`;
+          } else {
+            statusBadgeEl.className =
+              'inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-900';
+            statusBadgeEl.textContent = 'Confirm Consular Checklist with Embassy';
+          }
+        }
+
+        if (whPillEl) {
+          if (result.workingHoliday.eligible === true) {
+            whPillEl.className = 'rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900';
+            whPillEl.textContent = 'Eligible';
+          } else if (result.workingHoliday.eligible === false) {
+            whPillEl.className = 'rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-900';
+            whPillEl.textContent = 'Not Eligible';
+          } else {
+            whPillEl.className = 'rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900';
+            whPillEl.textContent = 'Check MOFA';
+          }
+        }
+
+        if (whHeadlineEl) whHeadlineEl.textContent = result.workingHoliday.headline;
+        if (whDetailEl) whDetailEl.textContent = result.workingHoliday.detail;
+        if (studentStayEl) studentStayEl.textContent = result.studentVisa.maxStay;
+
+        if (dnPillEl) {
+          if (result.digitalNomad.eligible === true) {
+            dnPillEl.className = 'rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900';
+            dnPillEl.textContent = 'Eligible';
+          } else {
+            dnPillEl.className = 'rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900';
+            dnPillEl.textContent = 'Verify List';
+          }
+        }
+
+        if (dnStayEl) dnStayEl.textContent = `${result.digitalNomad.maxStay} (non-extendable)`;
+        if (dnNoteEl) dnNoteEl.textContent = result.digitalNomad.note;
+
+        if (localTotalEl) {
+          localTotalEl.textContent = formatCurrency(result.estimatedLandingLocal, result.currency, symbols);
+        }
+        if (jpyTotalEl) {
+          jpyTotalEl.textContent = `(${formatCurrency(result.estimatedLandingJpy, 'JPY', symbols)})`;
+        }
+
+        if (guideLinkEl) guideLinkEl.href = result.guideUrl;
+        if (guideTextEl) {
+          guideTextEl.textContent = result.isOtherFallback
+            ? 'Compare Core Passports'
+            : `Open ${result.name} Guide`;
+        }
+        if (calcLinkEl) calcLinkEl.href = result.calculatorUrl;
+        if (calcTextEl) calcTextEl.textContent = `Customize in ${result.currency}`;
+
+        if (emitEvent && typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
+          (window as unknown as { gtag: Function }).gtag('event', 'passport_selected', {
+            passport_slug: result.slug,
+            currency: result.currency,
+            page_path: window.location.pathname,
+          });
+        }
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slug = btn.dataset.passportBtn;
+          if (slug) render(slug, true);
+        });
+      });
+    });
+  }
+
+  initPassportSelectors();
+</script>

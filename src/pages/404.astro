@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | MoveNihon"
+  description="The requested MoveNihon page could not be found."
+  noindex={true}
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+    <span class="font-mono text-sm font-bold uppercase tracking-widest text-brand">Error 404</span>
+    <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+      That Japan relocation page moved or doesn&apos;t exist
+    </h1>
+    <p class="mt-3 text-base text-ink-muted">
+      Jump straight to our verified visa checker or 2027 Tokyo budget calculator below.
+    </p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center rounded-xl bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-slate-800"
+      >
+        Back to Home
+      </a>
+      <a
+        href="/visa-checker"
+        class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-ink hover:bg-slate-50"
+      >
+        Open Visa Checker
+      </a>
+      <a
+        href="/tokyo-budget-calculator"
+        class="inline-flex items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-dark"
+      >
+        2027 Budget Calculator
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,669 @@
+---
+import costsData from '../data/tokyo-costs-2027.json';
+import {
+  calculateLandingBudget,
+  calculateStudentWork28h,
+  formatCurrency,
+  type CurrencyCode,
+  type TokyoCostsData,
+} from '../lib/calculators';
+
+export interface Props {
+  initialCurrency?: CurrencyCode;
+}
+
+const costs = costsData as TokyoCostsData;
+const { initialCurrency = 'USD' } = Astro.props;
+
+const currencies: CurrencyCode[] = ['USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR', 'JPY'];
+const symbols = costs.fx_reference_meta.symbols;
+
+const initialBudget = calculateLandingBudget(
+  {
+    visaPath: 'working-holiday',
+    includeFlight: true,
+    flightJpy: costs.pre_departure.flight_jpy.default,
+    housingTierId: 'standard-sharehouse',
+    cushionMonths: costs.landing_cushion.default_cushion_months,
+    includeStarterKit: true,
+    currency: initialCurrency,
+  },
+  costs,
+);
+
+const initialWork = calculateStudentWork28h(
+  {
+    weeklyHours: costs.student_work_28h.default_weekly_hours,
+    hourlyWageJpy: costs.student_work_28h.hourly_wage_jpy.default,
+    monthlyBurnJpy: initialBudget.monthlyBurnJpy,
+    currency: initialCurrency,
+  },
+  costs,
+);
+---
+
+<section
+  class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-8"
+  data-budget-calculator
+  data-default-currency={initialCurrency}
+>
+  <div class="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-money-dark">
+        MoveNihon Real Math · 4-Bucket Separation
+      </span>
+      <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+        2027 Tokyo Landing Cushion &amp; 28h Income Estimator
+      </h2>
+      <p class="mt-1 text-sm text-ink-muted">
+        FX reference as of <span class="font-mono font-semibold text-ink">{costs.fx_reference_meta.as_of}</span>.
+        Out-of-pocket costs (Buckets ①–③) are strictly separated from visa liquidity (Bucket ④).
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Display currency">
+      {currencies.map((code) => {
+        const active = code === initialCurrency;
+        return (
+          <button
+            type="button"
+            data-calc-currency={code}
+            aria-pressed={active ? 'true' : 'false'}
+            class={`rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition-colors cursor-pointer ${
+              active
+                ? 'border-ink bg-ink text-white'
+                : 'border-slate-300 bg-slate-50 text-ink hover:bg-white'
+            }`}
+          >
+            {code}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-8 lg:grid-cols-12">
+    <!-- Controls -->
+    <div class="space-y-6 lg:col-span-7">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+          1. Visa Path (Affects Bucket ① &amp; Bucket ④)
+        </label>
+        <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <button
+            type="button"
+            data-calc-visa="working-holiday"
+            aria-pressed="true"
+            class="rounded-xl border border-ink bg-ink px-3 py-2.5 text-left text-sm font-bold text-white cursor-pointer"
+          >
+            Working Holiday
+          </button>
+          <button
+            type="button"
+            data-calc-visa="student"
+            aria-pressed="false"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-left text-sm font-bold text-ink hover:bg-white cursor-pointer"
+          >
+            Student Visa
+          </button>
+          <button
+            type="button"
+            data-calc-visa="digital-nomad"
+            aria-pressed="false"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-left text-sm font-bold text-ink hover:bg-white cursor-pointer"
+          >
+            Digital Nomad
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <label for="calc-include-flight" class="text-sm font-bold text-ink cursor-pointer">
+            2. Include One-Way / Return Flight
+          </label>
+          <input
+            id="calc-include-flight"
+            type="checkbox"
+            checked
+            data-calc-include-flight
+            class="h-4 w-4 accent-money cursor-pointer"
+          />
+        </div>
+        <div class="mt-3" data-calc-flight-wrap>
+          <div class="flex items-center justify-between text-xs text-ink-muted">
+            <span>Estimated flight budget</span>
+            <span class="font-mono font-bold text-ink tabular-nums" data-calc-flight-display>
+              {formatCurrency(costs.pre_departure.flight_jpy.default, 'JPY', symbols)}
+            </span>
+          </div>
+          <input
+            type="range"
+            min={costs.pre_departure.flight_jpy.min}
+            max={costs.pre_departure.flight_jpy.max}
+            step={costs.pre_departure.flight_jpy.step}
+            value={costs.pre_departure.flight_jpy.default}
+            data-calc-flight-slider
+            aria-label="Flight budget in JPY"
+            class="mt-2 w-full accent-money cursor-pointer"
+          />
+          <div class="mt-1 flex justify-between font-mono text-[11px] text-slate-500">
+            <span>¥90,000</span>
+            <span>¥320,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+          3. Initial Tokyo Housing Tier
+        </span>
+        <div class="mt-2 grid gap-2.5">
+          {costs.landing_cushion.housing_tiers.map((tier) => {
+            const active = tier.id === 'standard-sharehouse';
+            return (
+              <button
+                type="button"
+                data-calc-housing={tier.id}
+                aria-pressed={active ? 'true' : 'false'}
+                class={`flex flex-col gap-1 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                  active
+                    ? 'border-money bg-emerald-50/60 ring-1 ring-money'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <div class="flex w-full items-center justify-between gap-2">
+                  <span class="text-sm font-extrabold text-ink">{tier.label}</span>
+                  <span class="font-mono text-xs font-bold text-money-dark tabular-nums">
+                    ¥{tier.monthly_jpy.toLocaleString('en-US')}/mo + ¥{tier.move_in_fee_jpy.toLocaleString('en-US')} move-in
+                  </span>
+                </div>
+                <span class="text-xs text-ink-muted">{tier.description}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+            4. Landing Cushion Months
+          </span>
+          <div class="mt-2 grid grid-cols-3 gap-2">
+            {costs.landing_cushion.cushion_months_options.map((m) => {
+              const active = m === costs.landing_cushion.default_cushion_months;
+              return (
+                <button
+                  type="button"
+                  data-calc-months={m}
+                  aria-pressed={active ? 'true' : 'false'}
+                  class={`rounded-lg border py-2 text-center font-mono text-sm font-bold cursor-pointer ${
+                    active
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-slate-300 bg-slate-50 text-ink hover:bg-white'
+                  }`}
+                >
+                  {m} mo
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <label for="calc-starter-kit" class="text-sm font-bold text-ink cursor-pointer">
+              Day-1 Starter Kit
+            </label>
+            <p class="text-xs text-slate-500">Suica, bedding, ward admin (¥28,000)</p>
+          </div>
+          <input
+            id="calc-starter-kit"
+            type="checkbox"
+            checked
+            data-calc-starter-kit
+            class="h-4 w-4 accent-money cursor-pointer"
+          />
+        </div>
+      </div>
+
+      <!-- Optional 28h/week Student Income Module -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <label for="calc-enable-28h" class="text-sm font-extrabold text-ink cursor-pointer">
+              Optional: Estimate 28h/Week Student Part-Time Income
+            </label>
+            <p class="text-xs text-ink-muted">
+              Hard-capped at the legal ISA 28h/week limit during school terms.
+            </p>
+          </div>
+          <input
+            id="calc-enable-28h"
+            type="checkbox"
+            data-calc-enable-28h
+            class="h-4 w-4 accent-money cursor-pointer"
+          />
+        </div>
+
+        <div class="mt-4 hidden space-y-4 border-t border-slate-200 pt-4" data-calc-28h-panel>
+          <div>
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-ink">Weekly part-time hours (legal max: 28h)</span>
+              <span class="font-mono font-bold text-ink tabular-nums" data-calc-hours-display>
+                {initialWork.clampedHours}h / week
+              </span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="28"
+              step="1"
+              value={costs.student_work_28h.default_weekly_hours}
+              data-calc-hours-slider
+              aria-label="Weekly part-time work hours"
+              class="mt-1.5 w-full accent-money cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-ink">Tokyo hourly wage (2027 realistic range)</span>
+              <span class="font-mono font-bold text-ink tabular-nums" data-calc-wage-display>
+                ¥{initialWork.hourlyWageJpy.toLocaleString('en-US')} / hr
+              </span>
+            </div>
+            <input
+              type="range"
+              min={costs.student_work_28h.hourly_wage_jpy.min}
+              max={costs.student_work_28h.hourly_wage_jpy.max}
+              step={costs.student_work_28h.hourly_wage_jpy.step}
+              value={costs.student_work_28h.hourly_wage_jpy.default}
+              data-calc-wage-slider
+              aria-label="Tokyo hourly wage in JPY"
+              class="mt-1.5 w-full accent-money cursor-pointer"
+            />
+          </div>
+
+          <div class="grid gap-3 rounded-lg border border-emerald-200 bg-white p-3 sm:grid-cols-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-slate-500">Est. Monthly Gross</span>
+              <p class="font-mono text-base font-extrabold text-money-dark tabular-nums" data-calc-work-gross>
+                {formatCurrency(initialWork.monthlyGrossLocal, initialCurrency, symbols)}
+              </p>
+              <p class="font-mono text-[11px] text-slate-500 tabular-nums" data-calc-work-gross-jpy>
+                ({formatCurrency(initialWork.monthlyGrossJpy, 'JPY', symbols)})
+              </p>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase text-slate-500">Covers Monthly Burn</span>
+              <p class="font-mono text-base font-extrabold text-ink tabular-nums" data-calc-work-coverage>
+                {initialWork.coveragePercent}%
+              </p>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase text-slate-500">Monthly Gap Needed</span>
+              <p class="font-mono text-base font-extrabold text-ink tabular-nums" data-calc-work-gap>
+                {formatCurrency(initialWork.remainingMonthlyGapLocal, initialCurrency, symbols)}
+              </p>
+            </div>
+          </div>
+
+          <p class="text-[11px] leading-relaxed text-slate-600">
+            <strong>Legal rule:</strong> {costs.student_work_28h.legal_note} (Up to 40h/week permitted during official school breaks.)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot-friendly 4-Bucket Summary Card -->
+    <div class="lg:col-span-5">
+      <div class="sticky top-20 space-y-4">
+        <div class="rounded-2xl border-2 border-ink bg-ink p-5 text-white shadow-md">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+              2027 MoveNihon Summary
+            </span>
+            <span class="font-mono text-xs text-slate-300" data-calc-summary-meta>
+              {initialBudget.housingLabel} · {initialBudget.cushionMonths} mo
+            </span>
+          </div>
+
+          <div class="mt-4">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-300">
+              Total Out-of-Pocket Cash Needed (① + ② + ③)
+            </span>
+            <div class="mt-1 font-mono text-3xl font-extrabold text-white tabular-nums sm:text-4xl" data-calc-total-local>
+              {formatCurrency(initialBudget.outOfPocketTotalLocal, initialCurrency, symbols)}
+            </div>
+            <div class="mt-1 font-mono text-sm font-semibold text-emerald-300 tabular-nums" data-calc-total-jpy>
+              {formatCurrency(initialBudget.outOfPocketTotalJpy, 'JPY', symbols)} JPY
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-2.5 border-t border-slate-700 pt-4 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-300">① Official Government Fees</span>
+              <span class="font-mono font-bold text-white tabular-nums" data-calc-b1>
+                {formatCurrency(initialBudget.bucket1OfficialFeesLocal, initialCurrency, symbols)}
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-300">② Pre-Departure Setup</span>
+              <span class="font-mono font-bold text-white tabular-nums" data-calc-b2>
+                {formatCurrency(initialBudget.bucket2PreDepartureLocal, initialCurrency, symbols)}
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-300">③ Tokyo Landing Cushion</span>
+              <span class="font-mono font-bold text-white tabular-nums" data-calc-b3>
+                {formatCurrency(initialBudget.bucket3LandingCushionLocal, initialCurrency, symbols)}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-slate-800/90 p-3 text-xs">
+            <div class="flex items-center justify-between text-slate-300">
+              <span>Ongoing Tokyo monthly burn</span>
+              <span class="font-mono font-bold text-white tabular-nums" data-calc-monthly-burn>
+                {formatCurrency(initialBudget.monthlyBurnLocal, initialCurrency, symbols)}/mo ({formatCurrency(initialBudget.monthlyBurnJpy, 'JPY', symbols)})
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strictly Separate Bucket 4 -->
+        <div class="rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950">
+              ④ Proof of Funds (Liquidity — NOT Expense)
+            </span>
+          </div>
+          <p class="mt-1.5 font-mono text-sm font-bold text-ink tabular-nums" data-calc-b4-range>
+            {initialBudget.bucket4ProofOfFunds.minLocal !== null
+              ? `${formatCurrency(initialBudget.bucket4ProofOfFunds.minLocal, initialCurrency, symbols)}${
+                  initialBudget.bucket4ProofOfFunds.maxLocal !== null
+                    ? ` – ${formatCurrency(initialBudget.bucket4ProofOfFunds.maxLocal, initialCurrency, symbols)}`
+                    : '+'
+                }`
+              : 'Varies by embassy'}
+          </p>
+          <p class="mt-1 text-xs font-semibold text-amber-950" data-calc-b4-label>
+            {initialBudget.bucket4ProofOfFunds.label}
+          </p>
+          <p class="mt-1 text-xs leading-relaxed text-amber-900">
+            Never added to your move expense above — you keep this balance in your bank account to satisfy visa checks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-movenihon-calc-costs set:html={JSON.stringify(costs)} />
+</section>
+
+<script>
+  import {
+    calculateLandingBudget,
+    calculateStudentWork28h,
+    formatCurrency,
+    type CurrencyCode,
+    type HousingTierId,
+    type TokyoCostsData,
+    type VisaPath,
+  } from '../lib/calculators';
+
+  const VALID_CURRENCIES: CurrencyCode[] = ['JPY', 'USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR'];
+
+  function initTokyoBudgetCalculators() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-budget-calculator]');
+    roots.forEach((root) => {
+      const costsEl = root.querySelector<HTMLScriptElement>('script[data-movenihon-calc-costs]');
+      if (!costsEl?.textContent) return;
+      const costs = JSON.parse(costsEl.textContent) as TokyoCostsData;
+      const symbols = costs.fx_reference_meta.symbols;
+
+      const params = new URLSearchParams(window.location.search);
+      const urlCurr = params.get('currency')?.toUpperCase() as CurrencyCode | undefined;
+      const defaultCurr = (root.dataset.defaultCurrency as CurrencyCode) || 'USD';
+
+      const state = {
+        currency: (urlCurr && VALID_CURRENCIES.includes(urlCurr) ? urlCurr : defaultCurr) as CurrencyCode,
+        visaPath: 'working-holiday' as VisaPath,
+        includeFlight: true,
+        flightJpy: costs.pre_departure.flight_jpy.default,
+        housingTierId: 'standard-sharehouse' as HousingTierId,
+        cushionMonths: costs.landing_cushion.default_cushion_months,
+        includeStarterKit: true,
+        enable28h: false,
+        weeklyHours: costs.student_work_28h.default_weekly_hours,
+        hourlyWageJpy: costs.student_work_28h.hourly_wage_jpy.default,
+      };
+
+      const currencyBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-currency]');
+      const visaBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-visa]');
+      const housingBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-housing]');
+      const monthBtns = root.querySelectorAll<HTMLButtonElement>('[data-calc-months]');
+
+      const includeFlightEl = root.querySelector<HTMLInputElement>('[data-calc-include-flight]');
+      const flightWrapEl = root.querySelector<HTMLElement>('[data-calc-flight-wrap]');
+      const flightSliderEl = root.querySelector<HTMLInputElement>('[data-calc-flight-slider]');
+      const flightDisplayEl = root.querySelector<HTMLElement>('[data-calc-flight-display]');
+      const starterKitEl = root.querySelector<HTMLInputElement>('[data-calc-starter-kit]');
+
+      const enable28hEl = root.querySelector<HTMLInputElement>('[data-calc-enable-28h]');
+      const panel28hEl = root.querySelector<HTMLElement>('[data-calc-28h-panel]');
+      const hoursSliderEl = root.querySelector<HTMLInputElement>('[data-calc-hours-slider]');
+      const hoursDisplayEl = root.querySelector<HTMLElement>('[data-calc-hours-display]');
+      const wageSliderEl = root.querySelector<HTMLInputElement>('[data-calc-wage-slider]');
+      const wageDisplayEl = root.querySelector<HTMLElement>('[data-calc-wage-display]');
+
+      const summaryMetaEl = root.querySelector<HTMLElement>('[data-calc-summary-meta]');
+      const totalLocalEl = root.querySelector<HTMLElement>('[data-calc-total-local]');
+      const totalJpyEl = root.querySelector<HTMLElement>('[data-calc-total-jpy]');
+      const b1El = root.querySelector<HTMLElement>('[data-calc-b1]');
+      const b2El = root.querySelector<HTMLElement>('[data-calc-b2]');
+      const b3El = root.querySelector<HTMLElement>('[data-calc-b3]');
+      const monthlyBurnEl = root.querySelector<HTMLElement>('[data-calc-monthly-burn]');
+      const b4RangeEl = root.querySelector<HTMLElement>('[data-calc-b4-range]');
+      const b4LabelEl = root.querySelector<HTMLElement>('[data-calc-b4-label]');
+
+      const workGrossEl = root.querySelector<HTMLElement>('[data-calc-work-gross]');
+      const workGrossJpyEl = root.querySelector<HTMLElement>('[data-calc-work-gross-jpy]');
+      const workCoverageEl = root.querySelector<HTMLElement>('[data-calc-work-coverage]');
+      const workGapEl = root.querySelector<HTMLElement>('[data-calc-work-gap]');
+
+      const syncButtons = () => {
+        currencyBtns.forEach((btn) => {
+          const active = btn.dataset.calcCurrency === state.currency;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'rounded-lg border border-ink bg-ink px-2.5 py-1.5 font-mono text-xs font-bold text-white transition-colors cursor-pointer'
+            : 'rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-xs font-bold text-ink hover:bg-white transition-colors cursor-pointer';
+        });
+
+        visaBtns.forEach((btn) => {
+          const active = btn.dataset.calcVisa === state.visaPath;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'rounded-xl border border-ink bg-ink px-3 py-2.5 text-left text-sm font-bold text-white cursor-pointer'
+            : 'rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-left text-sm font-bold text-ink hover:bg-white cursor-pointer';
+        });
+
+        housingBtns.forEach((btn) => {
+          const active = btn.dataset.calcHousing === state.housingTierId;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'flex flex-col gap-1 rounded-xl border border-money bg-emerald-50/60 ring-1 ring-money p-3.5 text-left transition-all cursor-pointer'
+            : 'flex flex-col gap-1 rounded-xl border border-slate-200 bg-white hover:border-slate-300 p-3.5 text-left transition-all cursor-pointer';
+        });
+
+        monthBtns.forEach((btn) => {
+          const active = Number(btn.dataset.calcMonths) === state.cushionMonths;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'rounded-lg border border-ink bg-ink py-2 text-center font-mono text-sm font-bold text-white cursor-pointer'
+            : 'rounded-lg border border-slate-300 bg-slate-50 py-2 text-center font-mono text-sm font-bold text-ink hover:bg-white cursor-pointer';
+        });
+      };
+
+      const render = (emitAnalytics: boolean) => {
+        syncButtons();
+
+        if (flightWrapEl) {
+          flightWrapEl.classList.toggle('opacity-50', !state.includeFlight);
+        }
+        if (flightDisplayEl) {
+          flightDisplayEl.textContent = formatCurrency(state.flightJpy, 'JPY', symbols);
+        }
+        if (panel28hEl) {
+          panel28hEl.classList.toggle('hidden', !state.enable28h);
+        }
+
+        const budget = calculateLandingBudget(
+          {
+            visaPath: state.visaPath,
+            includeFlight: state.includeFlight,
+            flightJpy: state.flightJpy,
+            housingTierId: state.housingTierId,
+            cushionMonths: state.cushionMonths,
+            includeStarterKit: state.includeStarterKit,
+            currency: state.currency,
+          },
+          costs,
+        );
+
+        const work = calculateStudentWork28h(
+          {
+            weeklyHours: state.weeklyHours,
+            hourlyWageJpy: state.hourlyWageJpy,
+            monthlyBurnJpy: budget.monthlyBurnJpy,
+            currency: state.currency,
+          },
+          costs,
+        );
+
+        if (summaryMetaEl) {
+          summaryMetaEl.textContent = `${budget.housingLabel} · ${budget.cushionMonths} mo`;
+        }
+        if (totalLocalEl) {
+          totalLocalEl.textContent = formatCurrency(budget.outOfPocketTotalLocal, state.currency, symbols);
+        }
+        if (totalJpyEl) {
+          totalJpyEl.textContent = `${formatCurrency(budget.outOfPocketTotalJpy, 'JPY', symbols)} JPY`;
+        }
+        if (b1El) b1El.textContent = formatCurrency(budget.bucket1OfficialFeesLocal, state.currency, symbols);
+        if (b2El) b2El.textContent = formatCurrency(budget.bucket2PreDepartureLocal, state.currency, symbols);
+        if (b3El) b3El.textContent = formatCurrency(budget.bucket3LandingCushionLocal, state.currency, symbols);
+        if (monthlyBurnEl) {
+          monthlyBurnEl.textContent = `${formatCurrency(budget.monthlyBurnLocal, state.currency, symbols)}/mo (${formatCurrency(budget.monthlyBurnJpy, 'JPY', symbols)})`;
+        }
+        if (b4RangeEl) {
+          const b4 = budget.bucket4ProofOfFunds;
+          if (b4.minLocal !== null) {
+            const minStr = formatCurrency(b4.minLocal, state.currency, symbols);
+            const maxStr = b4.maxLocal !== null ? ` – ${formatCurrency(b4.maxLocal, state.currency, symbols)}` : '+';
+            const jpyNote =
+              state.currency !== 'JPY' && b4.minJpy !== null
+                ? ` (${formatCurrency(b4.minJpy, 'JPY', symbols)}${b4.maxJpy !== null ? `–${formatCurrency(b4.maxJpy, 'JPY', symbols)}` : '+'})`
+                : '';
+            b4RangeEl.textContent = `${minStr}${maxStr}${jpyNote}`;
+          } else {
+            b4RangeEl.textContent = 'Varies by embassy';
+          }
+        }
+        if (b4LabelEl) b4LabelEl.textContent = budget.bucket4ProofOfFunds.label;
+
+        if (hoursDisplayEl) hoursDisplayEl.textContent = `${work.clampedHours}h / week`;
+        if (wageDisplayEl) wageDisplayEl.textContent = `¥${work.hourlyWageJpy.toLocaleString('en-US')} / hr`;
+        if (workGrossEl) workGrossEl.textContent = formatCurrency(work.monthlyGrossLocal, state.currency, symbols);
+        if (workGrossJpyEl) workGrossJpyEl.textContent = `(${formatCurrency(work.monthlyGrossJpy, 'JPY', symbols)})`;
+        if (workCoverageEl) workCoverageEl.textContent = `${work.coveragePercent}%`;
+        if (workGapEl) workGapEl.textContent = formatCurrency(work.remainingMonthlyGapLocal, state.currency, symbols);
+
+        if (emitAnalytics && typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
+          (window as unknown as { gtag: Function }).gtag('event', 'budget_calculated', {
+            currency: state.currency,
+            budget_band: budget.budgetBand,
+            page_path: window.location.pathname,
+          });
+        }
+      };
+
+      currencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.calcCurrency as CurrencyCode | undefined;
+          if (code) {
+            state.currency = code;
+            render(true);
+          }
+        });
+      });
+
+      visaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const visa = btn.dataset.calcVisa as VisaPath | undefined;
+          if (visa) {
+            state.visaPath = visa;
+            render(true);
+          }
+        });
+      });
+
+      housingBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tier = btn.dataset.calcHousing as HousingTierId | undefined;
+          if (tier) {
+            state.housingTierId = tier;
+            render(true);
+          }
+        });
+      });
+
+      monthBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = Number(btn.dataset.calcMonths);
+          if (m >= 1 && m <= 3) {
+            state.cushionMonths = m;
+            render(true);
+          }
+        });
+      });
+
+      includeFlightEl?.addEventListener('change', () => {
+        state.includeFlight = includeFlightEl.checked;
+        render(true);
+      });
+
+      flightSliderEl?.addEventListener('input', () => {
+        state.flightJpy = Number(flightSliderEl.value);
+        render(false);
+      });
+
+      starterKitEl?.addEventListener('change', () => {
+        state.includeStarterKit = starterKitEl.checked;
+        render(true);
+      });
+
+      enable28hEl?.addEventListener('change', () => {
+        state.enable28h = enable28hEl.checked;
+        render(true);
+      });
+
+      hoursSliderEl?.addEventListener('input', () => {
+        state.weeklyHours = Number(hoursSliderEl.value);
+        render(false);
+      });
+
+      wageSliderEl?.addEventListener('input', () => {
+        state.hourlyWageJpy = Number(wageSliderEl.value);
+        render(false);
+      });
+
+      render(false);
+    });
+  }
+
+  initTokyoBudgetCalculators();
+</script>

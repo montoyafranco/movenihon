@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TokyoBudgetCalculator from '../components/TokyoBudgetCalculator.astro';
+import PartnerLink from '../components/PartnerLink.astro';
+import SourceBadge from '../components/SourceBadge.astro';
+import costsData from '../data/tokyo-costs-2027.json';
+import { type CurrencyCode, type TokyoCostsData } from '../lib/calculators';
+
+const costs = costsData as TokyoCostsData;
+const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
+  ([code]) => code !== 'JPY',
+);
+---
+
+<BaseLayout
+  title="2027 Tokyo Budget & 28h Student Income Calculator | MoveNihon"
+  description="Calculate your real 2027 Tokyo moving budget in USD, GBP, AUD, CAD, NZD, EUR, or JPY with strict 4-bucket separation and legal 28h/week student work math."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Tokyo Budget Calculator', path: '/tokyo-budget-calculator' },
+  ]}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="max-w-3xl">
+      <SourceBadge type="math" date={costs.fx_reference_meta.as_of} />
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        2027 Tokyo Budget Calculator
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">
+        Stop guessing what moving to Tokyo costs. This calculator keeps your actual spending separate from embassy bank balance requirements and lets Student Visa planners test legal 28h/week part-time earnings.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <TokyoBudgetCalculator initialCurrency="USD" />
+    </div>
+  </section>
+
+  <!-- 2027 Cost Assumptions & FX Reference -->
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-xl font-extrabold text-ink">2027 Tokyo Housing &amp; Living Baselines</h2>
+        <p class="mt-1 text-sm text-ink-muted">
+          Modeled for single newcomers landing in Tokyo without a Japanese guarantor.
+        </p>
+        <div class="mt-4 guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>JPY Estimate</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {costs.landing_cushion.housing_tiers.map((tier) => (
+                <tr>
+                  <td class="font-bold text-ink">{tier.label}</td>
+                  <td class="font-mono tabular-nums whitespace-nowrap">
+                    ¥{tier.monthly_jpy.toLocaleString('en-US')}/mo
+                  </td>
+                  <td class="text-xs">
+                    Move-in fee: ¥{tier.move_in_fee_jpy.toLocaleString('en-US')}
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <td class="font-bold text-ink">Monthly Living (Food, Transit, Utilities)</td>
+                <td class="font-mono tabular-nums whitespace-nowrap">
+                  ¥{costs.landing_cushion.monthly_living_jpy.toLocaleString('en-US')}/mo
+                </td>
+                <td class="text-xs">Groceries, Suica commute, phone plan, basic social</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-ink">Day-1 Starter Kit</td>
+                <td class="font-mono tabular-nums whitespace-nowrap">
+                  ¥{costs.landing_cushion.day1_starter_kit_jpy.toLocaleString('en-US')}
+                </td>
+                <td class="text-xs">One-off bedding, transit IC deposit, ward office admin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-extrabold text-ink">
+          FX Reference Rates (As of {costs.fx_reference_meta.as_of})
+        </h2>
+        <p class="mt-1 text-sm text-ink-muted">
+          {costs.fx_reference_meta.source_note}
+        </p>
+        <div class="mt-4 guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>1 Unit in JPY</th>
+                <th>Quick Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fxEntries.map(([code, rate]) => (
+                <tr>
+                  <td class="font-mono font-bold text-ink">
+                    {code} ({costs.fx_reference_meta.symbols[code as CurrencyCode]})
+                  </td>
+                  <td class="font-mono tabular-nums">¥{rate}</td>
+                  <td>
+                    <a
+                      href={`/tokyo-budget-calculator?currency=${code}`}
+                      class="text-xs font-bold text-brand underline hover:text-brand-dark"
+                    >
+                      Load {code}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Next Steps & Practical Landing Partners -->
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-ink">
+          Practical Landing Setup (Zero School Agency Bias)
+        </h2>
+        <p class="mt-1 text-sm text-ink-muted">
+          Independent guide — some links below may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <PartnerLink id="wise" ctaText="Compare JPY transfers" />
+      <PartnerLink id="oakhouse" ctaText="Browse Tokyo rooms" />
+      <PartnerLink id="mobal" ctaText="Check 080/090 SIMs" />
+      <PartnerLink id="safetywing" ctaText="Check landing cover" />
+    </div>
+  </section>
+</BaseLayout>

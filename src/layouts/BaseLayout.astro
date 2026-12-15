@@ -1,0 +1,197 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  isGuide?: boolean;
+  noindex?: boolean;
+  publishedAt?: string;
+  modifiedAt?: string;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  title,
+  description,
+  isGuide = false,
+  noindex = false,
+  publishedAt = '2026-12-15',
+  modifiedAt = '2026-12-15',
+  breadcrumbs,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://movenihon.com';
+
+const normalizePath = (pathname: string): string => {
+  let cleaned = pathname.replace(/\.html$/i, '').replace(/\/index$/i, '');
+  if (cleaned.length > 1 && cleaned.endsWith('/')) {
+    cleaned = cleaned.slice(0, -1);
+  }
+  return cleaned === '' ? '/' : cleaned;
+};
+
+const cleanPath = normalizePath(Astro.url.pathname);
+const canonicalUrl = `${siteUrl}${cleanPath === '/' ? '' : cleanPath}`;
+const isStaging = import.meta.env.PUBLIC_IS_STAGING === 'true';
+const shouldNoIndex = isStaging || noindex;
+const gaId = import.meta.env.PUBLIC_GA_ID;
+
+const resolvedBreadcrumbs: BreadcrumbItem[] =
+  breadcrumbs && breadcrumbs.length > 0
+    ? breadcrumbs
+    : cleanPath === '/'
+      ? []
+      : [
+          { name: 'Home', path: '/' },
+          {
+            name: title.replace(/\s*\|\s*MoveNihon.*$/i, ''),
+            path: cleanPath,
+          },
+        ];
+
+const jsonLdBlocks: Record<string, unknown>[] = [];
+
+if (cleanPath === '/') {
+  jsonLdBlocks.push({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'MoveNihon',
+    url: siteUrl,
+    email: 'hello@movenihon.com',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Tokyo',
+      addressCountry: 'JP',
+    },
+  });
+  jsonLdBlocks.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'MoveNihon',
+    url: siteUrl,
+    inLanguage: 'en',
+  });
+}
+
+if (isGuide) {
+  jsonLdBlocks.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: publishedAt,
+    dateModified: modifiedAt,
+    inLanguage: 'en',
+    author: {
+      '@type': 'Organization',
+      name: 'MoveNihon Editorial Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'MoveNihon',
+      url: siteUrl,
+    },
+    mainEntityOfPage: canonicalUrl,
+  });
+}
+
+if (!shouldNoIndex && cleanPath !== '/' && resolvedBreadcrumbs.length > 0) {
+  jsonLdBlocks.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: resolvedBreadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: `${siteUrl}${crumb.path === '/' ? '' : crumb.path}`,
+    })),
+  });
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    {shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={isGuide ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="MoveNihon" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    {jsonLdBlocks.map((block) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
+
+    {gaId && (
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+    )}
+    {gaId && (
+      <script
+        is:inline
+        define:vars={{ gaId }}
+      >
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', gaId, { anonymize_ip: true });
+      </script>
+    )}
+  </head>
+  <body class="bg-surface text-ink antialiased selection:bg-brand/15 selection:text-brand-dark">
+    <Navbar currentPath={cleanPath} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        var link = target.closest('[data-partner-id]');
+        if (!link) return;
+        var partnerId = link.getAttribute('data-partner-id');
+        var partnerCategory = link.getAttribute('data-partner-category') || 'unknown';
+        if (typeof window.gtag === 'function' && partnerId) {
+          window.gtag('event', 'partner_cta_click', {
+            partner_id: partnerId,
+            partner_category: partnerCategory,
+            page_path: window.location.pathname,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

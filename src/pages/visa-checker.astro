@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PassportQuickSelector from '../components/PassportQuickSelector.astro';
+import SourceBadge from '../components/SourceBadge.astro';
+import passportsData from '../data/passports.json';
+import costsData from '../data/tokyo-costs-2027.json';
+import {
+  evaluatePassportPaths,
+  formatCurrency,
+  type PassportRecord,
+  type TokyoCostsData,
+} from '../lib/calculators';
+
+const passports = passportsData as PassportRecord[];
+const costs = costsData as TokyoCostsData;
+const symbols = costs.fx_reference_meta.symbols;
+---
+
+<BaseLayout
+  title="Japan Passport Visa Checker (2027) | MoveNihon"
+  description="Check Working Holiday, Student Visa (28h/week), and Digital Nomad eligibility for Japan across verified English-speaking passports."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Visa Checker', path: '/visa-checker' },
+  ]}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="max-w-3xl">
+      <SourceBadge type="official" date={costs.fx_reference_meta.as_of} />
+      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        Japan Passport Visa Checker
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">
+        Select your passport below to check official inbound pathways into Japan (`Country &rarr; Japan`), verified against MOFA Japan, ISA Japan, and home-country Japanese Embassies.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <PassportQuickSelector
+        initialSlug={passports[0]?.slug ?? 'usa'}
+        heading="Interactive Visa Path Matcher"
+      />
+    </div>
+  </section>
+
+  <!-- Full Comparison Matrix -->
+  <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-ink">
+          Side-by-Side Comparison Matrix ({passports.length} Core Passports)
+        </h2>
+        <p class="mt-1 text-sm text-ink-muted">
+          Scroll horizontally on mobile. Any consular fee or proof-of-funds amount not confirmed on a primary embassy schedule is marked for confirmation instead of estimated.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-5 guide-table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Passport</th>
+            <th>Verification</th>
+            <th>Working Holiday</th>
+            <th>Consular Fee / Proof of Funds</th>
+            <th>Student Visa</th>
+            <th>Digital Nomad</th>
+            <th>2-Mo Landing Est.</th>
+            <th>Guide</th>
+          </tr>
+        </thead>
+        <tbody>
+          {passports.map((country) => {
+            const evalData = evaluatePassportPaths(country, costs);
+            return (
+              <tr>
+                <td class="font-bold text-ink whitespace-nowrap">
+                  <span class="mr-1.5" aria-hidden="true">{country.flag}</span>
+                  {country.shortName}
+                </td>
+                <td class="whitespace-nowrap">
+                  {country.visa_data_status === 'verified_official' ? (
+                    <span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
+                      Verified · {country.last_verified}
+                    </span>
+                  ) : (
+                    <span class="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-900">
+                      Partially verified
+                    </span>
+                  )}
+                </td>
+                <td>
+                  {country.working_holiday.eligible ? (
+                    <div>
+                      <span class="font-bold text-money-dark">Yes ({country.working_holiday.age_range})</span>
+                      <div class="text-xs text-slate-500 mt-0.5">{country.working_holiday.max_stay}</div>
+                    </div>
+                  ) : (
+                    <div>
+                      <span class="font-bold text-brand">No Agreement</span>
+                      <div class="text-xs text-slate-500 mt-0.5">Use Student or Digital Nomad</div>
+                    </div>
+                  )}
+                </td>
+                <td class="font-mono text-xs tabular-nums">
+                  <div>Fee: <strong class="text-ink">{evalData.workingHoliday.officialFeeDisplay}</strong></div>
+                  <div class="mt-0.5">Funds: <strong class="text-ink">{evalData.workingHoliday.proofOfFundsDisplay}</strong></div>
+                </td>
+                <td>
+                  <span class="font-semibold text-ink">Yes</span>
+                  <div class="text-xs text-slate-500">Up to 2 yrs · 28h/wk cap</div>
+                </td>
+                <td>
+                  <span class="font-semibold text-ink">Yes (6 mo)</span>
+                  <div class="text-xs text-slate-500 font-mono">¥10M+ income</div>
+                </td>
+                <td class="font-mono font-bold text-ink tabular-nums whitespace-nowrap">
+                  {formatCurrency(evalData.estimatedLandingLocal, country.currency, symbols)}
+                  <div class="text-[11px] font-normal text-slate-500">
+                    ({formatCurrency(evalData.estimatedLandingJpy, 'JPY', symbols)})
+                  </div>
+                </td>
+                <td class="whitespace-nowrap">
+                  <a
+                    href={`/move-from/${country.slug}`}
+                    class="font-bold text-brand underline hover:text-brand-dark"
+                  >
+                    Open guide &rarr;
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
