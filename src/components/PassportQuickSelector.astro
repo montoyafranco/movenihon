@@ -79,7 +79,7 @@ function getWhIconClass(whEligible: boolean | null): string {
     return `${base} bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80`;
   }
   if (whEligible === false) {
-    return `${base} bg-rose-50 text-brand ring-1 ring-rose-200/80`;
+    return `${base} bg-rose-50 text-brand-dark ring-1 ring-rose-200/80`;
   }
   return `${base} bg-amber-50 text-amber-700 ring-1 ring-amber-200/80`;
 }
@@ -514,7 +514,7 @@ function getWhIconClass(whEligible: boolean | null): string {
             result.workingHoliday.eligible === true
               ? 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 shrink-0'
               : result.workingHoliday.eligible === false
-                ? 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-brand ring-1 ring-rose-200/80 shrink-0'
+                ? 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-brand-dark ring-1 ring-rose-200/80 shrink-0'
                 : 'inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 ring-1 ring-amber-200/80 shrink-0';
         }
 

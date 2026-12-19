@@ -119,6 +119,21 @@ const bannedCliches = [
   /act now!/i,
 ];
 
+const orphanClassRx =
+  /(?:^|[\s"'`:])(bg-whatsapp|hover:bg-whatsapp-dark|text-primary|bg-primary|border-primary|brand-indigo|brand-sky|brand-coral)(?=$|[\s"'`])/i;
+const lowContrastWhiteBgTokens = new Set([
+  'bg-[#25d366]',
+  'bg-emerald-500',
+  'bg-green-500',
+  'bg-teal-500',
+  'bg-money',
+  'hover:bg-[#25d366]',
+  'hover:bg-emerald-500',
+  'hover:bg-green-500',
+  'hover:bg-teal-500',
+  'hover:bg-money',
+]);
+
 const guideRelPaths = new Set(GUIDES.map((g) => `guides/${g.slug}.html`));
 const countryRelPaths = new Set(passports.map((p) => `move-from/${p.slug}.html`));
 let internalDotHtmlCount = 0;
@@ -134,6 +149,11 @@ if (fs.existsSync(astroAssetsDir)) {
       assert(
         !/IntersectionObserver/.test(js),
         `_astro/${file}: forbidden IntersectionObserver usage found (use passive scroll + rAF)`,
+      );
+      const orphanJsMatch = js.match(orphanClassRx);
+      assert(
+        !orphanJsMatch,
+        `_astro/${file}: forbidden orphan CSS class "${orphanJsMatch?.[1]}" found`,
       );
     }
   }
@@ -154,6 +174,25 @@ for (const relHtml of htmlFiles) {
     !/\b(franco|miho|agus)\b/i.test(html),
     `${relHtml}: forbidden personal name reference (Franco/Miho/Agus) found in compiled HTML`,
   );
+
+  // WCAG AA & orphan CSS class guard
+  const orphanHtmlMatch = html.match(orphanClassRx);
+  assert(
+    !orphanHtmlMatch,
+    `${relHtml}: forbidden orphan CSS class "${orphanHtmlMatch?.[1]}" found in compiled HTML`,
+  );
+
+  const classAttrMatches = [...html.matchAll(/\bclass="([^"]*)"/gi)];
+  for (const cm of classAttrMatches) {
+    const tokens = cm[1].trim().split(/\s+/).map((t) => t.toLowerCase());
+    if (tokens.includes('text-white')) {
+      const offendingBg = tokens.find((t) => lowContrastWhiteBgTokens.has(t));
+      assert(
+        !offendingBg,
+        `${relHtml}: low-contrast WCAG AA failure ("text-white" combined with "${offendingBg}") in class="${cm[1]}"`,
+      );
+    }
+  }
 
   // Handoff Check 1: Consent Mode v2 gate + conditional GA4 snippet
   assert(
@@ -356,5 +395,5 @@ assert(
 );
 
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 broken links, 0 personal names, 0 IntersectionObserver, 0 orphan CSS classes, 0 low-contrast white-on-light-green elements)`,
 );
