@@ -28,7 +28,7 @@ function isValidHttpsUrl(url) {
   }
 }
 
-// 1. Validate passports.json (12 markets)
+// 1. Validate passports.json (12 markets + Bible fields)
 const passports = readJson('src/data/passports.json');
 assert(Array.isArray(passports) && passports.length === 12, `passports.json must contain exactly 12 markets (found ${passports.length})`);
 
@@ -95,6 +95,9 @@ for (const entry of passports) {
   assert(typeof wh.eligible === 'boolean', `${entry.slug}: working_holiday.eligible must be boolean`);
   assert(wh.official_fee_local === null || typeof wh.official_fee_local === 'number', `${entry.slug}: official_fee_local must be number or null`);
   assert(wh.proof_of_funds_local === null || typeof wh.proof_of_funds_local === 'number', `${entry.slug}: proof_of_funds_local must be number or null`);
+  if (wh.eligible) {
+    assert(typeof wh.entry_validity === 'string' && wh.entry_validity.length > 0, `${entry.slug}: WH entry_validity must be non-empty string`);
+  }
 
   if (wh.eligible && (wh.official_fee_local === null || wh.proof_of_funds_local === null)) {
     assert(
@@ -102,6 +105,57 @@ for (const entry of passports) {
       `${entry.slug}: has null consular numeric fields so visa_data_status cannot be "verified_official"`,
     );
   }
+
+  // Bible Edition required fields
+  const ch = entry.application_channel;
+  assert(
+    ch &&
+      typeof ch.summary === 'string' && ch.summary.length > 20 &&
+      typeof ch.authority_name === 'string' && ch.authority_name.length > 5 &&
+      Array.isArray(ch.locations) && ch.locations.length >= 1 &&
+      typeof ch.submission_mode === 'string' && ch.submission_mode.length > 5 &&
+      typeof ch.processing_note === 'string' && ch.processing_note.length > 10,
+    `${entry.slug}: invalid or incomplete application_channel`,
+  );
+
+  assert(
+    Array.isArray(entry.required_documents) &&
+      entry.required_documents.length >= 5 &&
+      entry.required_documents.every((d) => typeof d === 'string' && d.trim().length > 5),
+    `${entry.slug}: required_documents must contain >= 5 non-empty strings`,
+  );
+
+  assert(
+    Array.isArray(entry.timeline_steps) &&
+      entry.timeline_steps.length === 6 &&
+      entry.timeline_steps.every(
+        (s) =>
+          s &&
+          typeof s.phase === 'string' && s.phase.trim().length > 2 &&
+          typeof s.title === 'string' && s.title.trim().length > 5 &&
+          typeof s.detail === 'string' && s.detail.trim().length > 15,
+      ),
+    `${entry.slug}: timeline_steps must contain exactly 6 valid steps`,
+  );
+
+  assert(
+    Array.isArray(entry.country_street_traps) &&
+      entry.country_street_traps.length >= 3 &&
+      entry.country_street_traps.every((t) => typeof t === 'string' && t.trim().length > 20),
+    `${entry.slug}: country_street_traps must contain >= 3 detailed items`,
+  );
+
+  assert(
+    Array.isArray(entry.country_faqs) &&
+      entry.country_faqs.length >= 5 &&
+      entry.country_faqs.every(
+        (f) =>
+          f &&
+          typeof f.q === 'string' && f.q.trim().length > 10 &&
+          typeof f.a === 'string' && f.a.trim().length > 20,
+      ),
+    `${entry.slug}: country_faqs must contain >= 5 valid Q&A items`,
+  );
 
   assert(entry.student_visa?.eligible === true, `${entry.slug}: student_visa.eligible must be true`);
   assert(entry.student_visa?.work_cap_weekly_hours === 28, `${entry.slug}: student_visa.work_cap_weekly_hours must be 28`);
@@ -173,11 +227,14 @@ for (const partner of affiliates) {
   }
 }
 
-// 4. Validate guides.ts slugs match src/pages/guides/*.astro
+// 4. Validate guides.ts (9 flagship guides)
 const guidesMod = await import('../src/data/guides.ts');
 const guides = guidesMod.GUIDES;
-assert(Array.isArray(guides) && guides.length === 6, `guides.ts must export exactly 6 guides (got ${guides?.length})`);
+assert(Array.isArray(guides) && guides.length === 9, `guides.ts must export exactly 9 guides (got ${guides?.length})`);
+const guideSlugSet = new Set();
 for (const g of guides) {
+  assert(!guideSlugSet.has(g.slug), `Duplicate guide slug "${g.slug}"`);
+  guideSlugSet.add(g.slug);
   const guideFile = path.join(rootDir, 'src/pages/guides', `${g.slug}.astro`);
   assert(fs.existsSync(guideFile), `Missing guide page file: src/pages/guides/${g.slug}.astro`);
   for (const pid of g.relatedPartners) {
@@ -185,6 +242,24 @@ for (const g of guides) {
   }
 }
 
+// 5. Validate journey.ts (5 stages, 1-to-1 bijection with all 9 guides, 0 orphans)
+const journeyMod = await import('../src/data/journey.ts');
+const stages = journeyMod.JOURNEY_STAGES;
+const order = journeyMod.JOURNEY_GUIDE_ORDER;
+assert(Array.isArray(stages) && stages.length === 5, `journey.ts must define exactly 5 stages (got ${stages?.length})`);
+for (let i = 0; i < stages.length; i += 1) {
+  assert(stages[i].stage === i + 1, `journey.ts stage index mismatch at position ${i}`);
+  assert(Array.isArray(stages[i].guideSlugs) && stages[i].guideSlugs.length >= 1, `journey.ts stage ${i + 1} must contain >= 1 guide`);
+}
+assert(Array.isArray(order) && order.length === 9, `JOURNEY_GUIDE_ORDER must contain 9 guides (got ${order?.length})`);
+assert(new Set(order).size === 9, 'JOURNEY_GUIDE_ORDER must not contain duplicate slugs');
+for (const slug of guideSlugSet) {
+  assert(order.includes(slug), `Orphan guide "${slug}" missing from journey.ts`);
+}
+for (const slug of order) {
+  assert(guideSlugSet.has(slug), `journey.ts references unknown guide "${slug}"`);
+}
+
 console.log(
-  `validate-data: OK (${passports.length} passports, ${requiredCurrencies.length} FX currencies, ${affiliates.length} affiliates, ${guides.length} guides verified)`,
+  `validate-data: OK (${passports.length} Bible passports, ${stages.length} journey stages, ${guides.length} guides, ${requiredCurrencies.length} FX currencies, ${affiliates.length} affiliates verified)`,
 );

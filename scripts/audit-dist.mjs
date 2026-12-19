@@ -91,8 +91,8 @@ function walkHtml(dir, base = '') {
 
 const htmlFiles = walkHtml(distDir);
 assert(
-  htmlFiles.length >= expectedFiles.filter((f) => f.endsWith('.html')).length + 1,
-  'Unexpected low HTML file count',
+  htmlFiles.length === 30,
+  `Expected exactly 30 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
 );
 
 function resolveInternalHref(rawHref) {
@@ -120,6 +120,7 @@ const bannedCliches = [
 ];
 
 const guideRelPaths = new Set(GUIDES.map((g) => `guides/${g.slug}.html`));
+const countryRelPaths = new Set(passports.map((p) => `move-from/${p.slug}.html`));
 let internalDotHtmlCount = 0;
 let affiliateLinksChecked = 0;
 
@@ -220,6 +221,28 @@ for (const relHtml of htmlFiles) {
       faqSchema && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= 4,
       `${relHtml}: missing FAQPage JSON-LD with >= 4 questions`,
     );
+    assert(
+      html.includes('id="guide-desktop-progress-bar"'),
+      `${relHtml}: missing unified #guide-desktop-progress-bar`,
+    );
+  }
+
+  if (countryRelPaths.has(relHtml)) {
+    const hasArticle = parsedSchemas.some((s) => s['@type'] === 'Article');
+    const faqSchema = parsedSchemas.find((s) => s['@type'] === 'FAQPage');
+    assert(hasArticle, `${relHtml}: missing Article JSON-LD`);
+    assert(
+      faqSchema && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= 5,
+      `${relHtml}: missing FAQPage JSON-LD with >= 5 country questions`,
+    );
+    assert(
+      html.includes('id="guide-desktop-progress-bar"'),
+      `${relHtml}: missing unified #guide-desktop-progress-bar`,
+    );
+    assert(
+      html.includes('row-proof-funds'),
+      `${relHtml}: missing .row-proof-funds liquidity separation row`,
+    );
   }
 
   // Internal link check + Handoff Check 2: zero internal href="...html"
@@ -294,5 +317,5 @@ assert(
 );
 
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
 );

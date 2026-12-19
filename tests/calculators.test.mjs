@@ -16,6 +16,9 @@ import {
   PENDING_EMBASSY_LABEL,
 } from '../src/lib/calculators.ts';
 import { AFFILIATE_REL, getAffiliateHref } from '../src/data/affiliates.ts';
+import { GUIDES } from '../src/data/guides.ts';
+import { JOURNEY_GUIDE_ORDER, JOURNEY_STAGES, getAdjacentJourneyGuides } from '../src/data/journey.ts';
+import { inferPassportFromTimezone } from '../src/lib/timezone-passport.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -326,4 +329,68 @@ test('Turn 4 consular closure locks UK, Hong Kong, and Malta primary sources and
   assert.equal(malta.field_sources.working_holiday.url, 'https://www.mt.emb-japan.go.jp/itpr_en/WorkingHolidayVisa.html');
   assert.equal(malta.field_sources.working_holiday.secondary_url, 'https://www.mt.emb-japan.go.jp/itpr_en/consular_service.html');
   assert.doesNotMatch(JSON.stringify(malta), /it\.emb-japan\.go\.jp|20260401/i);
+});
+
+test('Turn 6 Bible Edition enforces 12-country embassy playbooks and strict null vs 0', () => {
+  const uk = passports.find((p) => p.slug === 'uk');
+  assert.equal(uk.working_holiday.official_fee_local, null);
+  assert.equal(uk.working_holiday.proof_of_funds_local, null);
+
+  const hk = passports.find((p) => p.slug === 'hong-kong');
+  assert.equal(hk.working_holiday.official_fee_local, 0);
+  assert.equal(hk.working_holiday.proof_of_funds_local, null);
+  assert.equal(evaluatePassportPaths(hk, costs).workingHoliday.officialFeeDisplay, 'Free (0)');
+  assert.equal(evaluatePassportPaths(hk, costs).workingHoliday.proofOfFundsDisplay, PENDING_EMBASSY_LABEL);
+
+  const malta = passports.find((p) => p.slug === 'malta');
+  assert.equal(malta.working_holiday.official_fee_local, 0);
+  assert.equal(malta.working_holiday.proof_of_funds_local, null);
+
+  for (const country of passports) {
+    assert.equal(country.editorial_depth, 'flagship_guide', `${country.slug} must be flagship_guide`);
+    assert.equal(country.last_verified, '2026-12-19', `${country.slug} must be verified 2026-12-19`);
+    assert.ok(country.application_channel?.locations?.length >= 1, `${country.slug} missing application_channel.locations`);
+    assert.ok(country.required_documents?.length >= 5, `${country.slug} missing required_documents`);
+    assert.equal(country.timeline_steps?.length, 6, `${country.slug} must have 6 timeline_steps`);
+    assert.ok(country.country_street_traps?.length >= 3, `${country.slug} missing country_street_traps`);
+    assert.ok(country.country_faqs?.length >= 5, `${country.slug} must have >= 5 country_faqs`);
+  }
+});
+
+test('journey.ts connects all 5 stages and 9 guides sequentially with zero orphans', () => {
+  assert.equal(JOURNEY_STAGES.length, 5);
+  assert.equal(GUIDES.length, 9);
+  assert.equal(JOURNEY_GUIDE_ORDER.length, 9);
+  assert.equal(new Set(JOURNEY_GUIDE_ORDER).size, 9);
+
+  const first = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[0]);
+  assert.equal(first.prevGuide, null);
+  assert.equal(first.nextGuide?.slug, JOURNEY_GUIDE_ORDER[1]);
+
+  const last = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[8]);
+  assert.equal(last.nextGuide, null);
+  assert.equal(last.prevGuide?.slug, JOURNEY_GUIDE_ORDER[7]);
+
+  for (let i = 0; i < JOURNEY_GUIDE_ORDER.length; i += 1) {
+    const slug = JOURNEY_GUIDE_ORDER[i];
+    assert.ok(GUIDES.some((g) => g.slug === slug), `Missing guide meta for ${slug}`);
+    const adj = getAdjacentJourneyGuides(slug);
+    assert.ok(adj.currentStage && adj.currentStage.stage >= 1 && adj.currentStage.stage <= 5);
+  }
+});
+
+test('inferPassportFromTimezone maps all 12 markets cleanly and returns null for unknown', () => {
+  assert.equal(inferPassportFromTimezone('America/New_York'), 'usa');
+  assert.equal(inferPassportFromTimezone('America/Toronto'), 'canada');
+  assert.equal(inferPassportFromTimezone('Australia/Sydney'), 'australia');
+  assert.equal(inferPassportFromTimezone('Europe/London'), 'uk');
+  assert.equal(inferPassportFromTimezone('Pacific/Auckland'), 'new-zealand');
+  assert.equal(inferPassportFromTimezone('Europe/Dublin'), 'ireland');
+  assert.equal(inferPassportFromTimezone('Asia/Singapore'), 'singapore');
+  assert.equal(inferPassportFromTimezone('Europe/Berlin'), 'germany');
+  assert.equal(inferPassportFromTimezone('Europe/Amsterdam'), 'netherlands');
+  assert.equal(inferPassportFromTimezone('Europe/Paris'), 'france');
+  assert.equal(inferPassportFromTimezone('Asia/Hong_Kong'), 'hong-kong');
+  assert.equal(inferPassportFromTimezone('Europe/Malta'), 'malta');
+  assert.equal(inferPassportFromTimezone('Asia/Tokyo'), null);
 });
