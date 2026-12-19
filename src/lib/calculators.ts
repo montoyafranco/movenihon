@@ -21,6 +21,25 @@ export interface FieldSource {
   direction: string;
 }
 
+export interface ApplicationChannel {
+  summary: string;
+  authority_name: string;
+  locations: string[];
+  submission_mode: string;
+  processing_note: string;
+}
+
+export interface TimelineStep {
+  phase: string;
+  title: string;
+  detail: string;
+}
+
+export interface CountryFaq {
+  q: string;
+  a: string;
+}
+
 export interface PassportRecord {
   slug: string;
   name: string;
@@ -46,6 +65,7 @@ export interface PassportRecord {
     age_range: string | null;
     max_stay: string | null;
     repeat_rule: string | null;
+    entry_validity: string | null;
     official_fee_local: number | null;
     official_fee_currency: string | null;
     proof_of_funds_local: number | null;
@@ -66,6 +86,11 @@ export interface PassportRecord {
   };
   recommended_first_step: string;
   street_note: string;
+  application_channel: ApplicationChannel;
+  required_documents: string[];
+  timeline_steps: TimelineStep[];
+  country_street_traps: string[];
+  country_faqs: CountryFaq[];
   field_sources: {
     working_holiday: FieldSource;
     student_visa: FieldSource;

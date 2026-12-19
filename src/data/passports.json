@@ -17,13 +17,14 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": false,
       "age_range": null,
       "max_stay": null,
       "repeat_rule": null,
+      "entry_validity": null,
       "official_fee_local": null,
       "official_fee_currency": null,
       "proof_of_funds_local": null,
@@ -40,27 +41,127 @@
       "eligible": true,
       "max_stay": "6 months",
       "min_annual_income_jpy": 10000000,
-      "note": "US citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+      "note": "US citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage for injury, illness, and death. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
     "recommended_first_step": "Apply to a Tokyo language school 6–7 months before your target intake (January, April, July, or October) so the school can file your COE on time, or verify ¥10M+ income documentation for the Digital Nomad path.",
     "street_note": "Most US movers are surprised that Japan has no Working Holiday visa for Americans and underestimate the 6-month COE lead time for language schools. Starting school paperwork early also avoids peak April move-in rent surges.",
+    "application_channel": {
+      "summary": "File strictly by US residential jurisdiction through the Embassy of Japan in Washington, D.C. or one of 16 regional Consulates-General. For Student Visas, your Japanese school obtains the COE from ISA first; you then lodge your passport and COE in the US. Digital Nomad applicants apply directly to their regional US mission with no COE.",
+      "authority_name": "Embassy of Japan in the United States & Regional Consulates-General",
+      "locations": [
+        "Washington, D.C. (Embassy)",
+        "New York",
+        "Los Angeles",
+        "San Francisco",
+        "Chicago",
+        "Seattle",
+        "Boston",
+        "Houston",
+        "Atlanta",
+        "Miami",
+        "Denver",
+        "Detroit",
+        "Nashville",
+        "Honolulu",
+        "Anchorage",
+        "Portland",
+        "Hagåtña (Guam)"
+      ],
+      "submission_mode": "In-person or mail-in strictly per regional consulate rules (no cross-jurisdiction filing)",
+      "processing_note": "US citizens are exempt from standard single-entry visa issuance fees at US missions once COE or Digital Nomad dossiers are complete. Budget 5–7 business days for consular visa stamping after COE arrival, and 4–6 months for the school-side COE review in Japan."
+    },
+    "required_documents": [
+      "Valid US passport (physically signed with at least one blank visa page)",
+      "Completed Visa Application Form with an original wet-ink signature (digital signatures are rejected; write N/A on blank fields)",
+      "One recent passport photo (2×2 in or 2×1.4 in depending on consulate, plain background, taken within 6 months)",
+      "For Student Visa: Original, copy, or printed electronic Certificate of Eligibility (COE) issued by Japanese Immigration (ISA)",
+      "For Student Visa (school COE stage, sent earlier to Japan): Bank balance certificate showing ¥1.5M–¥2.0M+ liquidity per year of study plus diploma/sponsor documents",
+      "For Digital Nomad (no COE): Official activity description, contracts/tax records proving ¥10,000,000+ annual income, and private medical insurance policy covering ¥10,000,000+ for injury, illness, and death",
+      "Prepaid trackable return envelope (if applying by mail at an eligible regional consulate)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "6–7 months before",
+        "title": "Select an accredited school (or audit Digital Nomad eligibility)",
+        "detail": "Pick a Jan, Apr, Jul, or Oct intake directly with an accredited Tokyo language school—no agency required—or verify that your US tax returns and employer/client contracts exceed ¥10,000,000/year."
+      },
+      {
+        "phase": "5–6 months before",
+        "title": "Submit COE dossier to Japan (Student Visa)",
+        "detail": "Send your academic history, passport scan, photos, and bank balance proof (~¥1.5M–¥2.0M+) to the school. They file your COE application with the Immigration Services Agency (ISA) in Japan."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Receive COE & pay tuition",
+        "detail": "Once ISA grants the COE, wire 6- or 12-month tuition (¥460,000–¥850,000 typical) using a transparent mid-market FX transfer rather than a high-spread US retail bank wire."
+      },
+      {
+        "phase": "3–6 weeks before",
+        "title": "Lodge passport at your US regional consulate",
+        "detail": "Check your state's jurisdiction and submit your signed form, passport, photo, and COE (or full Digital Nomad packet + ¥10M insurance certificate). Allow 5–7 business days for visa issuance."
+      },
+      {
+        "phase": "1–2 weeks before",
+        "title": "Book landing housing, voice SIM & gap insurance",
+        "detail": "Lock in a sharehouse that confirms Juminhyo resident registration in writing, order a 070/080/090 arrival voice SIM (required for banking and part-time jobs), and arrange landing travel medical coverage."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Complete Residence Card, ward & NHI sequence",
+        "detail": "Collect your Zairyu Card and request the 28h work-permission stamp at the airport (Students), register your address at City Hall within 14 days, enroll in NHI, and open a starter bank account."
+      }
+    ],
+    "country_street_traps": [
+      "The biggest shock for US movers is discovering there is no Working Holiday visa for Americans. Anyone planning a 1-year Tokyo trial without ¥10M+ remote income needs a Student Visa or employer sponsorship—never try working on a 90-day tourist waiver.",
+      "US regional consulates enforce strict territorial boundaries. Mailing a New York-jurisdiction packet to Chicago or San Francisco gets your passport returned unprocessed and can push you past your school orientation date.",
+      "Moving to Japan does not pause IRS obligations. US citizens remain subject to annual federal tax filing (using FEIE Form 2555 or Foreign Tax Credit) plus FBAR reporting if combined foreign bank balances cross $10,000 at any point in the year.",
+      "School COE processing times cluster heavily around April and October intakes. Missing a school's internal document deadline by a single week usually bumps your move back by three full months."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can US citizens get a Working Holiday Visa for Japan in 2027?",
+        "a": "No. The United States does not have a bilateral Working Holiday agreement with Japan. US citizens under or over 30 looking to stay long-term typically apply for a Student Visa (up to 2 years at a language school), an employer-sponsored work visa, or the 6-month Digital Nomad Visa."
+      },
+      {
+        "q": "How much does the Japanese Student Visa cost for US citizens?",
+        "a": "Filing the Certificate of Eligibility (COE) in Japan is free, and US citizens are exempt from the standard single-entry visa issuance fee at Japanese consulates in the US. Your real out-of-pocket costs are school application/tuition fees, flight, insurance, and Tokyo move-in cushion."
+      },
+      {
+        "q": "Can Americans work part-time in Japan on a Student Visa?",
+        "a": "Yes, once you hold Permission to Engage in Activity Other Than That Permitted (資格外活動許可)—which you can request directly at airport immigration upon arrival. Work is strictly capped at 28 hours/week during school terms (up to 40h/week during official long vacations) and excludes adult entertainment venues."
+      },
+      {
+        "q": "Do Digital Nomad Visa holders from the US need a COE or Residence Card?",
+        "a": "No COE is required for the 6-month Digital Nomad Visa—you apply directly at your regional Japanese consulate in the US. However, no Residence Card (Zairyu Card) is issued, so you cannot enroll in National Health Insurance or open a domestic Japanese bank account."
+      },
+      {
+        "q": "How long before departure should I apply for a Tokyo language school?",
+        "a": "Start 6–7 months before your target term (January, April, July, or October). Schools require your full packet roughly 4–5 months ahead of arrival to file with ISA in Japan."
+      },
+      {
+        "q": "Do I still have to file US taxes while living in Japan?",
+        "a": "Yes. US citizenship triggers worldwide annual IRS filing regardless of where you reside. Most Tokyo students and workers use the Foreign Earned Income Exclusion (Form 2555) or US–Japan tax treaty credits, plus FBAR if non-US accounts exceed $10,000 total."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "authority": "Ministry of Foreign Affairs of Japan (MOFA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "secondary_url": "https://www.us.emb-japan.go.jp/itpr_en/visa.html",
+        "secondary_label": "Embassy of Japan in the US — Visa Portal",
         "authority": "Immigration Services Agency of Japan (ISA) & Embassy of Japan in the US",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -83,18 +184,19 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "Initial 6 months, extendable twice in Japan up to 18 months total",
       "repeat_rule": "Once in a lifetime (initial 6-month stay extendable twice inside Japan)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "AUD",
       "proof_of_funds_local": 2500,
       "proof_of_funds_currency": "AUD",
-      "note": "Free of charge for Australian citizens aged 18–30 with no annual quota limit. Issued once in a lifetime for an initial 6-month stay, extendable twice inside Japan (up to 18 months total, at ISA discretion). Official minimum funds: A$2,500 single (A$3,500 married/de-facto couple) plus return/onward ticket funds."
+      "note": "Free of charge for Australian citizens aged 18–30 with no annual quota limit. Issued once in a lifetime for an initial 6-month stay, extendable twice inside Japan (up to 18 months total, at ISA discretion). The issued visa gives 12 months to enter Japan. Official minimum funds: A$2,500 single (A$3,500 married/de-facto couple) with a paid return ticket; add return-flight funds (some consulates benchmark ~A$4,000) if applying with a one-way ticket. Bank statements must cover 3 months and be less than 1 month old."
     },
     "student_visa": {
       "eligible": true,
@@ -108,25 +210,112 @@
       "min_annual_income_jpy": 10000000,
       "note": "Australian citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Check your state's Japanese Consulate-General jurisdiction, prepare a recent bank statement showing at least A$2,500 plus return flight funds, and plan your 6-month extension calendar in Japan.",
+    "recommended_first_step": "Check your state's Japanese Consulate-General jurisdiction, prepare a 3-month AU bank statement (<1 month old) showing A$2,500+ plus return flight funds, and put your Month-4 ISA extension reminder on your calendar.",
     "street_note": "Australia's 6+6+6 month extension structure trips up newcomers who assume they get a full year stamped at Narita/Haneda. Put your first ISA extension renewal on your calendar at month 4.",
+    "application_channel": {
+      "summary": "Lodge strictly through the Embassy of Japan in Canberra or the Consulate-General covering your Australian state or territory. There is no annual quota cap, so you can apply year-round before turning 31.",
+      "authority_name": "Embassy of Japan in Australia & State Consulates-General",
+      "locations": [
+        "Canberra (Embassy — ACT)",
+        "Sydney (NSW & NT)",
+        "Melbourne (VIC, SA & TAS)",
+        "Brisbane (QLD)",
+        "Perth (WA)",
+        "Cairns (Far North QLD Consular Office)"
+      ],
+      "submission_mode": "In-person appointment or postal submission per state consulate policy (check local mission checklist)",
+      "processing_note": "Visa issuance fee is A$0 for Australian citizens. Typical consular turnaround is 5–10 business days, though peak November–January ski-season filings run slower. Once issued, you have 12 months to enter Japan."
+    },
+    "required_documents": [
+      "Valid Australian passport with blank visa pages",
+      "Completed and signed Visa Application Form (hard copy)",
+      "One recent passport photograph (taken within 6 months, plain background)",
+      "Curriculum Vitae (CV / Resume) detailing education and work history",
+      "Statement of Intent / Written Reason explaining why you are applying for a Working Holiday",
+      "Proposed travel and activity itinerary covering your initial stay in Japan",
+      "3-month Australian personal bank statement (<1 month old) displaying your full name, AU address matching your consulate jurisdiction, and A$2,500+ with a paid return ticket (or ~A$4,000 / extra flight funds if one-way)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Season your AU bank statement & size Tokyo cash",
+        "detail": "Keep at least A$2,500–A$4,000 settled in your personal Australian bank account for 3 full months, while separately saving a realistic Tokyo launch cushion (¥592,500+ typical for 2 months)."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Draft CV, reason letter & itinerary",
+        "detail": "Write a concise holiday-first itinerary (sightseeing, seasonal travel, casual work to supplement funds) matching your state consulate's downloadable templates."
+      },
+      {
+        "phase": "4–8 weeks before",
+        "title": "Submit to your state's Japanese mission",
+        "detail": "Verify your address matches Canberra, Sydney, Melbourne, Brisbane, Perth, or Cairns, confirm appointment/mail rules, and submit your unstapled packet."
+      },
+      {
+        "phase": "2–4 weeks before",
+        "title": "Confirm flights, housing & AU admin wrap-up",
+        "detail": "Book a sharehouse with written Juminhyo support, order a 070/080/090 arrival voice SIM, notify your private Australian health fund (or review Medicare suspension rules), and sort Wise/bank transfers."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & bank",
+        "detail": "Receive your 6-month Zairyu Card at airport immigration, register your address within 14 days, enroll in municipal NHI, and open a Japan Post Bank (Yucho) account."
+      },
+      {
+        "phase": "Month 4–5 in Japan",
+        "title": "Renew your first 6-month ISA extension",
+        "detail": "Unlike UK/CA/NZ 12-month entries, apply at your regional Japanese Immigration Bureau BEFORE month 6 expires to unlock months 7–12 (and repeat again around month 10–11 for months 13–18)."
+      }
+    ],
+    "country_street_traps": [
+      "Australia is the only major market issuing 6 months initially rather than a full year. Assuming your Zairyu Card runs 12 months—and missing the first ISA extension deadline—causes severe overstay issues.",
+      "Consulates cross-check the residential address printed on your 3-month bank statement against their state jurisdiction. Updating your address on a bank statement right before applying avoids instant rejection.",
+      "A$2,500 clears the consular legal bar but covers barely 6 weeks of lean Tokyo living before move-in fees and flights. Build your real cushion in the 2027 Tokyo Budget Calculator first.",
+      "Leaving Australia for 12–18 months triggers Medicare and private health insurance loading questions; double-check suspension options and keep an Australian SIM on cheap roaming or Wi-Fi calling for bank 2FA codes."
+    ],
+    "country_faqs": [
+      {
+        "q": "Is there an annual quota limit for Australians applying for a Japan Working Holiday?",
+        "a": "No. Japan places no annual cap on Australian Working Holiday visas, so eligible citizens aged 18–30 can apply at any time of year as long as their application is submitted before turning 31."
+      },
+      {
+        "q": "How does the 18-month stay work for Australian passport holders?",
+        "a": "You receive an initial 6-month Period of Stay upon landing in Japan. You can apply inside Japan at a regional Immigration Services Agency (ISA) office to extend for a second 6-month block and then a third 6-month block—up to 18 months total—at ISA discretion."
+      },
+      {
+        "q": "How much does the Japan Working Holiday visa cost in Australia?",
+        "a": "A$0. The consular visa issuance fee is completely waived for Australian citizens."
+      },
+      {
+        "q": "Do I need a paid return ticket to apply with A$2,500?",
+        "a": "Yes—A$2,500 (A$3,500 for married/de-facto couples) requires proof of a return or onward ticket. Without a booked return flight, you must show additional funds covering the return ticket (several state consulates benchmark ~A$4,000 total)."
+      },
+      {
+        "q": "Can Australians do a second Japan Working Holiday later in life?",
+        "a": "No. The Japan–Australia agreement is strictly once in a lifetime (structured as one continuous 6+6+6 month stay up to 18 months). If you want to stay longer afterwards, you must switch to a Student, Work, or other eligible status."
+      },
+      {
+        "q": "How long do I have to fly to Japan after my visa is approved?",
+        "a": "You have 12 months from the date of visa issuance to enter Japan and activate your initial 6-month stay."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.au.emb-japan.go.jp/itpr_en/visa_working_holiday_en.html",
         "authority": "Embassy of Japan in Australia",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -149,18 +338,19 @@
     },
     "page_status": "published",
     "visa_data_status": "partially_verified",
-    "editorial_depth": "developed_guide",
+    "editorial_depth": "flagship_guide",
     "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year per visa (up to 2 years total)",
       "repeat_rule": "Up to twice in a lifetime (consecutively or on two separate occasions)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": null,
       "official_fee_currency": "GBP",
       "proof_of_funds_local": null,
       "proof_of_funds_currency": "GBP",
-      "note": "UK citizens aged 18–30 can join Japan's Working Holiday scheme up to twice in a lifetime (1 year per stay, up to 2 years total; 6,000 annual quota). The issued visa grants 12 months validity to enter Japan. Official rules require 'reasonable funds' without a fixed statutory GBP figure. Confirm whether British citizens are fee-exempt or charged under the Embassy's Visa Fees schedule as of 1st July 2026 (index_000075.html) before applying."
+      "note": "UK citizens aged 18–30 can join Japan's Working Holiday scheme up to twice in a lifetime (1 year per stay, up to 2 years total; 6,000 annual quota). The issued visa grants 12 months validity to enter Japan. London's official scheme page (index_000072.html) specifies 'reasonable funds' without a single fixed statutory GBP figure (while some UK consular checklists cite £2,500, or £1,500 with a return ticket). Confirm exact British citizen WH fee status against the Embassy's Visa Fees table as of 1st July 2026 (index_000075.html, which lists £77.00 standard single-entry and does not list British citizens on the general exempt list, unlike BNO) before applying."
     },
     "student_visa": {
       "eligible": true,
@@ -174,8 +364,92 @@
       "min_annual_income_jpy": 10000000,
       "note": "UK citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Confirm London vs. Edinburgh consular jurisdiction and the Visa Fees table as of 1st July 2026 on the Embassy of Japan in the UK portal, then line up your 1-year itinerary, letter of reason, and bank statements showing reasonable funds.",
-    "street_note": "The UK Working Holiday visa carries 12 months of validity to enter Japan from issuance and allows up to 2 years total (consecutively or across 2 separate stays). Residents of Scotland and Northern England apply through the Consulate-General of Japan in Edinburgh rather than London. Many Brits use WH first to test Tokyo life without the 28-hour student cap.",
+    "recommended_first_step": "Confirm London vs. Edinburgh consular jurisdiction and verify the British citizen fee line on the 1st July 2026 Visa Fees table, then assemble your typed A4 itinerary, reason statement, and 3-month UK bank statements.",
+    "street_note": "The UK Working Holiday visa carries 12 months of validity to enter Japan from issuance and allows up to 2 years total (consecutively or across 2 separate stays). Residents of Scotland and Northern England apply through the Consulate-General of Japan in Edinburgh rather than London.",
+    "application_channel": {
+      "summary": "Submit hard-copy documents in person according to UK residential jurisdiction. England, Wales, and Northern Ireland file at the Embassy of Japan in London; Scotland and Northern England (check exact postcode boundary) file at the Consulate-General of Japan in Edinburgh.",
+      "authority_name": "Embassy of Japan in the UK (London) & Consulate-General (Edinburgh)",
+      "locations": [
+        "London (Embassy — England, Wales & Northern Ireland)",
+        "Edinburgh (Consulate-General — Scotland & Northern England)"
+      ],
+      "submission_mode": "Mandatory in-person hard-copy submission by appointment",
+      "processing_note": "Processing typically takes ~5 working days once accepted. Visa fee is paid upon collection only if applicable—verify British citizen status under the 1 Jul 2026 Visa Fees table (index_000075.html). Issued visas grant 12 months to enter Japan."
+    },
+    "required_documents": [
+      "Valid British passport with blank visa pages",
+      "Completed and signed Visa Application Form (hard copy)",
+      "One recent passport photo (approx. 35×45mm, plain background, taken within 6 months)",
+      "Curriculum Vitae (CV) typed on A4 paper",
+      "Proposed 12-month itinerary detailing planned locations, activities, and any prearranged casual work",
+      "Written Reason Statement typed on A4 paper explaining why you are applying",
+      "Last 3 months of UK personal bank statements showing cleared funds (traveller's cheques, credit cards, loans, and overdrafts are not accepted) plus return/onward ticket proof if applying under lower-fund checklists",
+      "Proof of UK residency where applicable"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Build 3 months of clean UK bank history",
+        "detail": "Avoid overdrafts or last-minute lump-sum deposits; hold cleared GBP savings that comfortably exceed the £2,500 regional checklist benchmark plus Tokyo launch expenses."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Check London vs. Edinburgh jurisdiction & fee table",
+        "detail": "Verify your postcode jurisdiction and check the latest 1 July 2026 fee schedule on uk.emb-japan.go.jp before booking your in-person submission slot."
+      },
+      {
+        "phase": "4–8 weeks before",
+        "title": "Submit hard-copy packet in person",
+        "detail": "Bring your typed A4 CV, 12-month itinerary, written reason statement, passport, photo, and 3-month bank statements. Return to collect your stamped passport."
+      },
+      {
+        "phase": "2–4 weeks before",
+        "title": "Book housing, 070/080/090 SIM & UK admin",
+        "detail": "Notify HMRC (Form P85 if leaving mid-tax-year) and Student Loans Company (overseas income assessment), lock in Juminhyo-eligible sharehouse housing, and arrange Wise GBP→JPY transfers."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Activate 1-year Zairyu Card & ward registration",
+        "detail": "Enter Japan within 12 months of visa issue, register your address at City Hall within 14 days, enroll in NHI, and open a starter Japanese bank account."
+      },
+      {
+        "phase": "Month 9–11 (optional 2nd year)",
+        "title": "Plan your 2nd WH year or long-term switch",
+        "detail": "UK citizens qualify for up to 2 years total under the bilateral expansion—confirm current ISA consecutive-extension vs. re-application procedures before Month 10."
+      }
+    ],
+    "country_street_traps": [
+      "Do not blindly assume the UK Working Holiday visa is £0 based on old 2024 blogs—check the Embassy's 1st July 2026 Visa Fees schedule (index_000075.html) and bring payment readiness on collection day.",
+      "Residents of Scotland and parts of Northern England belong to Edinburgh's consular jurisdiction, not London's. Booking the wrong city loses both travel fares and appointment slots.",
+      "Forgetting to update the UK Student Loans Company (SLC) with your overseas status triggers steep default monthly repayment demands in GBP while you earn JPY.",
+      "Because Japan's expanded 6,000-slot UK scheme fills faster ahead of peak winter ski seasons (Hakuba/Niseko) and April cherry-blossom arrivals, book your embassy appointment well ahead."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can UK citizens stay in Japan for 2 years on a Working Holiday Visa?",
+        "a": "Yes. Eligible British citizens aged 18–30 can participate up to twice in a lifetime—1 year per visa, up to 2 years total—either consecutively or across two separate stays under the 6,000 annual quota."
+      },
+      {
+        "q": "How much is the Japan Working Holiday visa fee for British citizens in 2026/2027?",
+        "a": "MoveNihon flags this as pending direct confirmation: the Embassy's Visa Fees page effective 1st July 2026 (index_000075.html) lists £77.00 for standard single-entry visas and does not include British citizens on its fee-exempt country list (though BNO is listed). Confirm your exact collection fee directly with London or Edinburgh before applying."
+      },
+      {
+        "q": "Is there a fixed statutory GBP proof-of-funds amount on London's main WH page?",
+        "a": "London's main scheme page (index_000072.html) specifies 'reasonable funds' without stating one fixed statutory GBP number, though some UK consular checklists reference £2,500 cleared funds (or £1,500 with a return ticket). Credit cards, loans, and overdrafts are not accepted."
+      },
+      {
+        "q": "Do I apply in London or Edinburgh?",
+        "a": "Apply in person at the Embassy of Japan in London if you live in England, Wales, or Northern Ireland, or at the Consulate-General of Japan in Edinburgh if you live in Scotland or Northern England."
+      },
+      {
+        "q": "How long is my UK Working Holiday visa valid before I must fly to Japan?",
+        "a": "Once issued, you have 12 months from the issuance date to enter Japan and begin your stay."
+      },
+      {
+        "q": "Can UK citizens skip the Student Visa 28-hour cap using Working Holiday?",
+        "a": "Yes. Working Holiday holders do not face the 28h/week Student Visa work restriction, making it ideal to test living in Tokyo before committing ¥460k–¥850k+ in language school tuition."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.uk.emb-japan.go.jp/itpr_en/index_000072.html",
@@ -188,13 +462,13 @@
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -217,18 +491,19 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year per visa (up to 2 years total)",
       "repeat_rule": "Twice in a lifetime (since Dec 1, 2024 — two separate 1-year stays or one consecutive 2-year stay)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "CAD",
       "proof_of_funds_local": 3500,
       "proof_of_funds_currency": "CAD",
-      "note": "Issued free of charge to Canadian citizens aged 18–30 residing in Canada (6,283 annual quota). Since Dec 1, 2024, Canadians may participate twice in a lifetime (two separate 1-year stays or one continuous 2-year stay). Requires minimum C$3,500 single (C$4,500 married couple) plus return ticket funds, plus a physician's health note."
+      "note": "Issued free of charge (C$0) to Canadian citizens aged 18–30 residing in Canada (6,283 annual quota). Since Dec 1, 2024, Canadians may participate twice in a lifetime (two separate 1-year stays or one continuous 2-year stay). Issued visas grant 12 months validity to enter Japan. Official minimum funds: C$3,500 single (C$4,500 married couple) with a return ticket, plus additional travel funds (typically ~C$1,500 extra) if applying without a return ticket. Personal bank accounts only; an original physician health certificate is mandatory."
     },
     "student_visa": {
       "eligible": true,
@@ -242,25 +517,112 @@
       "min_annual_income_jpy": 10000000,
       "note": "Canadian citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Identify your provincial Japanese Consulate-General (Ottawa, Toronto, Vancouver, Calgary, or Montreal), book your physician health note, and assemble your C$3,500+ bank statement.",
+    "recommended_first_step": "Identify your provincial Japanese Consulate-General (Ottawa, Toronto, Vancouver, Calgary, or Montreal), book your physician health note early, and assemble your C$3,500+ personal bank statement.",
     "street_note": "Canada is one of the few embassies requiring a signed physician's health note for the Working Holiday packet — book your GP appointment early so it doesn't stall your departure window.",
+    "application_channel": {
+      "summary": "Apply through the Embassy of Japan in Ottawa or your provincial Consulate-General. Check whether your regional mission requires an in-person appointment or permits mail-in applications, as rules differ across provinces.",
+      "authority_name": "Embassy of Japan in Canada & Provincial Consulates-General",
+      "locations": [
+        "Ottawa (Embassy — National Capital Region)",
+        "Toronto (ON)",
+        "Vancouver (BC & Yukon)",
+        "Calgary (AB, SK, MB, NT & NU)",
+        "Montreal (QC, NB, NS, PE & NL)"
+      ],
+      "submission_mode": "In-person appointment or regional mail-in depending on provincial mission",
+      "processing_note": "Visa issuance fee is C$0 for Canadian citizens. Allow 5–10 business days for consular processing after lodging. Visas must be activated by entering Japan within 12 months of issue."
+    },
+    "required_documents": [
+      "Valid Canadian passport (at least one blank visa page, plus prior passports showing past Japan stamps if applicable)",
+      "Completed and signed Visa Application Form",
+      "One passport-style photo (45×35mm, plain background, taken within 6 months)",
+      "Original doctor's note / medical certificate signed by a licensed Canadian physician (typically issued within the last 2 months) stating fitness to travel",
+      "Curriculum Vitae (Resume) on the consulate's designated template",
+      "Month-by-month proposed activity itinerary covering your stay in Japan",
+      "Free-format written Reason / Explanation Letter explaining your motivation",
+      "Personal bank statements (1–3 months history per regional office) showing C$3,500+ single (C$4,500 couple) with return ticket, or ~C$1,500 extra if no return ticket purchased (business accounts and raw app screenshots rejected)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Book your physician health certificate",
+        "detail": "Family doctor wait times in Canada can run 3–6 weeks. Schedule your visit early so the signed original medical note is fresh (within 2 months) when you submit."
+      },
+      {
+        "phase": "3–4 months before",
+        "title": "Prepare personal bank statements in CAD",
+        "detail": "Consolidate C$3,500+ (plus ~C$1,500 extra if one-way) in a personal Canadian chequing/savings account—and save extra for real Tokyo move-in costs."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Complete CV template, itinerary & reason letter",
+        "detail": "Use your provincial consulate's exact CV template and draft a realistic month-by-month plan emphasizing holiday and cultural exchange."
+      },
+      {
+        "phase": "4–8 weeks before",
+        "title": "Submit to Ottawa, Toronto, Vancouver, Calgary, or Montreal",
+        "detail": "Double-check whether your province uses mail-in or in-person drop-off, confirm photo specs (45×35mm), and lodge your packet before turning 31."
+      },
+      {
+        "phase": "2–4 weeks before",
+        "title": "Handle provincial health coverage & Tokyo Day-1 setup",
+        "detail": "Review OHIP/MSP/RAMQ extended-absence rules, book a Juminhyo-eligible sharehouse, order a Japanese 070/080/090 SIM, and set up Wise CAD→JPY transfers."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Enter Japan, register address & enroll in NHI",
+        "detail": "Arrive within 12 months of visa issuance, complete municipal registration (転入届) within 14 days, join NHI, and open a Yucho bank account."
+      }
+    ],
+    "country_street_traps": [
+      "The original physician health certificate is the #1 delay factor for Canadian applicants—walk-in clinics sometimes refuse travel-fitness letters, so confirm when booking.",
+      "Business bank accounts, TFSA/investment summaries without liquid access, and cropped mobile app screenshots are regularly rejected by Canadian Japanese missions.",
+      "Staying away more than 6–7 months affects provincial health coverage (such as OHIP or MSP). Notify your province before departure to avoid coverage lapses when you return.",
+      "Regional rules diverge: Toronto, Vancouver, Montreal, Calgary, and Ottawa differ slightly on statement duration (1 vs. 3 months) and mail-in permissions—always verify your exact mission's checklist."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can Canadians participate in Japan's Working Holiday Visa twice?",
+        "a": "Yes. Since December 1, 2024, eligible Canadian citizens aged 18–30 can obtain a Working Holiday visa twice in a lifetime—either two separate 1-year stays or one consecutive 2-year stay—within the 6,283 annual quota."
+      },
+      {
+        "q": "Do Canadians really need a doctor's note for the Japan Working Holiday visa?",
+        "a": "Yes. Unlike the UK, Australia, or New Zealand, Japanese missions in Canada require an original signed medical certificate from a licensed physician confirming you are in good health and fit to travel."
+      },
+      {
+        "q": "How much money must Canadians show on bank statements?",
+        "a": "At least C$3,500 for a single applicant (C$4,500 for a married couple) with proof of a return ticket. If applying without a purchased return ticket, show extra funds for return travel (typically around C$1,500 more)."
+      },
+      {
+        "q": "What is the official consular fee for Canadian citizens?",
+        "a": "C$0. Working Holiday visas are issued free of charge to eligible Canadian passport holders."
+      },
+      {
+        "q": "How old can I be when applying from Canada?",
+        "a": "You must be between 18 and 30 years old inclusive at the time your application is received—you may enter Japan at 31 as long as your application was lodged before your 31st birthday and within the 12-month entry window."
+      },
+      {
+        "q": "Can I apply for the Japan WH visa while already traveling outside Canada?",
+        "a": "No. You must reside in Canada and submit your application to the Japanese mission covering your home province."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.ca.emb-japan.go.jp",
         "authority": "Embassy of Japan in Canada",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -283,18 +645,19 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year per visa (up to 2 years total)",
       "repeat_rule": "Twice in a lifetime (since Dec 2024, provided the first WH visa was on a New Zealand passport)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "NZD",
       "proof_of_funds_local": 4000,
       "proof_of_funds_currency": "NZD",
-      "note": "Exempt from visa issuance fees for New Zealand citizens aged 18–30, with no annual quota cap. Since Dec 2024, NZ passport holders can apply up to twice in a lifetime (12 months per stay). Official bank statement (max 2 weeks old): NZ$4,000 without a paid return ticket, or NZ$3,000 with proof of a paid return ticket."
+      "note": "Exempt from visa issuance fees (NZ$0) for New Zealand citizens aged 18–30, with no annual quota cap. Since Dec 2024, NZ passport holders can apply up to twice in a lifetime (12 months per stay). Issued visas grant 12 months validity to enter Japan. Official 3-month NZ bank statement (max 2 weeks old): NZ$4,000 without a paid return ticket, or NZ$3,000 with proof of a paid return ticket (NZ$6,000 / NZ$4,500 married couple). Overseas accounts, credit cards, crypto, loans, and company accounts are not accepted."
     },
     "student_visa": {
       "eligible": true,
@@ -308,25 +671,109 @@
       "min_annual_income_jpy": 10000000,
       "note": "New Zealand citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Pull a fresh NZ bank statement less than 14 days old showing NZ$4,000 (or NZ$3,000 with a paid return flight) — credit cards and loans are not accepted.",
+    "recommended_first_step": "Pull a fresh 3-month NZ personal bank statement less than 14 days old showing NZ$4,000 (or NZ$3,000 with a paid return flight)—overseas accounts, credit cards, crypto, and loans are rejected.",
     "street_note": "The NZD/JPY rate means NZ$4,000 covers embassy liquidity rules, not a comfortable 3-month Tokyo cushion. Use the 2027 budget calculator to size your actual landing cash in NZD before booking.",
+    "application_channel": {
+      "summary": "Lodge through the Embassy of Japan in Wellington, Consulate-General in Auckland, or Consular Office in Christchurch matching your New Zealand residential region. No annual quota limit applies.",
+      "authority_name": "Embassy of Japan in New Zealand, Auckland & Christchurch Missions",
+      "locations": [
+        "Wellington (Embassy — lower North Island)",
+        "Auckland (Consulate-General — upper North Island)",
+        "Christchurch (Consular Office — South Island)"
+      ],
+      "submission_mode": "In-person or postal submission strictly per regional office instructions",
+      "processing_note": "Visa issuance fee is NZ$0 for New Zealand citizens. Typical processing takes 5–10 business days, and the visa grants 12 months validity to enter Japan."
+    },
+    "required_documents": [
+      "Valid New Zealand passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photo (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV) covering education and employment",
+      "Written statement outlining reasons for applying",
+      "Proposed activity and travel itinerary for your stay in Japan",
+      "Fresh 3-month New Zealand personal bank statement (issued within 14 days of applying) displaying your full name, NZ address, and NZ$4,000+ (or NZ$3,000+ with proof of paid return ticket); trace large recent transfers"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "3–5 months before",
+        "title": "Keep NZD savings stationary in a domestic NZ bank",
+        "detail": "Hold funds inside a personal New Zealand bank account (not Wise, crypto, overseas banks, or KiwiSaver) so your 3-month transaction record shows steady ownership."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Model real NZD/JPY Tokyo cushion",
+        "detail": "Check your 2-month launch cost in NZD—weak NZD/JPY exchange rates make NZ$4,000 tight once flights, insurance, and Tokyo sharehouse deposits are paid."
+      },
+      {
+        "phase": "4–6 weeks before",
+        "title": "Print <14-day statement & lodge regionally",
+        "detail": "Pull your 3-month statement immediately before submitting to Wellington, Auckland, or Christchurch so it does not expire past the 2-week freshness cap."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Check IRD student loan rules & book Day-1 setup",
+        "detail": "If you carry an NZ student loan, confirm the 183-day overseas interest trigger with IRD. Secure Juminhyo-friendly housing, an arrival 070/080/090 SIM, and landing travel cover."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Activate 1-year Zairyu Card & register address",
+        "detail": "Land within 12 months of visa issuance, register at City Hall within 14 days, enroll in NHI, and open a starter bank account (Yucho)."
+      },
+      {
+        "phase": "Month 9–12 (optional 2nd WH)",
+        "title": "Plan your return or 2nd lifetime stay",
+        "detail": "Since December 2024, NZ citizens can join a second time (provided your first WH was on an NZ passport)—confirm age cutoff (before 31) if returning for Year 2."
+      }
+    ],
+    "country_street_traps": [
+      "The strict 14-day freshness cap on NZ bank statements trips up Kiwis who print PDFs early and wait two weeks for an appointment. Re-download the statement right before lodging.",
+      "Wise balances, Australian/overseas accounts, cryptocurrency, credit limits, and recent unexplained lump-sum transfers are rejected—keep funds inside a regular personal NZ bank.",
+      "At Dec 2026 reference FX (~¥86.6 per NZ$1), NZ$4,000 equals roughly ¥346,000—well under the ~¥592,500 balanced 2-month Tokyo launch budget. Bring a bigger buffer than the embassy floor.",
+      "Stay out of New Zealand for 183+ days in any 12-month window and your NZ student loan loses its interest-free status with IRD—factor that into your 12-month Tokyo cashflow."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can New Zealanders do two Japan Working Holiday visas?",
+        "a": "Yes. Since December 2024, NZ passport holders aged 18–30 can participate up to twice in a lifetime (12 months per stay), provided the first WH visa was issued on a New Zealand passport."
+      },
+      {
+        "q": "Is there an annual quota cap for New Zealand citizens?",
+        "a": "No. Japan places no annual limit on New Zealand Working Holiday visas."
+      },
+      {
+        "q": "How much money do Kiwis need on their bank statement?",
+        "a": "At least NZ$4,000 without a paid return ticket, or NZ$3,000 with proof of a paid return ticket (married couples: NZ$6,000 / NZ$4,500). Statements must cover 3 months and be less than 2 weeks old."
+      },
+      {
+        "q": "Can I use a Wise account, overseas bank, or crypto balance for the NZ application?",
+        "a": "No. Overseas accounts, credit cards, loans, cryptocurrency, investments, and company accounts are explicitly rejected—use a domestic personal New Zealand bank statement."
+      },
+      {
+        "q": "What is the official visa fee in New Zealand?",
+        "a": "NZ$0. The Japan Working Holiday visa is fee-exempt for New Zealand citizens."
+      },
+      {
+        "q": "Does NZ$4,000 cover real Tokyo move-in costs?",
+        "a": "No. NZ$4,000 is legal entry liquidity (~¥346,000 at Dec 2026 rates). A balanced 2-month Tokyo sharehouse landing with flight, insurance, and starter kit sits closer to ¥592,500 (~NZ$6,840)."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.nz.emb-japan.go.jp/itpr_en/vis_working_holiday.html",
         "authority": "Embassy of Japan in New Zealand",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -349,18 +796,19 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year per visa (up to 2 years total)",
       "repeat_rule": "Twice in a lifetime (up to two separate 1-year stays; 800 annual quota)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "EUR",
       "proof_of_funds_local": 3200,
       "proof_of_funds_currency": "EUR",
-      "note": "Issued free of charge to Irish citizens aged 18–30 (800 annual quota). Eligible participants can apply up to twice in a lifetime (two separate 1-year stays). Official proof of clear funds: €3,200 with an onward ticket, or €1,600 with a return ticket (€2,300 combined for a married couple applying together)."
+      "note": "Issued free of charge (€0) to Irish citizens aged 18–30 (800 annual quota). Eligible participants can apply up to twice in a lifetime (two separate 1-year stays). Issued visas grant 12 months validity to enter Japan. Official proof of clear funds: €3,200 without a return/onward ticket, or €1,600 with a return/onward ticket (€2,300 combined for a married couple applying together). A copy of an overseas travel insurance policy is also required."
     },
     "student_visa": {
       "eligible": true,
@@ -374,25 +822,108 @@
       "min_annual_income_jpy": 10000000,
       "note": "Irish citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Confirm the current Embassy of Japan in Dublin intake window and prepare clear bank statements showing €3,200 (or €1,600 alongside a return ticket).",
+    "recommended_first_step": "Confirm the current Embassy of Japan in Dublin intake window and prepare clear bank statements showing €3,200 (or €1,600 with a return ticket) plus your overseas travel insurance certificate.",
     "street_note": "Ireland's €1,600 / €3,200 embassy threshold is much lower than real Tokyo move-in costs. Treat the embassy number strictly as legal liquidity (Bucket ④) and budget at least 2 months of Tokyo cushion separately.",
+    "application_channel": {
+      "summary": "All Republic of Ireland Working Holiday applications are handled through the Embassy of Japan in Dublin, subject to an annual bilateral quota of 800 visas.",
+      "authority_name": "Embassy of Japan in Ireland (Dublin)",
+      "locations": [
+        "Dublin (Embassy — Republic of Ireland)"
+      ],
+      "submission_mode": "Verify current Dublin Embassy appointment/submission instructions before lodging",
+      "processing_note": "Visa issuance fee is €0 for Irish citizens. Allow ~1–2 weeks for processing once accepted. Issued visas grant 12 months validity to enter Japan."
+    },
+    "required_documents": [
+      "Valid Irish passport plus one photocopy",
+      "Completed and signed Visa Application Form",
+      "One recent photograph (approx. 35×45mm, taken within 6 months)",
+      "Curriculum Vitae (CV) — Embassy Form 1",
+      "Outline of Intended Length of Stay and Activities — Embassy Form 2",
+      "Written Reason for Applying typed on A4 paper",
+      "Bank statement proving clear funds: €3,200 without return/onward ticket, or €1,600 with return/onward ticket (€2,300 combined for a married couple)",
+      "Copy of an overseas travel insurance policy valid for your stay in Japan"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Plan around Dublin's 800-visa annual cap",
+        "detail": "Do not wait until late autumn if you need a guaranteed slot—prepare your EUR savings and confirm Dublin's current intake calendar early."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Arrange overseas travel insurance & Forms 1–2",
+        "detail": "Unlike several other embassies, Ireland explicitly asks for a travel insurance policy copy upfront—compare annual medical/repatriation policies before your appointment."
+      },
+      {
+        "phase": "4–8 weeks before",
+        "title": "Submit complete packet to Embassy in Dublin",
+        "detail": "Bring passport + copy, Form 1 (CV), Form 2 (Outline), typed A4 reason letter, clear bank statement, photo, and travel insurance copy."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Lock in Tokyo sharehouse & arrival voice SIM",
+        "detail": "Confirm Juminhyo support in writing with your sharehouse, order a 070/080/090 arrival SIM, and set up Wise EUR→JPY transfers to skip retail Irish bank spreads."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register address & join National Health Insurance",
+        "detail": "Arrive within 12 months of visa issue, register at City Hall within 14 days, and enroll in mandatory NHI (your travel policy covers transit/repatriation, not domestic NHI)."
+      },
+      {
+        "phase": "Month 9–12 (optional 2nd stay)",
+        "title": "Plan for re-application if staying a 2nd year",
+        "detail": "Ireland allows two separate 1-year stays—factor in return travel and a fresh application from Ireland if you plan a second Working Holiday."
+      }
+    ],
+    "country_street_traps": [
+      "€1,600 (with return ticket) is legally enough for Dublin's desk, but covers less than one month of Tokyo launch costs. Never treat the embassy threshold as your real moving budget.",
+      "Ireland mandates showing overseas travel insurance upfront, yet Japan still legally requires you to join municipal National Health Insurance (NHI) after landing for >3-month stays.",
+      "Because the bilateral quota is 800 visas per year, late-year applicants risk encountering closed slots and waiting until the next calendar year.",
+      "Your two lifetime Irish WH visas are separate 1-year stays—verify current re-application logistics well before your first Zairyu Card expires."
+    ],
+    "country_faqs": [
+      {
+        "q": "How many Japan Working Holiday visas are issued to Irish citizens each year?",
+        "a": "The annual bilateral quota for Ireland is 800 visas per year, issued free of charge (€0)."
+      },
+      {
+        "q": "Can Irish citizens apply for a Japan Working Holiday visa twice?",
+        "a": "Yes. Eligible Irish citizens aged 18–30 can participate up to twice in a lifetime across two separate 1-year stays."
+      },
+      {
+        "q": "How much clear funding must Irish applicants prove?",
+        "a": "€3,200 if applying without a return or onward ticket, or €1,600 alongside proof of a return/onward ticket (€2,300 combined for a married couple applying together)."
+      },
+      {
+        "q": "Is travel insurance required at the application stage in Dublin?",
+        "a": "Yes. The Embassy of Japan in Ireland lists a copy of an overseas travel insurance policy as a required submission document. Once resident in Japan for >3 months, you must also enroll in municipal National Health Insurance (NHI)."
+      },
+      {
+        "q": "What forms are unique to the Irish application packet?",
+        "a": "Dublin requires Form 1 (Curriculum Vitae), Form 2 (Outline of Intended Length of Stay and Activities), plus a typed A4 written Reason for Applying."
+      },
+      {
+        "q": "How long is an Irish Working Holiday visa valid for entry?",
+        "a": "Once granted, you have 12 months from the issuance date to enter Japan."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.ie.emb-japan.go.jp/itpr_en/00_000070.html",
         "authority": "Embassy of Japan in Ireland",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -415,13 +946,14 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": false,
       "age_range": null,
       "max_stay": null,
       "repeat_rule": null,
+      "entry_validity": null,
       "official_fee_local": null,
       "official_fee_currency": null,
       "proof_of_funds_local": null,
@@ -440,25 +972,108 @@
       "min_annual_income_jpy": 10000000,
       "note": "Singapore citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income (~S$82,250+ at Dec 2026 reference rates) and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies."
     },
-    "recommended_first_step": "Choose between an accredited Tokyo language school (apply 6 months ahead for COE) or prepare income + ¥10M+ insurance documents if using the 6-month Digital Nomad route.",
+    "recommended_first_step": "Choose between an accredited Tokyo language school (apply 6 months ahead for COE) or prepare income + ¥10M+ insurance documents if using the 6-month Digital Nomad route, then book your JVAC Singapore appointment.",
     "street_note": "Because SGD holds strong purchasing power against JPY, Tokyo day-to-day living feels manageable on Singapore savings, but don't confuse 90-day visa-free stays with legal remote work or long-term residency—you cannot open a Japanese bank account without a Residence Card.",
+    "application_channel": {
+      "summary": "Standard visa applications in Singapore (including Student COE and Digital Nomad visas) are lodged through the Japan Visa Application Centre (JVAC) operated by VFS Global—not directly at the Embassy counter.",
+      "authority_name": "Embassy of Japan in Singapore (processed via JVAC / VFS Global)",
+      "locations": [
+        "Singapore — Japan Visa Application Centre (JVAC, VFS Global)"
+      ],
+      "submission_mode": "Mandatory advance online appointment & in-person submission at JVAC Singapore",
+      "processing_note": "Standard single-entry consular visa fee is listed at SGD 132 under mid-2026 schedules plus JVAC's SGD 22.00 handling fee—confirm exact nationality exemption/fee before your appointment. School COE filing in Japan takes 4–6 months beforehand."
+    },
+    "required_documents": [
+      "Valid Singapore passport with blank visa pages",
+      "Completed Visa Application Form with a compliant passport photograph attached",
+      "For Student or Work Visa: Original, copy, or printed electronic Certificate of Eligibility (COE) issued by ISA Japan",
+      "For Digital Nomad (without COE): Official activity description, contracts/tax proof confirming ¥10,000,000+ annual income (~S$82,250+), and private medical insurance covering ¥10,000,000+ for injury, illness, and death",
+      "JVAC Singapore appointment confirmation letter",
+      "Payment for any applicable consular visa fee plus JVAC SGD 22.00 handling fee"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "6–7 months before",
+        "title": "Pick Student COE, Work COE, or Digital Nomad",
+        "detail": "Confirm you cannot use Working Holiday. Enroll with an accredited Japanese language school for Jan/Apr/Jul/Oct intake, or gather ¥10M+ remote income & insurance certificates."
+      },
+      {
+        "phase": "5–6 months before",
+        "title": "Complete school COE submission in Japan",
+        "detail": "Submit academic records, photos, and bank proof (~¥1.5M–¥2.0M+ / ~S$12,350–S$16,450+) so your school files with ISA Japan."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Receive COE & wire tuition",
+        "detail": "Wire 6- or 12-month school tuition (¥460,000–¥850,000) via mid-market FX transfer once your COE is issued."
+      },
+      {
+        "phase": "3–6 weeks before",
+        "title": "Book & attend JVAC Singapore appointment",
+        "detail": "Do not walk into the Embassy counter. Submit passport, form, photo, and COE (or full Digital Nomad packet) at JVAC VFS Global with applicable consular/service fees."
+      },
+      {
+        "phase": "1–2 weeks before",
+        "title": "Secure Tokyo housing, SIM & tax wrap-up",
+        "detail": "Confirm Juminhyo support on your sharehouse contract, order a 070/080/090 arrival SIM, and verify IRAS tax clearance / CPF planning before leaving Singapore employment."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Residence Card, ward registration & NHI",
+        "detail": "Collect your Zairyu Card and request the 28h work-permission stamp at airport immigration (Students), register at City Hall within 14 days, join NHI, and open a Yucho account."
+      }
+    ],
+    "country_street_traps": [
+      "Singapore's MOM Work Holiday Programme only brings foreign students INTO Singapore—it is NOT reciprocal. Singaporeans have zero outbound Japan Working Holiday quota.",
+      "Do not walk up to the Embassy of Japan in Singapore expecting counter visa lodging; JVAC (VFS Global) handles submissions by appointment and charges an extra SGD 22.00 handling fee.",
+      "90-day visa-free tourist entry lets you visit Tokyo easily on a Singapore passport, but gives zero Zairyu Card, zero bank account access, and zero legal right to work locally.",
+      "Leaving Singapore employment triggers IRAS Form IR21 tax clearance requirements for non-citizens and ongoing residency planning for CPF/Medisave—sort finances cleanly before flying."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can Singaporeans apply for a Japan Working Holiday Visa?",
+        "a": "No. Japan and Singapore do not have a bilateral Working Holiday agreement for Singaporean youth moving to Japan. Realistic long-stay options are the Student Visa (up to 2 years), an employer-sponsored Work Visa, or the 6-month Digital Nomad Visa."
+      },
+      {
+        "q": "Where do Singapore residents submit a Japan Student or Digital Nomad visa?",
+        "a": "Standard visa applications are submitted in person by appointment at the Japan Visa Application Centre (JVAC) operated by VFS Global in Singapore—not directly at the Embassy counter."
+      },
+      {
+        "q": "What fees apply at JVAC Singapore?",
+        "a": "Confirm the latest fee table before your slot: mid-2026 schedules list SGD 132 for a standard single-entry consular visa plus a SGD 22.00 JVAC service fee (exemptions depend on nationality/visa type)."
+      },
+      {
+        "q": "How much income do Singaporeans need for the Japan Digital Nomad Visa?",
+        "a": "At least JPY 10,000,000 per year—roughly S$82,250+ at Dec 2026 reference exchange rates—plus private medical insurance providing at least JPY 10,000,000 coverage."
+      },
+      {
+        "q": "Can I stay on Singapore's 90-day visa exemption and open a Japanese bank account?",
+        "a": "No. Domestic Japanese bank accounts, long-term mobile plans, and National Health Insurance all require a Residence Card (Zairyu Card), issued only on long-term visas such as Student or Work."
+      },
+      {
+        "q": "How strong is SGD purchasing power for Tokyo in 2027?",
+        "a": "At ~¥121.6 per S$1, a balanced 2-month Tokyo sharehouse launch (¥592,500) converts to roughly S$4,870—meaning day-to-day living is very manageable compared to Singapore rent, provided you budget upfront tuition separately."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "authority": "Ministry of Foreign Affairs of Japan (MOFA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
-        "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "secondary_url": "https://www.sg.emb-japan.go.jp/itpr_en/visa.html",
+        "secondary_label": "Embassy of Japan in Singapore — Visa & JVAC",
+        "authority": "Immigration Services Agency of Japan (ISA) & Embassy of Japan in Singapore",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -481,18 +1096,19 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year per visa (up to 2 years total)",
       "repeat_rule": "Twice in a lifetime (effective Jan 1, 2025 — two separate 1-year stays; re-application from Germany required)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "EUR",
       "proof_of_funds_local": 3200,
       "proof_of_funds_currency": "EUR",
-      "note": "Free of charge for German citizens aged 18–30 with no annual quota limit. Effective Jan 1, 2025, Germans can participate twice in a lifetime (two separate 1-year stays). Embassy financial proof: minimum €2,000 with a round-trip ticket, or €3,200 with a one-way ticket (plus return flight funds)."
+      "note": "Free of charge (€0) for German citizens aged 18–30 with no annual quota limit. Effective Jan 1, 2025, Germans can participate twice in a lifetime (two separate 1-year stays; re-application from Germany required). Issued visas grant 12 months validity to enter Japan. Embassy financial proof (<1 month old): minimum €2,000 with a booked round-trip ticket, or €3,200 with a one-way ticket (add outbound flight costs if no ticket is shown). Submit unstapled DIN-A4 copies."
     },
     "student_visa": {
       "eligible": true,
@@ -506,25 +1122,112 @@
       "min_annual_income_jpy": 10000000,
       "note": "German citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Check your regional Japanese mission in Germany (Berlin, Düsseldorf, Frankfurt, Hamburg, or Munich) and prepare your €2,000–€3,200 bank balance proof.",
+    "recommended_first_step": "Check your regional Japanese mission in Germany (Berlin, Düsseldorf, Frankfurt, Hamburg, or Munich), book your appointment early, and prepare unstapled DIN-A4 documents with your €2,000–€3,200 bank statement.",
     "street_note": "Germany's second Working Holiday stay cannot be extended automatically inside Japan—you must exit and re-apply from Germany, so time your first 12-month lease and bank account closures around that return trip.",
+    "application_channel": {
+      "summary": "Submit personally at the German Japanese diplomatic mission covering your registered address (Meldebescheinigung). No annual quota limit applies, but advance online appointments are required at most missions.",
+      "authority_name": "Embassy of Japan in Germany & Regional Consulates-General",
+      "locations": [
+        "Berlin (Embassy)",
+        "Düsseldorf (NRW)",
+        "Frankfurt am Main (HE, RP, SL)",
+        "Hamburg (HH, HB, NI, SH)",
+        "Munich (BY, BW)"
+      ],
+      "submission_mode": "Mandatory in-person appointment per Bundesland jurisdiction (apply ≥3 weeks before departure)",
+      "processing_note": "Visa issuance fee is €0 for German citizens. Standard review takes 1–2 weeks once lodged. Visas grant 12 months validity to enter Japan."
+    },
+    "required_documents": [
+      "Valid German passport (at least 2 blank pages) plus a 1:1 photocopy",
+      "Completed, signed Visa Application Form (page-2 checkboxes marked) with a glued biometric 45×35mm photo (no digitally inserted photos)",
+      "Detailed bullet-point itinerary in English or Japanese (vague entries like 'Travel' are rejected)",
+      "Curriculum Vitae (Lebenslauf) in English or Japanese",
+      "One-page motivation letter in English or Japanese",
+      "Recent bank statement (<1 month old showing name, date, and balance): €2,000+ with booked round-trip ticket, or €3,200+ with one-way ticket (add flight funds if no ticket shown)",
+      "Optional flight reservation confirmation matching your financial threshold",
+      "For 2nd Working Holiday stay: Copy of your previous WH visa plus entry/exit stamps (all copies unstapled in DIN-A4)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "3–5 months before",
+        "title": "Confirm regional mission & book appointment",
+        "detail": "Match your Meldebescheinigung address to Berlin, Düsseldorf, Frankfurt, Hamburg, or Munich. Appointment slots book out quickly before April and October."
+      },
+      {
+        "phase": "6–10 weeks before",
+        "title": "Format unstapled DIN-A4 packet",
+        "detail": "Prepare English or Japanese CV, 1-page motivation letter, and concrete bullet itinerary. Physically glue your biometric 45×35mm photo onto the application form."
+      },
+      {
+        "phase": "3–6 weeks before",
+        "title": "Submit in person with <1-month bank statement",
+        "detail": "Bring €2,000+ (with round-trip ticket) or €3,200+ (one-way) on a fresh personal bank statement plus passport copy. Apply at least 3 weeks before flying."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Decide Abmeldung & Krankenkasse strategy",
+        "detail": "Confirm whether to deregister (Abmeldung) or arrange Anwartschaft with your German GKV insurer, lock in a Juminhyo-eligible sharehouse, and order a 070/080/090 SIM."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Activate 1-year Zairyu Card & enroll in NHI",
+        "detail": "Land within 12 months of visa issuance, register at City Hall (転入届) within 14 days, join mandatory NHI, and open a Yucho bank account."
+      },
+      {
+        "phase": "Month 10–12 (optional 2nd WH)",
+        "title": "Plan clean exit before re-applying in Germany",
+        "detail": "If you want a second 1-year stay under the Jan 2025 bilateral update, file Tenshutsu-todoke, close contracts cleanly, return to Germany, and submit a fresh application."
+      }
+    ],
+    "country_street_traps": [
+      "The second WH stay introduced Jan 1, 2025 does NOT let you extend seamlessly inside Japan—you must return to Germany and lodge a brand-new application with copies of your first visa and stamps.",
+      "German Japanese missions enforce crisp formatting: unstapled DIN-A4 sheets, physically glued biometric photo (digital print-ins rejected), and concrete location-by-location itineraries.",
+      "Leaving Germany for 12 months without sorting Krankenkasse (Anwartschaft vs. Abmeldung) can leave you facing unexpected German minimum health-insurance back-bills upon return.",
+      "Because Germany has no annual quota, applicants sometimes leave appointments too late—remember consulates recommend lodging at least 3 weeks before departure and summer slots disappear fast."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can German citizens get a second Japan Working Holiday visa?",
+        "a": "Yes. Effective January 1, 2025, German citizens aged 18–30 can participate twice in a lifetime across two separate 1-year stays. However, you must exit Japan and re-apply from Germany for the second visa."
+      },
+      {
+        "q": "Is there an annual quota or fee for German applicants?",
+        "a": "No quota cap and €0 visa issuance fee."
+      },
+      {
+        "q": "How much bank balance must German applicants prove?",
+        "a": "At least €2,000 if presenting a booked round-trip flight ticket, or €3,200 with a one-way ticket (add outbound flight costs if no ticket is shown). Statements must be less than 1 month old."
+      },
+      {
+        "q": "Which German city handles my application?",
+        "a": "Your registered residence (Meldebescheinigung) determines whether you apply in Berlin, Düsseldorf, Frankfurt am Main, Hamburg, or Munich. Applying out of jurisdiction is not permitted."
+      },
+      {
+        "q": "Should I write my CV, motivation letter, and itinerary in German?",
+        "a": "No—submit those supporting documents in English or Japanese, unstapled on DIN-A4 paper. Vague itinerary entries like 'Travel' are rejected."
+      },
+      {
+        "q": "Can I apply for the visa from inside Japan on a tourist stamp?",
+        "a": "No. Applications must be lodged in person from Germany before traveling."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.de.emb-japan.go.jp",
         "authority": "Embassy of Japan in Germany & MOFA Japan",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -547,18 +1250,19 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year",
       "repeat_rule": "Once in a lifetime (200 annual quota)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "EUR",
       "proof_of_funds_local": 3800,
       "proof_of_funds_currency": "EUR",
-      "note": "Free of charge for Dutch nationals aged 18–30 residing in the Netherlands, capped at 200 visas per calendar year. Official Embassy proof of funds: at least €3,800 with a one-way ticket, or €1,800 alongside a confirmed return flight."
+      "note": "Free of charge (€0) for Dutch nationals aged 18–30 residing in the Netherlands, capped at 200 visas per calendar year (once in a lifetime). Issued visas grant 12 months validity to enter Japan. Official Embassy proof of funds: at least €3,800 with a one-way flight booking confirmation, or €1,800 with a return flight booking confirmation (do not purchase non-refundable tickets until the visa is approved). Documents must be unstapled."
     },
     "student_visa": {
       "eligible": true,
@@ -572,25 +1276,108 @@
       "min_annual_income_jpy": 10000000,
       "note": "Dutch citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Verify remaining quota slots with the Embassy of Japan in The Hague early in the year and prepare €3,800 (or €1,800 with a return ticket) in liquid personal funds.",
+    "recommended_first_step": "Verify remaining quota slots with the Embassy of Japan in The Hague early in the calendar year and prepare unstapled paperwork plus €3,800 (or €1,800 with a return flight booking) in personal funds.",
     "street_note": "With only 200 annual slots for the entire Netherlands, timing matters more than anything else—missing the calendar window pushes you to next year or forces a shift onto a Student Visa.",
+    "application_channel": {
+      "summary": "All Dutch Working Holiday applications go through the Embassy of Japan in The Hague (in person or via authorized proxy) under an ultra-tight cap of 200 visas per calendar year.",
+      "authority_name": "Embassy of Japan in the Netherlands (The Hague)",
+      "locations": [
+        "The Hague (Embassy — Netherlands)"
+      ],
+      "submission_mode": "In-person or authorized proxy per annual Embassy cycle schedule",
+      "processing_note": "Visa issuance fee is €0 for Dutch citizens. Your passport is held during review; check exact opening dates and quota status early each year. Issued visas grant 12 months validity to enter Japan."
+    },
+    "required_documents": [
+      "Valid Dutch passport with at least one blank visa page (held during processing)",
+      "Completed and signed Visa Application Form (leave the COE number field blank)",
+      "One recent passport photo (45×35mm, plain background, taken within 6 months, attached to the form)",
+      "Curriculum Vitae (CV / Resume) — Embassy Form 1",
+      "Outline of Intended Length of Stay and Activities — Embassy Form 2 (no vague 'as above' or 'unknown' entries)",
+      "Motivation Letter typed on A4 paper (at least 1 full page explaining why you are applying)",
+      "Flight booking confirmation (one-way or round-trip — reservation only; Embassy advises against buying tickets before approval)",
+      "Most recent personal bank statement displaying your name and €3,800+ (one-way booking) or €1,800+ (return booking), all documents unstapled"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "Early calendar year",
+        "title": "Monitor The Hague's 200-visa quota opening",
+        "detail": "Check nl.emb-japan.go.jp ahead of the annual cycle so you are ready on day one—200 national slots can disappear quickly."
+      },
+      {
+        "phase": "4–8 weeks before lodging",
+        "title": "Draft Form 1, Form 2 & 1-page A4 motivation letter",
+        "detail": "Complete every field on Form 2 concretely (no 'as above' or 'unknown'), prepare a full-page motivation letter, and leave all documents unstapled."
+      },
+      {
+        "phase": "Submission day",
+        "title": "Lodge with flight reservation & bank statement",
+        "detail": "Submit a reservation (not non-refundable paid ticket) alongside €3,800+ (one-way) or €1,800+ (return) in your own name. Your passport stays at the Embassy while processed."
+      },
+      {
+        "phase": "2–4 weeks before flying",
+        "title": "Check BRP deregistration (>8 mo) & zorgverzekering",
+        "detail": "Staying out of the Netherlands >8 months triggers BRP deregistration rules with your gemeente. Sort Dutch health insurance, Juminhyo-eligible sharehouse, and Wise EUR→JPY transfers."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Activate Zairyu Card, ward registration & NHI",
+        "detail": "Arrive within 12 months of visa issuance, register at City Hall within 14 days, join mandatory NHI, and open a starter Japanese bank account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan departure or switch visa status",
+        "detail": "The Netherlands WH is strictly once in a lifetime for 1 year. Start a Student or Work COE several months early if you decide to remain in Japan."
+      }
+    ],
+    "country_street_traps": [
+      "Only 200 Working Holiday visas are issued per year nationwide—if the cap fills while you are still gathering documents, your fallback is waiting a full year or pivoting to a Student Visa.",
+      "Do not buy a non-refundable flight just to lower your proof-of-funds requirement to €1,800; The Hague explicitly advises using a booking confirmation until the visa is approved.",
+      "Living outside the Netherlands for more than 8 months in a 12-month period triggers mandatory gemeente BRP deregistration, which impacts Dutch zorgverzekering, toeslagen, and bank notices.",
+      "The Hague rejects stapled packets and vague Form 2 answers like 'unknown' or 'as above'. And €1,800 proof is nowhere near a comfortable Tokyo landing budget (~¥592,500 / ~€3,405 for 2 months)."
+    ],
+    "country_faqs": [
+      {
+        "q": "How many Japan Working Holiday visas exist for the Netherlands each year?",
+        "a": "Only 200 visas per calendar year, issued once in a lifetime for up to 1 year."
+      },
+      {
+        "q": "Can Dutch citizens extend or repeat a Japan Working Holiday visa?",
+        "a": "No. The Japan–Netherlands Working Holiday agreement allows only one 1-year participation in a lifetime."
+      },
+      {
+        "q": "How much money must Dutch applicants show?",
+        "a": "At least €3,800 with a one-way flight booking confirmation, or €1,800 with a return flight booking confirmation."
+      },
+      {
+        "q": "Do I need to buy my plane ticket before applying in The Hague?",
+        "a": "No—the Embassy advises submitting a flight booking confirmation/reservation and NOT purchasing non-refundable tickets until your visa is approved."
+      },
+      {
+        "q": "What is the official consular fee for Dutch nationals?",
+        "a": "€0. Working Holiday visas are issued free of charge to eligible Dutch citizens."
+      },
+      {
+        "q": "What if I miss the 200-visa cap for 2027?",
+        "a": "You can either wait for the next calendar year (if still under 31) or switch to a Student Visa (up to 2 years at a language school, 28h/week work cap) or Digital Nomad Visa (6 months, ¥10M+ income)."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.nl.emb-japan.go.jp",
         "authority": "Embassy of Japan in the Netherlands",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -613,18 +1400,19 @@
     },
     "page_status": "published",
     "visa_data_status": "verified_official",
-    "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year",
       "repeat_rule": "Once in a lifetime (1,800 annual quota)",
+      "entry_validity": "12 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "EUR",
       "proof_of_funds_local": 4950,
       "proof_of_funds_currency": "EUR",
-      "note": "Free of charge for French nationals aged 18–30 (1,800 annual quota). Official Embassy of Japan in France proof of funds (<1 month old, strictly in the applicant's own name): €3,100 with a purchased round-trip ticket, or €4,950 without a return ticket."
+      "note": "Free of charge (€0) for French nationals aged 18–30 (1,800 annual quota; once in a lifetime). Issued visas grant 12 months validity to enter Japan. Official Embassy of Japan in France proof of funds (<1 month old, strictly in the applicant's own name—parental sponsorship rejected): €4,950 without a flight ticket, OR €3,100 with a purchased round-trip ticket plus debit confirmation (strongly discouraged before visa approval)."
     },
     "student_visa": {
       "eligible": true,
@@ -638,25 +1426,111 @@
       "min_annual_income_jpy": 10000000,
       "note": "French citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Book your in-person appointment at the Embassy of Japan in Paris (or your regional consulate) and prepare a <30-day-old bank statement in your own name showing €4,950 (or €3,100 + return ticket).",
+    "recommended_first_step": "Book your in-person appointment at the Embassy of Japan in Paris (or your regional consulate) well ahead of your departure window and keep €4,950 in a personal bank account under your own name.",
     "street_note": "France's Japanese Embassy rejects parental sponsorship letters for Working Holiday funds—the €3,100 or €4,950 balance must sit in a personal bank account under your own name before your appointment.",
+    "application_channel": {
+      "summary": "Mandatory in-person submission by advance appointment strictly matching your territorial consular jurisdiction in France (Paris or regional Consulates). Annual quota: 1,800 visas.",
+      "authority_name": "Embassy of Japan in France (Paris) & Regional Consulates",
+      "locations": [
+        "Paris (Embassy — Île-de-France & assigned zones / DROM-COM)",
+        "Marseille (Consulate-General)",
+        "Strasbourg (Consulate-General)",
+        "Lyon (Consular Office)",
+        "Bordeaux (Consular Office)"
+      ],
+      "submission_mode": "Mandatory advance appointment & in-person submission by territorial jurisdiction",
+      "processing_note": "Visa issuance fee is €0 for French citizens. Processing typically takes ~5–10 business days; once issued, you have 12 months to enter Japan."
+    },
+    "required_documents": [
+      "Valid French passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "Compliant recent passport photo (taken within 6 months)",
+      "Curriculum Vitae (CV)",
+      "Detailed 12-month programme / itinerary outlining cities and planned activities",
+      "Written motivation letter (Lettre de motivation)",
+      "Personal bank balance proof (<1 month old strictly in applicant's own name — parental letters rejected): €4,950 without flight ticket, OR €3,100 with purchased round-trip ticket and debit proof"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Move €4,950 into your own personal French account",
+        "detail": "Because parental sponsorship guarantees are rejected, transfer and hold the €4,950 balance in your own name well ahead of your appointment."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Grab a Paris or regional consulate appointment",
+        "detail": "Paris Vacances-Travail appointment slots fill quickly ahead of March–April and September–October departures—book as soon as the calendar opens."
+      },
+      {
+        "phase": "4–8 weeks before",
+        "title": "Submit in person with <1-month bank statement",
+        "detail": "Bring your CV, motivation letter, 12-month itinerary, passport, photo, and fresh personal bank statement (€4,950 avoids buying tickets before approval)."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Prepare French health pause & Tokyo landing",
+        "detail": "Review French Sécurité sociale / mutuelle status for a 1-year absence, book Juminhyo-eligible sharehouse housing, order a 070/080/090 SIM, and set up Wise EUR→JPY transfers."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall & join NHI",
+        "detail": "Arrive within 12 months of visa issuance, register your address (転入届) within 14 days, enroll in mandatory NHI, and open a Yucho bank account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan departure or switch status",
+        "detail": "France's PVT/WH is strictly once in a lifetime for 1 year—file a Student or Work COE several months early if you decide to remain longer."
+      }
+    ],
+    "country_street_traps": [
+      "The Embassy of Japan in France strictly rejects parental financial sponsorship letters for Working Holiday—the €4,950 (or €3,100) must sit inside a personal account in your own name.",
+      "Paris appointment calendars release in limited windows and fill rapidly before cherry-blossom and autumn seasons. Don't sign housing leases until your appointment is locked.",
+      "Using Option 2 (€3,100) requires buying a full round-trip ticket and showing the bank debit BEFORE your visa is approved—Option 1 (€4,950) avoids risking ticket money if delayed.",
+      "Your French mutuelle or European travel cover does not replace mandatory Japanese National Health Insurance (NHI) once you stay longer than 3 months."
+    ],
+    "country_faqs": [
+      {
+        "q": "What is the annual quota for French Working Holiday (PVT) visas to Japan?",
+        "a": "1,800 visas per year, valid for 1 year and strictly once in a lifetime."
+      },
+      {
+        "q": "Can my parents sponsor my bank balance for the French Japan PVT?",
+        "a": "No. The Embassy of Japan in France requires the minimum balance (€4,950 without flight ticket, or €3,100 with a paid round-trip ticket) in a personal bank account under your own name, dated within 1 month."
+      },
+      {
+        "q": "What is the official fee for French citizens?",
+        "a": "€0. Working Holiday visas are free of charge for French nationals."
+      },
+      {
+        "q": "Do I have to apply in person in Paris?",
+        "a": "Yes, in-person submission by advance appointment is mandatory at the mission covering your territorial jurisdiction (Paris, Marseille, Strasbourg, Lyon, or Bordeaux)."
+      },
+      {
+        "q": "Should I buy a round-trip ticket before my visa interview?",
+        "a": "The Embassy explicitly advises against buying plane tickets before approval. If you have €4,950 in personal funds, choose Option 1 and wait to book flights after your visa is stamped."
+      },
+      {
+        "q": "How long do I have to enter Japan after getting my PVT?",
+        "a": "You have 12 months from the issuance date to enter Japan and activate your 1-year stay."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.fr.emb-japan.go.jp",
         "authority": "Embassy of Japan in France",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -679,18 +1553,19 @@
     },
     "page_status": "published",
     "visa_data_status": "partially_verified",
-    "editorial_depth": "developed_guide",
+    "editorial_depth": "flagship_guide",
     "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year",
       "repeat_rule": "Once in a lifetime (1,500 annual quota)",
-      "official_fee_local": null,
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": 0,
       "official_fee_currency": "HKD",
       "proof_of_funds_local": null,
       "proof_of_funds_currency": "HKD",
-      "note": "Open to Hong Kong residents aged 18–30 holding an HKSAR or BN(O) passport (1 participation; 1,500 annual quota). 2027 official application windows (PDF 100442135.pdf, 7 Dec 2026): 11–22 Jan (results 19 Feb, issue 22 Feb–5 Mar), 12–23 Apr (results 21 May, issue 24 May–4 Jun), 5–16 Jul (results 13 Aug, issue 16–27 Aug), and 13–28 Sep 2027 (results 22 Oct, issue 25 Oct–5 Nov). Issued visas are valid for 3 months to enter Japan. Submit in person at the Japan Visa Application Centre (JVAC); confirm the current JVAC handling fee and exact savings proof requirement directly in the official 2027 PDF before lodging."
+      "note": "Open to Hong Kong residents aged 18–30 holding an HKSAR or BN(O) passport (1 participation; 1,500 annual quota). Consular visa issuance fee is HK$0 (free of charge), but separate third-party JVAC service charges apply. 2027 official application windows (PDF 100442135.pdf, 7 Dec 2026): 11–22 Jan (results 19 Feb, issue 22 Feb–5 Mar), 12–23 Apr (results 21 May, issue 24 May–4 Jun), 5–16 Jul (results 13 Aug, issue 16–27 Aug), and 13–28 Sep 2027 (results 22 Oct, issue 25 Oct–5 Nov). Issued visas are valid for only 3 months to enter Japan. Guidelines reference approximately HK$22,000+ in savings plus return ticket funds rather than one fixed statutory figure—confirm the official 2027 PDF before lodging."
     },
     "student_visa": {
       "eligible": true,
@@ -706,6 +1581,88 @@
     },
     "recommended_first_step": "Target one of the four 2027 application windows (11–22 Jan, 12–23 Apr, 5–16 Jul, or 13–28 Sep 2027), read the Consulate-General's official 2027 PDF (100442135.pdf), and book your in-person JVAC submission.",
     "street_note": "Hong Kong WH visas grant a tight 3-month entry window from issue and require in-person submission at JVAC (budget separately for third-party handling fees). Consular savings benchmarks (~HK$22,000 referenced in guideline summaries) sit well below real Tokyo launch costs once flights and 2 months of sharehouse cushion are counted.",
+    "application_channel": {
+      "summary": "Mandatory in-person submission at the Japan Visa Application Centre (JVAC) in Hong Kong strictly during one of the 4 official 2027 application windows. Mail, proxy, e-Visa, and direct Consulate counter submissions are not accepted.",
+      "authority_name": "Consulate-General of Japan in Hong Kong (submitted via JVAC)",
+      "locations": [
+        "Hong Kong — Japan Visa Application Centre (JVAC)"
+      ],
+      "submission_mode": "Mandatory in-person JVAC filing across 4 fixed 2027 windows (no mail, proxy, or e-Visa)",
+      "processing_note": "Consular visa fee is HK$0, though third-party JVAC service charges apply. Windows: 11–22 Jan (results 19 Feb), 12–23 Apr (results 21 May), 5–16 Jul (results 13 Aug), 13–28 Sep 2027 (results 22 Oct). Entry validity is strictly 3 months from issue."
+    },
+    "required_documents": [
+      "Valid HKSAR or BN(O) passport plus Hong Kong Identity Card (HKID) copy",
+      "Completed Visa Application Form with a compliant passport photograph",
+      "Curriculum Vitae (CV)",
+      "Proposed itinerary / activity outline in Japan",
+      "Written Reason Essay explaining your motivation",
+      "Savings proof (~HK$22,000+ plus return ticket funds referenced in guideline summaries): original savings certificate or copy of bank book/statements in own name (or sponsor docs with relationship proof)",
+      "Payment for third-party JVAC handling/service charges (separate from HK$0 consular visa fee)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "2–3 months before window",
+        "title": "Pick one of the 4 fixed 2027 windows",
+        "detail": "Align your move with Window 1 (11–22 Jan), Window 2 (12–23 Apr), Window 3 (5–16 Jul), or Window 4 (13–28 Sep 2027) and download PDF 100442135.pdf."
+      },
+      {
+        "phase": "3–6 weeks before window",
+        "title": "Prepare savings proof, CV, itinerary & essay",
+        "detail": "Keep ~HK$22,000+ (plus realistic Tokyo cushion—~HK$28,500+ for 2 months) ready in your own name, or prepare sponsor documentation with relationship proof."
+      },
+      {
+        "phase": "During intake window",
+        "title": "Submit in person at JVAC Hong Kong",
+        "detail": "Lodge your complete packet directly at JVAC (no mail/proxy/e-Visa allowed) and pay the third-party JVAC handling fee."
+      },
+      {
+        "phase": "Results & issue dates",
+        "title": "Collect visa within the exact issuance period",
+        "detail": "Window 1 issues 22 Feb–5 Mar; Window 2: 24 May–4 Jun; Window 3: 16–27 Aug; Window 4: 25 Oct–5 Nov 2027. Do not miss your collection window."
+      },
+      {
+        "phase": "Within 3 months of issue",
+        "title": "Fly to Japan before the 3-month entry clock expires",
+        "detail": "Unlike UK/CA/AU's 12-month entry window, Hong Kong WH visas expire 3 months after issue—book Juminhyo-eligible housing and a 070/080/090 arrival SIM promptly."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & bank",
+        "detail": "Collect your 1-year Zairyu Card at airport immigration, register your address within 14 days, join mandatory NHI, and open a Yucho bank account."
+      }
+    ],
+    "country_street_traps": [
+      "Hong Kong WH visas grant only a 3-month entry window after issuance (not 12 months like UK/CA/AU). Missing your flight window voids the visa permanently and burns your lifetime slot.",
+      "Missing any of the 4 fixed quarterly 2027 windows forces a 3-month delay until the next cycle—plan your job resignation and lease notice strictly around the official result dates.",
+      "Even though the consular visa fee is HK$0, JVAC charges third-party handling fees at submission—do not show up without payment readiness or expecting direct Consulate counter lodging.",
+      "The ~HK$22,000 guideline benchmark converts to roughly ¥457,600—below a balanced 2-month Tokyo sharehouse launch with flights (~¥592,500). Bring a realistic buffer in HKD."
+    ],
+    "country_faqs": [
+      {
+        "q": "What are the 4 official 2027 Hong Kong Working Holiday application windows?",
+        "a": "From official PDF 100442135.pdf (7 Dec 2026): 11–22 Jan (results 19 Feb), 12–23 Apr (results 21 May), 5–16 Jul (results 13 Aug), and 13–28 Sep 2027 (results 22 Oct)."
+      },
+      {
+        "q": "Can BN(O) passport holders in Hong Kong apply?",
+        "a": "Yes. Both HKSAR and BN(O) passport holders residing in Hong Kong aged 18–30 are eligible under the 1,500 annual quota."
+      },
+      {
+        "q": "Is the Hong Kong Working Holiday visa free?",
+        "a": "The consular visa issuance fee itself is HK$0 (free of charge). However, applications must be lodged in person at the Japan Visa Application Centre (JVAC), where third-party service charges apply."
+      },
+      {
+        "q": "How much savings proof is referenced in the Hong Kong guidelines?",
+        "a": "Guideline summaries cite approximately HK$22,000 or more plus return ticket funds (not a fixed statutory figure—flagged for confirmation directly in PDF 100442135.pdf before lodging)."
+      },
+      {
+        "q": "How long do I have to enter Japan once my HK WH visa is issued?",
+        "a": "Only 3 months from issuance—significantly tighter than the 12-month window granted to UK, Canadian, Australian, and New Zealand WH holders."
+      },
+      {
+        "q": "Can I submit by mail, proxy, or e-Visa in Hong Kong?",
+        "a": "No. In-person submission at JVAC is mandatory for the Working Holiday category."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.hk.emb-japan.go.jp/itpr_en/working_holiday.html",
@@ -718,13 +1675,13 @@
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
@@ -747,13 +1704,14 @@
     },
     "page_status": "published",
     "visa_data_status": "partially_verified",
-    "editorial_depth": "developed_guide",
+    "editorial_depth": "flagship_guide",
     "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
-      "age_range": "18–30 (inclusive at application)",
+      "age_range": "18–30 (inclusive at application; received before turning 31)",
       "max_stay": "1 year",
       "repeat_rule": "Once in a lifetime (100 annual quota, effective Jan 1, 2026)",
+      "entry_validity": "3 months from issuance",
       "official_fee_local": 0,
       "official_fee_currency": "EUR",
       "proof_of_funds_local": null,
@@ -770,10 +1728,92 @@
       "eligible": true,
       "max_stay": "6 months",
       "min_annual_income_jpy": 10000000,
-      "note": "Maltese citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+      "note": "Maltese citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Email digital copies of your documents for mandatory pre-check, secure your appointment at the Embassy of Japan in Rome, and submit before turning 31 under the 100/year quota.",
-    "street_note": "Real Malta workflow: digital pre-check by email → appointment → in-person submission and passport collection at the Embassy of Japan in Rome, Italy (budget separately for Rome travel). The visa is valid 3 months to enter Japan (application must be received before turning 31), and enrolling in Japan's National Health Insurance (NHI) at your local ward office after landing is mandatory.",
+    "recommended_first_step": "Email digital copies of your documents to the Embassy of Japan in Rome for mandatory pre-check, secure your appointment after approval, and budget separately for your Rome travel before applying.",
+    "street_note": "Real Malta workflow: digital pre-check by email → appointment → in-person submission and passport collection at the Embassy of Japan in Rome (budget separately for Rome travel). The visa is valid 3 months to enter Japan (application must be received before turning 31), and enrolling in Japan's National Health Insurance (NHI) at your local ward office after landing is mandatory.",
+    "application_channel": {
+      "summary": "Two-stage workflow handled by the Embassy of Japan accredited to Malta (located in Rome). Stage 1: Email digital copies of all required documents for mandatory preliminary check. Stage 2: After receiving pre-check clearance, book an appointment and travel to Rome in person to submit originals and collect your passport/visa.",
+      "authority_name": "Embassy of Japan in Malta (accredited mission & counter in Rome)",
+      "locations": [
+        "Rome — Embassy of Japan accredited to Malta (in-person submission & pickup)"
+      ],
+      "submission_mode": "Email digital pre-check first → confirmed appointment → mandatory in-person filing & collection in Rome",
+      "processing_note": "Visa issuance fee is €0 for Maltese citizens. Scheme entered into force 1 January 2026 (100/year cap). Issued visas carry a 3-month entry window to fly to Japan."
+    },
+    "required_documents": [
+      "Valid Maltese passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photo (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV)",
+      "Proposed travel and activity itinerary covering your stay in Japan",
+      "Written statement explaining your reasons for applying",
+      "Bank balance certificate or personal bank statements showing sufficient initial funds + return-ticket funds (no fixed statutory EUR minimum published—bring a realistic Tokyo cushion) plus Rome email pre-check confirmation"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Plan budget including Rome flights & accommodation",
+        "detail": "Even though the consular visa fee is €0, factor in Malta–Rome travel and overnight stays for physical submission and passport pickup before the 100/year cap fills."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Email digital copies for mandatory pre-check",
+        "detail": "Send scans of your form, CV, itinerary, reason letter, passport, and bank statement to the Embassy in Rome for preliminary verification. Do NOT book flights until cleared."
+      },
+      {
+        "phase": "After pre-check approval",
+        "title": "Book Rome appointment & submit originals",
+        "detail": "Once Rome confirms your digital packet is ready, schedule your in-person appointment, fly to Rome to submit originals (and attend any interview), and arrange passport collection."
+      },
+      {
+        "phase": "Within 3 months of issue",
+        "title": "Enter Japan before the 3-month validity expires",
+        "detail": "Book Juminhyo-eligible Tokyo sharehouse housing, a 070/080/090 arrival voice SIM, and Wise EUR→JPY transfers ahead of your flight."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall & enroll in NHI",
+        "detail": "Receive your 1-year Zairyu Card at airport immigration, register your address within 14 days, join mandatory National Health Insurance (NHI), and open a Yucho account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan departure or transition visa status",
+        "detail": "Malta's Working Holiday is strictly once in a lifetime for 1 year—file a Student or Work COE several months early if you want to stay past Month 12."
+      }
+    ],
+    "country_street_traps": [
+      "The visa fee is €0, but lodging in Rome creates real hidden travel costs (Malta–Rome flights + hotel for drop-off/pickup). Include Rome travel in Bucket ② before booking.",
+      "Do not travel to Rome unannounced or skip the mandatory email pre-check—walk-ins without confirmed pre-check clearance and an appointment are turned away.",
+      "With only 100 visas per calendar year and a strict 3-month entry window after issuance, apply early enough to protect your slot while still being ready to fly within 90 days of issue.",
+      "Because Malta publishes no fixed statutory EUR floor, submitting a thin bank statement risks rejection. Show a clear, realistic balance covering your Tokyo 2-month launch cushion (~€3,400+)."
+    ],
+    "country_faqs": [
+      {
+        "q": "When did the Japan–Malta Working Holiday Programme start?",
+        "a": "It entered into force on 1 January 2026 (confirmed on mt.emb-japan.go.jp/itpr_en/consular_service.html), capped at 100 visas per calendar year for Maltese nationals aged 18–30."
+      },
+      {
+        "q": "How much is the visa fee for Maltese applicants?",
+        "a": "€0. The Working Holiday visa itself is free of charge for Maltese citizens—your extra cost is travel to and from Rome for submission and collection."
+      },
+      {
+        "q": "Can I apply for the Japan Working Holiday visa inside Malta?",
+        "a": "No. You must first email digital copies for a mandatory pre-check, then attend an appointment in person at the Embassy of Japan in Rome to submit originals and collect your passport."
+      },
+      {
+        "q": "What is the minimum bank balance required for Malta?",
+        "a": "No fixed statutory EUR amount is published on Malta's official Working Holiday page—so MoveNihon leaves the official field null (Pending embassy confirmation). Bring bank balance certificates showing realistic initial living and return-ticket funds."
+      },
+      {
+        "q": "How long do Maltese holders have to enter Japan after visa issuance?",
+        "a": "3 months from the date of issuance. Your application must also be received before your 31st birthday."
+      },
+      {
+        "q": "Do Maltese citizens also qualify for Japan's 6-month Digital Nomad Visa?",
+        "a": "Yes. Malta is included on Japan's Immigration Services Agency (ISA) list of eligible countries meeting both visa-exemption and tax-convention criteria, requiring ¥10M+ annual income and ¥10M+ medical insurance."
+      }
+    ],
     "field_sources": {
       "working_holiday": {
         "url": "https://www.mt.emb-japan.go.jp/itpr_en/WorkingHolidayVisa.html",
@@ -786,13 +1826,13 @@
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "digital_nomad": {
         "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
         "authority": "Immigration Services Agency of Japan (ISA)",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       }
     }
