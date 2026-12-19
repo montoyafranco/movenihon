@@ -59,31 +59,11 @@
   );
 }
 
-/* Wahori-inspired Luminous Travel hero surface (preserves locked brand tokens) */
-.hero-luminous-travel {
-  background-color: #FAFAF9;
-  background-image:
-    radial-gradient(56% 68% at 14% 8%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 68%),
-    radial-gradient(50% 62% at 88% 12%, rgba(20, 184, 166, 0.11) 0%, rgba(20, 184, 166, 0) 66%),
-    radial-gradient(46% 52% at 50% 74%, rgba(255, 241, 235, 0.92) 0%, rgba(255, 241, 235, 0) 72%),
-    radial-gradient(36% 42% at 50% 72%, rgba(217, 56, 41, 0.08) 0%, rgba(217, 56, 41, 0) 74%),
-    linear-gradient(180deg, #EAF6FA 0%, #F2FAF8 42%, #FAFAF9 100%);
-}
-
-.hero-editorial-grid {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
-  opacity: 0.35;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%);
-}
-
+/* Luminous white editorial hero surface (preserves locked brand tokens) */
+.hero-luminous-travel,
 .hero-tokyo-atmosphere {
-  background-color: #fffdfb;
-  background-image:
-    radial-gradient(60% 75% at 10% 0%, rgba(251, 146, 60, 0.11) 0%, rgba(251, 146, 60, 0) 68%),
-    radial-gradient(48% 65% at 92% 8%, rgba(2, 132, 199, 0.08) 0%, rgba(2, 132, 199, 0) 65%),
-    radial-gradient(45% 55% at 65% 95%, rgba(5, 150, 105, 0.07) 0%, rgba(5, 150, 105, 0) 70%);
+  background-color: #FFFFFF;
+  background-image: radial-gradient(circle at 86% 12%, rgba(217, 56, 41, 0.03), transparent 46%);
 }
 
 /* Unified compositor-friendly progress fill (driven by scaleX in rAF) */
@@ -669,6 +649,106 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
-.stage-kanji {
-  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+/* Luminous editorial marker: pastel lower-third bar + vivid AA ink (ALWAYS 2 nested <span>s) */
+.mn-marker {
+  display: inline;
+  padding-inline: 0.1em;
+  border-radius: 4px;
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 26%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mn-marker--hero {
+  background-image: linear-gradient(
+    90deg,
+    rgba(254, 215, 170, 0.78) 0%,
+    rgba(254, 205, 211, 0.64) 50%,
+    rgba(186, 230, 253, 0.78) 100%
+  );
+}
+
+.mn-marker--stage1 {
+  background-image: linear-gradient(90deg, rgba(254, 202, 202, 0.72), rgba(254, 215, 170, 0.65));
+}
+
+.mn-marker--stage2 {
+  background-image: linear-gradient(90deg, rgba(167, 243, 208, 0.76), rgba(186, 230, 253, 0.64));
+}
+
+.mn-marker--stage3 {
+  background-image: linear-gradient(90deg, rgba(186, 230, 253, 0.78), rgba(165, 243, 252, 0.70));
+}
+
+.mn-marker--stage4 {
+  background-image: linear-gradient(90deg, rgba(153, 246, 228, 0.74), rgba(186, 230, 253, 0.68));
+}
+
+.mn-marker--stage5 {
+  background-image: linear-gradient(90deg, rgba(254, 215, 170, 0.80), rgba(254, 205, 211, 0.66));
+}
+
+.mn-ink-gradient,
+.mn-ink--hero,
+.mn-ink--stage1 {
+  color: #B52B1E;
+}
+
+.mn-ink--stage2 {
+  color: #065F46;
+}
+
+.mn-ink--stage3 {
+  color: #0369A1;
+}
+
+.mn-ink--stage4 {
+  color: #0F766E;
+}
+
+.mn-ink--stage5 {
+  color: #C2410C;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .mn-ink-gradient,
+  .mn-ink--hero,
+  .mn-ink--stage1,
+  .mn-ink--stage2,
+  .mn-ink--stage3,
+  .mn-ink--stage4,
+  .mn-ink--stage5 {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .mn-ink-gradient,
+  .mn-ink--hero {
+    background-image: linear-gradient(92deg, #B52B1E 0%, #D93829 48%, #C2410C 100%);
+  }
+
+  .mn-ink--stage1 {
+    background-image: linear-gradient(92deg, #B52B1E 0%, #E11D48 100%);
+  }
+
+  .mn-ink--stage2 {
+    background-image: linear-gradient(92deg, #065F46 0%, #047857 100%);
+  }
+
+  .mn-ink--stage3 {
+    background-image: linear-gradient(92deg, #0369A1 0%, #0284C7 100%);
+  }
+
+  .mn-ink--stage4 {
+    background-image: linear-gradient(92deg, #0F766E 0%, #0D9488 100%);
+  }
+
+  .mn-ink--stage5 {
+    background-image: linear-gradient(92deg, #C2410C 0%, #EA580C 100%);
+  }
 }
