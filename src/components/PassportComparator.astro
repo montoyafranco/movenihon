@@ -1,0 +1,1075 @@
+---
+import FlagIcon from './FlagIcon.astro';
+import passportsData from '../data/passports.json';
+import costsData from '../data/tokyo-costs-2027.json';
+import {
+  evaluatePassportPaths,
+  formatCurrency,
+  type PassportRecord,
+  type TokyoCostsData,
+} from '../lib/calculators';
+import {
+  DEFAULT_COMPARE_SLUGS,
+  formatComparatorFee,
+  formatComparatorProofOfFunds,
+  getQuotaTrafficLight,
+  type QuotaTrafficTone,
+} from '../lib/comparator';
+
+const passports = passportsData as PassportRecord[];
+const costs = costsData as TokyoCostsData;
+const symbols = costs.fx_reference_meta.symbols;
+
+interface ComparatorRecord {
+  slug: string;
+  name: string;
+  shortName: string;
+  currency: string;
+  visaDataStatus: string;
+  lastVerified: string;
+  whEligible: boolean;
+  ageRange: string | null;
+  stayDisplay: string;
+  maxStay: string | null;
+  repeatPossible: boolean;
+  repeatRule: string | null;
+  entryValidity: string | null;
+  quota: {
+    tone: QuotaTrafficTone;
+    badge: string;
+    detail: string;
+  };
+  fee: {
+    status: 'na' | 'free' | 'paid' | 'confirm';
+    label: string;
+    note: string;
+  };
+  proofOfFunds: {
+    status: 'verified' | 'confirm' | 'student_ref';
+    label: string;
+    note: string;
+  };
+  landingLocalFormatted: string;
+  landingJpyFormatted: string;
+  channelAuthority: string;
+  channelMode: string;
+  channelLocationsCount: number;
+  channelFirstLocation: string;
+  officialSourceUrl: string;
+  guideUrl: string;
+  calculatorUrl: string;
+}
+
+const records: ComparatorRecord[] = passports.map((country) => {
+  const evalData = evaluatePassportPaths(country, costs);
+  const quota = getQuotaTrafficLight(country);
+  const fee = formatComparatorFee(country, symbols);
+  const proofOfFunds = formatComparatorProofOfFunds(country, symbols);
+
+  return {
+    slug: country.slug,
+    name: country.name,
+    shortName: country.shortName,
+    currency: country.currency,
+    visaDataStatus: country.visa_data_status,
+    lastVerified: country.last_verified,
+    whEligible: country.working_holiday.eligible,
+    ageRange: country.working_holiday.age_range,
+    stayDisplay: country.wh_highlights.stay_display,
+    maxStay: country.working_holiday.max_stay,
+    repeatPossible: country.wh_highlights.repeat_possible,
+    repeatRule: country.working_holiday.repeat_rule,
+    entryValidity: country.working_holiday.entry_validity,
+    quota,
+    fee,
+    proofOfFunds,
+    landingLocalFormatted: formatCurrency(evalData.estimatedLandingLocal, country.currency, symbols),
+    landingJpyFormatted: formatCurrency(evalData.estimatedLandingJpy, 'JPY', symbols),
+    channelAuthority: country.application_channel.authority_name,
+    channelMode: country.application_channel.submission_mode,
+    channelLocationsCount: country.application_channel.locations.length,
+    channelFirstLocation: country.application_channel.locations[0] ?? 'Check embassy portal',
+    officialSourceUrl: country.field_sources.working_holiday.url,
+    guideUrl: evalData.guideUrl,
+    calculatorUrl: evalData.calculatorUrl,
+  };
+});
+
+const recordMap = new Map(records.map((r) => [r.slug, r]));
+const defaultSelected = DEFAULT_COMPARE_SLUGS.map((slug) => recordMap.get(slug)).filter(
+  (r): r is ComparatorRecord => Boolean(r),
+);
+
+const quotaToneBadge: Record<QuotaTrafficTone, string> = {
+  emerald: 'border-emerald-300 bg-emerald-100 text-emerald-950',
+  amber: 'border-amber-300 bg-amber-100 text-amber-950',
+  rose: 'border-rose-300 bg-rose-100 text-rose-950',
+};
+
+const quotaDotColor: Record<QuotaTrafficTone, string> = {
+  emerald: 'bg-[#047857]',
+  amber: 'bg-amber-600',
+  rose: 'bg-[#BE2B1E]',
+};
+
+const presetPairs = [
+  { label: 'UK · Ireland · AU', slugs: 'uk,ireland,australia' },
+  { label: 'USA · Italy · UK', slugs: 'usa,italy,uk' },
+  { label: 'Canada · France · NZ', slugs: 'canada,france,new-zealand' },
+];
+
+const rowDefs: Array<{
+  key: string;
+  label: string;
+  isProofOfFunds?: boolean;
+  headerBorderCls: string;
+}> = [
+  { key: 'eligibility', label: 'WH Eligibility & Age', headerBorderCls: 'border-l-4 border-l-sky-700 bg-sky-50/70 text-sky-950' },
+  { key: 'quota', label: 'Annual Quota', headerBorderCls: 'border-l-4 border-l-amber-600 bg-amber-50/70 text-amber-950' },
+  { key: 'duration', label: 'Duration & 2nd Visa', headerBorderCls: 'border-l-4 border-l-slate-700 bg-slate-50 text-ink' },
+  { key: 'fee', label: 'Official Visa Fee', headerBorderCls: 'border-l-4 border-l-orange-600 bg-orange-50/70 text-orange-950' },
+  { key: 'funds', label: 'Proof of Funds', isProofOfFunds: true, headerBorderCls: 'border-l-4 border-l-slate-800 bg-slate-100 text-ink' },
+  { key: 'landing', label: 'Day-1 Cushion Est.', headerBorderCls: 'border-l-4 border-l-[#047857] bg-emerald-50/70 text-emerald-950' },
+  { key: 'channel', label: 'Application Channel', headerBorderCls: 'border-l-4 border-l-slate-500 bg-slate-50 text-ink' },
+];
+
+const payload = {
+  defaultSlugs: [...DEFAULT_COMPARE_SLUGS],
+  records,
+};
+---
+
+<div
+  data-passport-comparator
+  class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+>
+  <div class="border-b border-slate-200 bg-surface px-5 py-5 sm:px-7">
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center rounded-full border border-slate-300 bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+          Dual-Citizenship Tool · {passports.length} Passports
+        </span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+          Compare 2 or 3 Passports Side by Side
+        </h2>
+        <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+          Holding two passports—like UK and Ireland, or USA and Italy? Pick 2 or 3 options to compare Working Holiday quotas, repeat stays, consular fees, proof of funds, and Day-1 landing cash.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5" aria-label="Quick comparison presets">
+        <span class="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+          Presets:
+        </span>
+        {presetPairs.map((preset) => (
+          <button
+            type="button"
+            data-pc-preset={preset.slugs}
+            class="min-h-[36px] cursor-pointer rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-ink hover:bg-slate-50"
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Slot Selectors -->
+    <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {[0, 1, 2].map((slotIdx) => {
+        const selectedSlug = defaultSelected[slotIdx]?.slug ?? records[slotIdx].slug;
+        return (
+          <div data-pc-slot-wrap={slotIdx} class="flex flex-col gap-1">
+            <label
+              for={`pc-slot-${slotIdx}`}
+              class="text-xs font-extrabold uppercase tracking-wider text-ink-muted"
+            >
+              Passport {slotIdx + 1}
+            </label>
+            <select
+              id={`pc-slot-${slotIdx}`}
+              data-pc-select={slotIdx}
+              class="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-ink focus:border-ink focus:outline-2 focus:outline-offset-1 focus:outline-ink"
+            >
+              {records.map((r) => (
+                <option value={r.slug} selected={r.slug === selectedSlug}>
+                  {r.shortName} — {r.currency}
+                </option>
+              ))}
+            </select>
+          </div>
+        );
+      })}
+
+      <div class="flex flex-wrap items-end gap-2 lg:justify-end">
+        <button
+          type="button"
+          data-pc-toggle-third
+          class="min-h-[44px] flex-1 cursor-pointer rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-extrabold text-ink transition-colors hover:border-ink hover:bg-slate-50 sm:flex-none"
+        >
+          &minus; Compare 2 Only
+        </button>
+        <button
+          type="button"
+          data-pc-copy
+          class="min-h-[44px] flex-1 cursor-pointer rounded-xl bg-ink px-3.5 py-2 text-xs font-extrabold text-white transition-colors hover:bg-slate-800 sm:flex-none"
+        >
+          Copy Share Link
+        </button>
+        <button
+          type="button"
+          data-pc-reset
+          class="min-h-[44px] cursor-pointer rounded-xl px-2.5 py-2 text-xs font-bold text-[#9F2217] underline underline-offset-2 transition-colors hover:text-ink"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <p
+      data-pc-status
+      aria-live="polite"
+      class="mt-2.5 min-h-[1rem] font-mono text-[11px] font-semibold text-money-dark"
+    ></p>
+  </div>
+
+  <!-- Desktop Comparison Table -->
+  <div class="hidden p-5 sm:p-6 md:block">
+    <div
+      tabindex="0"
+      role="region"
+      aria-labelledby="pc-table-caption"
+      class="guide-table-wrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      <table class="guide-table min-w-[680px]">
+        <caption id="pc-table-caption" class="sr-only">
+          Side-by-side comparison of selected passports for Japan relocation in 2027
+        </caption>
+        <thead data-pc-thead>
+          <tr>
+            <th scope="col" class="w-48 bg-slate-50 text-xs font-extrabold uppercase tracking-wider text-ink-muted">
+              Criterion
+            </th>
+            {defaultSelected.map((c) => (
+              <th scope="col" class="border-l border-slate-200 bg-white align-top">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex min-w-0 items-center gap-2">
+                    <FlagIcon code={c.slug} size="sm" />
+                    <span class="truncate text-sm font-extrabold text-ink">{c.name}</span>
+                  </div>
+                  <a
+                    href={c.guideUrl}
+                    class="shrink-0 whitespace-nowrap text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink"
+                  >
+                    Playbook &rarr;
+                  </a>
+                </div>
+                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span
+                    class:list={[
+                      'inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold',
+                      c.visaDataStatus === 'verified_official'
+                        ? 'bg-emerald-100 text-emerald-950'
+                        : 'bg-amber-100 text-amber-950',
+                    ]}
+                  >
+                    {c.visaDataStatus === 'verified_official'
+                      ? `Verified · ${c.lastVerified}`
+                      : `Partially verified · ${c.lastVerified}`}
+                  </span>
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody data-pc-tbody>
+          <!-- Row 1: WH Eligibility & Age -->
+          <tr>
+            <th scope="row" class="border-l-4 border-l-sky-700 bg-sky-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-sky-950">
+              WH Eligibility &amp; Age
+            </th>
+            {defaultSelected.map((c) => (
+              <td class="border-l border-slate-100">
+                {c.whEligible ? (
+                  <div>
+                    <span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-950">
+                      Eligible
+                    </span>
+                    <div class="mt-1 text-xs font-semibold text-ink">{c.ageRange ?? '18–30'}</div>
+                  </div>
+                ) : (
+                  <div>
+                    <span class="inline-flex items-center rounded-full bg-rose-100 px-2 py-0.5 text-xs font-extrabold text-rose-950">
+                      No WH Treaty
+                    </span>
+                    <div class="mt-1 text-xs text-ink-muted">Student Visa (28h/wk) or Digital Nomad</div>
+                  </div>
+                )}
+              </td>
+            ))}
+          </tr>
+
+          <!-- Row 2: Annual Quota (Traffic Light) -->
+          <tr>
+            <th scope="row" class="border-l-4 border-l-amber-600 bg-amber-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-amber-950">
+              Annual Quota
+            </th>
+            {defaultSelected.map((c) => (
+              <td class="border-l border-slate-100">
+                <span class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-extrabold ${quotaToneBadge[c.quota.tone]}`}>
+                  <span class={`h-2 w-2 rounded-full ${quotaDotColor[c.quota.tone]}`} aria-hidden="true"></span>
+                  <span>{c.quota.badge}</span>
+                </span>
+                <div class="mt-1 text-xs text-ink-muted">{c.quota.detail}</div>
+              </td>
+            ))}
+          </tr>
+
+          <!-- Row 3: Duration & 2nd Visa -->
+          <tr>
+            <th scope="row" class="border-l-4 border-l-slate-700 bg-slate-50 px-4 py-3.5 text-left text-xs font-extrabold text-ink">
+              Duration &amp; 2nd Visa
+            </th>
+            {defaultSelected.map((c) => (
+              <td class="border-l border-slate-100">
+                <div class="text-sm font-extrabold text-ink">{c.stayDisplay}</div>
+                {c.whEligible ? (
+                  <>
+                    <div class="mt-1">
+                      <span
+                        class:list={[
+                          'inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold',
+                          c.repeatPossible
+                            ? 'bg-emerald-100 text-emerald-950'
+                            : 'bg-slate-100 text-ink',
+                        ]}
+                      >
+                        {c.repeatPossible ? '2nd Visa Allowed' : 'Once in a lifetime'}
+                      </span>
+                    </div>
+                    <div class="mt-1 text-xs text-ink-muted">
+                      {c.maxStay}
+                      {c.entryValidity ? ` · Enter within ${c.entryValidity}` : ''}
+                    </div>
+                  </>
+                ) : (
+                  <div class="mt-1 text-xs text-ink-muted">
+                    Student: up to 2 yrs · Digital Nomad: 6 mo
+                  </div>
+                )}
+              </td>
+            ))}
+          </tr>
+
+          <!-- Row 4: Official Visa Fee -->
+          <tr>
+            <th scope="row" class="border-l-4 border-l-orange-600 bg-orange-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-orange-950">
+              Official Visa Fee
+            </th>
+            {defaultSelected.map((c) => (
+              <td class="border-l border-slate-100">
+                <div
+                  class:list={[
+                    'font-mono text-sm font-extrabold tabular-nums',
+                    c.fee.status === 'free'
+                      ? 'text-money-dark'
+                      : c.fee.status === 'confirm'
+                        ? 'text-amber-900'
+                        : 'text-ink',
+                  ]}
+                >
+                  {c.fee.label}
+                </div>
+                <div class="mt-1 text-xs text-ink-muted">{c.fee.note}</div>
+                {c.fee.status === 'confirm' && (
+                  <a
+                    href={c.officialSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1 inline-block text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink"
+                  >
+                    Check embassy table &nearr;
+                  </a>
+                )}
+              </td>
+            ))}
+          </tr>
+
+          <!-- Row 5: Proof of Funds (Liquidity — dashed border separation) -->
+          <tr class="row-proof-funds">
+            <th scope="row" class="border-l-4 border-l-slate-800 bg-slate-100 px-4 py-3.5 text-left text-xs font-extrabold text-ink">
+              <div>Proof of Funds</div>
+              <span class="mt-1 inline-flex items-center rounded-full border border-slate-400 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">
+                Liquidity &ne; Cost
+              </span>
+            </th>
+            {defaultSelected.map((c) => (
+              <td class="border-l border-slate-200">
+                <div
+                  class:list={[
+                    'font-mono text-sm font-extrabold tabular-nums',
+                    c.proofOfFunds.status === 'confirm' ? 'text-amber-900' : 'text-ink',
+                  ]}
+                >
+                  {c.proofOfFunds.label}
+                </div>
+                <div class="mt-1 text-xs text-ink-muted">{c.proofOfFunds.note}</div>
+                {c.proofOfFunds.status === 'confirm' && (
+                  <a
+                    href={c.officialSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1 inline-block text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink"
+                  >
+                    Confirm w/ embassy &nearr;
+                  </a>
+                )}
+              </td>
+            ))}
+          </tr>
+
+          <!-- Row 6: Day-1 Cushion Est. -->
+          <tr>
+            <th scope="row" class="border-l-4 border-l-[#047857] bg-emerald-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-emerald-950">
+              Day-1 Cushion Est.
+            </th>
+            {defaultSelected.map((c) => (
+              <td class="border-l border-slate-100">
+                <div class="font-mono text-sm font-extrabold text-ink tabular-nums">
+                  {c.landingLocalFormatted}
+                </div>
+                <div class="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">
+                  ({c.landingJpyFormatted} · 2-mo Tokyo est.)
+                </div>
+                <a
+                  href={c.calculatorUrl}
+                  class="mt-1 inline-block text-xs font-bold text-money-dark underline underline-offset-2 hover:text-ink"
+                >
+                  Customize in {c.currency} &rarr;
+                </a>
+              </td>
+            ))}
+          </tr>
+
+          <!-- Row 7: Application Channel -->
+          <tr>
+            <th scope="row" class="border-l-4 border-l-slate-500 bg-slate-50 px-4 py-3.5 text-left text-xs font-extrabold text-ink">
+              Application Channel
+            </th>
+            {defaultSelected.map((c) => (
+              <td class="border-l border-slate-100">
+                <div class="text-xs font-bold text-ink">{c.channelAuthority}</div>
+                <div class="mt-1 text-xs text-ink-muted">
+                  {c.channelLocationsCount} {c.channelLocationsCount === 1 ? 'mission' : 'missions'} (e.g., {c.channelFirstLocation})
+                </div>
+                <div class="mt-1 text-xs text-ink-muted">{c.channelMode}</div>
+                <a
+                  href={c.officialSourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1.5 inline-block text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink"
+                >
+                  Official source &nearr;
+                </a>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-xs text-ink-muted">
+      Dashed Proof of Funds row indicates required bank liquidity to qualify for the visa—never an out-of-pocket expense. Reference FX rates verified {costs.fx_reference_meta.as_of}.
+    </p>
+  </div>
+
+  <!-- Mobile Stacked Cards -->
+  <div class="p-4 md:hidden" data-pc-mobile>
+    <div class="mb-3 flex flex-wrap gap-2">
+      {defaultSelected.map((c) => (
+        <a
+          href={c.guideUrl}
+          class="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-ink no-underline shadow-2xs"
+        >
+          <FlagIcon code={c.slug} size="xs" />
+          <span>{c.shortName}</span>
+          <span class="text-[#9F2217]">&rarr;</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="space-y-3">
+      {rowDefs.map((row) => (
+        <section
+          class:list={[
+            'overflow-hidden rounded-2xl bg-white shadow-2xs',
+            row.isProofOfFunds
+              ? 'border-2 border-dashed border-slate-700 bg-slate-50'
+              : 'border border-slate-200',
+          ]}
+        >
+          <div class={`flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-extrabold ${row.headerBorderCls}`}>
+            <h3>{row.label}</h3>
+            {row.isProofOfFunds && (
+              <span class="rounded-full border border-slate-400 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">
+                Liquidity &ne; Cost
+              </span>
+            )}
+          </div>
+          <div class={row.isProofOfFunds ? 'divide-y divide-dashed divide-slate-300' : 'divide-y divide-slate-100'}>
+            {defaultSelected.map((c) => (
+              <div class="px-3.5 py-2.5">
+                <div class="mb-1 flex items-center gap-1.5 text-xs font-bold text-ink-muted">
+                  <FlagIcon code={c.slug} size="xs" />
+                  <span>{c.shortName}</span>
+                </div>
+                {row.key === 'eligibility' && (
+                  <div class="text-xs text-ink">
+                    {c.whEligible ? (
+                      <>
+                        <span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-950">Eligible</span>
+                        <span class="ml-1.5 font-semibold">{c.ageRange ?? '18–30'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span class="inline-flex items-center rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-extrabold text-rose-950">No WH Treaty</span>
+                        <span class="ml-1.5 text-ink-muted">Student / Nomad route</span>
+                      </>
+                    )}
+                  </div>
+                )}
+                {row.key === 'quota' && (
+                  <div>
+                    <span class={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-extrabold ${quotaToneBadge[c.quota.tone]}`}>
+                      <span class={`h-1.5 w-1.5 rounded-full ${quotaDotColor[c.quota.tone]}`} aria-hidden="true"></span>
+                      <span>{c.quota.badge}</span>
+                    </span>
+                    <p class="mt-1 text-xs text-ink-muted">{c.quota.detail}</p>
+                  </div>
+                )}
+                {row.key === 'duration' && (
+                  <div class="text-xs">
+                    <span class="font-extrabold text-ink">{c.stayDisplay}</span>
+                    <span class="ml-1.5 text-ink-muted">
+                      {c.whEligible
+                        ? (c.repeatPossible ? '· 2nd Visa Allowed' : '· Once in a lifetime')
+                        : '· Student 2 yrs / Nomad 6 mo'}
+                    </span>
+                  </div>
+                )}
+                {row.key === 'fee' && (
+                  <div class="text-xs">
+                    <span class:list={['font-mono font-extrabold tabular-nums', c.fee.status === 'free' ? 'text-money-dark' : c.fee.status === 'confirm' ? 'text-amber-900' : 'text-ink']}>
+                      {c.fee.label}
+                    </span>
+                    <span class="ml-1.5 text-ink-muted">{c.fee.note}</span>
+                  </div>
+                )}
+                {row.key === 'funds' && (
+                  <div class="text-xs">
+                    <span class:list={['font-mono font-extrabold tabular-nums', c.proofOfFunds.status === 'confirm' ? 'text-amber-900' : 'text-ink']}>
+                      {c.proofOfFunds.label}
+                    </span>
+                    <p class="mt-0.5 text-ink-muted">{c.proofOfFunds.note}</p>
+                  </div>
+                )}
+                {row.key === 'landing' && (
+                  <div class="text-xs">
+                    <span class="font-mono font-extrabold text-ink tabular-nums">{c.landingLocalFormatted}</span>
+                    <span class="ml-1 font-mono text-ink-muted tabular-nums">({c.landingJpyFormatted})</span>
+                    <a href={c.calculatorUrl} class="ml-2 font-bold text-money-dark underline">Adjust &rarr;</a>
+                  </div>
+                )}
+                {row.key === 'channel' && (
+                  <div class="text-xs text-ink-muted">
+                    <div class="font-bold text-ink">{c.channelAuthority}</div>
+                    <div class="mt-0.5">{c.channelLocationsCount} {c.channelLocationsCount === 1 ? 'mission' : 'missions'} · {c.channelMode}</div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <script type="application/json" data-pc-config set:html={JSON.stringify(payload)} />
+</div>
+
+<script>
+  import { getFlagSvg, resolveFlagCode } from '../lib/flags';
+  import {
+    DEFAULT_COMPARE_SLUGS,
+    parseCompareSlugs,
+    type QuotaTrafficTone,
+  } from '../lib/comparator';
+
+  interface ComparatorRecord {
+    slug: string;
+    name: string;
+    shortName: string;
+    currency: string;
+    visaDataStatus: string;
+    lastVerified: string;
+    whEligible: boolean;
+    ageRange: string | null;
+    stayDisplay: string;
+    maxStay: string | null;
+    repeatPossible: boolean;
+    repeatRule: string | null;
+    entryValidity: string | null;
+    quota: { tone: QuotaTrafficTone; badge: string; detail: string };
+    fee: { status: 'na' | 'free' | 'paid' | 'confirm'; label: string; note: string };
+    proofOfFunds: { status: 'verified' | 'confirm' | 'student_ref'; label: string; note: string };
+    landingLocalFormatted: string;
+    landingJpyFormatted: string;
+    channelAuthority: string;
+    channelMode: string;
+    channelLocationsCount: number;
+    channelFirstLocation: string;
+    officialSourceUrl: string;
+    guideUrl: string;
+    calculatorUrl: string;
+  }
+
+  interface ComparatorPayload {
+    defaultSlugs: string[];
+    records: ComparatorRecord[];
+  }
+
+  const QUOTA_BADGE_CLS: Record<QuotaTrafficTone, string> = {
+    emerald: 'border-emerald-300 bg-emerald-100 text-emerald-950',
+    amber: 'border-amber-300 bg-amber-100 text-amber-950',
+    rose: 'border-rose-300 bg-rose-100 text-rose-950',
+  };
+
+  const QUOTA_DOT_CLS: Record<QuotaTrafficTone, string> = {
+    emerald: 'bg-[#047857]',
+    amber: 'bg-amber-600',
+    rose: 'bg-[#BE2B1E]',
+  };
+
+  function esc(input: string): string {
+    return input
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function flagBadge(slug: string): string {
+    const svg = getFlagSvg(resolveFlagCode(slug));
+    return `<span class="inline-flex h-4 aspect-[4/3] items-center justify-center rounded-[4px] ring-1 ring-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.08)] overflow-hidden shrink-0" aria-hidden="true">${svg}</span>`;
+  }
+
+  function flagBadgeXs(slug: string): string {
+    const svg = getFlagSvg(resolveFlagCode(slug));
+    return `<span class="inline-flex h-3.5 aspect-[4/3] items-center justify-center rounded-[3px] ring-1 ring-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.08)] overflow-hidden shrink-0" aria-hidden="true">${svg}</span>`;
+  }
+
+  function initPassportComparator(): void {
+    const root = document.querySelector<HTMLElement>('[data-passport-comparator]');
+    if (!root || root.dataset.pcInit === '1') return;
+    root.dataset.pcInit = '1';
+
+    const configEl = root.querySelector<HTMLScriptElement>('script[data-pc-config]');
+    if (!configEl?.textContent) return;
+    const payload: ComparatorPayload = JSON.parse(configEl.textContent);
+    const records = payload.records;
+    const recordMap = new Map(records.map((r) => [r.slug, r]));
+    const validSlugs = records.map((r) => r.slug);
+
+    const slotWraps = [0, 1, 2].map((i) =>
+      root.querySelector<HTMLElement>(`[data-pc-slot-wrap="${i}"]`),
+    );
+    const selects = [0, 1, 2].map((i) =>
+      root.querySelector<HTMLSelectElement>(`[data-pc-select="${i}"]`),
+    );
+    const toggleThirdBtn = root.querySelector<HTMLButtonElement>('[data-pc-toggle-third]');
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-pc-copy]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-pc-reset]');
+    const statusEl = root.querySelector<HTMLElement>('[data-pc-status]');
+    const theadEl = root.querySelector<HTMLElement>('[data-pc-thead]');
+    const tbodyEl = root.querySelector<HTMLElement>('[data-pc-tbody]');
+    const mobileEl = root.querySelector<HTMLElement>('[data-pc-mobile]');
+    const presetBtns = root.querySelectorAll<HTMLButtonElement>('[data-pc-preset]');
+
+    let activeSlugs: string[] = parseCompareSlugs(
+      new URLSearchParams(window.location.search).get('compare'),
+      validSlugs,
+      payload.defaultSlugs ?? DEFAULT_COMPARE_SLUGS,
+    );
+
+    const announce = (msg: string) => {
+      if (statusEl) statusEl.textContent = msg;
+    };
+
+    const syncUrl = (push: boolean) => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('compare', activeSlugs.join(','));
+      if (push && window.location.href !== url.toString()) {
+        window.history.pushState({ compare: activeSlugs }, '', url.toString());
+      } else if (!push && window.location.href !== url.toString()) {
+        window.history.replaceState({ compare: activeSlugs }, '', url.toString());
+      }
+    };
+
+    const renderControls = () => {
+      const hasThird = activeSlugs.length >= 3;
+      if (slotWraps[2]) {
+        slotWraps[2].classList.toggle('hidden', !hasThird);
+      }
+      if (toggleThirdBtn) {
+        toggleThirdBtn.textContent = hasThird ? '− Compare 2 Only' : '+ Add 3rd Passport';
+      }
+
+      selects.forEach((sel, idx) => {
+        if (!sel) return;
+        const currentSlug = activeSlugs[idx];
+        if (currentSlug) sel.value = currentSlug;
+        Array.from(sel.options).forEach((opt) => {
+          opt.disabled = activeSlugs.includes(opt.value) && opt.value !== currentSlug;
+        });
+      });
+    };
+
+    const renderDesktop = (selected: ComparatorRecord[]) => {
+      if (!theadEl || !tbodyEl) return;
+
+      const headCols = selected
+        .map((c) => {
+          const badgeCls =
+            c.visaDataStatus === 'verified_official'
+              ? 'bg-emerald-100 text-emerald-950'
+              : 'bg-amber-100 text-amber-950';
+          const badgeLabel =
+            c.visaDataStatus === 'verified_official'
+              ? `Verified · ${c.lastVerified}`
+              : `Partially verified · ${c.lastVerified}`;
+          return `<th scope="col" class="border-l border-slate-200 bg-white align-top">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex min-w-0 items-center gap-2">
+                ${flagBadge(c.slug)}
+                <span class="truncate text-sm font-extrabold text-ink">${esc(c.name)}</span>
+              </div>
+              <a href="${esc(c.guideUrl)}" class="shrink-0 whitespace-nowrap text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink">Playbook &rarr;</a>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold ${badgeCls}">${esc(badgeLabel)}</span>
+            </div>
+          </th>`;
+        })
+        .join('');
+
+      theadEl.innerHTML = `<tr>
+        <th scope="col" class="w-48 bg-slate-50 text-xs font-extrabold uppercase tracking-wider text-ink-muted">Criterion</th>
+        ${headCols}
+      </tr>`;
+
+      const row1 = `<tr>
+        <th scope="row" class="border-l-4 border-l-sky-700 bg-sky-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-sky-950">WH Eligibility &amp; Age</th>
+        ${selected
+          .map((c) =>
+            c.whEligible
+              ? `<td class="border-l border-slate-100"><div><span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-950">Eligible</span><div class="mt-1 text-xs font-semibold text-ink">${esc(c.ageRange ?? '18–30')}</div></div></td>`
+              : `<td class="border-l border-slate-100"><div><span class="inline-flex items-center rounded-full bg-rose-100 px-2 py-0.5 text-xs font-extrabold text-rose-950">No WH Treaty</span><div class="mt-1 text-xs text-ink-muted">Student Visa (28h/wk) or Digital Nomad</div></div></td>`,
+          )
+          .join('')}
+      </tr>`;
+
+      const row2 = `<tr>
+        <th scope="row" class="border-l-4 border-l-amber-600 bg-amber-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-amber-950">Annual Quota</th>
+        ${selected
+          .map(
+            (c) => `<td class="border-l border-slate-100">
+              <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-extrabold ${QUOTA_BADGE_CLS[c.quota.tone]}">
+                <span class="h-2 w-2 rounded-full ${QUOTA_DOT_CLS[c.quota.tone]}" aria-hidden="true"></span>
+                <span>${esc(c.quota.badge)}</span>
+              </span>
+              <div class="mt-1 text-xs text-ink-muted">${esc(c.quota.detail)}</div>
+            </td>`,
+          )
+          .join('')}
+      </tr>`;
+
+      const row3 = `<tr>
+        <th scope="row" class="border-l-4 border-l-slate-700 bg-slate-50 px-4 py-3.5 text-left text-xs font-extrabold text-ink">Duration &amp; 2nd Visa</th>
+        ${selected
+          .map((c) => {
+            if (!c.whEligible) {
+              return `<td class="border-l border-slate-100"><div class="text-sm font-extrabold text-ink">${esc(c.stayDisplay)}</div><div class="mt-1 text-xs text-ink-muted">Student: up to 2 yrs · Digital Nomad: 6 mo</div></td>`;
+            }
+            const pillCls = c.repeatPossible
+              ? 'bg-emerald-100 text-emerald-950'
+              : 'bg-slate-100 text-ink';
+            const pillText = c.repeatPossible ? '2nd Visa Allowed' : 'Once in a lifetime';
+            const validity = c.entryValidity ? ` · Enter within ${esc(c.entryValidity)}` : '';
+            return `<td class="border-l border-slate-100">
+              <div class="text-sm font-extrabold text-ink">${esc(c.stayDisplay)}</div>
+              <div class="mt-1"><span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold ${pillCls}">${pillText}</span></div>
+              <div class="mt-1 text-xs text-ink-muted">${esc(c.maxStay ?? '')}${validity}</div>
+            </td>`;
+          })
+          .join('')}
+      </tr>`;
+
+      const row4 = `<tr>
+        <th scope="row" class="border-l-4 border-l-orange-600 bg-orange-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-orange-950">Official Visa Fee</th>
+        ${selected
+          .map((c) => {
+            const valCls =
+              c.fee.status === 'free'
+                ? 'text-money-dark'
+                : c.fee.status === 'confirm'
+                  ? 'text-amber-900'
+                  : 'text-ink';
+            const confirmLink =
+              c.fee.status === 'confirm'
+                ? `<a href="${esc(c.officialSourceUrl)}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink">Check embassy table &nearr;</a>`
+                : '';
+            return `<td class="border-l border-slate-100">
+              <div class="font-mono text-sm font-extrabold tabular-nums ${valCls}">${esc(c.fee.label)}</div>
+              <div class="mt-1 text-xs text-ink-muted">${esc(c.fee.note)}</div>
+              ${confirmLink}
+            </td>`;
+          })
+          .join('')}
+      </tr>`;
+
+      const row5 = `<tr class="row-proof-funds">
+        <th scope="row" class="border-l-4 border-l-slate-800 bg-slate-100 px-4 py-3.5 text-left text-xs font-extrabold text-ink">
+          <div>Proof of Funds</div>
+          <span class="mt-1 inline-flex items-center rounded-full border border-slate-400 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">Liquidity &ne; Cost</span>
+        </th>
+        ${selected
+          .map((c) => {
+            const valCls = c.proofOfFunds.status === 'confirm' ? 'text-amber-900' : 'text-ink';
+            const confirmLink =
+              c.proofOfFunds.status === 'confirm'
+                ? `<a href="${esc(c.officialSourceUrl)}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink">Confirm w/ embassy &nearr;</a>`
+                : '';
+            return `<td class="border-l border-slate-200">
+              <div class="font-mono text-sm font-extrabold tabular-nums ${valCls}">${esc(c.proofOfFunds.label)}</div>
+              <div class="mt-1 text-xs text-ink-muted">${esc(c.proofOfFunds.note)}</div>
+              ${confirmLink}
+            </td>`;
+          })
+          .join('')}
+      </tr>`;
+
+      const row6 = `<tr>
+        <th scope="row" class="border-l-4 border-l-[#047857] bg-emerald-50/70 px-4 py-3.5 text-left text-xs font-extrabold text-emerald-950">Day-1 Cushion Est.</th>
+        ${selected
+          .map(
+            (c) => `<td class="border-l border-slate-100">
+              <div class="font-mono text-sm font-extrabold text-ink tabular-nums">${esc(c.landingLocalFormatted)}</div>
+              <div class="mt-0.5 font-mono text-xs text-ink-muted tabular-nums">(${esc(c.landingJpyFormatted)} · 2-mo Tokyo est.)</div>
+              <a href="${esc(c.calculatorUrl)}" class="mt-1 inline-block text-xs font-bold text-money-dark underline underline-offset-2 hover:text-ink">Customize in ${esc(c.currency)} &rarr;</a>
+            </td>`,
+          )
+          .join('')}
+      </tr>`;
+
+      const row7 = `<tr>
+        <th scope="row" class="border-l-4 border-l-slate-500 bg-slate-50 px-4 py-3.5 text-left text-xs font-extrabold text-ink">Application Channel</th>
+        ${selected
+          .map((c) => {
+            const unit = c.channelLocationsCount === 1 ? 'mission' : 'missions';
+            return `<td class="border-l border-slate-100">
+              <div class="text-xs font-bold text-ink">${esc(c.channelAuthority)}</div>
+              <div class="mt-1 text-xs text-ink-muted">${c.channelLocationsCount} ${unit} (e.g., ${esc(c.channelFirstLocation)})</div>
+              <div class="mt-1 text-xs text-ink-muted">${esc(c.channelMode)}</div>
+              <a href="${esc(c.officialSourceUrl)}" target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-block text-xs font-bold text-[#9F2217] underline underline-offset-2 hover:text-ink">Official source &nearr;</a>
+            </td>`;
+          })
+          .join('')}
+      </tr>`;
+
+      tbodyEl.innerHTML = [row1, row2, row3, row4, row5, row6, row7].join('');
+    };
+
+    const renderMobile = (selected: ComparatorRecord[]) => {
+      if (!mobileEl) return;
+
+      const chips = selected
+        .map(
+          (c) => `<a href="${esc(c.guideUrl)}" class="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-ink no-underline shadow-2xs">
+            ${flagBadgeXs(c.slug)}
+            <span>${esc(c.shortName)}</span>
+            <span class="text-[#9F2217]">&rarr;</span>
+          </a>`,
+        )
+        .join('');
+
+      const sections = [
+        {
+          label: 'WH Eligibility & Age',
+          hdr: 'border-l-4 border-l-sky-700 bg-sky-50/70 text-sky-950',
+          dashed: false,
+          render: (c: ComparatorRecord) =>
+            c.whEligible
+              ? `<div class="text-xs text-ink"><span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-950">Eligible</span><span class="ml-1.5 font-semibold">${esc(c.ageRange ?? '18–30')}</span></div>`
+              : `<div class="text-xs text-ink"><span class="inline-flex items-center rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-extrabold text-rose-950">No WH Treaty</span><span class="ml-1.5 text-ink-muted">Student / Nomad route</span></div>`,
+        },
+        {
+          label: 'Annual Quota',
+          hdr: 'border-l-4 border-l-amber-600 bg-amber-50/70 text-amber-950',
+          dashed: false,
+          render: (c: ComparatorRecord) =>
+            `<div><span class="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-extrabold ${QUOTA_BADGE_CLS[c.quota.tone]}"><span class="h-1.5 w-1.5 rounded-full ${QUOTA_DOT_CLS[c.quota.tone]}" aria-hidden="true"></span><span>${esc(c.quota.badge)}</span></span><p class="mt-1 text-xs text-ink-muted">${esc(c.quota.detail)}</p></div>`,
+        },
+        {
+          label: 'Duration & 2nd Visa',
+          hdr: 'border-l-4 border-l-slate-700 bg-slate-50 text-ink',
+          dashed: false,
+          render: (c: ComparatorRecord) =>
+            `<div class="text-xs"><span class="font-extrabold text-ink">${esc(c.stayDisplay)}</span><span class="ml-1.5 text-ink-muted">${c.whEligible ? (c.repeatPossible ? '· 2nd Visa Allowed' : '· Once in a lifetime') : '· Student 2 yrs / Nomad 6 mo'}</span></div>`,
+        },
+        {
+          label: 'Official Visa Fee',
+          hdr: 'border-l-4 border-l-orange-600 bg-orange-50/70 text-orange-950',
+          dashed: false,
+          render: (c: ComparatorRecord) => {
+            const valCls =
+              c.fee.status === 'free'
+                ? 'text-money-dark'
+                : c.fee.status === 'confirm'
+                  ? 'text-amber-900'
+                  : 'text-ink';
+            return `<div class="text-xs"><span class="font-mono font-extrabold tabular-nums ${valCls}">${esc(c.fee.label)}</span><span class="ml-1.5 text-ink-muted">${esc(c.fee.note)}</span></div>`;
+          },
+        },
+        {
+          label: 'Proof of Funds',
+          hdr: 'border-l-4 border-l-slate-800 bg-slate-100 text-ink',
+          dashed: true,
+          render: (c: ComparatorRecord) => {
+            const valCls = c.proofOfFunds.status === 'confirm' ? 'text-amber-900' : 'text-ink';
+            return `<div class="text-xs"><span class="font-mono font-extrabold tabular-nums ${valCls}">${esc(c.proofOfFunds.label)}</span><p class="mt-0.5 text-ink-muted">${esc(c.proofOfFunds.note)}</p></div>`;
+          },
+        },
+        {
+          label: 'Day-1 Cushion Est.',
+          hdr: 'border-l-4 border-l-[#047857] bg-emerald-50/70 text-emerald-950',
+          dashed: false,
+          render: (c: ComparatorRecord) =>
+            `<div class="text-xs"><span class="font-mono font-extrabold text-ink tabular-nums">${esc(c.landingLocalFormatted)}</span><span class="ml-1 font-mono text-ink-muted tabular-nums">(${esc(c.landingJpyFormatted)})</span><a href="${esc(c.calculatorUrl)}" class="ml-2 font-bold text-money-dark underline">Adjust &rarr;</a></div>`,
+        },
+        {
+          label: 'Application Channel',
+          hdr: 'border-l-4 border-l-slate-500 bg-slate-50 text-ink',
+          dashed: false,
+          render: (c: ComparatorRecord) => {
+            const unit = c.channelLocationsCount === 1 ? 'mission' : 'missions';
+            return `<div class="text-xs text-ink-muted"><div class="font-bold text-ink">${esc(c.channelAuthority)}</div><div class="mt-0.5">${c.channelLocationsCount} ${unit} · ${esc(c.channelMode)}</div></div>`;
+          },
+        },
+      ];
+
+      const cardsHtml = sections
+        .map(
+          (sec) => `<section class="overflow-hidden rounded-2xl bg-white shadow-2xs ${sec.dashed ? 'border-2 border-dashed border-slate-700 bg-slate-50' : 'border border-slate-200'}">
+            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-extrabold ${sec.hdr}">
+              <h3>${esc(sec.label)}</h3>
+              ${sec.dashed ? '<span class="rounded-full border border-slate-400 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">Liquidity &ne; Cost</span>' : ''}
+            </div>
+            <div class="${sec.dashed ? 'divide-y divide-dashed divide-slate-300' : 'divide-y divide-slate-100'}">
+              ${selected
+                .map(
+                  (c) => `<div class="px-3.5 py-2.5">
+                    <div class="mb-1 flex items-center gap-1.5 text-xs font-bold text-ink-muted">${flagBadgeXs(c.slug)}<span>${esc(c.shortName)}</span></div>
+                    ${sec.render(c)}
+                  </div>`,
+                )
+                .join('')}
+            </div>
+          </section>`,
+        )
+        .join('');
+
+      mobileEl.innerHTML = `<div class="mb-3 flex flex-wrap gap-2">${chips}</div><div class="space-y-3">${cardsHtml}</div>`;
+    };
+
+    const renderAll = (opts?: { push?: boolean; announceText?: string }) => {
+      const selected = activeSlugs
+        .map((s) => recordMap.get(s))
+        .filter((r): r is ComparatorRecord => Boolean(r));
+      renderControls();
+      renderDesktop(selected);
+      renderMobile(selected);
+      if (opts?.push !== undefined) syncUrl(opts.push);
+      if (opts?.announceText) announce(opts.announceText);
+    };
+
+    selects.forEach((sel, idx) => {
+      sel?.addEventListener('change', () => {
+        const nextVal = sel.value;
+        const next = activeSlugs.map((slug, i) => (i === idx ? nextVal : slug));
+        activeSlugs = parseCompareSlugs(next.join(','), validSlugs, payload.defaultSlugs);
+        const names = activeSlugs.map((s) => recordMap.get(s)?.shortName ?? s).join(', ');
+        renderAll({ push: true, announceText: `Comparing ${names}. URL updated.` });
+      });
+    });
+
+    toggleThirdBtn?.addEventListener('click', () => {
+      if (activeSlugs.length >= 3) {
+        activeSlugs = activeSlugs.slice(0, 2);
+      } else {
+        const candidate = validSlugs.find((s) => !activeSlugs.includes(s));
+        if (candidate) activeSlugs = [...activeSlugs, candidate];
+      }
+      const names = activeSlugs.map((s) => recordMap.get(s)?.shortName ?? s).join(', ');
+      renderAll({ push: true, announceText: `Now comparing ${activeSlugs.length} passports: ${names}.` });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const raw = btn.dataset.pcPreset;
+        activeSlugs = parseCompareSlugs(raw, validSlugs, payload.defaultSlugs);
+        const names = activeSlugs.map((s) => recordMap.get(s)?.shortName ?? s).join(', ');
+        renderAll({ push: true, announceText: `Loaded preset: ${names}.` });
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      activeSlugs = [...payload.defaultSlugs];
+      renderAll({ push: true, announceText: 'Reset comparison to UK, Ireland, and Australia.' });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('compare', activeSlugs.join(','));
+      shareUrl.hash = 'compare-passports';
+      const text = shareUrl.toString();
+      try {
+        await navigator.clipboard.writeText(text);
+        if (copyBtn) copyBtn.textContent = 'Link Copied!';
+        announce('Comparison share link copied to clipboard.');
+        window.setTimeout(() => {
+          if (copyBtn) copyBtn.textContent = 'Copy Share Link';
+        }, 2000);
+      } catch {
+        announce(`Share URL: ${text}`);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      activeSlugs = parseCompareSlugs(
+        new URLSearchParams(window.location.search).get('compare'),
+        validSlugs,
+        payload.defaultSlugs,
+      );
+      renderAll();
+    });
+
+    // Hydrate from ?compare= query param on initial load
+    const initialParam = new URLSearchParams(window.location.search).get('compare');
+    if (initialParam) {
+      renderAll({ push: false });
+    } else {
+      renderControls();
+    }
+  }
+
+  initPassportComparator();
+</script>

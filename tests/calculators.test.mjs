@@ -21,6 +21,13 @@ import { GUIDES } from '../src/data/guides.ts';
 import { JOURNEY_GUIDE_ORDER, JOURNEY_STAGES, getAdjacentJourneyGuides } from '../src/data/journey.ts';
 import { inferPassportFromLanguage, inferPassportFromTimezone } from '../src/lib/timezone-passport.ts';
 import { getFlagSvg, resolveFlagCode } from '../src/lib/flags.ts';
+import {
+  DEFAULT_COMPARE_SLUGS,
+  formatComparatorFee,
+  formatComparatorProofOfFunds,
+  getQuotaTrafficLight,
+  parseCompareSlugs,
+} from '../src/lib/comparator.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -372,19 +379,19 @@ test('Turn 6 Bible Edition enforces 20-country embassy playbooks and strict null
   }
 });
 
-test('journey.ts connects all 5 stages and 13 guides sequentially with zero orphans', () => {
+test('journey.ts connects all 5 stages and 14 guides sequentially with zero orphans', () => {
   assert.equal(JOURNEY_STAGES.length, 5);
-  assert.equal(GUIDES.length, 13);
-  assert.equal(JOURNEY_GUIDE_ORDER.length, 13);
-  assert.equal(new Set(JOURNEY_GUIDE_ORDER).size, 13);
+  assert.equal(GUIDES.length, 14);
+  assert.equal(JOURNEY_GUIDE_ORDER.length, 14);
+  assert.equal(new Set(JOURNEY_GUIDE_ORDER).size, 14);
 
   const first = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[0]);
   assert.equal(first.prevGuide, null);
   assert.equal(first.nextGuide?.slug, JOURNEY_GUIDE_ORDER[1]);
 
-  const last = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[12]);
+  const last = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[13]);
   assert.equal(last.nextGuide, null);
-  assert.equal(last.prevGuide?.slug, JOURNEY_GUIDE_ORDER[11]);
+  assert.equal(last.prevGuide?.slug, JOURNEY_GUIDE_ORDER[12]);
 
   for (let i = 0; i < JOURNEY_GUIDE_ORDER.length; i += 1) {
     const slug = JOURNEY_GUIDE_ORDER[i];
@@ -392,6 +399,8 @@ test('journey.ts connects all 5 stages and 13 guides sequentially with zero orph
     const adj = getAdjacentJourneyGuides(slug);
     assert.ok(adj.currentStage && adj.currentStage.stage >= 1 && adj.currentStage.stage <= 5);
   }
+
+  assert.ok(JOURNEY_STAGES[3].guideSlugs.includes('best-cities-japan-working-holiday-2027'));
 });
 
 test('calculateJapanIncomeAndTax handles 0h/¥0, WH Uber Quests, Student blocking, and Juminzei rules', () => {
@@ -607,4 +616,51 @@ test('all 20 passport slugs resolve to unique 4:3 inline SVG flags (never fallba
     assert.match(svg, /viewBox="0 0 64 48"/, `${p.slug} flag must use 4:3 viewBox="0 0 64 48"`);
   }
   assert.equal(seenCodes.size, 20);
+});
+
+test('PassportComparator helpers parse URL slugs, classify quota traffic light, and keep 0 != null', () => {
+  const validSlugs = passports.map((p) => p.slug);
+  const symbols = costs.fx_reference_meta.symbols;
+
+  // URL parsing
+  assert.deepEqual(parseCompareSlugs(null, validSlugs), [...DEFAULT_COMPARE_SLUGS]);
+  assert.deepEqual(parseCompareSlugs('uk,ireland,australia', validSlugs), ['uk', 'ireland', 'australia']);
+  assert.deepEqual(parseCompareSlugs(' USA , ITALY ', validSlugs), ['usa', 'italy']);
+  assert.deepEqual(parseCompareSlugs('uk,uk,australia,canada,france', validSlugs), ['uk', 'australia', 'canada']);
+  assert.deepEqual(parseCompareSlugs('ireland', validSlugs), ['ireland', 'australia']);
+  assert.deepEqual(parseCompareSlugs('australia', validSlugs), ['australia', 'uk']);
+  assert.deepEqual(parseCompareSlugs('invalid-slug', validSlugs), [...DEFAULT_COMPARE_SLUGS]);
+
+  // Quota traffic light
+  const au = passports.find((p) => p.slug === 'australia');
+  const se = passports.find((p) => p.slug === 'sweden');
+  const uk = passports.find((p) => p.slug === 'uk');
+  const is = passports.find((p) => p.slug === 'iceland');
+  const it = passports.find((p) => p.slug === 'italy');
+  const us = passports.find((p) => p.slug === 'usa');
+  const sg = passports.find((p) => p.slug === 'singapore');
+
+  assert.equal(getQuotaTrafficLight(au).tone, 'emerald');
+  assert.equal(getQuotaTrafficLight(se).tone, 'emerald');
+  assert.equal(getQuotaTrafficLight(uk).tone, 'amber');
+  assert.equal(getQuotaTrafficLight(is).tone, 'amber');
+  assert.match(getQuotaTrafficLight(is).detail, /Tight annual cap/);
+  assert.equal(getQuotaTrafficLight(it).tone, 'amber');
+  assert.equal(getQuotaTrafficLight(us).tone, 'rose');
+  assert.equal(getQuotaTrafficLight(sg).tone, 'rose');
+
+  // Strict 0 vs null vs non-WH fee & proof formatting
+  assert.equal(formatComparatorFee(au, symbols).label, 'Free (0)');
+  assert.equal(formatComparatorFee(au, symbols).status, 'free');
+  assert.equal(formatComparatorFee(uk, symbols).label, 'Confirm w/ Embassy');
+  assert.equal(formatComparatorFee(uk, symbols).status, 'confirm');
+  assert.equal(formatComparatorFee(us, symbols).label, 'N/A (No WH)');
+  assert.equal(formatComparatorFee(us, symbols).status, 'na');
+
+  assert.equal(formatComparatorProofOfFunds(au, symbols).status, 'verified');
+  assert.equal(formatComparatorProofOfFunds(au, symbols).label, 'A$2,500');
+  assert.equal(formatComparatorProofOfFunds(uk, symbols).status, 'confirm');
+  assert.equal(formatComparatorProofOfFunds(uk, symbols).label, 'Confirm w/ Embassy');
+  assert.equal(formatComparatorProofOfFunds(us, symbols).status, 'student_ref');
+  assert.equal(formatComparatorProofOfFunds(us, symbols).label, '¥1.5M–¥2.0M (Student COE)');
 });

@@ -93,11 +93,15 @@ assert(
   passports.length === 20,
   `Expected exactly 20 passport markets in passports.json (got ${passports.length})`,
 );
+assert(
+  GUIDES.length === 14,
+  `Expected exactly 14 guides in guides.ts (got ${GUIDES.length})`,
+);
 
 const htmlFiles = walkHtml(distDir);
 assert(
-  htmlFiles.length === 42,
-  `Expected exactly 42 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
+  htmlFiles.length === 43,
+  `Expected exactly 43 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
 );
 
 function resolveInternalHref(rawHref) {
@@ -261,14 +265,27 @@ for (const relHtml of htmlFiles) {
   if (guideRelPaths.has(relHtml)) {
     const hasArticle = parsedSchemas.some((s) => s['@type'] === 'Article');
     const faqSchema = parsedSchemas.find((s) => s['@type'] === 'FAQPage');
+    const minFaqs = relHtml === 'guides/best-cities-japan-working-holiday-2027.html' ? 5 : 4;
     assert(hasArticle, `${relHtml}: missing Article JSON-LD`);
     assert(
-      faqSchema && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= 4,
-      `${relHtml}: missing FAQPage JSON-LD with >= 4 questions`,
+      faqSchema && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= minFaqs,
+      `${relHtml}: missing FAQPage JSON-LD with >= ${minFaqs} questions`,
     );
     assert(
       html.includes('id="guide-desktop-progress-bar"'),
       `${relHtml}: missing unified #guide-desktop-progress-bar`,
+    );
+    assert(
+      html.includes('data-passport-context-bar'),
+      `${relHtml}: missing PassportContextBar ([data-passport-context-bar])`,
+    );
+    assert(
+      html.includes('data-sidebar-toc-aside'),
+      `${relHtml}: missing GuideSidebarAside ([data-sidebar-toc-aside])`,
+    );
+    assert(
+      html.includes('data-mobile-toc-root'),
+      `${relHtml}: missing GuideMobileToc ([data-mobile-toc-root])`,
     );
   }
 
@@ -399,6 +416,36 @@ assert(
   'index.html: forbidden HeroInboundMap SVG ([data-hero-inbound-map]) must be removed',
 );
 
+// Sprint V4.3 Guards: PassportComparator on /visa-checker, deep links on / & /countries, Guide #14 layout
+const visaCheckerHtml = fs.readFileSync(path.join(distDir, 'visa-checker.html'), 'utf8');
+assert(
+  visaCheckerHtml.includes('id="compare-passports"') &&
+    visaCheckerHtml.includes('data-passport-comparator') &&
+    visaCheckerHtml.includes('row-proof-funds'),
+  'visa-checker.html: missing PassportComparator (#compare-passports, data-passport-comparator, row-proof-funds)',
+);
+
+const compareDeepLinkRx = /<a\b[^>]*\bhref="\/visa-checker#compare-passports"/i;
+assert(
+  compareDeepLinkRx.test(indexHtml),
+  'index.html: missing direct link to /visa-checker#compare-passports',
+);
+assert(
+  compareDeepLinkRx.test(countriesHtml),
+  'countries.html: missing direct link to /visa-checker#compare-passports',
+);
+
+const bestCitiesHtml = fs.readFileSync(
+  path.join(distDir, 'guides/best-cities-japan-working-holiday-2027.html'),
+  'utf8',
+);
+for (const marker of ['city-grid', 'city-card', 'guide-table-cards', 'community-tip']) {
+  assert(
+    bestCitiesHtml.includes(marker),
+    `guides/best-cities-japan-working-holiday-2027.html: missing required "${marker}" markup`,
+  );
+}
+
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 broken links, 0 personal names, 0 IntersectionObserver, 0 orphan CSS classes, 0 low-contrast white-on-light-green elements)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, PassportComparator OK, ${GUIDES.length} guides w/ full wayfinding & FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 broken links, 0 personal names, 0 IntersectionObserver, 0 orphan CSS classes, 0 low-contrast white-on-light-green elements)`,
 );

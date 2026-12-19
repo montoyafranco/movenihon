@@ -59,10 +59,11 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     title: 'Housing, Daily Life & Banking',
     shortTitle: 'Housing & Daily Life',
     tagline:
-      'Avoid the 5× apartment move-in trap, cut daily Tokyo spend with local supermarkets and waribiki hours, lock a 070/080/090 voice number, and open Yucho Bank.',
+      'Choose your landing city or ward, avoid the 5× apartment move-in trap, cut daily Tokyo spend with local supermarkets and waribiki hours, lock a 070/080/090 voice number, and open Yucho Bank.',
     accentColor: 'sky',
     tools: [],
     guideSlugs: [
+      'best-cities-japan-working-holiday-2027',
       'tokyo-sharehouses-vs-apartments',
       'cheap-living-tokyo-street-hacks',
       'japan-sim-esim-phone-number',

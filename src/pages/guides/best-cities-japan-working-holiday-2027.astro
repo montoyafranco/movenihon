@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'best-cities-japan-working-holiday-2027')!;
+
+const tocItems = [
+  { id: 'how-to-choose', label: 'How to Pick Your First Base' },
+  { id: 'city-comparison', label: '5 Cities & Seasonal Bases' },
+  { id: 'monthly-costs', label: '2027 Monthly Cost Comparison' },
+  { id: 'split-year-strategy', label: 'The Split-Year WH Strategy' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Is Tokyo or Osaka better if I speak zero Japanese on a Working Holiday?',
+    answer:
+      'Tokyo gives you a noticeably larger pool of English-friendly hospitality jobs, international sharehouses, language exchange shifts, and high-volume delivery areas. Osaka is cheaper for rent and food, yet most front-of-house service jobs outside Namba and Dotonbori tourist blocks expect conversational Japanese.',
+  },
+  {
+    question: 'How much can you realistically save during a winter Resort Baito season in Niseko or Hakuba?',
+    answer:
+      'A disciplined winter worker earning ¥1,300–¥1,600/hour across 38–45 hours per week while paying ¥0–¥25,000/month for staff dorm accommodation typically banks ¥350,000–¥550,000 net between mid-December and late March—even after buying winter gear and socializing on days off.',
+  },
+  {
+    question: 'When do applications open for Japan winter ski resort jobs?',
+    answer:
+      'Major hospitality operators in Niseko, Furano, and Hakuba open English-speaking hiring between late August and October for a December start. Applying by November still catches late cancellations, but waiting until December leaves mostly short-term housekeeping gaps.',
+  },
+  {
+    question: 'Can I move between cities—say Sapporo to Tokyo—mid-way through my Working Holiday?',
+    answer:
+      'Yes. Working Holiday holders can live anywhere in Japan without employer sponsorship. You simply file a Moving-Out Notice (Tenshutsu-todoke) at your current city hall up to 14 days before leaving, then register your new address (Tennyu-todoke) and transfer National Health Insurance within 14 days of moving in.',
+  },
+  {
+    question: 'Why is Fukuoka cheaper than Tokyo, and what is the catch for Working Holiday holders?',
+    answer:
+      'Fukuoka sharehouses often sit ¥15,000–¥25,000/month below outer Tokyo wards, the airport is five minutes from Hakata Station by subway, and winters are mild. The catch is a thinner local job market for non-Japanese speakers and lower statutory minimum wages compared with Tokyo or Osaka.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
+
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="min-w-0 lg:col-span-8">
+        <GuideBreadcrumbBar slug={guide.slug} category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="housing" />
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="street"
+          badgeLabel="2027 City & Budget Comparison"
+          hideBreadcrumb={true}
+        />
+
+        <QuickSummaryCard
+          metricLabel="Monthly Cost Range"
+          metricValue="¥105k–¥210k"
+          bullets={[
+            'Outer Tokyo (Adachi-ku, Nerima-ku) beats central wards by ¥30,000–¥50,000/mo while keeping Tokyo wages and English jobs.',
+            'Osaka cuts rent and food costs further and links directly to Kyoto, Kobe, and Nara—best value city for balanced living.',
+            'Fukuoka and Sapporo offer the lowest year-round rents, but demand stronger Japanese or remote savings to stay cash-positive.',
+            'Niseko, Hakuba, and Furano ski seasons (Dec–Mar) function as a savings engine: cheap dorms, bundled meals, and ¥1,200–¥1,600/h pay.',
+          ]}
+        />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Picking your landing city shapes your cashflow more than any flight deal or supermarket coupon. Most first-time Working Holiday arrivals default to central Tokyo out of habit, burn half their savings on a ¥95,000 room near Shinjuku, and panic by Month 3. On the flip side, movers who fly straight into a smaller city with zero Japanese often save on rent only to sit idle for six weeks hunting for shifts.
+          </p>
+          <p>
+            This comparison uses 2027 sharehouse rates, local wage floors, and real arrival trade-offs across Japan&apos;s five practical Working Holiday bases—including the winter ski season route that lets you bank cash before moving into a major city.
+          </p>
+
+          <h2 id="how-to-choose">1. How to Pick Your First Base (Rent-to-Wage Reality)</h2>
+          <p>
+            Treat your first city choice as a ratio, not a sticker price. A cheaper room only wins if local hourly wages and shift volume cover your fixed burn inside your actual Japanese level:
+          </p>
+          <ul>
+            <li><strong>Little or no Japanese (pre-JLPT N3):</strong> Tokyo&apos;s outer 23 wards and winter ski resorts (Niseko, Hakuba, Furano) generate the highest volume of English-accessible work—hospitality, kitchen prep, hostel reception, factory night shifts, and app delivery (WH holders only).</li>
+            <li><strong>Conversational Japanese (N3–N2) or existing savings:</strong> Osaka delivers the strongest balance between rent, dining prices, and central Kansai transit. Fukuoka works well if you value ocean access, mild weather, and a compact downtown over high local wages.</li>
+            <li><strong>Summer heat tolerance &amp; winter bills:</strong> Tokyo, Osaka, and Fukuoka turn humid from July through September, pushing AC bills up by ¥4,000–¥8,000/month. Sapporo stays pleasant in July and August, then swings the other way with heating costs from December through March.</li>
+          </ul>
+
+          <div class="community-tip">
+            <span class="community-tip-badge">MoveNihon Editorial Note</span>
+            <p>
+              Do not treat &ldquo;Tokyo&rdquo; as one housing market. A private sharehouse room in Shibuya or Minato-ku behaves like London Zone 1, while Adachi-ku or Nerima-ku (25–35 minutes out on the Chiyoda, Hibiya, or Seibu lines) competes directly with Osaka on rent while still paying Tokyo wages.
+            </p>
+          </div>
+
+          <h2 id="city-comparison">2. Five Practical Bases for Working Holiday 2027</h2>
+          <p>
+            Compare neighborhoods, realistic sharehouse rent, job access, and the exact reason you might want to skip each option:
+          </p>
+
+          <div class="not-prose city-grid">
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Tokyo (Outer vs. Central)</h3>
+                <span class="city-badge">Best for Jobs</span>
+              </div>
+              <div class="city-rent">
+                Outer: <span data-jpy="50000">¥50k</span>–<span data-jpy="66000">¥66k</span> · Central: <span data-jpy="85000">¥85k</span>–<span data-jpy="120000">¥120k</span>
+              </div>
+              <div class="city-tags">
+                <span class="city-tag">Adachi-ku</span>
+                <span class="city-tag">Nerima-ku</span>
+                <span class="city-tag">Shinjuku / Shibuya</span>
+              </div>
+              <p>
+                Fastest landing path for zero-Japanese arrivals. Outer wards like Kita-Senju, Ayase, and Nerima keep rent manageable while unlocking Tokyo&apos;s highest hourly pay, massive sharehouse inventory, and peak Uber Eats Quest bonuses.
+              </p>
+              <ul>
+                <li><strong>Wages:</strong> <span data-jpy="1200">¥1,200</span>–<span data-jpy="1550">¥1,550</span>/hr typical entry range</li>
+                <li><strong>Skip if:</strong> You hate packed commuter trains or insist on living inside the Yamanote Loop on a starter budget</li>
+              </ul>
+            </article>
+
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Osaka</h3>
+                <span class="city-badge">Best Balance</span>
+              </div>
+              <div class="city-rent">
+                Sharehouse: <span data-jpy="42000">¥42k</span>–<span data-jpy="60000">¥60k</span> / mo
+              </div>
+              <div class="city-tags">
+                <span class="city-tag">Umeda</span>
+                <span class="city-tag">Namba</span>
+                <span class="city-tag">Tennoji</span>
+              </div>
+              <p>
+                Japan&apos;s most livable big-city budget play. Cheap eats, friendly street culture, and 30–50 minute commuter trains to Kyoto, Kobe, and Nara make weekends affordable without burning Shinkansen cash.
+              </p>
+              <ul>
+                <li><strong>Wages:</strong> <span data-jpy="1150">¥1,150</span>–<span data-jpy="1350">¥1,350</span>/hr in hospitality &amp; retail</li>
+                <li><strong>Skip if:</strong> You speak zero Japanese and want Week-1 desk or corporate gigs—Tokyo still absorbs newcomers faster</li>
+              </ul>
+            </article>
+
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Fukuoka</h3>
+                <span class="city-badge">Lifestyle Pick</span>
+              </div>
+              <div class="city-rent">
+                Sharehouse: <span data-jpy="38000">¥38k</span>–<span data-jpy="55000">¥55k</span> / mo
+              </div>
+              <div class="city-tags">
+                <span class="city-tag">Hakata</span>
+                <span class="city-tag">Tenjin</span>
+                <span class="city-tag">Ohori Park</span>
+              </div>
+              <p>
+                Compact, coastal, and easy to cycle across. Fukuoka Airport connects directly to Hakata Station in five minutes, winters stay mild, and dining out runs noticeably cheaper than Kanto.
+              </p>
+              <ul>
+                <li><strong>Wages:</strong> <span data-jpy="1050">¥1,050</span>–<span data-jpy="1250">¥1,250</span>/hr local service range</li>
+                <li><strong>Skip if:</strong> You need fast local cashflow without Japanese or remote savings—English hiring is far thinner than Tokyo</li>
+              </ul>
+            </article>
+
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Sapporo</h3>
+                <span class="city-badge">Lowest Rent</span>
+              </div>
+              <div class="city-rent">
+                Sharehouse: <span data-jpy="35000">¥35k</span>–<span data-jpy="52000">¥52k</span> / mo
+              </div>
+              <div class="city-tags">
+                <span class="city-tag">Odori</span>
+                <span class="city-tag">Kita-ku</span>
+                <span class="city-tag">Susukino</span>
+              </div>
+              <p>
+                Lowest sharehouse pricing of any major Japanese metro, walkable grid streets, and crisp 25&deg;C summers. Works cleanly as a spring-to-autumn base before jumping into Hokkaido ski resorts.
+              </p>
+              <ul>
+                <li><strong>Winter note:</strong> Add <span data-jpy="10000">¥10k</span>–<span data-jpy="18000">¥18k</span>/mo heating (Dec–Mar)</li>
+                <li><strong>Skip if:</strong> You dislike heavy snow, indoor winter commutes, or relying on a smaller hospitality job pool</li>
+              </ul>
+            </article>
+
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Niseko / Hakuba / Furano</h3>
+                <span class="city-badge">Savings Engine</span>
+              </div>
+              <div class="city-rent">
+                Staff dorm: <span data-jpy="0">¥0</span>–<span data-jpy="25000">¥25k</span> / mo
+              </div>
+              <div class="city-tags">
+                <span class="city-tag">Resort Baito</span>
+                <span class="city-tag">Dec–Mar</span>
+                <span class="city-tag">Lift Pass</span>
+              </div>
+              <p>
+                International ski towns built around seasonal Working Holiday staff. Employers frequently bundle subsidized dorms, staff meals, and a full-season lift pass—letting you bank cash fast with basic or zero Japanese.
+              </p>
+              <ul>
+                <li><strong>Wages:</strong> <span data-jpy="1250">¥1,250</span>–<span data-jpy="1650">¥1,650</span>/hr (+ seasonal overtime)</li>
+                <li><strong>Skip if:</strong> You want year-round stability—apply Aug–Oct, as towns empty out sharply by early April</li>
+              </ul>
+            </article>
+          </div>
+
+          <h2 id="monthly-costs">3. Monthly Cost Comparison (2027 Real Estimates)</h2>
+          <p>
+            Totals below cover a single resident living in a furnished sharehouse (or staff dorm) with groceries, local transit, phone, utilities, and first-year municipal National Health Insurance. They exclude flights, initial move-in fees, and embassy Proof of Funds liquidity.
+          </p>
+
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <caption class="sr-only">2027 monthly cost of living comparison across five Japan Working Holiday bases</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Base / City</th>
+                  <th scope="col">Sharehouse Rent</th>
+                  <th scope="col">Lean–Balanced / Mo</th>
+                  <th scope="col">Wage &amp; Key Trade-Off</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-recommended">
+                  <td data-label="Base / City" class="font-bold text-ink">Tokyo (Adachi / Nerima)</td>
+                  <td data-label="Sharehouse Rent" class="font-mono tabular-nums"><span data-jpy="50000">¥50k</span>–<span data-jpy="66000">¥66k</span></td>
+                  <td data-label="Lean–Balanced / Mo" class="font-mono font-bold text-ink tabular-nums"><span data-jpy="128000">¥128k</span>–<span data-jpy="158000">¥158k</span></td>
+                  <td data-label="Wage & Key Trade-Off">Highest wages &amp; English job depth; 25–35 min commute</td>
+                </tr>
+                <tr>
+                  <td data-label="Base / City" class="font-bold text-ink">Tokyo (Central Wards)</td>
+                  <td data-label="Sharehouse Rent" class="font-mono tabular-nums"><span data-jpy="85000">¥85k</span>–<span data-jpy="120000">¥120k</span></td>
+                  <td data-label="Lean–Balanced / Mo" class="font-mono font-bold text-ink tabular-nums"><span data-jpy="170000">¥170k</span>–<span data-jpy="210000">¥210k</span></td>
+                  <td data-label="Wage & Key Trade-Off">Walkable nightlife &amp; schools; eats savings rapidly</td>
+                </tr>
+                <tr>
+                  <td data-label="Base / City" class="font-bold text-ink">Osaka</td>
+                  <td data-label="Sharehouse Rent" class="font-mono tabular-nums"><span data-jpy="42000">¥42k</span>–<span data-jpy="60000">¥60k</span></td>
+                  <td data-label="Lean–Balanced / Mo" class="font-mono font-bold text-ink tabular-nums"><span data-jpy="115000">¥115k</span>–<span data-jpy="145000">¥145k</span></td>
+                  <td data-label="Wage & Key Trade-Off">Lower dining &amp; rent; Kansai day trips built in</td>
+                </tr>
+                <tr>
+                  <td data-label="Base / City" class="font-bold text-ink">Fukuoka</td>
+                  <td data-label="Sharehouse Rent" class="font-mono tabular-nums"><span data-jpy="38000">¥38k</span>–<span data-jpy="55000">¥55k</span></td>
+                  <td data-label="Lean–Balanced / Mo" class="font-mono font-bold text-ink tabular-nums"><span data-jpy="105000">¥105k</span>–<span data-jpy="132000">¥132k</span></td>
+                  <td data-label="Wage & Key Trade-Off">Mild climate &amp; calm pace; fewer zero-Japanese jobs</td>
+                </tr>
+                <tr>
+                  <td data-label="Base / City" class="font-bold text-ink">Sapporo</td>
+                  <td data-label="Sharehouse Rent" class="font-mono tabular-nums"><span data-jpy="35000">¥35k</span>–<span data-jpy="52000">¥52k</span></td>
+                  <td data-label="Lean–Balanced / Mo" class="font-mono font-bold text-ink tabular-nums"><span data-jpy="105000">¥105k</span>–<span data-jpy="140000">¥140k</span></td>
+                  <td data-label="Wage & Key Trade-Off">Great summer base; heating spike Dec–Mar</td>
+                </tr>
+                <tr>
+                  <td data-label="Base / City" class="font-bold text-ink">Niseko / Hakuba / Furano</td>
+                  <td data-label="Sharehouse Rent" class="font-mono tabular-nums"><span data-jpy="0">¥0</span>–<span data-jpy="25000">¥25k</span> (dorm)</td>
+                  <td data-label="Lean–Balanced / Mo" class="font-mono font-bold text-money-dark tabular-nums"><span data-jpy="45000">¥45k</span>–<span data-jpy="85000">¥85k</span></td>
+                  <td data-label="Wage & Key Trade-Off">Seasonal savings engine; ends sharply in April</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="community-tip">
+            <span class="community-tip-badge">MoveNihon Editorial Note</span>
+            <p>
+              In regional cities like Fukuoka and Sapporo, check whether a sharehouse quotes utility fees separately or bundles them. In winter, Hokkaido heating bills routinely add ¥10,000–¥18,000 per month on unbundled leases—erasing the apparent rent advantage over a warm outer-Tokyo room.
+            </p>
+          </div>
+
+          <h2 id="split-year-strategy">4. The Split-Year Working Holiday Strategy</h2>
+          <p>
+            You do not have to commit all 12 or 24 months to one zip code. A proven two-phase playbook pairs a seasonal savings stint with an urban base:
+          </p>
+          <ol class="step-list">
+            <li>
+              <strong>Months 1–4 — Winter Ski Season (Dec–Mar):</strong> Land on a Resort Baito contract in Hakuba, Niseko, or Furano. Subsidized staff housing and shift meals cut fixed costs to the bone, letting you stack roughly <span data-jpy="350000">¥350,000</span>–<span data-jpy="550000">¥550,000</span> while sorting your phone number and Japan Post Bank account.
+            </li>
+            <li>
+              <strong>Transition Week — File <em>Tenshutsu-todoke</em>:</strong> Visit your departing town hall up to 14 days before moving out to pick up your Moving-Out Certificate, then register your new urban address (<em>Tennyu-todoke</em>) and transfer National Health Insurance within 14 days of arrival. See the exact counter sequence in our <a href="/guides/first-14-days-in-japan">First 14 Days in Japan Guide</a>.
+            </li>
+            <li>
+              <strong>Months 5–12 — Tokyo Outer Ward or Osaka:</strong> Move into a no-guarantor sharehouse in Adachi-ku, Nerima-ku, or Osaka with your winter cash buffer already in Yucho Bank. Pair it with payroll hospitality or Working Holiday delivery shifts from our <a href="/guides/working-in-japan-2027-wh-vs-student">Working in Japan 2027 Guide</a>.
+            </li>
+          </ol>
+
+          <div class="community-tip">
+            <span class="community-tip-badge">MoveNihon Editorial Note</span>
+            <p>
+              If your passport allows a 2-year Working Holiday (UK, Canada, New Zealand, Ireland, Germany, Denmark, or Austria), run the same split in reverse during summer—Sapporo or Okinawa seasonal hospitality keeps you out of Tokyo&apos;s August heat while preserving your savings buffer. Check which passport gives you repeat access in our <a href="/visa-checker#compare-passports">2–3 Passport Comparator</a>.
+            </p>
+          </div>
+
+          <CalloutBox variant="tip" title="Run Your City Numbers Before Booking Housing">
+            <p>
+              Compare outer-ward sharehouse tiers against traditional furnished studios in our <a href="/guides/tokyo-sharehouses-vs-apartments">Tokyo Sharehouses vs. Apartments Guide</a>, then test your exact landing runway and monthly burn inside the <a href="/tokyo-budget-calculator">2027 Tokyo Budget Calculator</a>.
+            </p>
+          </CalloutBox>
+        </div>
+
+        <AffiliateDisclosure class="mt-6 mb-3" />
+        <div class="mb-6 grid gap-4 sm:grid-cols-2">
+          <PartnerLink id="oakhouse" ctaText="Compare Tokyo & Osaka sharehouses" />
+          <PartnerLink id="gg-house" ctaText="Check budget outer-ward rooms" />
+        </div>
+
+        <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

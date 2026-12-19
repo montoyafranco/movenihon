@@ -189,4 +189,17 @@ export const GUIDES: GuideMeta[] = [
     featured: true,
     relatedPartners: ['wise'],
   },
+  {
+    slug: 'best-cities-japan-working-holiday-2027',
+    title: 'Best Cities for Japan Working Holiday 2027: Rent, Wages & Resort Baito',
+    shortTitle: 'Best Cities Japan WH 2027',
+    category: 'Housing',
+    readTime: '8 min read',
+    summary:
+      'Side-by-side 2027 comparison of outer Tokyo wards, Osaka, Fukuoka, Sapporo, and winter ski Resort Baito (Niseko, Hakuba, Furano)—real sharehouse rents, hourly wages, seasonal bills, and split-year strategy.',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    featured: true,
+    relatedPartners: ['oakhouse', 'gg-house', 'wise'],
+  },
 ];
