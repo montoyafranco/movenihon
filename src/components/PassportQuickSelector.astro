@@ -184,7 +184,7 @@ function getWhIconClass(whEligible: boolean | null): string {
       <div class={getBannerClass(initialEval.workingHoliday.eligible)} data-pqs-banner>
         <div class="flex items-center gap-3">
           <span
-            class="inline-flex h-12 w-12 items-center justify-center rounded-full ring-2 ring-white/50 shadow-md overflow-hidden shrink-0"
+            class="inline-flex h-9 aspect-[4/3] items-center justify-center rounded-[4px] ring-1 ring-white/40 shadow-md overflow-hidden shrink-0"
             data-pqs-flag
             aria-hidden="true"
             set:html={getFlagSvg(initialEval.slug)}

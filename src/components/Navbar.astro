@@ -75,12 +75,12 @@ const passportMeta = passports.map((p) => ({
         >
           <span
             data-nav-passport-icon
-            class="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-full"
+            class="inline-flex shrink-0 items-center justify-center"
             aria-hidden="true"
           >
             {routePassport ? (
               <span
-                class="block h-full w-full ring-1 ring-black/10 rounded-full overflow-hidden"
+                class="block h-3.5 aspect-[4/3] overflow-hidden rounded-[3px] ring-1 ring-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                 set:html={getFlagSvg(routePassport.slug)}
               />
             ) : (
@@ -274,12 +274,36 @@ const passportMeta = passports.map((p) => ({
       setMenuOpen(!expanded);
     });
 
+    const resetPassportUi = () => {
+      if (iconEl) {
+        iconEl.innerHTML =
+          '<svg class="h-4 w-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>';
+      }
+      if (labelEl) {
+        labelEl.textContent = 'Passport';
+        labelEl.classList.remove('font-mono');
+      }
+      optionBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className =
+          'flex min-h-[36px] min-w-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-left text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer';
+      });
+      if (promptEl) {
+        promptEl.classList.remove('hidden');
+        promptEl.classList.add('block');
+      }
+      if (actionsEl) {
+        actionsEl.classList.add('hidden');
+        actionsEl.classList.remove('flex');
+      }
+    };
+
     const applyPassportUi = (slug: string, persistAndBroadcast: boolean) => {
       const entry = passportMap.get(slug);
       if (!entry) return;
 
       if (iconEl) {
-        iconEl.innerHTML = `<span class="block h-full w-full overflow-hidden rounded-full ring-1 ring-black/10">${getFlagSvg(resolveFlagCode(entry.slug))}</span>`;
+        iconEl.innerHTML = `<span class="block h-3.5 aspect-[4/3] overflow-hidden rounded-[3px] ring-1 ring-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.08)]">${getFlagSvg(resolveFlagCode(entry.slug))}</span>`;
       }
       if (labelEl) {
         labelEl.textContent = entry.code;
@@ -367,12 +391,16 @@ const passportMeta = passports.map((p) => ({
       } catch (_) {}
     }
 
-    // Listen for selections made in PassportQuickSelector
+    // Listen for selections made in PassportQuickSelector or PassportContextBar
     window.addEventListener('mn:passport-change', (ev: Event) => {
       const custom = ev as CustomEvent<{ slug?: string; source?: string }>;
       if (custom.detail?.source === 'navbar') return;
-      const nextSlug = custom.detail?.slug;
-      if (nextSlug && passportMap.has(nextSlug)) {
+      const nextSlug = custom.detail?.slug ?? '';
+      if (nextSlug === '') {
+        resetPassportUi();
+        return;
+      }
+      if (passportMap.has(nextSlug)) {
         applyPassportUi(nextSlug, false);
       }
     });

@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PassportQuickSelector from '../components/PassportQuickSelector.astro';
 import CountryCard from '../components/CountryCard.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import FlagIcon from '../components/FlagIcon.astro';
-import HeroInboundMap from '../components/HeroInboundMap.astro';
 import passportsData from '../data/passports.json';
 import costsData from '../data/tokyo-costs-2027.json';
 import { GUIDES } from '../data/guides';
@@ -19,303 +17,537 @@ const featuredPassports = TIER1_SLUGS
   .map((slug) => passports.find((p) => p.slug === slug))
   .filter((p): p is PassportRecord => Boolean(p));
 const otherPassports = passports.filter((p) => !tier1Set.has(p.slug));
+const orderedPassports = [...featuredPassports, ...otherPassports];
+
+const MOBILE_LABELS: Record<string, string> = {
+  usa: 'USA',
+  australia: 'Australia',
+  uk: 'UK',
+  canada: 'Canada',
+  'new-zealand': 'NZ',
+  ireland: 'Ireland',
+  singapore: 'Singapore',
+  germany: 'Germany',
+  netherlands: 'Netherlands',
+  france: 'France',
+  'hong-kong': 'Hong Kong',
+  malta: 'Malta',
+};
+
+const OTHER_CODES: Record<string, string> = {
+  singapore: 'SG',
+  germany: 'DE',
+  netherlands: 'NL',
+  france: 'FR',
+  'hong-kong': 'HK',
+  malta: 'MT',
+};
+
+const otherCodesLabel = otherPassports
+  .map((p) => OTHER_CODES[p.slug] ?? p.shortName.slice(0, 2).toUpperCase())
+  .join(', ');
 
 const currencyCount = Object.keys(costs.fx_reference_meta.rates_per_unit).length;
-const heroFlagCodes = ['us', 'au', 'gb', 'ca', 'nz', 'ie'] as const;
+const heroFlagCodes = ['us', 'au', 'gb', 'ca', 'nz', 'ie', 'sg', 'de', 'nl', 'fr'] as const;
 ---
 
 <BaseLayout
-  title="MoveNihon — Stop Dreaming About Japan. Make the Move."
-  description={`Real numbers, verified visa rules across ${passports.length} inbound passports, ${GUIDES.length} flagship money guides, and 2027 Tokyo landing budgets in ${currencyCount} currencies.`}
+  title="MoveNihon — Move to Japan in 2027"
+  description={`Compare real visa paths across ${passports.length} inbound passports, calculate your 2027 Tokyo budget in ${currencyCount} currencies, and explore ${GUIDES.length} universal relocation guides—zero agency bias.`}
 >
-  <!-- Hero + Above-the-fold PassportQuickSelector -->
-  <section class="relative overflow-hidden border-b border-slate-200/90">
-    <!-- Luminous Wahori-inspired atmosphere -->
+  <!-- Section 1: Centered Luminous Hero (no embedded form box) -->
+  <section class="relative overflow-hidden border-b border-slate-200/80">
     <div
       class="pointer-events-none absolute inset-0 z-0"
       aria-hidden="true"
-      style="background: linear-gradient(180deg, #EFF8F7 0%, #F0F9FF 42%, #FAFAF9 100%);"
+      style="background: linear-gradient(180deg, #F0F7FA 0%, #F6FBF9 48%, #FAFAF9 100%);"
     ></div>
     <div
       class="pointer-events-none absolute inset-0 z-0"
       aria-hidden="true"
-      style="background: radial-gradient(36% 48% at 64% 38%, rgba(217, 56, 41, 0.055) 0%, rgba(217, 56, 41, 0) 75%);"
+      style="background: radial-gradient(42% 48% at 50% 70%, rgba(217, 56, 41, 0.08) 0%, rgba(217, 56, 41, 0) 75%);"
     ></div>
 
-    <!-- Inline inbound route map (English markets -> Japan) -->
-    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <HeroInboundMap />
-    </div>
-
-    <!-- Subtle light veil behind text column for >= 4.5:1 legibility -->
-    <div
-      class="pointer-events-none absolute inset-0 z-0"
-      aria-hidden="true"
-      style="background: radial-gradient(62% 72% at 22% 24%, rgba(250, 250, 249, 0.86) 0%, rgba(250, 250, 249, 0.42) 55%, rgba(250, 250, 249, 0) 85%);"
-    ></div>
-
-    <div class="relative z-10 mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9 lg:py-12">
-      <div class="max-w-3xl">
-        <div class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-ink-muted shadow-2xs backdrop-blur-xs whitespace-nowrap sm:gap-2 sm:px-3 sm:py-1 sm:text-xs">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand sm:h-2 sm:w-2" aria-hidden="true"></span>
-          <span>2027 Japan Guides · {passports.length} Markets Verified</span>
-        </div>
-
-        <!-- Compact SVG flag strip (-> JP) -->
-        <div class="mt-2 flex flex-nowrap items-center gap-1.5 sm:mt-2.5">
-          <span class="sr-only">English-speaking markets moving to Japan</span>
-          {heroFlagCodes.map((code) => (
-            <FlagIcon code={code} size="sm" class="bg-white ring-1 ring-black/10" />
-          ))}
-          <span class="px-0.5 text-xs font-extrabold leading-none text-brand" aria-hidden="true">&rarr;</span>
-          <span
-            class="inline-flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-xs ring-1 ring-black/15"
-            aria-hidden="true"
-          >
-            <svg class="block h-full w-full" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <rect width="64" height="64" fill="#FFFFFF" />
-              <circle cx="32" cy="32" r="16" fill="#D93829" />
-            </svg>
-          </span>
-        </div>
-
-        <h1 class="mt-2.5 text-[1.65rem] leading-[1.15] font-extrabold tracking-tight text-ink sm:mt-3.5 sm:text-5xl">
-          Stop dreaming about Japan. <span class="text-brand">Make the move.</span>
-        </h1>
-        <p class="mt-2 max-w-xl text-sm leading-snug text-ink-muted sm:mt-3 sm:text-base sm:leading-relaxed">
-          Your visa path, real Tokyo math, and Day-1 cushion—built for English-speaking movers.
-        </p>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 pt-7 pb-9 text-center sm:px-6 sm:py-14 lg:py-20">
+      <div class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-[11px] font-bold text-ink-muted shadow-xs backdrop-blur-xs whitespace-nowrap sm:text-xs">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+        <span>Official 2027 Visa Rules · {passports.length} Markets</span>
       </div>
 
-      <div class="mt-4 sm:mt-6">
-        <PassportQuickSelector initialSlug={passports[0]?.slug ?? 'usa'} />
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:mt-5 sm:gap-2">
+        <span class="sr-only">Supported 2027 inbound passport markets</span>
+        {heroFlagCodes.map((code) => (
+          <FlagIcon code={code} size="hero" />
+        ))}
+      </div>
+
+      <h1 class="mt-4 text-3xl leading-[1.1] font-extrabold tracking-tight text-ink sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
+        Move to Japan in{' '}
+        <span class="relative inline-block text-brand">
+          2027.
+          <span
+            class="pointer-events-none absolute inset-x-0 -bottom-1 h-2 rounded-full bg-brand/15 sm:h-2.5"
+            aria-hidden="true"
+          ></span>
+        </span>
+      </h1>
+
+      <p class="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-ink-muted sm:mt-5 sm:text-lg">
+        Compare real visa paths, calculate your 2027 Tokyo budget, and plan Day 1—zero agency bias.
+      </p>
+
+      <div class="mt-6 flex flex-col items-center justify-center sm:mt-8">
+        <a
+          href="/visa-checker"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-bold text-white no-underline shadow-[0_10px_25px_rgba(217,56,41,0.28)] transition-all hover:-translate-y-0.5 hover:bg-brand-dark sm:text-base"
+        >
+          <span>Check your visa &amp; budget in 30s</span>
+          <span aria-hidden="true">&#10022;</span>
+        </a>
+
+        <a
+          href="/tokyo-budget-calculator"
+          class="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-ink-muted transition-colors hover:text-brand sm:text-sm"
+        >
+          <span>Calculate Tokyo 2027 costs directly</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Start With Your Passport (Featured 6 Cards + Link to /countries) -->
-  <section id="countries" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-money-dark">
-          Direction: Home Country &rarr; Japan
-        </span>
-        <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-          Start With Your Passport
-        </h2>
-        <p class="mt-1 text-sm text-ink-muted">
-          Most-searched 2027 inbound playbooks. Every card shows real visa path, annual quota, and estimated Day-1 cash in local currency.
-        </p>
-        <p class="mt-2 font-mono text-xs font-semibold text-slate-600">
-          Showing {featuredPassports.length} of {passports.length} verified markets
-        </p>
-      </div>
-      <a
-        href="/countries"
-        class="inline-flex shrink-0 items-center justify-center rounded-full bg-ink px-5 py-2.5 text-center text-sm font-bold text-white shadow-xs transition-colors hover:bg-slate-800 sm:whitespace-nowrap"
-      >
-        View all {passports.length} passport playbooks &rarr;
-      </a>
+  <!-- Section 2: Clean Country Explorer -->
+  <section id="countries" class="mx-auto max-w-6xl px-4 pt-6 pb-12 sm:px-6 sm:py-16">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-money-dark">
+        {passports.length} Passport Playbooks · 2027 Edition
+      </span>
+      <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+        Where are you moving from?
+      </h2>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {featuredPassports.map((country) => (
+    <div
+      class="mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+      role="group"
+      aria-label="Filter passport playbooks"
+    >
+      <button
+        type="button"
+        data-home-filter="all"
+        aria-pressed="true"
+        class="rounded-full border border-ink bg-ink px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer sm:py-2"
+      >
+        All ({passports.length})
+      </button>
+      <button
+        type="button"
+        data-home-filter="wh-eligible"
+        aria-pressed="false"
+        class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer sm:py-2"
+      >
+        Working Holiday
+      </button>
+      <button
+        type="button"
+        data-home-filter="repeat"
+        aria-pressed="false"
+        class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer sm:py-2"
+      >
+        2-Year Stay
+      </button>
+      <button
+        type="button"
+        data-home-filter="no-cap"
+        aria-pressed="false"
+        class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer sm:py-2"
+      >
+        No Quota Cap
+      </button>
+      <button
+        type="button"
+        data-home-filter="student-nomad"
+        aria-pressed="false"
+        class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer sm:py-2"
+      >
+        Student / Nomad
+      </button>
+    </div>
+
+    <!-- Desktop airy grid (12 cards) -->
+    <div
+      class="mt-7 hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3"
+      data-home-desktop-grid
+    >
+      {orderedPassports.map((country) => (
         <CountryCard country={country} costs={costs} />
       ))}
     </div>
 
-    <details class="group mt-5 rounded-xl border border-slate-200 bg-white">
-      <summary class="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 text-sm font-bold text-ink hover:bg-slate-50/70 rounded-xl [&::-webkit-details-marker]:hidden">
-        <span>
-          See all {passports.length} passport playbooks
-          <span class="ml-1.5 font-mono text-xs font-semibold text-slate-500">(+{otherPassports.length} more)</span>
-        </span>
-        <span class="inline-block text-xs text-slate-500 transition-transform duration-150 group-open:rotate-180" aria-hidden="true">&#9662;</span>
-      </summary>
-      <div class="grid grid-cols-1 gap-5 border-t border-slate-100 p-4 md:grid-cols-2 lg:grid-cols-3">
-        {otherPassports.map((country) => (
-          <CountryCard country={country} costs={costs} />
-        ))}
-      </div>
-    </details>
-  </section>
-
-  <!-- 4-Layer Evidence Trust Strip -->
-  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h2 class="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-          Four Strict Evidence Layers — Zero Guessing
-        </h2>
-        <p class="mt-1 text-sm text-ink-muted">
-          Every number on MoveNihon is labeled by source so government rules never blur into street estimates.
-        </p>
-      </div>
-      <a href="/about" class="text-sm font-bold text-brand hover:text-brand-dark">
-        Read our methodology &rarr;
-      </a>
-    </div>
-
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-xl border border-slate-200 border-t-2 border-t-emerald-500 bg-white p-4 shadow-2xs">
-        <SourceBadge type="official" date={costs.fx_reference_meta.as_of} />
-        <h3 class="mt-3 text-sm font-extrabold text-ink">Primary Government Rules</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
-          Verified directly against MOFA Japan, ISA Japan, and the Embassy of Japan in your home country.
-        </p>
+    <!-- Mobile compact 3-column Tier-1 grid + closed details for remaining 6 -->
+    <div class="mt-5 md:hidden" data-home-mobile-wrap>
+      <div class="grid grid-cols-3 gap-2" data-home-mobile-primary>
+        {featuredPassports.map((country) => {
+          const isWh = country.working_holiday.eligible;
+          return (
+            <a
+              href={`/move-from/${country.slug}`}
+              data-home-mobile-tile
+              data-wh-eligible={isWh ? 'true' : 'false'}
+              data-repeat={country.wh_highlights.repeat_possible ? 'true' : 'false'}
+              data-no-cap={country.wh_highlights.no_annual_cap ? 'true' : 'false'}
+              class="flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200/90 bg-white px-1.5 py-2.5 text-center no-underline shadow-2xs transition-colors hover:border-slate-300 hover:bg-slate-50"
+            >
+              <FlagIcon code={country.slug} size="tile" />
+              <span class="mt-1.5 max-w-full truncate text-xs font-extrabold text-ink">
+                {MOBILE_LABELS[country.slug] ?? country.shortName}
+              </span>
+              <span
+                class={`mt-1 inline-block rounded-full px-1.5 py-0.5 text-[10px] leading-tight font-bold whitespace-nowrap ${
+                  isWh
+                    ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-500/20'
+                    : 'bg-rose-50 text-brand-dark ring-1 ring-brand/20'
+                }`}
+              >
+                {country.wh_highlights.stay_display}
+              </span>
+            </a>
+          );
+        })}
       </div>
 
-      <div class="rounded-xl border border-slate-200 border-t-2 border-t-sky-500 bg-white p-4 shadow-2xs">
-        <SourceBadge type="math" date={costs.fx_reference_meta.as_of} />
-        <h3 class="mt-3 text-sm font-extrabold text-ink">Transparent 2027 Math</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
-          JPY baselines converted at dated mid-market rates, keeping bank liquidity strictly out of spending totals.
-        </p>
-      </div>
-
-      <div class="rounded-xl border border-slate-200 border-t-2 border-t-amber-500 bg-white p-4 shadow-2xs">
-        <SourceBadge type="street" />
-        <h3 class="mt-3 text-sm font-extrabold text-ink">Tokyo Street Reality</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
-          Practical move-in friction, sharehouse pros/cons, and 28h part-time enforcement — never packaged as guarantees.
-        </p>
-      </div>
-
-      <div class="rounded-xl border border-slate-200 border-t-2 border-t-rose-500 bg-white p-4 shadow-2xs">
-        <SourceBadge type="unverified" />
-        <h3 class="mt-3 text-sm font-extrabold text-ink">Explicit Consular Gaps</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
-          If an embassy fee or bank threshold cannot be confirmed in a primary source, we show a confirmation flag instead of guessing.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Tools Grid -->
-  <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-    <div class="grid gap-6 md:grid-cols-2">
-      <a
-        href="/visa-checker"
-        class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-ink hover:shadow-md"
-      >
-        <div>
-          <span class="inline-block rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-brand">
-            Interactive Tool 01
+      <details class="group mt-3" data-home-mobile-details>
+        <summary
+          data-home-mobile-summary
+          class="flex min-h-[40px] cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-ink shadow-2xs [&::-webkit-details-marker]:hidden"
+        >
+          <span>See {otherPassports.length} more markets: {otherCodesLabel}</span>
+          <span
+            class="inline-block text-[10px] text-slate-500 transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          >
+            &#9662;
           </span>
-          <h2 class="mt-3 text-xl font-extrabold text-ink group-hover:text-brand transition-colors">
-            Japan Passport Visa Checker &amp; Matrix
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Compare Working Holiday eligibility, age limits, 2-year repeat rules, Student Visa 28h rules, and Digital Nomad ¥10M thresholds side by side across all {passports.length} passports.
-          </p>
+        </summary>
+        <div class="mt-2 grid grid-cols-3 gap-2" data-home-mobile-secondary>
+          {otherPassports.map((country) => {
+            const isWh = country.working_holiday.eligible;
+            return (
+              <a
+                href={`/move-from/${country.slug}`}
+                data-home-mobile-tile
+                data-wh-eligible={isWh ? 'true' : 'false'}
+                data-repeat={country.wh_highlights.repeat_possible ? 'true' : 'false'}
+                data-no-cap={country.wh_highlights.no_annual_cap ? 'true' : 'false'}
+                class="flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200/90 bg-white px-1.5 py-2.5 text-center no-underline shadow-2xs transition-colors hover:border-slate-300 hover:bg-slate-50"
+              >
+                <FlagIcon code={country.slug} size="tile" />
+                <span class="mt-1.5 max-w-full truncate text-xs font-extrabold text-ink">
+                  {MOBILE_LABELS[country.slug] ?? country.shortName}
+                </span>
+                <span
+                  class={`mt-1 inline-block rounded-full px-1.5 py-0.5 text-[10px] leading-tight font-bold whitespace-nowrap ${
+                    isWh
+                      ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-500/20'
+                      : 'bg-rose-50 text-brand-dark ring-1 ring-brand/20'
+                  }`}
+                >
+                  {country.wh_highlights.stay_display}
+                </span>
+              </a>
+            );
+          })}
         </div>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-ink">
-          Open Visa Checker <span aria-hidden="true">&rarr;</span>
-        </span>
-      </a>
+      </details>
+    </div>
 
+    <div class="mt-6 text-center">
       <a
-        href="/tokyo-budget-calculator"
-        class="group flex flex-col justify-between rounded-2xl border border-emerald-200 bg-white p-6 shadow-xs transition-all hover:border-money hover:shadow-md"
+        href="/countries"
+        class="inline-flex items-center gap-1 text-xs font-bold text-ink-muted transition-colors hover:text-brand sm:text-sm"
       >
-        <div>
-          <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-money-dark">
-            Interactive Tool 02
-          </span>
-          <h2 class="mt-3 text-xl font-extrabold text-ink group-hover:text-money-dark transition-colors">
-            2027 Tokyo Landing Cushion &amp; Tuition Calculator
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Model out-of-pocket launch cash across 4 strict buckets, toggle 6- or 12-month language school tuition, switch between {currencyCount} currencies, and test 28h/week monthly cashflow coverage.
-          </p>
-        </div>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-money-dark">
-          Open 2027 Calculator <span aria-hidden="true">&rarr;</span>
-        </span>
+        <span>Browse full directory with search &amp; filters</span>
+        <span aria-hidden="true">&rarr;</span>
       </a>
     </div>
   </section>
 
-  <!-- Essential 2027 Survival Guides -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <span class="inline-block rounded-full bg-slate-200/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink">
-          Deep-Dive Playbooks · {GUIDES.length} Guides
+  <!-- Section 3: 2x2 Bento Grid — Universal Japan Roadmap -->
+  <section class="border-t border-slate-200/70">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="inline-block rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+          Universal Japan Roadmap · {GUIDES.length} Guides
         </span>
         <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-          Essential 2027 Survival Guides
+          Once you land in Tokyo, the rules are the same.
         </h2>
-        <p class="mt-1 text-sm text-ink-muted">
-          Transparent Tokyo cost breakdowns, unbiased school rules, sharehouse math, phone numbers, banking sequence, and NHI coverage.
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+          One canonical playbook per topic—automatically adapted to your passport&apos;s currency and visa rules without duplicated pages.
         </p>
       </div>
-      <a href="/guides" class="text-sm font-bold text-brand hover:text-brand-dark">
-        Browse all {GUIDES.length} guides &rarr;
-      </a>
-    </div>
 
-    <div class="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {GUIDES.map((guide) => (
-        <a
-          href={`/guides/${guide.slug}`}
-          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 no-underline shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="rounded-full bg-surface border border-slate-200 px-2.5 py-0.5 font-bold text-ink-muted">
-                {guide.category}
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- Step 01 -->
+        <div class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+          <div class="h-1 w-full bg-money" aria-hidden="true"></div>
+          <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <span class="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-money-dark">
+                Step 01 · Budget
               </span>
-              <span class="font-mono text-slate-500">{guide.readTime}</span>
+              <h3 class="mt-3 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+                Real 2027 Tokyo Budget &amp; Ward Rents
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                Compare Budget, Balanced, and 1K apartment tiers in JPY plus outer-ward rent reality and the Year-2 residence tax spike.
+              </p>
             </div>
-            <h3 class="mt-3 text-base font-extrabold leading-snug text-ink transition-colors group-hover:text-brand">
-              {guide.title}
-            </h3>
-            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
-              {guide.summary}
-            </p>
+            <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs font-bold">
+              <a
+                href="/guides/tokyo-cost-of-living-2027"
+                class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1.5 text-money-dark no-underline transition-colors hover:bg-emerald-100"
+              >
+                Cost of Living Guide &rarr;
+              </a>
+              <a
+                href="/tokyo-budget-calculator"
+                class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-ink no-underline transition-colors hover:border-ink hover:bg-slate-50"
+              >
+                Budget Calculator &rarr;
+              </a>
+            </div>
           </div>
-          <span class="mt-4 inline-flex items-center gap-1 border-t border-slate-100 pt-3 text-xs font-bold text-ink group-hover:text-brand">
-            Read 2027 guide <span aria-hidden="true">&rarr;</span>
-          </span>
-        </a>
-      ))}
+        </div>
+
+        <!-- Step 02 -->
+        <div class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+          <div class="h-1 w-full bg-brand" aria-hidden="true"></div>
+          <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <span class="inline-block rounded-full bg-rose-50 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+                Step 02 · Visa &amp; Study
+              </span>
+              <h3 class="mt-3 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+                Visas, Language Schools &amp; the 28h Cap
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                Understand how &ldquo;free&rdquo; school agencies earn commissions, real 6- and 12-month tuition, COE cutoffs, and work-hour rules.
+              </p>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs font-bold">
+              <a
+                href="/guides/japan-language-schools-without-agency-bias"
+                class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-3 py-1.5 text-brand-dark no-underline transition-colors hover:bg-rose-100"
+              >
+                Language Schools Guide &rarr;
+              </a>
+              <a
+                href="/visa-checker"
+                class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-ink no-underline transition-colors hover:border-ink hover:bg-slate-50"
+              >
+                Visa Checker &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+          <div class="h-1 w-full bg-sky-500" aria-hidden="true"></div>
+          <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <span class="inline-block rounded-full bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-800">
+                Step 03 · Housing
+              </span>
+              <h3 class="mt-3 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+                Sharehouses vs. the 5&times; Apartment Trap
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                Why standard Tokyo leases demand 4&ndash;6 months upfront (key money, guarantor, appliances) and how to verify Juminhyo support first.
+              </p>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs font-bold">
+              <a
+                href="/guides/tokyo-sharehouses-vs-apartments"
+                class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-sky-900 no-underline transition-colors hover:bg-sky-100"
+              >
+                Sharehouses vs. Apartments &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+          <div class="h-1 w-full bg-amber-500" aria-hidden="true"></div>
+          <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <span class="inline-block rounded-full bg-amber-50 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                Step 04 · Week 1
+              </span>
+              <h3 class="mt-3 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+                SIM, Banking, Wise &amp; NHI Sequence
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                Follow the exact arrival order: Residence Card, ward registration, Japanese 070/080/090 number, starter bank account, and NHI enrollment.
+              </p>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs font-bold">
+              <a
+                href="/guides/japan-sim-esim-phone-number"
+                class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1.5 text-amber-900 no-underline transition-colors hover:bg-amber-100"
+              >
+                SIM / Phone &rarr;
+              </a>
+              <a
+                href="/guides/banking-wise-money-japan"
+                class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-ink no-underline transition-colors hover:border-ink hover:bg-slate-50"
+              >
+                Banking &amp; Wise &rarr;
+              </a>
+              <a
+                href="/guides/japan-health-travel-insurance"
+                class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-ink no-underline transition-colors hover:border-ink hover:bg-slate-50"
+              >
+                NHI &amp; Insurance &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Editorial Methodology Section -->
-  <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-    <div class="overflow-hidden rounded-2xl border border-slate-800 bg-ink text-white">
+  <!-- Section 4: Compact 4-Layer Editorial Methodology -->
+  <section class="mx-auto max-w-6xl px-4 pt-4 pb-8 sm:px-6">
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
       <div class="tokyo-transit-bar" aria-hidden="true"></div>
-      <div class="p-6 sm:p-10">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div class="lg:col-span-8">
-            <span class="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
-              Zero School Agency Bias · MoveNihon Editorial Team
-            </span>
-            <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              How MoveNihon Editorial Works — Real Numbers, Zero Funnel Hype
+      <div class="p-5 sm:p-7">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-base font-extrabold tracking-tight text-ink sm:text-lg">
+              MoveNihon Editorial Team · 4-Layer Evidence Standard
             </h2>
-            <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Most &quot;move to Japan&quot; sites are lead-gen funnels for language schools that hide real move-in fees or gloss over visa caps. The MoveNihon Editorial Team separates official Japanese immigration rules from realistic Tokyo budgets so you land with clear eyes and enough cash.
+            <p class="mt-0.5 text-xs text-ink-muted sm:text-sm">
+              Official immigration rules never blur into street estimates or school sales copy.
             </p>
           </div>
-          <div class="flex flex-col gap-3 lg:col-span-4">
-            <a
-              href="/about"
-              class="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-ink transition-colors hover:bg-slate-100"
-            >
-              How We Verify Data
-            </a>
-            <a
-              href="/disclaimer"
-              class="inline-flex items-center justify-center rounded-xl border border-slate-600 px-5 py-3 text-sm font-bold text-slate-200 transition-colors hover:bg-slate-800"
-            >
-              Commercial &amp; Legal Disclosure
-            </a>
+          <div class="flex shrink-0 items-center gap-4 text-xs font-bold">
+            <a href="/about" class="text-brand hover:text-brand-dark">Methodology &rarr;</a>
+            <a href="/disclaimer" class="text-ink-muted hover:text-ink">Disclosures</a>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-slate-200/80 bg-surface p-3.5">
+            <SourceBadge type="official" date={costs.fx_reference_meta.as_of} />
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Rules checked directly against MOFA, ISA, and home-country Japanese embassies.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200/80 bg-surface p-3.5">
+            <SourceBadge type="math" date={costs.fx_reference_meta.as_of} />
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              JPY budgets converted at dated mid-market rates, separating liquidity from spend.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200/80 bg-surface p-3.5">
+            <SourceBadge type="street" />
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Real Tokyo arrival friction and move-in patterns—never framed as guarantees.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200/80 bg-surface p-3.5">
+            <SourceBadge type="unverified" />
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Missing embassy fees or thresholds are flagged clearly instead of guessed.
+            </p>
           </div>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function initHomeExplorer() {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-home-filter]');
+    const desktopCards = document.querySelectorAll<HTMLElement>('[data-home-desktop-grid] [data-country-card]');
+    const mobileTiles = document.querySelectorAll<HTMLElement>('[data-home-mobile-tile]');
+    const mobilePrimary = document.querySelector<HTMLElement>('[data-home-mobile-primary]');
+    const mobileSecondary = document.querySelector<HTMLElement>('[data-home-mobile-secondary]');
+    const mobileDetails = document.querySelector<HTMLDetailsElement>('[data-home-mobile-details]');
+    const mobileSummary = document.querySelector<HTMLElement>('[data-home-mobile-summary]');
+
+    if (!filterButtons.length) return;
+
+    const ACTIVE_BTN_CLASS =
+      'rounded-full border border-ink bg-ink px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer sm:py-2';
+    const INACTIVE_BTN_CLASS =
+      'rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer sm:py-2';
+
+    const matchesFilter = (el: HTMLElement, filter: string) => {
+      const isWh = el.dataset.whEligible === 'true';
+      const isRepeat = el.dataset.repeat === 'true';
+      const isNoCap = el.dataset.noCap === 'true';
+      if (filter === 'all') return true;
+      if (filter === 'wh-eligible') return isWh;
+      if (filter === 'repeat') return isRepeat;
+      if (filter === 'no-cap') return isNoCap;
+      if (filter === 'student-nomad') return !isWh;
+      return true;
+    };
+
+    const applyFilter = (filter: string) => {
+      filterButtons.forEach((btn) => {
+        const isActive = (btn.dataset.homeFilter ?? 'all') === filter;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.className = isActive ? ACTIVE_BTN_CLASS : INACTIVE_BTN_CLASS;
+      });
+
+      desktopCards.forEach((card) => {
+        card.classList.toggle('hidden', !matchesFilter(card, filter));
+      });
+
+      let primaryVisible = 0;
+      let secondaryVisible = 0;
+      mobileTiles.forEach((tile) => {
+        const visible = matchesFilter(tile, filter);
+        tile.classList.toggle('hidden', !visible);
+        if (visible) {
+          if (mobilePrimary?.contains(tile)) primaryVisible += 1;
+          if (mobileSecondary?.contains(tile)) secondaryVisible += 1;
+        }
+      });
+
+      const isFiltering = filter !== 'all';
+      if (mobilePrimary) {
+        mobilePrimary.classList.toggle('hidden', primaryVisible === 0);
+      }
+      if (mobileDetails) {
+        if (isFiltering) {
+          mobileDetails.open = true;
+          mobileDetails.classList.toggle('hidden', secondaryVisible === 0);
+        } else {
+          mobileDetails.open = false;
+          mobileDetails.classList.remove('hidden');
+        }
+      }
+      if (mobileSummary) {
+        mobileSummary.classList.toggle('hidden', isFiltering);
+      }
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.homeFilter ?? 'all');
+      });
+    });
+  }
+
+  initHomeExplorer();
+</script>
