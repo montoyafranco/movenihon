@@ -19,15 +19,16 @@ import {
 import { AFFILIATE_REL, getAffiliateHref } from '../src/data/affiliates.ts';
 import { GUIDES } from '../src/data/guides.ts';
 import { JOURNEY_GUIDE_ORDER, JOURNEY_STAGES, getAdjacentJourneyGuides } from '../src/data/journey.ts';
-import { inferPassportFromTimezone } from '../src/lib/timezone-passport.ts';
+import { inferPassportFromLanguage, inferPassportFromTimezone } from '../src/lib/timezone-passport.ts';
+import { getFlagSvg, resolveFlagCode } from '../src/lib/flags.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const passports = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/passports.json'), 'utf8'));
 const costs = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/tokyo-costs-2027.json'), 'utf8'));
 
-test('12-market passport matrix enforces WH rules for USA, Singapore, and 10 WH partners', () => {
-  assert.equal(passports.length, 12);
+test('20-market passport matrix enforces WH rules for USA, Singapore, and 18 WH partners', () => {
+  assert.equal(passports.length, 20);
 
   for (const nonWhSlug of ['usa', 'singapore']) {
     const record = passports.find((p) => p.slug === nonWhSlug);
@@ -49,6 +50,14 @@ test('12-market passport matrix enforces WH rules for USA, Singapore, and 10 WH 
     'france',
     'hong-kong',
     'malta',
+    'sweden',
+    'norway',
+    'denmark',
+    'finland',
+    'austria',
+    'iceland',
+    'italy',
+    'portugal',
   ];
 
   for (const slug of whSlugs) {
@@ -59,7 +68,7 @@ test('12-market passport matrix enforces WH rules for USA, Singapore, and 10 WH 
     assert.ok(evaluated.calculatorUrl.includes(`country=${slug}`));
   }
 
-  for (const partialSlug of ['uk', 'hong-kong', 'malta']) {
+  for (const partialSlug of ['uk', 'hong-kong', 'malta', 'norway', 'finland', 'austria', 'iceland']) {
     const record = passports.find((p) => p.slug === partialSlug);
     const evaluated = evaluatePassportPaths(record, costs);
     assert.equal(evaluated.workingHoliday.hasUnverifiedConsularFields, true, `${partialSlug} should flag unverified consular fields`);
@@ -174,8 +183,9 @@ test('Calculator v2 calculateYearOneProjection adds tuition modes without mixing
   assert.equal(oneYr.totalLaunchOutOfPocketJpy, 592500 + 850000);
 });
 
-test('FX conversion accurately converts across all 9 supported currencies including SGD and HKD', () => {
+test('FX conversion accurately converts across all 13 supported currencies including Nordic FX', () => {
   const rates = costs.fx_reference_meta.rates_per_unit;
+  assert.equal(Object.keys(rates).length, 13);
   assert.equal(convertFromJpy(161800, 'USD', rates), 1000);
   assert.equal(convertFromJpy(207800, 'GBP', rates), 1000);
   assert.equal(convertFromJpy(104500, 'AUD', rates), 1000);
@@ -184,6 +194,10 @@ test('FX conversion accurately converts across all 9 supported currencies includ
   assert.equal(convertFromJpy(174000, 'EUR', rates), 1000);
   assert.equal(convertFromJpy(121600, 'SGD', rates), 1000);
   assert.equal(convertFromJpy(20800, 'HKD', rates), 1000);
+  assert.equal(convertFromJpy(15350, 'SEK', rates), 1000);
+  assert.equal(convertFromJpy(16080, 'NOK', rates), 1000);
+  assert.equal(convertFromJpy(23120, 'DKK', rates), 1000);
+  assert.equal(convertFromJpy(1260, 'ISK', rates), 1000);
   assert.equal(convertFromJpy(123456, 'JPY', rates), 123456);
 
   assert.throws(() => convertFromJpy(100000, 'ZZZ', rates), /Unsupported or invalid currency/);
@@ -332,7 +346,7 @@ test('Turn 4 consular closure locks UK, Hong Kong, and Malta primary sources and
   assert.doesNotMatch(JSON.stringify(malta), /it\.emb-japan\.go\.jp|20260401/i);
 });
 
-test('Turn 6 Bible Edition enforces 12-country embassy playbooks and strict null vs 0', () => {
+test('Turn 6 Bible Edition enforces 20-country embassy playbooks and strict null vs 0', () => {
   const uk = passports.find((p) => p.slug === 'uk');
   assert.equal(uk.working_holiday.official_fee_local, null);
   assert.equal(uk.working_holiday.proof_of_funds_local, null);
@@ -498,7 +512,7 @@ test('uber-eats-jp affiliate stays inactive until referral URL approved; HK keep
   assert.ok(hk.working_holiday.note.includes('22,000'));
 });
 
-test('inferPassportFromTimezone maps all 12 markets cleanly and returns null for unknown', () => {
+test('inferPassportFromTimezone maps all 20 markets cleanly and returns null for unknown', () => {
   assert.equal(inferPassportFromTimezone('America/New_York'), 'usa');
   assert.equal(inferPassportFromTimezone('America/Toronto'), 'canada');
   assert.equal(inferPassportFromTimezone('Australia/Sydney'), 'australia');
@@ -511,5 +525,86 @@ test('inferPassportFromTimezone maps all 12 markets cleanly and returns null for
   assert.equal(inferPassportFromTimezone('Europe/Paris'), 'france');
   assert.equal(inferPassportFromTimezone('Asia/Hong_Kong'), 'hong-kong');
   assert.equal(inferPassportFromTimezone('Europe/Malta'), 'malta');
+  assert.equal(inferPassportFromTimezone('Europe/Stockholm'), 'sweden');
+  assert.equal(inferPassportFromTimezone('Europe/Oslo'), 'norway');
+  assert.equal(inferPassportFromTimezone('Europe/Copenhagen'), 'denmark');
+  assert.equal(inferPassportFromTimezone('Europe/Helsinki'), 'finland');
+  assert.equal(inferPassportFromTimezone('Europe/Vienna'), 'austria');
+  assert.equal(inferPassportFromTimezone('Atlantic/Reykjavik'), 'iceland');
+  assert.equal(inferPassportFromTimezone('Europe/Rome'), 'italy');
+  assert.equal(inferPassportFromTimezone('Europe/Lisbon'), 'portugal');
   assert.equal(inferPassportFromTimezone('Asia/Tokyo'), null);
+});
+
+test('inferPassportFromLanguage maps EU/Nordic BCP-47 tags without mis-routing bare en/pt', () => {
+  assert.equal(inferPassportFromLanguage('sv-SE'), 'sweden');
+  assert.equal(inferPassportFromLanguage('nb-NO'), 'norway');
+  assert.equal(inferPassportFromLanguage('da-DK'), 'denmark');
+  assert.equal(inferPassportFromLanguage('fi-FI'), 'finland');
+  assert.equal(inferPassportFromLanguage('de-AT'), 'austria');
+  assert.equal(inferPassportFromLanguage('is-IS'), 'iceland');
+  assert.equal(inferPassportFromLanguage('it-IT'), 'italy');
+  assert.equal(inferPassportFromLanguage('pt-PT'), 'portugal');
+  assert.equal(inferPassportFromLanguage('pt-BR'), null);
+  assert.equal(inferPassportFromLanguage('en'), null);
+  assert.equal(inferPassportFromTimezone('Asia/Tokyo', ['sv-SE']), 'sweden');
+});
+
+test('Sprint V4.2 adds 8 EU/Nordic WH markets with verified rules and null != 0', () => {
+  const sweden = passports.find((p) => p.slug === 'sweden');
+  assert.equal(sweden.currency, 'SEK');
+  assert.equal(sweden.working_holiday.official_fee_local, 0);
+  assert.equal(sweden.working_holiday.proof_of_funds_local, 41000);
+  assert.equal(sweden.wh_highlights.no_annual_cap, true);
+
+  const norway = passports.find((p) => p.slug === 'norway');
+  assert.equal(norway.currency, 'NOK');
+  assert.equal(norway.working_holiday.official_fee_local, null);
+  assert.equal(norway.working_holiday.proof_of_funds_local, null);
+  assert.equal(evaluatePassportPaths(norway, costs).workingHoliday.officialFeeDisplay, PENDING_EMBASSY_LABEL);
+
+  const denmark = passports.find((p) => p.slug === 'denmark');
+  assert.equal(denmark.currency, 'DKK');
+  assert.equal(denmark.wh_highlights.repeat_possible, true);
+  assert.equal(denmark.working_holiday.proof_of_funds_local, 14000);
+
+  const finland = passports.find((p) => p.slug === 'finland');
+  assert.equal(finland.wh_highlights.quota_display, '200/yr');
+  assert.equal(finland.working_holiday.official_fee_local, null);
+  assert.equal(finland.working_holiday.proof_of_funds_local, 4200);
+
+  const austria = passports.find((p) => p.slug === 'austria');
+  assert.equal(austria.wh_highlights.repeat_possible, true);
+  assert.equal(austria.working_holiday.official_fee_local, 0);
+  assert.equal(austria.working_holiday.proof_of_funds_local, null);
+
+  const iceland = passports.find((p) => p.slug === 'iceland');
+  assert.equal(iceland.currency, 'ISK');
+  assert.equal(iceland.wh_highlights.quota_display, '30/yr');
+  assert.equal(iceland.working_holiday.official_fee_local, 0);
+  assert.equal(iceland.working_holiday.proof_of_funds_local, null);
+
+  const italy = passports.find((p) => p.slug === 'italy');
+  assert.equal(italy.wh_highlights.quota_display, '500/yr');
+  assert.equal(italy.working_holiday.official_fee_local, 0);
+  assert.equal(italy.working_holiday.proof_of_funds_local, 1800);
+  assert.match(italy.working_holiday.note, /1 April 2026/);
+
+  const portugal = passports.find((p) => p.slug === 'portugal');
+  assert.equal(portugal.wh_highlights.no_annual_cap, true);
+  assert.equal(portugal.working_holiday.official_fee_local, 0);
+  assert.equal(portugal.working_holiday.proof_of_funds_local, 8000);
+});
+
+test('all 20 passport slugs resolve to unique 4:3 inline SVG flags (never fallback other)', () => {
+  const seenCodes = new Set();
+  for (const p of passports) {
+    const code = resolveFlagCode(p.slug);
+    assert.notEqual(code, 'other', `${p.slug} must not fall back to generic flag`);
+    assert.ok(!seenCodes.has(code), `duplicate flag code "${code}" for ${p.slug}`);
+    seenCodes.add(code);
+    const svg = getFlagSvg(p.slug);
+    assert.match(svg, /viewBox="0 0 64 48"/, `${p.slug} flag must use 4:3 viewBox="0 0 64 48"`);
+  }
+  assert.equal(seenCodes.size, 20);
 });

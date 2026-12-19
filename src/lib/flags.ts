@@ -11,6 +11,14 @@ export type FlagCode =
   | 'fr'
   | 'hk'
   | 'mt'
+  | 'se'
+  | 'no'
+  | 'dk'
+  | 'fi'
+  | 'at'
+  | 'is'
+  | 'it'
+  | 'pt'
   | 'other';
 
 export const SLUG_TO_FLAG_CODE: Record<string, FlagCode> = {
@@ -38,6 +46,22 @@ export const SLUG_TO_FLAG_CODE: Record<string, FlagCode> = {
   hk: 'hk',
   malta: 'mt',
   mt: 'mt',
+  sweden: 'se',
+  se: 'se',
+  norway: 'no',
+  no: 'no',
+  denmark: 'dk',
+  dk: 'dk',
+  finland: 'fi',
+  fi: 'fi',
+  austria: 'at',
+  at: 'at',
+  iceland: 'is',
+  is: 'is',
+  italy: 'it',
+  it: 'it',
+  portugal: 'pt',
+  pt: 'pt',
   other: 'other',
 };
 
@@ -185,6 +209,53 @@ export const FLAG_SVGS: Record<FlagCode, string> = {
       <path d="M-3,-8 H3 V-3 H8 V3 H3 V8 H-3 V3 H-8 V-3 H-3 Z" fill="#CBD5E1" stroke="#CF142B" stroke-width="1.3"/>
       <circle cx="0" cy="0" r="2.2" fill="#94A3B8"/>
     </g>
+  </svg>`,
+
+  se: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect width="64" height="48" fill="#006AA7"/>
+    <path d="M22 0V48M0 24H64" stroke="#FECC00" stroke-width="9"/>
+  </svg>`,
+
+  no: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect width="64" height="48" fill="#BA0C2F"/>
+    <path d="M22 0V48M0 24H64" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M22 0V48M0 24H64" stroke="#00205B" stroke-width="6"/>
+  </svg>`,
+
+  dk: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect width="64" height="48" fill="#C60C30"/>
+    <path d="M22 0V48M0 24H64" stroke="#FFFFFF" stroke-width="8.4"/>
+  </svg>`,
+
+  fi: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect width="64" height="48" fill="#FFFFFF"/>
+    <path d="M22 0V48M0 24H64" stroke="#003580" stroke-width="10"/>
+  </svg>`,
+
+  at: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect x="0" y="0" width="64" height="16" fill="#ED2939"/>
+    <rect x="0" y="16" width="64" height="16" fill="#FFFFFF"/>
+    <rect x="0" y="32" width="64" height="16" fill="#ED2939"/>
+  </svg>`,
+
+  is: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect width="64" height="48" fill="#02529C"/>
+    <path d="M22 0V48M0 24H64" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M22 0V48M0 24H64" stroke="#DC1E35" stroke-width="6"/>
+  </svg>`,
+
+  it: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect x="0" y="0" width="21.4" height="48" fill="#009246"/>
+    <rect x="21.4" y="0" width="21.2" height="48" fill="#FFFFFF"/>
+    <rect x="42.6" y="0" width="21.4" height="48" fill="#CE2B37"/>
+  </svg>`,
+
+  pt: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+    <rect x="0" y="0" width="25" height="48" fill="#046A38"/>
+    <rect x="25" y="0" width="39" height="48" fill="#DA291C"/>
+    <circle cx="25" cy="24" r="8.4" fill="#FFE900"/>
+    <circle cx="25" cy="24" r="5.2" fill="#DA291C"/>
+    <rect x="22.2" y="20.8" width="5.6" height="6.4" rx="1.2" fill="#FFFFFF"/>
   </svg>`,
 
   other: `<svg class="block h-full w-full" viewBox="0 0 64 48" aria-hidden="true" focusable="false">

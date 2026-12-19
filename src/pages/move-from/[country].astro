@@ -83,7 +83,9 @@ const feeKpiSub = !isWh
     ? 'US citizens · COE free'
     : 'Consular + JVAC fee'
   : passport.working_holiday.official_fee_local === null
-    ? 'Check 1 Jul 2026 table'
+    ? passport.slug === 'uk'
+      ? 'Check 1 Jul 2026 table'
+      : 'Check Embassy fee table'
     : passport.slug === 'hong-kong'
       ? 'Free + JVAC handling'
       : passport.slug === 'malta'

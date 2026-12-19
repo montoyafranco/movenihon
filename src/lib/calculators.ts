@@ -7,7 +7,11 @@ export type CurrencyCode =
   | 'NZD'
   | 'EUR'
   | 'SGD'
-  | 'HKD';
+  | 'HKD'
+  | 'SEK'
+  | 'NOK'
+  | 'DKK'
+  | 'ISK';
 export type VisaPath = 'working-holiday' | 'student' | 'digital-nomad';
 export type HousingTierId = 'budget-sharehouse' | 'standard-sharehouse' | 'furnished-apartment';
 export type TuitionMode = 'none' | 'six-months' | 'one-year';

@@ -21,7 +21,9 @@ const defaultPassport =
 
 const whCount = passports.filter((p) => p.working_holiday.eligible).length;
 const currencyCount = Object.keys(costs.fx_reference_meta.rates_per_unit).length;
-const heroFlagCodes = ['au', 'gb', 'ca', 'nz', 'ie', 'de', 'nl', 'fr', 'hk', 'mt'] as const;
+const heroFlagCodes = passports
+  .filter((p) => p.working_holiday.eligible)
+  .map((p) => p.slug);
 
 const mobalHref = getAffiliateHref('mobal');
 const oakhouseHref = getAffiliateHref('oakhouse');
@@ -450,7 +452,7 @@ const passportSyncPayload = Object.fromEntries(
     </div>
   </section>
 
-  <!-- BLOCK 4: 5-Stage Adaptive Roadmap Hub (All 12 static /move-from links + all 13 guides) -->
+  <!-- BLOCK 4: 5-Stage Adaptive Roadmap Hub (All 20 static /move-from links + all 13 guides) -->
   <section id="guides" class="scroll-mt-20 px-4 py-10 sm:px-6 sm:py-14">
     <div class="mx-auto max-w-6xl">
       <div class="mx-auto mb-6 max-w-2xl text-center">
@@ -615,7 +617,7 @@ const passportSyncPayload = Object.fromEntries(
                     ))}
                   </div>
 
-                  <!-- Compact collapsible directory with ALL 12 real static /move-from/* links for SEO -->
+                  <!-- Compact collapsible directory with ALL 20 real static /move-from/* links for SEO -->
                   <details
                     data-stage-other-details="1"
                     class="group mt-3.5 overflow-hidden rounded-xl border border-slate-200 bg-surface/60"
@@ -625,7 +627,7 @@ const passportSyncPayload = Object.fromEntries(
                       <span class="inline-block transition-transform duration-150 group-open:rotate-180" aria-hidden="true">▾</span>
                     </summary>
                     <div class="border-t border-slate-200/80 bg-white p-3">
-                      <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-5">
                         {passports.map((p) => (
                           <a
                             href={`/move-from/${p.slug}`}
@@ -973,6 +975,14 @@ const passportSyncPayload = Object.fromEntries(
         if (tz === 'Europe/Paris') return 'france';
         if (tz === 'Asia/Hong_Kong') return 'hong-kong';
         if (tz === 'Europe/Malta') return 'malta';
+        if (tz === 'Europe/Stockholm') return 'sweden';
+        if (tz === 'Europe/Oslo' || tz === 'Arctic/Longyearbyen' || tz === 'Atlantic/Jan_Mayen') return 'norway';
+        if (tz === 'Europe/Copenhagen' || tz === 'Atlantic/Faroe' || tz === 'Atlantic/Faeroe') return 'denmark';
+        if (tz === 'Europe/Helsinki' || tz === 'Europe/Mariehamn') return 'finland';
+        if (tz === 'Europe/Vienna') return 'austria';
+        if (tz === 'Atlantic/Reykjavik' || tz === 'Iceland') return 'iceland';
+        if (tz === 'Europe/Rome') return 'italy';
+        if (tz === 'Europe/Lisbon' || tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores' || tz === 'Portugal') return 'portugal';
         if (
           tz.startsWith('America/New_York') ||
           tz.startsWith('America/Los_Angeles') ||
@@ -980,6 +990,28 @@ const passportSyncPayload = Object.fromEntries(
           tz.startsWith('America/Denver')
         ) {
           return 'usa';
+        }
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : navigator.language ? [navigator.language] : [];
+        const langMap = {
+          'en-us': 'usa', 'en-au': 'australia', 'en-gb': 'uk', 'en-ca': 'canada', 'fr-ca': 'canada',
+          'en-nz': 'new-zealand', 'en-ie': 'ireland', 'ga-ie': 'ireland', 'en-sg': 'singapore',
+          'de-de': 'germany', 'nl-nl': 'netherlands', 'fr-fr': 'france',
+          'zh-hk': 'hong-kong', 'zh-hant-hk': 'hong-kong', 'en-hk': 'hong-kong',
+          'mt-mt': 'malta', 'en-mt': 'malta', 'sv-se': 'sweden', 'nb-no': 'norway', 'nn-no': 'norway',
+          'no-no': 'norway', 'da-dk': 'denmark', 'fi-fi': 'finland', 'sv-fi': 'finland',
+          'de-at': 'austria', 'is-is': 'iceland', 'it-it': 'italy', 'pt-pt': 'portugal',
+        };
+        const baseMap = {
+          sv: 'sweden', nb: 'norway', nn: 'norway', no: 'norway',
+          da: 'denmark', fi: 'finland', is: 'iceland', it: 'italy', mt: 'malta',
+        };
+        for (let i = 0; i < langs.length; i += 1) {
+          const norm = String(langs[i] || '').trim().toLowerCase().replace(/_/g, '-');
+          if (langMap[norm] && passportMap[langMap[norm]]) return langMap[norm];
+          const base = norm.split('-')[0];
+          if (baseMap[base] && passportMap[baseMap[base]]) return baseMap[base];
         }
       } catch (_) {}
       return 'australia';

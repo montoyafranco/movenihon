@@ -1836,5 +1836,1217 @@
         "direction": "country->JP"
       }
     }
+  },
+  {
+    "slug": "sweden",
+    "name": "Sweden",
+    "shortName": "Sweden",
+    "flag": "🇸🇪",
+    "region": "Europe",
+    "currency": "SEK",
+    "currencySymbol": "kr",
+    "tier_badge": "Unlimited WH",
+    "card_hook": "No annual quota and 0 SEK visa fee—show 3-month bank statements (20k SEK w/ return ticket, 41k SEK one-way).",
+    "wh_highlights": {
+      "quota_display": "Unlimited",
+      "stay_display": "WH · 1 Yr",
+      "repeat_possible": false,
+      "no_annual_cap": true
+    },
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year",
+      "repeat_rule": "Once in a lifetime (no annual quota cap)",
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": 0,
+      "official_fee_currency": "SEK",
+      "proof_of_funds_local": 41000,
+      "proof_of_funds_currency": "SEK",
+      "note": "The Japan–Sweden Working Holiday scheme (initiated 2020) carries no annual quota cap and is free of charge (0 SEK) for Swedish citizens aged 18–30. Once issued, you have 3 months to enter Japan for a 1-year stay (once in a lifetime). Official Embassy financial proof: 3-month personal bank statements showing at least 41,000 SEK without a return ticket, OR 20,000 SEK with a return or onward ticket (or receipt for one)."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Swedish citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Build 3 months of bank statements in your own name holding 41,000 SEK (or 20,000 SEK plus a return ticket), draft your CV, itinerary, and motivation letter, and schedule submission at the Embassy of Japan in Stockholm.",
+    "street_note": "Swedish movers enjoy zero annual quota pressure, but the 3-month entry window after issuance is tight—don't lodge your Stockholm application more than 3 months before your intended flight.",
+    "application_channel": {
+      "summary": "Submit your Working Holiday dossier to the Embassy of Japan in Sweden (Stockholm). With no annual quota limit, Swedish citizens aged 18–30 can apply year-round aligned with their 3-month pre-departure window.",
+      "authority_name": "Embassy of Japan in Sweden (Stockholm)",
+      "locations": [
+        "Stockholm — Embassy of Japan (Gärdesgatan 10)"
+      ],
+      "submission_mode": "Direct Embassy filing in Stockholm (confirm appointment/counter hours before traveling)",
+      "processing_note": "Visa issuance fee is 0 SEK (free of charge) for Swedish nationals. Once issued, the visa is valid for 3 months to enter Japan for a 1-year stay."
+    },
+    "required_documents": [
+      "Valid Swedish passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photograph (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV / Resume)",
+      "Proposed travel and activity itinerary covering your stay in Japan",
+      "Written statement explaining your reasons for applying for a Working Holiday",
+      "3-month personal bank statements in your own name showing cleared funds of at least 41,000 SEK (without return ticket) OR 20,000 SEK (with return/onward ticket or receipt)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Season 3 months of SEK funds & realistic Tokyo cushion",
+        "detail": "Hold at least 41,000 SEK (or 20,000 SEK with a return ticket) continuously in your personal Swedish bank account for 3 full months, matching Stockholm's statement rule."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Draft CV, reason letter & itinerary",
+        "detail": "Outline a holiday-first stay across Japan (travel, culture, and incidental work to supplement funds) using the Embassy of Japan in Sweden's official checklist."
+      },
+      {
+        "phase": "4–8 weeks before",
+        "title": "Lodge your packet in Stockholm",
+        "detail": "Remember the issued visa gives only 3 months to enter Japan—submit inside your 1-to-3-month departure window with fresh 3-month statements."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Sort Swedish residency, housing & arrival SIM",
+        "detail": "Check Skatteverket/Försäkringskassan rules for a 1-year stay abroad, book a Juminhyo-eligible Tokyo sharehouse, order a 070/080/090 SIM, and set up Wise SEK→JPY."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Collect your 1-year Zairyu Card at airport immigration, register your address within 14 days, join mandatory municipal NHI, and open a Japan Post Bank account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan clean exit or transition visa status",
+        "detail": "Sweden's WH scheme is once in a lifetime for 1 year. File a Student or Work COE several months early if you want to remain in Japan past Month 12."
+      }
+    ],
+    "country_street_traps": [
+      "The 3-month entry window after issuance catches Swedish applicants who apply 6 months early—time your Stockholm submission to your real departure date.",
+      "41,000 SEK (~¥629,000) covers a balanced 2-month Tokyo launch with flights, while 20,000 SEK (~¥307,000) plus a ticket barely covers move-in fees and first-month rent—bring extra buffer.",
+      "Leaving Sweden for 12 months can affect Skatteverket population registration (folkbokföring) and Försäkringskassan coverage—check notification thresholds before departing.",
+      "Always verify whether your Swedish bank's digital PDF statements display your full name, account number, and cleared balance across the full 3-month window."
+    ],
+    "country_faqs": [
+      {
+        "q": "Is there an annual quota for Swedish citizens applying for a Japan Working Holiday?",
+        "a": "No. The Japan–Sweden Working Holiday scheme has no annual quota cap, so eligible citizens aged 18–30 can apply year-round."
+      },
+      {
+        "q": "How much does the Japan Working Holiday visa cost in Sweden?",
+        "a": "0 SEK. The visa issuance fee is waived for Swedish citizens under the bilateral Working Holiday programme."
+      },
+      {
+        "q": "How much bank balance must Swedish applicants show?",
+        "a": "At least 41,000 SEK in cleared funds without a return ticket, OR at least 20,000 SEK if you already hold a return or onward ticket (or receipt). Bank statements must cover the last 3 months in your own name."
+      },
+      {
+        "q": "How long do I have to enter Japan after my Swedish WH visa is issued?",
+        "a": "3 months from the date of issue. Do not submit your application too far ahead of your planned flight."
+      },
+      {
+        "q": "Can Swedish citizens do a second Japan Working Holiday?",
+        "a": "No. Participation is currently once in a lifetime for a stay of up to 1 year."
+      },
+      {
+        "q": "Do Swedish citizens qualify for Japan's Digital Nomad Visa?",
+        "a": "Yes. Sweden is on Japan's ISA list of eligible countries, allowing a non-extendable 6-month stay with ¥10,000,000+ annual income and ¥10,000,000+ private medical insurance."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.se.emb-japan.go.jp/itpr_en/working_holiday_en.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Sweden & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "norway",
+    "name": "Norway",
+    "shortName": "Norway",
+    "flag": "🇳🇴",
+    "region": "Europe",
+    "currency": "NOK",
+    "currencySymbol": "kr",
+    "tier_badge": "Unlimited WH",
+    "card_hook": "No annual quota cap and 1-year stay—book Oslo in-person appointment and confirm exact fee and NOK funds.",
+    "wh_highlights": {
+      "quota_display": "Unlimited",
+      "stay_display": "WH · 1 Yr",
+      "repeat_possible": false,
+      "no_annual_cap": true
+    },
+    "page_status": "published",
+    "visa_data_status": "partially_verified",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year",
+      "repeat_rule": "Once in a lifetime (no annual quota cap)",
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": null,
+      "official_fee_currency": "NOK",
+      "proof_of_funds_local": null,
+      "proof_of_funds_currency": "NOK",
+      "note": "The Japan–Norway Working Holiday scheme (initiated 2013) has no annual quota cap on MOFA for Norwegian citizens residing in Norway aged 18–30 (once in a lifetime, up to 1 year). Applications must be submitted in person in Oslo by online appointment (postal applications not accepted) 1–3 months before departure; processing takes 1–3 weeks, and the issued visa is valid for 3 months to enter Japan. Oslo publishes a requirement for 'reasonable funds' plus a return ticket (or funds to purchase one) with no fixed statutory NOK minimum—confirm both the exact funds benchmark and whether WH stays fee-exempt versus Oslo's July 1, 2026 single-entry fee table (1,070 NOK) directly before your appointment."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Norwegian citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Book an advance online consular appointment at the Embassy of Japan in Oslo (1–3 months before flying) and confirm both the exact NOK funds guidance and fee status directly with the Consular Section.",
+    "street_note": "Oslo does not accept mailed Working Holiday applications, and processing takes 1–3 weeks with a strict 3-month entry window—book your online slot as soon as you know your target flight month.",
+    "application_channel": {
+      "summary": "Mandatory in-person submission at the Consular Section of the Embassy of Japan in Oslo using the Embassy's advance online appointment system. Postal applications are not accepted for Working Holiday visas.",
+      "authority_name": "Embassy of Japan in Norway (Oslo — Consular Section)",
+      "locations": [
+        "Oslo — Embassy of Japan (Consular Section)"
+      ],
+      "submission_mode": "Mandatory online appointment & in-person submission in Oslo (no mail-in)",
+      "processing_note": "Typical review takes 1–3 weeks. Apply at the earliest 3 months and at the latest 1 month before departure. Visa entry validity is fixed at 3 months (non-extendable). Confirm WH fee waiver vs. Oslo's July 1, 2026 fee table (1,070 NOK single-entry) in advance."
+    },
+    "required_documents": [
+      "Valid Norwegian passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photograph (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV / Resume)",
+      "Proposed travel and activity outline covering your stay in Japan",
+      "Written motivation statement explaining why you are applying for a Working Holiday",
+      "Proof of return ticket (or sufficient funds to buy one) plus bank statements showing 'reasonable funds' for initial living (no fixed NOK floor published—confirm before appointment)",
+      "Proof of adequate medical insurance and advance Oslo consular appointment confirmation"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "3–4 months before",
+        "title": "Confirm Oslo fee status & prepare NOK liquidity",
+        "detail": "Email or check Oslo's Consular Section regarding the WH fee exemption vs. standard July 2026 fees (1,070 NOK) and keep a realistic Tokyo cushion (~36,800+ NOK for 2 months) ready."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Book mandatory online Oslo appointment",
+        "detail": "Postal apps are rejected. Reserve your Consular Section appointment so you lodge between 3 months and 1 month before departure."
+      },
+      {
+        "phase": "1–3 months before",
+        "title": "Submit in person & allow 1–3 weeks review",
+        "detail": "Bring your passport, application form, CV, itinerary, reason letter, insurance proof, and recent NOK bank statements. Wait 1–3 weeks for passport return."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Handle Norwegian admin & Tokyo Day-1 stack",
+        "detail": "Check NAV / Folketrygden membership rules for a 1-year absence, book a Juminhyo-eligible sharehouse, order a 070/080/090 arrival SIM, and activate Wise NOK→JPY."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Enter Japan within 3 months of issuance, register your address within 14 days, enroll in mandatory NHI, and open a Japan Post Bank account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan departure or transition visa status",
+        "detail": "Norway's WH visa is strictly once in a lifetime for 1 year. Start a Student or Work COE early if you plan to stay past Month 12."
+      }
+    ],
+    "country_street_traps": [
+      "Postal Working Holiday applications are not accepted in Oslo—even applicants living in Bergen, Trondheim, or Tromsø must budget travel to attend in person.",
+      "Because Oslo specifies 'reasonable funds' without a single statutory NOK floor, MoveNihon leaves the official field null—do not show a thin statement expecting approval.",
+      "Always verify whether the Working Holiday visa carries a fee waiver versus Oslo's July 1, 2026 standard single-entry cash fee (1,070 NOK) before showing up.",
+      "The visa entry validity is strictly 3 months and cannot be extended; applying earlier than 3 months before departure risks expiring your visa before you fly."
+    ],
+    "country_faqs": [
+      {
+        "q": "Is there an annual quota for Norwegian Working Holiday visas to Japan?",
+        "a": "No. MOFA Japan places no annual quota limit on Norwegian citizens applying for a Working Holiday visa."
+      },
+      {
+        "q": "What is the official visa fee in Oslo for a Working Holiday?",
+        "a": "MoveNihon marks this null (Pending embassy confirmation) so you verify directly with Oslo whether WH stays fee-exempt or follows the July 1, 2026 single-entry cash fee table (1,070 NOK)."
+      },
+      {
+        "q": "How much money do Norwegian applicants need to prove?",
+        "a": "No fixed statutory NOK minimum is published on Oslo's Working Holiday page—applicants must show a return ticket (or funds for one) plus 'reasonable funds' for initial upkeep. Plan at least ~36,800+ NOK for a realistic 2-month Tokyo launch."
+      },
+      {
+        "q": "Can I mail my Working Holiday application to the Embassy in Oslo?",
+        "a": "No. In-person submission with an advance online appointment is mandatory, and processing typically takes 1–3 weeks."
+      },
+      {
+        "q": "When should I apply before my flight from Norway?",
+        "a": "At the earliest 3 months and at the latest 1 month before your planned departure date, because the issued visa is valid for 3 months to enter Japan."
+      },
+      {
+        "q": "Can Norwegian citizens participate twice in Japan's Working Holiday programme?",
+        "a": "No. Participation is currently once in a lifetime for up to 1 year."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.no.emb-japan.go.jp/itpr_en/working_holiday.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Norway & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "denmark",
+    "name": "Denmark",
+    "shortName": "Denmark",
+    "flag": "🇩🇰",
+    "region": "Europe",
+    "currency": "DKK",
+    "currencySymbol": "kr",
+    "tier_badge": "Unlimited · 2-Yr",
+    "card_hook": "Unlimited annual quota, 0 DKK fee, and eligible for TWO separate 1-year WH stays since Dec 2024.",
+    "wh_highlights": {
+      "quota_display": "Unlimited",
+      "stay_display": "WH · 2 Yrs",
+      "repeat_possible": true,
+      "no_annual_cap": true
+    },
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year per visa (up to 2 years total)",
+      "repeat_rule": "Twice in a lifetime (effective Dec 1, 2024 — two separate 1-year stays; re-application from Denmark required)",
+      "entry_validity": "12 months from issuance",
+      "official_fee_local": 0,
+      "official_fee_currency": "DKK",
+      "proof_of_funds_local": 14000,
+      "proof_of_funds_currency": "DKK",
+      "note": "Denmark is one of Japan's most generous Working Holiday partners: no annual quota cap (initiated 2007), free of charge (0 DKK fee exemption for Danish nationals), 12-month entry validity from issuance (apply up to 1 year before departure), and effective December 1, 2024, Danish citizens aged 18–30 may participate twice in a lifetime (two separate 1-year stays). Official financial proof: at least 14,000 DKK single (21,000 DKK for couples) plus a return/onward ticket or sufficient funds to purchase one."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Danish citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Prepare your 14,000 DKK bank documentation (plus return ticket or extra ticket funds), draft your itinerary and CV, and apply in person at the Embassy of Japan in Copenhagen up to 1 year before your planned departure.",
+    "street_note": "Denmark's 14,000 DKK legal threshold (~¥323,680) clears Copenhagen's Embassy check but falls short of a balanced 2-month Tokyo sharehouse launch with flights (~¥592,500 / ~25,630 DKK)—budget realistic cash separately.",
+    "application_channel": {
+      "summary": "Submit in person at the Embassy of Japan in Copenhagen. Unlike standard visas capped at 3 months pre-departure, Danish Working Holiday applicants may lodge up to 1 year before flying, with zero annual quota cap.",
+      "authority_name": "Embassy of Japan in Denmark (Copenhagen)",
+      "locations": [
+        "Copenhagen — Embassy of Japan"
+      ],
+      "submission_mode": "In-person submission in Copenhagen (apply up to 12 months before departure)",
+      "processing_note": "Danish nationals are exempt from the visa fee (0 DKK). Issued visas remain valid for 12 months to enter Japan for a 1-year stay (eligible twice in a lifetime since Dec 1, 2024)."
+    },
+    "required_documents": [
+      "Valid Danish passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photograph (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV / Resume)",
+      "Proposed travel and activity itinerary covering your stay in Japan",
+      "Written motivation statement explaining your reasons for applying",
+      "Documents certifying at least 14,000 DKK single (21,000 DKK for couples) plus a return/onward ticket or funds sufficient to buy one",
+      "If applying for your 2nd WH stay: copy/evidence of prior Working Holiday visa and entry/exit history"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "6–12 months before",
+        "title": "Pick your departure window & prepare DKK buffer",
+        "detail": "Denmark lets you apply up to 12 months early with no quota cap. Keep 14,000+ DKK ready for the Embassy check while saving ~25,630+ DKK for a real 2-month Tokyo launch."
+      },
+      {
+        "phase": "2–4 months before",
+        "title": "Prepare CV, itinerary & motivation statement",
+        "detail": "Confirm every checklist item on dk.emb-japan.go.jp and verify whether you are lodging your first or second lifetime Working Holiday."
+      },
+      {
+        "phase": "1–6 months before",
+        "title": "Submit in person in Copenhagen (0 DKK fee)",
+        "detail": "Lodge your packet directly at the Embassy of Japan in Copenhagen. Once stamped, you have a generous 12-month window to enter Japan."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Check CPR deregistration & Tokyo arrival stack",
+        "detail": "Living outside Denmark >6 months triggers CPR deregistration rules via borger.dk. Book a Juminhyo-eligible sharehouse, order a 070/080/090 arrival SIM, and set up Wise DKK→JPY."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Collect your 1-year Zairyu Card at airport immigration, register your address within 14 days, join mandatory municipal NHI, and open a Yucho account."
+      },
+      {
+        "phase": "Month 10–12 (optional 2nd WH)",
+        "title": "Exit cleanly before re-applying from Denmark",
+        "detail": "If pursuing your second 1-year WH stay under the Dec 2024 MOFA update, submit Tenshutsu-todoke, return to Denmark, and apply fresh before turning 31."
+      }
+    ],
+    "country_street_traps": [
+      "The second 1-year WH stay (effective Dec 1, 2024) is NOT an automatic in-Japan extension—you must re-apply from Denmark before turning 31.",
+      "Staying abroad for more than 6 months triggers Danish CPR deregistration rules, affecting NemID/MitID health card coverage (sygesikringskort) and municipal records.",
+      "14,000 DKK (~¥323,680) satisfies the Embassy but leaves very little room once flights and Tokyo sharehouse move-in fees hit—don't treat proof of funds as your real budget.",
+      "Keep a backup Danish/EU bank card and keep MitID active on your primary device before canceling any Danish mobile plan."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can Danish citizens get a Japan Working Holiday visa twice?",
+        "a": "Yes. Effective December 1, 2024, Danish citizens aged 18–30 can participate twice in a lifetime across two separate 1-year stays, re-applying from Denmark before turning 31."
+      },
+      {
+        "q": "Is there an annual quota or fee for Denmark?",
+        "a": "No annual quota cap and 0 DKK visa fee (Danish nationals are fee-exempt)."
+      },
+      {
+        "q": "How much bank balance must Danish applicants show?",
+        "a": "At least 14,000 DKK for a single applicant (21,000 DKK for couples) plus a return/onward ticket or enough extra funds to buy one."
+      },
+      {
+        "q": "How far in advance can I apply for a Working Holiday visa in Copenhagen?",
+        "a": "Up to 1 year before your planned departure date—much earlier than standard Japanese visas, which cap at 3 months."
+      },
+      {
+        "q": "How long do Danish WH holders have to enter Japan once issued?",
+        "a": "12 months from the date of visa issuance."
+      },
+      {
+        "q": "Does Denmark qualify for Japan's 6-month Digital Nomad Visa?",
+        "a": "Yes. Danish citizens qualify under ISA's visa-exemption and tax-treaty list with ¥10,000,000+ annual income and ¥10,000,000+ private medical insurance."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.dk.emb-japan.go.jp/itpr_en/ic_000001.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Denmark & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "finland",
+    "name": "Finland",
+    "shortName": "Finland",
+    "flag": "🇫🇮",
+    "region": "Europe",
+    "currency": "EUR",
+    "currencySymbol": "€",
+    "tier_badge": "200/Yr Cap",
+    "card_hook": "Strict 200/yr cap (FI→JP), €4,200 3-month bank proof, and 3-month entry window—confirm fee with Helsinki.",
+    "wh_highlights": {
+      "quota_display": "200/yr",
+      "stay_display": "WH · 1 Yr",
+      "repeat_possible": false,
+      "no_annual_cap": false
+    },
+    "page_status": "published",
+    "visa_data_status": "partially_verified",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year",
+      "repeat_rule": "Once in a lifetime (200 annual quota, FI -> JP)",
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": null,
+      "official_fee_currency": "EUR",
+      "proof_of_funds_local": 4200,
+      "proof_of_funds_currency": "EUR",
+      "note": "Launched in 2023, the Japan–Finland Working Holiday scheme caps outbound Finnish visas to Japan at 200 per year (applications close once reached; once in a lifetime, 1-year stay). Helsinki requires 3-month personal bank statements in your own name showing more than €4,200 single (€7,400 for a married couple applying together). Documents must be submitted physically on unstapled A4 sheets. Because the visa is valid for only 3 months to enter Japan (non-extendable), you cannot apply more than 3 months before departure. Confirm current WH fee exemption directly against Helsinki's official consular fee table."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Finnish citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Check remaining quota availability with the Embassy of Japan in Helsinki, keep >€4,200 settled in your personal account for 3 full months, and prepare unstapled A4 documents within 3 months of your flight.",
+    "street_note": "Finland's 200-visa cap applies strictly to Finland -> Japan (even though Japan -> Finland has no limit), and the 3-month application rule means you cannot lock a slot 6 months ahead.",
+    "application_channel": {
+      "summary": "Physical submission of unstapled A4 documents to the Embassy of Japan in Helsinki. Applications are accepted up to 3 months before departure and close immediately once the 200/year quota is filled.",
+      "authority_name": "Embassy of Japan in Finland (Helsinki)",
+      "locations": [
+        "Helsinki — Embassy of Japan"
+      ],
+      "submission_mode": "Physical unstapled A4 submission in Helsinki (max 3 months before departure)",
+      "processing_note": "Visa entry validity is strictly 3 months (non-extendable). Confirm whether WH stays fee-exempt on Helsinki's current cash-in-EUR consular fee table before lodging."
+    },
+    "required_documents": [
+      "Valid Finnish passport with blank visa pages",
+      "Completed and signed Visa Application Form (unstapled A4 print)",
+      "One recent passport photograph (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV / Resume)",
+      "Proposed travel and activity itinerary covering your stay in Japan",
+      "Written statement explaining your reasons for applying",
+      "Personal bank statements covering the previous 3 months showing more than €4,200 single (€7,400 for a married couple applying together)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Season >€4,200 for 3 full months",
+        "detail": "Hold more than €4,200 (€7,400 married couple) in your own name continuously so your 3-month bank statements pass Helsinki's balance check cleanly."
+      },
+      {
+        "phase": "3 months before",
+        "title": "Check the 200/yr quota & prepare unstapled A4 packet",
+        "detail": "Verify remaining FI→JP slots on fi.emb-japan.go.jp and confirm exact fee status before printing your unstapled A4 documents."
+      },
+      {
+        "phase": "1–3 months before",
+        "title": "Submit in Helsinki (never >3 months early)",
+        "detail": "Because the issued visa expires 3 months after issue and cannot be extended, submit inside the 3-month window ahead of your intended flight."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Sort Kela / DVV notifications & Tokyo Day-1 stack",
+        "detail": "Notify Kela and DVV if your move exceeds 6–12 months, lock in a Juminhyo-eligible sharehouse, order a 070/080/090 arrival SIM, and set up Wise EUR→JPY."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Receive your 1-year Zairyu Card at airport immigration, register your address within 14 days, join mandatory municipal NHI, and open a Yucho account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan clean exit or switch visa status",
+        "detail": "Finland's WH visa is once in a lifetime for 1 year. File a Student or Work COE several months early if you plan to stay longer."
+      }
+    ],
+    "country_street_traps": [
+      "Don't confuse the two directions: Japan -> Finland has no limit, but Finland -> Japan is strictly capped at 200 visas per year and closes once hit.",
+      "You cannot submit more than 3 months before departure because the issued visa gives exactly 3 non-extendable months to enter Japan.",
+      "Helsinki specifies unstapled A4 copies and 3-month bank statements over €4,200—double-check your exact PDF statements show full name and running balance.",
+      "Confirm the exact WH fee exemption with Helsinki before arriving, since general visa fees require exact cash in Euros."
+    ],
+    "country_faqs": [
+      {
+        "q": "What is the annual quota for Finnish citizens moving to Japan on Working Holiday?",
+        "a": "200 visas per year (Finland -> Japan). Once the 200-visa limit is reached, applications close until the next year."
+      },
+      {
+        "q": "How much money must Finnish applicants prove on their bank statements?",
+        "a": "More than €4,200 for a single applicant, or €7,400 for a married couple applying together, across bank statements covering the previous 3 months in your own name."
+      },
+      {
+        "q": "Is the Japan Working Holiday visa free in Finland?",
+        "a": "MoveNihon flags the official fee field as null (Pending embassy confirmation) so you verify WH fee-exemption status directly on Helsinki's current Euro fee schedule before lodging."
+      },
+      {
+        "q": "Can I apply 5 or 6 months before my flight from Finland?",
+        "a": "No. Because the issued visa is valid for only 3 non-extendable months, Helsinki does not accept applications more than 3 months before your scheduled departure."
+      },
+      {
+        "q": "Can Finnish citizens do a second Japan Working Holiday?",
+        "a": "No. The programme allows one 1-year participation per lifetime."
+      },
+      {
+        "q": "Do Finnish citizens qualify for Japan's Digital Nomad Visa?",
+        "a": "Yes. Finland is on Japan's ISA list for the non-extendable 6-month Digital Nomad Visa (¥10M+ annual income and ¥10M+ private medical insurance)."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.fi.emb-japan.go.jp/itpr_en/sub_021.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Finland & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "austria",
+    "name": "Austria",
+    "shortName": "Austria",
+    "flag": "🇦🇹",
+    "region": "Europe",
+    "currency": "EUR",
+    "currencySymbol": "€",
+    "tier_badge": "200/Yr · 2-Yr",
+    "card_hook": "200/yr quota and €0 fee, upgraded Dec 2024 to TWO separate 1-year stays—confirm EUR bank proof in Vienna.",
+    "wh_highlights": {
+      "quota_display": "200/yr",
+      "stay_display": "WH · 2 Yrs",
+      "repeat_possible": true,
+      "no_annual_cap": false
+    },
+    "page_status": "published",
+    "visa_data_status": "partially_verified",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year per visa (up to 2 years total)",
+      "repeat_rule": "Twice in a lifetime (effective Dec 1, 2024 — two separate 1-year stays; 200 annual quota)",
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": 0,
+      "official_fee_currency": "EUR",
+      "proof_of_funds_local": null,
+      "proof_of_funds_currency": "EUR",
+      "note": "Austria–Japan Working Holiday (initiated 2016) caps issuance at 200 visas per year and is free of charge (€0 / gebührenfrei). Effective December 1, 2024, Austrian citizens aged 18–30 can participate twice in a lifetime across two separate 1-year stays (must re-apply from Austria before turning 31). Vienna requires a return ticket (or sufficient funds to buy one) plus original recent bank statements showing sufficient initial maintenance funds—no single fixed statutory EUR minimum is published on the Vienna page, so official proof_of_funds_local remains null (confirm current Merkblatt before lodging). At least one personal visit to the Vienna Consular Section is required (email filing rejected)."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Austrian citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Download the latest official Merkblatt from at.emb-japan.go.jp, verify remaining slots in the 200/year quota, and plan at least one personal visit to the Embassy of Japan in Vienna.",
+    "street_note": "Austria's upgrade to two lifetime 1-year stays (Dec 2024) still works inside the tight 200/year cap—do not confuse Vienna's rules with Germany's unlimited quota or fixed €2,000/€3,200 table.",
+    "application_channel": {
+      "summary": "Handled by the Embassy of Japan in Austria (Vienna — Consular Section). At least one personal visit by the applicant is required (either submission or pickup); email applications are not accepted.",
+      "authority_name": "Embassy of Japan in Austria (Vienna)",
+      "locations": [
+        "Vienna — Embassy of Japan (Consular Section)"
+      ],
+      "submission_mode": "In-person visit in Vienna (or postal + 1 mandatory in-person appearance; no email filing)",
+      "processing_note": "Visa issuance fee is €0 (gebührenfrei). Capped at 200 visas/year; eligible twice in a lifetime since Dec 1, 2024. Entry window is 3 months from issue."
+    },
+    "required_documents": [
+      "Valid Austrian passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photograph (taken within 6 months, plain background)",
+      "Curriculum Vitae (Lebenslauf / CV)",
+      "Detailed itinerary covering your planned 1-year stay",
+      "Written motivation statement explaining why you are applying",
+      "Original recent bank statements showing sufficient initial maintenance funds + return ticket (or funds for one) — confirm exact EUR guideline in Vienna's current Merkblatt",
+      "For 2nd WH stay: copy of your previous WH visa and entry/exit stamps"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Confirm 200/yr quota & download Vienna Merkblatt",
+        "detail": "Verify remaining annual quota slots on at.emb-japan.go.jp and check whether Vienna's latest Merkblatt specifies a EUR recommendation alongside return-ticket proof."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Prepare EUR bank balance & packet",
+        "detail": "Keep at least €3,400+ settled (realistic 2-month Tokyo launch cushion) in your personal Austrian account rather than relying on an unpublished floor."
+      },
+      {
+        "phase": "1–3 months before",
+        "title": "Submit in Vienna (email applications rejected)",
+        "detail": "Plan at least one personal visit to Vienna's Consular Section. Ensure your application is received before turning 31 (for either your 1st or 2nd WH stay)."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Check Meldezettel, ÖGK & Day-1 Tokyo stack",
+        "detail": "Sort Austrian deregistration/ÖGK health insurance status, book a Juminhyo-eligible sharehouse, order a 070/080/090 arrival SIM, and set up Wise EUR→JPY."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Enter Japan within 3 months of issuance, register your address within 14 days, join mandatory municipal NHI, and open a Yucho account."
+      },
+      {
+        "phase": "Month 10–12 (optional 2nd WH)",
+        "title": "Exit cleanly before re-applying from Austria",
+        "detail": "The Dec 2024 repeat option requires a fresh application from Austria before turning 31—plan exit paperwork and timing against the 200/yr cap."
+      }
+    ],
+    "country_street_traps": [
+      "Austria shares German language rules with Germany, NOT Germany's quota: Austria is capped at 200 visas/year and carries a 3-month entry window.",
+      "Do not email your application to Vienna—email filings are rejected, and at least one personal visit to the Consular Section is required.",
+      "Because Vienna does not publish a fixed statutory EUR balance on its main page, MoveNihon flags proof_of_funds_local as null—don't submit a minimal balance assuming Germany's €2,000 rule applies automatically.",
+      "Remember that participating twice requires returning to Austria and lodging a second application before your 31st birthday."
+    ],
+    "country_faqs": [
+      {
+        "q": "Can Austrian citizens apply for a Japan Working Holiday visa twice?",
+        "a": "Yes. Effective December 1, 2024, Austrian citizens aged 18–30 can participate twice in a lifetime across two separate 1-year stays, re-applying from Austria before turning 31."
+      },
+      {
+        "q": "What is the annual quota for Austria?",
+        "a": "200 visas per year across both first-time and second-time applicants."
+      },
+      {
+        "q": "How much does the Working Holiday visa cost in Austria?",
+        "a": "€0 (gebührenfrei). The visa issuance fee is waived for Austrian citizens."
+      },
+      {
+        "q": "What exact bank balance does Vienna require?",
+        "a": "No single fixed statutory EUR minimum is published on Vienna's main Working Holiday page—so MoveNihon keeps this field null (Pending embassy confirmation). Check the latest Merkblatt and bring original statements showing realistic initial funds (~€3,400+ for 2 months in Tokyo)."
+      },
+      {
+        "q": "Can I submit my Austrian WH application by email?",
+        "a": "No. Email submissions are rejected, and applicants must visit the Vienna Consular Section in person at least once."
+      },
+      {
+        "q": "Do Austrian citizens qualify for Japan's Digital Nomad Visa?",
+        "a": "Yes. Austria is included on ISA's eligible countries list for the 6-month Digital Nomad Visa (¥10M+ annual income and ¥10M+ private medical insurance)."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.at.emb-japan.go.jp/itpr_de/working_holiday.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Austria & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "iceland",
+    "name": "Iceland",
+    "shortName": "Iceland",
+    "flag": "🇮🇸",
+    "region": "Europe",
+    "currency": "ISK",
+    "currencySymbol": "kr",
+    "tier_badge": "30/Yr Cap",
+    "card_hook": "Ultra-small 30/yr quota and 0 ISK fee—apply in Reykjavik with USD 2,000–4,200 equivalent bank proof.",
+    "wh_highlights": {
+      "quota_display": "30/yr",
+      "stay_display": "WH · 1 Yr",
+      "repeat_possible": false,
+      "no_annual_cap": false
+    },
+    "page_status": "published",
+    "visa_data_status": "partially_verified",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year",
+      "repeat_rule": "Once in a lifetime (30 annual quota)",
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": 0,
+      "official_fee_currency": "ISK",
+      "proof_of_funds_local": null,
+      "proof_of_funds_currency": "ISK",
+      "note": "The Japan–Iceland Working Holiday scheme (initiated 2018) is capped at just 30 visas per year and is issued free of charge (0 ISK) for Icelandic citizens aged 18–30 (once in a lifetime, 1-year stay). Reykjavik's Embassy expresses proof of funds in USD equivalents rather than a fixed statutory ISK figure: Option A = return/onward ticket plus USD 2,000 equivalent in cleared funds; Option B = USD 4,200 equivalent without a return ticket. Because no fixed ISK number is published, proof_of_funds_local stays null—confirm the day's ISK bank conversion at Reykjavik."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Icelandic citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Contact the Embassy of Japan in Reykjavik (Laugavegur 182) early in the year to confirm remaining slots out of the 30/year cap, and prepare ISK bank statements exceeding the USD 2,000–4,200 equivalent.",
+    "street_note": "With only 30 visas per year nationwide, the Reykjavik slot window is tiny—and because bank proof is denominated in USD equivalents, add a 5–10% FX cushion in ISK so exchange swings never trip your application.",
+    "application_channel": {
+      "summary": "In-person submission at the Embassy of Japan in Reykjavik (Laugavegur 182, 105 Reykjavík). Only 30 Working Holiday visas are issued per year.",
+      "authority_name": "Embassy of Japan in Iceland (Reykjavík)",
+      "locations": [
+        "Reykjavík — Embassy of Japan (Laugavegur 182, 105 Reykjavík)"
+      ],
+      "submission_mode": "In-person submission in Reykjavik (confirm slot availability before lodging)",
+      "processing_note": "Visa issuance fee is 0 ISK (free of charge). Annual limit is strictly 30 persons per year; issued visas carry a 3-month entry window."
+    },
+    "required_documents": [
+      "Valid Icelandic passport with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photograph (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV / Resume)",
+      "Proposed travel and activity itinerary in Japan",
+      "Written motivation statement explaining your reasons for applying",
+      "Option A: Return/onward ticket + bank proof of at least USD 2,000 equivalent in cleared funds; OR Option B: Bank proof of at least USD 4,200 equivalent in cleared funds (in ISK or foreign currency)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Check remaining slots in the 30/year cap",
+        "detail": "Confirm quota status with Reykjavik before committing to housing or non-refundable flights, as only 30 WH visas are issued per year."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Prepare ISK funds with FX buffer over USD benchmark",
+        "detail": "Keep at least ~5–10% above the USD 4,200 equivalent (or USD 2,000 + return ticket) in cleared ISK funds so FX moves never dip below the Embassy check."
+      },
+      {
+        "phase": "1–3 months before",
+        "title": "Submit in person at Laugavegur 182",
+        "detail": "Bring passport, form, photo, CV, itinerary, reason letter, and bank balance certificate/statements to the Embassy in Reykjavik."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Sort Icelandic admin & Tokyo landing kit",
+        "detail": "Review Þjóðskrá/Sjúkratryggingar rules for a 1-year absence, book a Juminhyo-eligible sharehouse, order a 070/080/090 arrival SIM, and set up Wise transfers."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Arrive within 3 months of issuance, register your address within 14 days, join mandatory municipal NHI, and open a Yucho account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan clean exit or switch visa status",
+        "detail": "Iceland's WH visa is strictly once in a lifetime for 1 year. File a Student or Work COE early if staying beyond Month 12."
+      }
+    ],
+    "country_street_traps": [
+      "Only 30 Working Holiday visas exist per year for Iceland—the smallest annual cap among all 20 markets on MoveNihon.",
+      "Because Reykjavik sets proof of funds in USD equivalents (USD 2,000 + ticket or USD 4,200 without), ISK exchange swings can unexpectedly drop a borderline statement under the threshold.",
+      "Icelandic cards and transfers into JPY often carry hefty spreads if routed directly via retail banks—check mid-market FX conversion options early.",
+      "The visa is free of charge (0 ISK), unlike standard non-WH Icelandic visas, and carries a strict 3-month entry window."
+    ],
+    "country_faqs": [
+      {
+        "q": "How many Japan Working Holiday visas are issued to Iceland each year?",
+        "a": "Up to 30 persons per year under the Japan–Iceland Working Holiday scheme."
+      },
+      {
+        "q": "Is the Japan Working Holiday visa free for Icelandic citizens?",
+        "a": "Yes. Working Holiday visas are issued free of charge (0 ISK) in Reykjavik."
+      },
+      {
+        "q": "How much money must Icelandic applicants show?",
+        "a": "Option A: a return or onward ticket plus at least the equivalent of USD 2,000 in cleared funds. Option B: at least the equivalent of USD 4,200 without a return ticket. MoveNihon leaves the ISK statutory field null because no fixed ISK number is published."
+      },
+      {
+        "q": "Where do I apply in Iceland?",
+        "a": "In person at the Embassy of Japan in Reykjavik (Laugavegur 182, 105 Reykjavík)."
+      },
+      {
+        "q": "Can Icelandic citizens repeat the Japan Working Holiday visa?",
+        "a": "No. Participation is once in a lifetime for up to 1 year."
+      },
+      {
+        "q": "Do Icelandic citizens qualify for Japan's Digital Nomad Visa?",
+        "a": "Yes. Iceland is included on ISA's eligible countries list for the 6-month Digital Nomad Visa (¥10M+ annual income and ¥10M+ private medical insurance)."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.is.emb-japan.go.jp/itpr_en/working_holiday.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Iceland & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "italy",
+    "name": "Italy",
+    "shortName": "Italy",
+    "flag": "🇮🇹",
+    "region": "Europe",
+    "currency": "EUR",
+    "currencySymbol": "€",
+    "tier_badge": "New Apr 2026 WH",
+    "card_hook": "New 1 April 2026 WH treaty (500/yr cap, €0 fee)—prove €1,800+ living funds plus return ticket or ~€2,000.",
+    "wh_highlights": {
+      "quota_display": "500/yr",
+      "stay_display": "WH · 1 Yr",
+      "repeat_possible": false,
+      "no_annual_cap": false
+    },
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application; apply before turning 31)",
+      "max_stay": "1 year",
+      "repeat_rule": "Once in a lifetime (500 annual quota, effective 1 April 2026)",
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": 0,
+      "official_fee_currency": "EUR",
+      "proof_of_funds_local": 1800,
+      "proof_of_funds_currency": "EUR",
+      "note": "The Japan–Italy Working Holiday (Vacanza-Lavoro) agreement officially entered into force on 1 April 2026 (marking 160 years of diplomatic ties) with an annual quota of 500 visas on MOFA (once in a lifetime, 1-year stay, apply before turning 31). Visas are issued free of charge (€0 / gratuito). Official financial proof: 3-month personal bank statement showing at least €1,800 for initial living expenses PLUS a return air ticket (or approximately €2,000 additional return-ticket funds—~€3,800 total without a ticket). Passport must remain valid for the intended stay + 3 months; apply no more than 3 months before departure via the Embassy in Rome or Consulate-General in Milan per jurisdiction."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Italian citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Confirm whether your Italian residence falls under Rome (Embassy) or Milan (Consulate-General), verify your passport covers your stay + 3 months, and season €1,800+ (plus ~€2,000 if no return ticket) across 3 months of bank statements.",
+    "street_note": "Because Italy's 500-visa Vacanza-Lavoro scheme only launched on 1 April 2026, slots attract heavy demand—prep documents ahead of the 3-month pre-departure window so you can submit on day one.",
+    "application_channel": {
+      "summary": "Lodge per territorial consular jurisdiction through the Embassy of Japan in Italy (Rome) or the Consulate-General of Japan in Milan. Annual quota: 500 visas (effective 1 April 2026).",
+      "authority_name": "Embassy of Japan in Italy (Rome) & Consulate-General in Milan",
+      "locations": [
+        "Rome — Embassy of Japan in Italy",
+        "Milan — Consulate-General of Japan in Milan"
+      ],
+      "submission_mode": "Territorial jurisdiction filing (cannot apply >3 months before planned departure)",
+      "processing_note": "Visa issuance fee is €0 (gratuito) for Italian citizens. Passport validity must cover intended stay + 3 months. Once issued, enter Japan within 3 months for up to 1 year."
+    },
+    "required_documents": [
+      "Valid Italian passport (valid for intended stay + at least 3 extra months) with blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photograph (plain background, taken within 6 months)",
+      "Curriculum Vitae (CV / Resume)",
+      "Proposed travel and activity itinerary covering your 1-year stay",
+      "Written motivation statement explaining your reasons for applying",
+      "3-month personal bank statement in your own name showing at least €1,800 for initial living expenses PLUS a return air ticket (or ~€2,000 extra funds to cover the return ticket)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Check passport expiry (+3 mo) & season 3-month statements",
+        "detail": "Ensure your passport covers your full stay plus 3 months. Hold €1,800+ (or ~€3,800+ without a return ticket) continuously for 3 months in your personal account."
+      },
+      {
+        "phase": "3 months before",
+        "title": "Check Rome vs. Milan jurisdiction & quota",
+        "detail": "Confirm which Italian mission handles your region and check remaining capacity within the 500-visa annual cap introduced on 1 April 2026."
+      },
+      {
+        "phase": "1–3 months before",
+        "title": "Lodge application (never >3 months before flight)",
+        "detail": "Submit your CV, itinerary, reason letter, passport, photo, and 3-month EUR bank statement. Issuance fee is €0."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Sort AIRE / SSN rules & Tokyo Day-1 stack",
+        "detail": "Review Italian health cover/AIRE rules for a 1-year stay, book a Juminhyo-eligible sharehouse, order a 070/080/090 arrival SIM, and activate Wise EUR→JPY."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Enter Japan within 3 months of issuance, collect your 1-year Zairyu Card, register at City Hall within 14 days, join mandatory NHI, and open a Yucho account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan clean exit or switch visa status",
+        "detail": "Italy's Vacanza-Lavoro visa is strictly once in a lifetime for 1 year. File a Student or Work COE several months early if staying past Month 12."
+      }
+    ],
+    "country_street_traps": [
+      "The 1 April 2026 launch means demand is high against a 500-visa cap—verify current quota availability with Rome or Milan before locking deposits.",
+      "Do not confuse €1,800 living funds with the full no-ticket total: without a return flight, you must demonstrate ~€1,800 + ~€2,000 (~€3,800 total) on 3-month bank statements.",
+      "Check passport validity carefully: Italy's checklist requires remaining validity covering your full intended stay PLUS 3 extra months.",
+      "Do not apply more than 3 months before your departure date, and remember the visa allows only one 1-year participation in a lifetime."
+    ],
+    "country_faqs": [
+      {
+        "q": "When did the Japan–Italy Working Holiday (Vacanza-Lavoro) visa start?",
+        "a": "It officially became operational on 1 April 2026, celebrating the 160th anniversary of Italy–Japan diplomatic relations."
+      },
+      {
+        "q": "What is the annual quota for Italian citizens?",
+        "a": "500 visas per year (per MOFA Japan), strictly once in a lifetime for up to 1 year."
+      },
+      {
+        "q": "How much does the Working Holiday visa cost in Italy?",
+        "a": "€0 (gratuito). No consular fee is charged for eligible Italian citizens."
+      },
+      {
+        "q": "How much bank balance do Italian applicants need?",
+        "a": "At least €1,800 for initial living expenses on a 3-month personal bank statement, PLUS a return air ticket (or approximately €2,000 extra funds for the return ticket — ~€3,800 total without a ticket)."
+      },
+      {
+        "q": "Where do Italian citizens submit their application?",
+        "a": "At the Embassy of Japan in Rome or the Consulate-General of Japan in Milan according to your official consular jurisdiction, no more than 3 months before your intended departure."
+      },
+      {
+        "q": "Do Italian citizens also qualify for Japan's Digital Nomad Visa?",
+        "a": "Yes. Italy is included on ISA's eligible countries list for the non-extendable 6-month Digital Nomad Visa (¥10M+ annual income and ¥10M+ private medical insurance)."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.it.emb-japan.go.jp/itpr_it/visto_italiani_vacanza-lavoro.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Italy & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
+  },
+  {
+    "slug": "portugal",
+    "name": "Portugal",
+    "shortName": "Portugal",
+    "flag": "🇵🇹",
+    "region": "Europe",
+    "currency": "EUR",
+    "currencySymbol": "€",
+    "tier_badge": "Unlimited WH",
+    "card_hook": "No annual quota and €0 fee in Lisbon, but expect the highest EU bank proof bar: €7,000–€8,000.",
+    "wh_highlights": {
+      "quota_display": "Unlimited",
+      "stay_display": "WH · 1 Yr",
+      "repeat_possible": false,
+      "no_annual_cap": true
+    },
+    "page_status": "published",
+    "visa_data_status": "verified_official",
+    "editorial_depth": "flagship_guide",
+    "last_verified": "2026-12-19",
+    "working_holiday": {
+      "eligible": true,
+      "age_range": "18–30 (inclusive at application)",
+      "max_stay": "1 year",
+      "repeat_rule": "Once in a lifetime (no annual quota cap)",
+      "entry_validity": "3 months from issuance",
+      "official_fee_local": 0,
+      "official_fee_currency": "EUR",
+      "proof_of_funds_local": 8000,
+      "proof_of_funds_currency": "EUR",
+      "note": "Under the bilateral agreement in force since July 2015, Portugal carries no annual quota cap on MOFA for Portuguese citizens residing in Portugal aged 18–30 (once in a lifetime, up to 1 year). Visa issuance is free of charge (€0 / isenta de taxas). However, Lisbon enforces the highest financial bar in our EU cohort: 3-month bank statements showing a minimum of €8,000 without a return ticket (incl. €1,000 return-ticket allowance) OR €7,000 with a purchased return ticket. Passport must have ≥12 months validity. Mandatory advance appointment in Lisbon (~10 business days processing)."
+    },
+    "student_visa": {
+      "eligible": true,
+      "max_stay": "Up to 2 years (language school)",
+      "work_cap_weekly_hours": 28,
+      "note": "Requires a Certificate of Eligibility (COE) sponsored by an accredited Japanese school. Part-time work requires Permission to Engage in Activity Other Than That Permitted (資格外活動許可), capped at 28h/week during school terms (up to 40h/week on official long breaks) and excludes adult entertainment businesses."
+    },
+    "digital_nomad": {
+      "eligible": true,
+      "max_stay": "6 months",
+      "min_annual_income_jpy": 10000000,
+      "note": "Portuguese citizens qualify via Japan's visa-exemption and tax-treaty list (confirmed on ISA Designated Activities list). Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
+    },
+    "recommended_first_step": "Season €8,000 (or €7,000 plus a purchased return ticket) across 3 full months of personal bank statements, check your passport has ≥12 months validity, and book your mandatory Lisbon appointment by phone or email (consular@lb.mofa.go.jp).",
+    "street_note": "Portugal has zero annual quota pressure, but the €7,000–€8,000 3-month statement bar is more than double Italy or Germany—start seasoning your bank balance early so you don't get stuck waiting 90 days.",
+    "application_channel": {
+      "summary": "Mandatory in-person submission at the Embassy of Japan in Lisbon following a prior appointment requested by phone or email (consular@lb.mofa.go.jp). No annual quota limit applies.",
+      "authority_name": "Embassy of Japan in Portugal (Lisbon)",
+      "locations": [
+        "Lisbon — Embassy of Japan (Consular Section)"
+      ],
+      "submission_mode": "Mandatory prior appointment (phone or consular@lb.mofa.go.jp) & in-person filing in Lisbon",
+      "processing_note": "Visa issuance fee is €0 (isenta de taxas). Processing takes approximately 10 business days after complete submission. Entry window is 3 months from issuance."
+    },
+    "required_documents": [
+      "Valid Portuguese passport with at least 12 months remaining validity and blank visa pages",
+      "Completed and signed Visa Application Form",
+      "One recent passport photograph (taken within 6 months, plain background)",
+      "Curriculum Vitae (CV / Resume)",
+      "Proposed travel and activity itinerary in Japan",
+      "Written motivation statement explaining your reasons for applying",
+      "3-month personal bank account statements showing a minimum balance of €8,000 (without return ticket, incl. €1,000 ticket allowance) OR €7,000 (with purchased return ticket)"
+    ],
+    "timeline_steps": [
+      {
+        "phase": "4–6 months before",
+        "title": "Season €7,000–€8,000 for 3 full months",
+        "detail": "Hold at least €8,000 (or €7,000 if buying a return ticket) continuously across 3 months of personal statements, and verify your passport has ≥12 months remaining."
+      },
+      {
+        "phase": "2–3 months before",
+        "title": "Request your Lisbon appointment",
+        "detail": "Contact the Embassy of Japan in Lisbon by phone or email (consular@lb.mofa.go.jp) to lock an in-person slot inside your 3-month pre-departure window."
+      },
+      {
+        "phase": "4–8 weeks before",
+        "title": "Submit in person in Lisbon (~10 business days)",
+        "detail": "Bring passport, form, photo, CV, itinerary, motivation letter, and 3-month EUR bank statements. Visa fee is €0."
+      },
+      {
+        "phase": "2–3 weeks before",
+        "title": "Sort Portuguese tax/health admin & Day-1 stack",
+        "detail": "Check Finanças/SNS status for a 1-year absence, book a Juminhyo-eligible sharehouse, order a 070/080/090 arrival SIM, and set up Wise EUR→JPY transfers."
+      },
+      {
+        "phase": "Days 1–14 in Japan",
+        "title": "Register at City Hall, NHI & Yucho bank",
+        "detail": "Enter Japan within 3 months of issuance, register your address within 14 days, join mandatory municipal NHI, and open a Yucho bank account."
+      },
+      {
+        "phase": "Month 9–12 in Japan",
+        "title": "Plan clean exit or switch visa status",
+        "detail": "Portugal's WH visa is strictly once in a lifetime for 1 year. File a Student or Work COE several months early if staying past Month 12."
+      }
+    ],
+    "country_street_traps": [
+      "Lisbon's €8,000 proof-of-funds bar (€7,000 with return ticket) is the highest in MoveNihon's European cohort—far above Italy (€1,800) or Germany (€2,000–€3,200).",
+      "Your passport must have at least 12 months remaining validity at application—renew early if it expires within a year.",
+      "Walk-ins are not accepted in Lisbon; you must secure a prior appointment via phone or consular@lb.mofa.go.jp before traveling.",
+      "Allow roughly 10 business days for processing and time your application within the 3-month entry window so your visa stays valid for your flight."
+    ],
+    "country_faqs": [
+      {
+        "q": "Is there an annual quota for Portuguese citizens applying for a Japan Working Holiday?",
+        "a": "No. The Japan–Portugal Working Holiday agreement (in force since July 2015) has no annual quota cap on MOFA."
+      },
+      {
+        "q": "How much does the Working Holiday visa cost in Portugal?",
+        "a": "€0 (isenta de taxas). Working Holiday visa issuance is free of charge for Portuguese citizens."
+      },
+      {
+        "q": "How much bank balance must Portuguese applicants prove in Lisbon?",
+        "a": "At least €8,000 across the last 3 months of bank statements without a return ticket (includes €1,000 allowance for the return flight), OR €7,000 if you already purchased a return ticket."
+      },
+      {
+        "q": "How do I book my appointment at the Embassy of Japan in Lisbon?",
+        "a": "By prior appointment via phone or email (consular@lb.mofa.go.jp). Applications are submitted in person and typically take ~10 business days to process."
+      },
+      {
+        "q": "Can Portuguese citizens participate twice in Japan's Working Holiday scheme?",
+        "a": "No. Participation is once in a lifetime for up to 1 year."
+      },
+      {
+        "q": "Do Portuguese citizens qualify for Japan's Digital Nomad Visa?",
+        "a": "Yes. Portugal is included on ISA's eligible countries list for the non-extendable 6-month Digital Nomad Visa (¥10M+ annual income and ¥10M+ private medical insurance)."
+      }
+    ],
+    "field_sources": {
+      "working_holiday": {
+        "url": "https://www.pt.emb-japan.go.jp/itpr_pt/visitarojapao.html",
+        "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+        "secondary_label": "MOFA Japan — Working Holiday Programmes",
+        "authority": "Embassy of Japan in Portugal & MOFA Japan",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "student_visa": {
+        "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      },
+      "digital_nomad": {
+        "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities10_00001.html",
+        "authority": "Immigration Services Agency of Japan (ISA)",
+        "checked_at": "2026-12-19",
+        "direction": "country->JP"
+      }
+    }
   }
 ]

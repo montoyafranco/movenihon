@@ -28,9 +28,9 @@ function isValidHttpsUrl(url) {
   }
 }
 
-// 1. Validate passports.json (12 markets + Bible fields)
+// 1. Validate passports.json (20 markets + Bible fields)
 const passports = readJson('src/data/passports.json');
-assert(Array.isArray(passports) && passports.length === 12, `passports.json must contain exactly 12 markets (found ${passports.length})`);
+assert(Array.isArray(passports) && passports.length === 20, `passports.json must contain exactly 20 markets (found ${passports.length})`);
 
 const expectedSlugs = [
   'usa',
@@ -45,7 +45,25 @@ const expectedSlugs = [
   'france',
   'hong-kong',
   'malta',
+  'sweden',
+  'norway',
+  'denmark',
+  'finland',
+  'austria',
+  'iceland',
+  'italy',
+  'portugal',
 ];
+const newV42Slugs = new Set([
+  'sweden',
+  'norway',
+  'denmark',
+  'finland',
+  'austria',
+  'iceland',
+  'italy',
+  'portugal',
+]);
 
 const validPageStatuses = new Set(['published', 'draft']);
 const validVisaStatuses = new Set(['verified_official', 'partially_verified', 'pending_official']);
@@ -60,9 +78,10 @@ for (const entry of passports) {
 
   assert(validRegions.has(entry.region), `${entry.slug}: invalid region "${entry.region}"`);
   assert(typeof entry.tier_badge === 'string' && entry.tier_badge.length > 0, `${entry.slug}: missing tier_badge`);
+  const maxHookLen = newV42Slugs.has(entry.slug) ? 110 : 120;
   assert(
-    typeof entry.card_hook === 'string' && entry.card_hook.length > 10 && entry.card_hook.length <= 120,
-    `${entry.slug}: card_hook must be 11–120 chars (got ${entry.card_hook?.length})`,
+    typeof entry.card_hook === 'string' && entry.card_hook.length > 10 && entry.card_hook.length <= maxHookLen,
+    `${entry.slug}: card_hook must be 11–${maxHookLen} chars (got ${entry.card_hook?.length})`,
   );
   assert(
     entry.wh_highlights &&
@@ -174,12 +193,22 @@ assert(singapore && singapore.working_holiday.eligible === false, 'Hard invarian
 
 // 2. Validate tokyo-costs-2027.json
 const costs = readJson('src/data/tokyo-costs-2027.json');
-assert(costs.fx_reference_meta?.as_of === '2026-12-15', 'fx_reference_meta.as_of must be 2026-12-15');
-const requiredCurrencies = ['JPY', 'USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR', 'SGD', 'HKD'];
+assert(costs.fx_reference_meta?.as_of === '2026-12-19', 'fx_reference_meta.as_of must be 2026-12-19');
+const requiredCurrencies = ['JPY', 'USD', 'GBP', 'AUD', 'CAD', 'NZD', 'EUR', 'SGD', 'HKD', 'SEK', 'NOK', 'DKK', 'ISK'];
 for (const code of requiredCurrencies) {
   const rate = costs.fx_reference_meta?.rates_per_unit?.[code];
   assert(typeof rate === 'number' && rate > 0, `Invalid FX rate for ${code}`);
   assert(typeof costs.fx_reference_meta?.symbols?.[code] === 'string', `Missing symbol for ${code}`);
+}
+for (const entry of passports) {
+  assert(
+    typeof costs.fx_reference_meta?.rates_per_unit?.[entry.currency] === 'number',
+    `${entry.slug}: currency "${entry.currency}" missing from fx_reference_meta.rates_per_unit`,
+  );
+  assert(
+    typeof costs.fx_reference_meta?.symbols?.[entry.currency] === 'string',
+    `${entry.slug}: currency "${entry.currency}" missing from fx_reference_meta.symbols`,
+  );
 }
 assert(costs.student_work_28h?.legal_weekly_cap_hours === 28, 'student_work_28h.legal_weekly_cap_hours must be 28');
 assert(Array.isArray(costs.landing_cushion?.housing_tiers) && costs.landing_cushion.housing_tiers.length === 3, 'housing_tiers must contain 3 tiers');
@@ -268,6 +297,30 @@ assert(
     hkEntry.working_holiday.note.includes('22,000'),
   'Hong Kong entry must preserve official_fee_local === 0 and 22,000 HKD guideline reference',
 );
+
+// 7. Verify Sprint V4.2 EU/Nordic WH invariants
+const italyEntry = passports.find((p) => p.slug === 'italy');
+assert(
+  italyEntry &&
+    italyEntry.wh_highlights.quota_display === '500/yr' &&
+    italyEntry.working_holiday.note.includes('1 April 2026'),
+  'Italy must preserve 500/yr quota and 1 April 2026 effective date',
+);
+for (const repeatSlug of ['denmark', 'austria']) {
+  const rec = passports.find((p) => p.slug === repeatSlug);
+  assert(rec && rec.wh_highlights.repeat_possible === true, `${repeatSlug} must have repeat_possible === true`);
+}
+for (const noCapSlug of ['sweden', 'norway', 'denmark', 'portugal']) {
+  const rec = passports.find((p) => p.slug === noCapSlug);
+  assert(rec && rec.wh_highlights.no_annual_cap === true, `${noCapSlug} must have no_annual_cap === true`);
+}
+for (const partialSlug of ['norway', 'finland', 'austria', 'iceland']) {
+  const rec = passports.find((p) => p.slug === partialSlug);
+  assert(
+    rec && rec.visa_data_status === 'partially_verified',
+    `${partialSlug} must have visa_data_status === "partially_verified"`,
+  );
+}
 
 console.log(
   `validate-data: OK (${passports.length} Bible passports, ${stages.length} journey stages, ${guides.length} guides, ${requiredCurrencies.length} FX currencies, ${affiliates.length} affiliates verified)`,

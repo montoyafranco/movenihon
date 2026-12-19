@@ -22,14 +22,20 @@ const OTHER_CODES: Record<string, string> = {
   france: 'FR',
   'hong-kong': 'HK',
   malta: 'MT',
+  sweden: 'SE',
+  norway: 'NO',
+  denmark: 'DK',
+  finland: 'FI',
+  austria: 'AT',
+  iceland: 'IS',
+  italy: 'IT',
+  portugal: 'PT',
 };
 const otherCodesLabel = otherPassports
   .map((p) => OTHER_CODES[p.slug] ?? p.shortName.slice(0, 2).toUpperCase())
   .join(', ');
 
 const whEligibleCount = passports.filter((p) => p.working_holiday.eligible).length;
-const repeatCount = passports.filter((p) => p.wh_highlights.repeat_possible).length;
-const noCapCount = passports.filter((p) => p.wh_highlights.no_annual_cap).length;
 const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).length;
 ---
 
@@ -62,9 +68,9 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
       >
         <div class="tokyo-transit-bar" aria-hidden="true"></div>
         <div class="p-4 sm:p-5">
-          <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-col gap-3">
             <div
-              class="flex flex-wrap gap-2"
+              class="scrollbar-none -mx-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-1"
               role="group"
               aria-label="Filter passport playbooks"
             >
@@ -72,7 +78,7 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
                 type="button"
                 data-country-filter="all"
                 aria-pressed="true"
-                class="rounded-full border border-ink bg-ink px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer"
+                class="shrink-0 whitespace-nowrap rounded-full border border-ink bg-ink px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer"
               >
                 All ({passports.length})
               </button>
@@ -80,55 +86,73 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
                 type="button"
                 data-country-filter="wh-eligible"
                 aria-pressed="false"
-                class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 cursor-pointer"
+                class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 cursor-pointer"
               >
-                Working Holiday Eligible ({whEligibleCount})
-              </button>
-              <button
-                type="button"
-                data-country-filter="repeat"
-                aria-pressed="false"
-                class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
-              >
-                2-Year / Repeat Stay ({repeatCount})
+                Working Holiday ({whEligibleCount})
               </button>
               <button
                 type="button"
                 data-country-filter="no-cap"
                 aria-pressed="false"
-                class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
+                class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
               >
-                No Annual Quota Cap ({noCapCount})
+                No Quota Cap
+              </button>
+              <button
+                type="button"
+                data-country-filter="repeat"
+                aria-pressed="false"
+                class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
+              >
+                2-Year / Repeat
+              </button>
+              <button
+                type="button"
+                data-country-filter="europe"
+                aria-pressed="false"
+                class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-sky-400 hover:bg-sky-50 hover:text-sky-950 cursor-pointer"
+              >
+                Nordics &amp; Europe
+              </button>
+              <button
+                type="button"
+                data-country-filter="anglosphere"
+                aria-pressed="false"
+                class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
+              >
+                Anglosphere
               </button>
               <button
                 type="button"
                 data-country-filter="student-nomad"
                 aria-pressed="false"
-                class="rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-rose-50 hover:text-slate-950 cursor-pointer"
+                class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-rose-50 hover:text-slate-950 cursor-pointer"
               >
-                Student &amp; Digital Nomad Route ({studentRouteCount})
+                No WH Treaty ({studentRouteCount})
               </button>
             </div>
 
-            <div class="relative w-full lg:w-64">
-              <label for="country-search" class="sr-only">Search by country, region, or currency</label>
-              <input
-                id="country-search"
-                type="search"
-                data-country-search
-                placeholder="Search country or currency (EUR, AUD)..."
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-ink focus:outline-none"
-              />
-            </div>
-          </div>
+            <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div class="relative w-full sm:max-w-sm">
+                <label for="country-search" class="sr-only">Search by country, region, or currency</label>
+                <input
+                  id="country-search"
+                  type="search"
+                  data-country-search
+                  placeholder="Search country or currency (SEK, EUR, AUD)..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-ink placeholder:text-slate-400 focus:border-ink focus:outline-none"
+                />
+              </div>
 
-          <div class="mt-3 flex items-center justify-between text-xs text-slate-600">
-            <span data-country-count class="font-semibold">
-              Showing {passports.length} of {passports.length} verified markets
-            </span>
-            <a href="/visa-checker" class="font-bold text-brand hover:text-brand-dark">
-              Open side-by-side matrix &rarr;
-            </a>
+              <div class="flex items-center justify-between gap-4 text-xs text-slate-600 sm:justify-end">
+                <span data-country-count class="font-semibold">
+                  Showing {passports.length} of {passports.length} verified markets
+                </span>
+                <a href="/visa-checker" class="shrink-0 font-bold text-brand hover:text-brand-dark">
+                  Open side-by-side matrix &rarr;
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -197,6 +221,14 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
 
     if (!cards.length) return;
 
+    const ANGLOSPHERE_SLUGS = new Set([
+      'usa',
+      'australia',
+      'uk',
+      'canada',
+      'new-zealand',
+      'ireland',
+    ]);
     const desktopMq = window.matchMedia('(min-width: 768px)');
     let activeFilter = 'all';
     let searchQuery = '';
@@ -219,11 +251,15 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
         const isWh = card.dataset.whEligible === 'true';
         const isRepeat = card.dataset.repeat === 'true';
         const isNoCap = card.dataset.noCap === 'true';
+        const isEurope = (card.dataset.region ?? '') === 'europe';
+        const isAnglosphere = ANGLOSPHERE_SLUGS.has(card.dataset.slug ?? '');
         const matchesFilter =
           activeFilter === 'all' ||
           (activeFilter === 'wh-eligible' && isWh) ||
           (activeFilter === 'repeat' && isRepeat) ||
           (activeFilter === 'no-cap' && isNoCap) ||
+          (activeFilter === 'europe' && isEurope) ||
+          (activeFilter === 'anglosphere' && isAnglosphere) ||
           (activeFilter === 'student-nomad' && !isWh);
 
         const haystack = [
@@ -274,16 +310,20 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         if (key === 'wh-eligible') {
           btn.className = isActive
-            ? 'rounded-full border border-[#065F46] bg-[#065F46] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer'
-            : 'rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 cursor-pointer';
+            ? 'shrink-0 whitespace-nowrap rounded-full border border-[#065F46] bg-[#065F46] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer'
+            : 'shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 cursor-pointer';
         } else if (key === 'student-nomad') {
           btn.className = isActive
-            ? 'rounded-full border border-[#BE2B1E] bg-[#BE2B1E] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer'
-            : 'rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-rose-50 hover:text-slate-950 cursor-pointer';
+            ? 'shrink-0 whitespace-nowrap rounded-full border border-[#BE2B1E] bg-[#BE2B1E] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer'
+            : 'shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-rose-50 hover:text-slate-950 cursor-pointer';
+        } else if (key === 'europe') {
+          btn.className = isActive
+            ? 'shrink-0 whitespace-nowrap rounded-full border border-sky-800 bg-sky-800 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer'
+            : 'shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-sky-400 hover:bg-sky-50 hover:text-sky-950 cursor-pointer';
         } else {
           btn.className = isActive
-            ? 'rounded-full border border-ink bg-ink px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer'
-            : 'rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer';
+            ? 'shrink-0 whitespace-nowrap rounded-full border border-ink bg-ink px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors cursor-pointer'
+            : 'shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-slate-50 cursor-pointer';
         }
       });
     };

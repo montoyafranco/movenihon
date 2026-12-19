@@ -1,8 +1,8 @@
 {
   "fx_reference_meta": {
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-19",
     "base": "JPY",
-    "source_note": "Mid-market reference rates against JPY as of 2026-12-15 for budgeting only; bank/card spreads apply.",
+    "source_note": "Mid-market reference rates against JPY as of 2026-12-19 for budgeting only; bank/card spreads apply.",
     "rates_per_unit": {
       "JPY": 1,
       "USD": 161.8,
@@ -12,7 +12,11 @@
       "NZD": 86.6,
       "EUR": 174.0,
       "SGD": 121.6,
-      "HKD": 20.8
+      "HKD": 20.8,
+      "SEK": 15.35,
+      "NOK": 16.08,
+      "DKK": 23.12,
+      "ISK": 1.26
     },
     "symbols": {
       "JPY": "¥",
@@ -23,7 +27,11 @@
       "NZD": "NZ$",
       "EUR": "€",
       "SGD": "S$",
-      "HKD": "HK$"
+      "HKD": "HK$",
+      "SEK": "kr",
+      "NOK": "kr",
+      "DKK": "kr",
+      "ISK": "kr"
     }
   },
   "official_fees_default_jpy": {

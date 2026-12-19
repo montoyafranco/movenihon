@@ -89,10 +89,15 @@ function walkHtml(dir, base = '') {
   return results;
 }
 
+assert(
+  passports.length === 20,
+  `Expected exactly 20 passport markets in passports.json (got ${passports.length})`,
+);
+
 const htmlFiles = walkHtml(distDir);
 assert(
-  htmlFiles.length === 34,
-  `Expected exactly 34 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
+  htmlFiles.length === 42,
+  `Expected exactly 42 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
 );
 
 function resolveInternalHref(rawHref) {
