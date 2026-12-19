@@ -1,0 +1,400 @@
+---
+import passportsData from '../data/passports.json';
+import type { PassportRecord } from '../lib/calculators';
+
+const passports = passportsData as PassportRecord[];
+
+const plannerPassports = passports.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  shortName: p.shortName,
+  currency: p.currency,
+  whEligible: p.working_holiday.eligible,
+  entryValidity: p.working_holiday.entry_validity ?? 'Check official embassy notice',
+  authority: p.application_channel.authority_name,
+  submissionMode: p.application_channel.submission_mode,
+  url: p.field_sources.working_holiday.url,
+}));
+---
+
+<section
+  id="departure-planner-widget"
+  class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+>
+  <div class="border-b border-slate-200 bg-surface px-5 py-5 sm:px-7">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span class="badge-estimate">Reverse Countdown · No Signup</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+          Reverse Departure Planner
+        </h2>
+        <p class="mt-1 text-sm text-ink-muted">
+          Pick your passport and target flight month to generate concrete milestones—saved automatically inside your browser.
+        </p>
+      </div>
+      <span
+        data-dp-progress-pill
+        class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-extrabold text-money-dark tabular-nums"
+      >
+        0 / 6 done
+      </span>
+    </div>
+
+    <div class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+      <label class="block">
+        <span class="mb-1 block text-xs font-extrabold text-ink">Passport</span>
+        <select
+          data-dp-passport
+          class="min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-ink focus:border-brand focus:outline-none"
+        >
+          {plannerPassports.map((p) => (
+            <option value={p.slug}>
+              {p.shortName} ({p.whEligible ? 'WH Eligible' : 'Student / Nomad'})
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="mb-1 block text-xs font-extrabold text-ink">Target Flight Month</span>
+        <select
+          data-dp-month
+          class="min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-ink focus:border-brand focus:outline-none"
+        ></select>
+      </label>
+
+      <label class="block">
+        <span class="mb-1 block text-xs font-extrabold text-ink">Visa Track</span>
+        <select
+          data-dp-track
+          class="min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-ink focus:border-brand focus:outline-none"
+        >
+          <option value="working-holiday">Working Holiday</option>
+          <option value="student">Student Visa (COE)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span data-dp-channel-note class="font-medium text-ink-muted"></span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-dp-copy
+          class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-50"
+        >
+          Copy Timeline
+        </button>
+        <button
+          type="button"
+          data-dp-reset
+          class="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-brand hover:text-brand"
+        >
+          Reset Checks
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-5 sm:p-7">
+    <ol data-dp-list class="step-list m-0"></ol>
+  </div>
+
+  <script type="application/json" data-dp-config set:html={JSON.stringify(plannerPassports)} />
+</section>
+
+<script is:inline>
+  (() => {
+    const widget = document.getElementById('departure-planner-widget');
+    if (!widget || widget.dataset.dpInit === '1') return;
+    widget.dataset.dpInit = '1';
+
+    const configEl = widget.querySelector('[data-dp-config]');
+    if (!configEl || !configEl.textContent) return;
+    const passports = JSON.parse(configEl.textContent);
+    const passportMap = Object.fromEntries(passports.map((p) => [p.slug, p]));
+
+    const passportSel = widget.querySelector('[data-dp-passport]');
+    const monthSel = widget.querySelector('[data-dp-month]');
+    const trackSel = widget.querySelector('[data-dp-track]');
+    const channelNote = widget.querySelector('[data-dp-channel-note]');
+    const progressPill = widget.querySelector('[data-dp-progress-pill]');
+    const listEl = widget.querySelector('[data-dp-list]');
+    const copyBtn = widget.querySelector('[data-dp-copy]');
+    const resetBtn = widget.querySelector('[data-dp-reset]');
+
+    const STORAGE_KEY = 'mn_departure_planner_v1';
+    const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Dynamically generate next 18 months from today (zero hardcoded years)
+    const now = new Date();
+    const monthOptions = [];
+    for (let i = 1; i <= 18; i += 1) {
+      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      const val = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      monthOptions.push({ val, label: `${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}` });
+    }
+    if (monthSel) {
+      monthSel.innerHTML = monthOptions
+        .map((m) => `<option value="${m.val}">${m.label}</option>`)
+        .join('');
+    }
+
+    const addMonthsLabel = (baseVal, deltaMonths) => {
+      const parts = String(baseVal).split('-');
+      const year = Number(parts[0]);
+      const monthIdx = Number(parts[1]) - 1;
+      const d = new Date(year, monthIdx + deltaMonths, 1);
+      return `${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+    };
+
+    const readStore = () => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    };
+
+    const writeStore = (obj) => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      } catch (_) {}
+    };
+
+    const store = readStore();
+    let initialSlug = store.passport && passportMap[store.passport] ? store.passport : '';
+    if (!initialSlug) {
+      try {
+        const savedNav = window.localStorage.getItem('mn_passport') || '';
+        if (passportMap[savedNav]) initialSlug = savedNav;
+      } catch (_) {}
+    }
+    if (!initialSlug) initialSlug = 'australia';
+
+    const state = {
+      slug: initialSlug,
+      flightMonth:
+        store.flightMonth && monthOptions.some((m) => m.val === store.flightMonth)
+          ? store.flightMonth
+          : monthOptions[5].val,
+      track:
+        passportMap[initialSlug].whEligible
+          ? store.track === 'student'
+            ? 'student'
+            : 'working-holiday'
+          : 'student',
+      checked: Array.isArray(store.checked) ? store.checked : [],
+    };
+
+    const buildSteps = (p) => {
+      const isStudent = state.track === 'student' || !p.whEligible;
+      return [
+        {
+          id: 'step-visa',
+          when: isStudent ? addMonthsLabel(state.flightMonth, -6) : addMonthsLabel(state.flightMonth, -4),
+          badge: isStudent ? 'T-6 Months · COE Intake' : 'T-4 Months · Embassy Window',
+          title: isStudent
+            ? `Lock Language School & COE Application (${p.shortName})`
+            : `Submit Working Holiday Application (${p.authority})`,
+          detail: isStudent
+            ? 'Target Jan / Apr / Jul / Oct school intake. COE screening takes 3–5 months before your visa sticker can be issued.'
+            : `${p.submissionMode}. Entry validity once issued: ${p.entryValidity}.`,
+          href: isStudent ? '/guides/japan-language-schools-without-agency-bias' : `/move-from/${p.slug}`,
+          linkLabel: isStudent ? 'Language School Guide →' : `${p.shortName} Playbook →`,
+        },
+        {
+          id: 'step-funds',
+          when: addMonthsLabel(state.flightMonth, -3),
+          badge: 'T-3 Months · Proof of Funds',
+          title: `Freeze Bank Statement & Convert Launch Cushion (${p.currency} → JPY)`,
+          detail:
+            'Keep official proof-of-funds liquidity separate from real expenses. Prepare your low-spread FX bridge (Wise) before tuition or move-in deposits are due.',
+          href: '/tokyo-budget-calculator',
+          linkLabel: '2027 Budget Calculator →',
+        },
+        {
+          id: 'step-flights',
+          when: addMonthsLabel(state.flightMonth, -2),
+          badge: 'T-2 Months · Flight, Insurance & Meds',
+          title: 'Book Flight, Transit Insurance & Yunyu Kakunin-sho (If Needed)',
+          detail:
+            'Wait until visa/COE approval before buying non-refundable flights. Apply free online for Yunyu Kakunin-sho 2–4 weeks ahead if bringing >1 month of prescription meds.',
+          href: '/guides/japan-health-travel-insurance',
+          linkLabel: 'Health & Meds Guide →',
+        },
+        {
+          id: 'step-housing',
+          when: addMonthsLabel(state.flightMonth, -1),
+          badge: 'T-1 Month · Juminhyo-Ready Housing',
+          title: 'Reserve a No-Guarantor Sharehouse Allowing Address Registration',
+          detail:
+            'Confirm Juminhyo registration eligibility in writing before paying any deposit. Skip 5× traditional apartment move-in fees until you see neighborhoods in person.',
+          href: '/guides/tokyo-sharehouses-vs-apartments',
+          linkLabel: 'Sharehouse Guide →',
+        },
+        {
+          id: 'step-sim',
+          when: `${addMonthsLabel(state.flightMonth, 0)} (T-7 days)`,
+          badge: 'Final Week · QR & Japanese Number',
+          title: 'Pre-Order 070/080/090 Voice SIM & Generate Free Visit Japan Web QR',
+          detail:
+            'Use only services.digital.go.jp (¥0). Arrange pickup for a voice-enabled Japanese SIM so banks and employers can verify SMS immediately after landing.',
+          href: '/guides/japan-sim-esim-phone-number',
+          linkLabel: 'SIM & eSIM Guide →',
+        },
+        {
+          id: 'step-days14',
+          when: `${addMonthsLabel(state.flightMonth, 0)} (Days 1–14)`,
+          badge: 'Arrival · Strict Admin Sequence',
+          title: 'Zairyu Card → Ward Office (NHI + Menjo) → Yucho Bank',
+          detail: isStudent
+            ? 'Request the 28h work stamp (資格外活動許可) at airport immigration on Day 1, register at City Hall within 14 days, enroll in NHI, and open Japan Post Bank.'
+            : 'Register your address within 14 days, print Juminhyo copies, enroll in NHI, apply for Nenkin Menjo exemption, and open Japan Post Bank (Yucho).',
+          href: '/guides/first-14-days-in-japan',
+          linkLabel: 'First 14 Days Guide →',
+        },
+      ];
+    };
+
+    const saveState = () => {
+      writeStore({
+        passport: state.slug,
+        flightMonth: state.flightMonth,
+        track: state.track,
+        checked: state.checked,
+      });
+    };
+
+    const render = () => {
+      const p = passportMap[state.slug] || passports[0];
+      if (!p.whEligible && state.track === 'working-holiday') {
+        state.track = 'student';
+      }
+
+      if (passportSel) passportSel.value = p.slug;
+      if (monthSel) monthSel.value = state.flightMonth;
+      if (trackSel) {
+        const whOpt = trackSel.querySelector('option[value="working-holiday"]');
+        if (whOpt) whOpt.disabled = !p.whEligible;
+        trackSel.value = p.whEligible ? state.track : 'student';
+      }
+
+      if (channelNote) {
+        channelNote.textContent = p.whEligible
+          ? `Official channel: ${p.authority} · Entry window: ${p.entryValidity}`
+          : `${p.shortName} has no Japan Working Holiday treaty — timeline locked to Student Visa (COE).`;
+      }
+
+      const steps = buildSteps(p);
+      const doneCount = steps.filter((s) => state.checked.includes(s.id)).length;
+      if (progressPill) progressPill.textContent = `${doneCount} / ${steps.length} done`;
+
+      if (listEl) {
+        listEl.innerHTML = steps
+          .map((s) => {
+            const isDone = state.checked.includes(s.id);
+            return `
+              <li>
+                <div class="rounded-2xl border p-4 transition-colors ${isDone ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-surface/60'}">
+                  <div class="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      id="dp-${s.id}"
+                      data-dp-check="${s.id}"
+                      ${isDone ? 'checked' : ''}
+                      class="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-money"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold text-ink ring-1 ring-slate-200">${s.when}</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand">${s.badge}</span>
+                      </div>
+                      <label for="dp-${s.id}" class="mt-1.5 block cursor-pointer text-sm font-extrabold sm:text-base ${isDone ? 'line-through text-slate-500' : 'text-ink'}">
+                        ${s.title}
+                      </label>
+                      <p class="mt-1 mb-0 text-xs leading-relaxed text-ink-muted sm:text-sm">${s.detail}</p>
+                      <a href="${s.href}" class="mt-2 inline-block text-xs font-bold text-brand underline underline-offset-2 hover:text-brand-dark">
+                        ${s.linkLabel}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </li>`;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-dp-check]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const id = cb.getAttribute('data-dp-check');
+            if (!id) return;
+            if (cb.checked) {
+              if (!state.checked.includes(id)) state.checked.push(id);
+            } else {
+              state.checked = state.checked.filter((x) => x !== id);
+            }
+            saveState();
+            render();
+          });
+        });
+      }
+    };
+
+    passportSel?.addEventListener('change', () => {
+      state.slug = passportSel.value;
+      const p = passportMap[state.slug];
+      if (p) state.track = p.whEligible ? 'working-holiday' : 'student';
+      saveState();
+      render();
+    });
+
+    monthSel?.addEventListener('change', () => {
+      state.flightMonth = monthSel.value;
+      saveState();
+      render();
+    });
+
+    trackSel?.addEventListener('change', () => {
+      state.track = trackSel.value === 'student' ? 'student' : 'working-holiday';
+      saveState();
+      render();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state.checked = [];
+      saveState();
+      render();
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const p = passportMap[state.slug] || passports[0];
+      const steps = buildSteps(p);
+      const text = [
+        `MoveNihon Reverse Departure Plan — ${p.name} (${state.track === 'student' ? 'Student COE' : 'Working Holiday'})`,
+        `Target flight: ${state.flightMonth}`,
+        '',
+        ...steps.map((s) => `${state.checked.includes(s.id) ? '[x]' : '[ ]'} ${s.when} — ${s.title}`),
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copied!';
+        window.setTimeout(() => {
+          copyBtn.textContent = 'Copy Timeline';
+        }, 1800);
+      } catch (_) {}
+    });
+
+    window.addEventListener('mn:passport-change', (ev) => {
+      const slug = ev && ev.detail && ev.detail.slug;
+      if (slug && passportMap[slug]) {
+        state.slug = slug;
+        state.track = passportMap[slug].whEligible ? 'working-holiday' : 'student';
+        saveState();
+        render();
+      }
+    });
+
+    render();
+  })();
+</script>

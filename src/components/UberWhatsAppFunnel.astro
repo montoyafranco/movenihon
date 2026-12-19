@@ -1,0 +1,345 @@
+---
+import { WHATSAPP_NUMBER, buildWhatsAppHref } from '../lib/whatsapp';
+
+const visaOptions = [
+  { id: 'wh', label: 'Working Holiday Visa', hint: 'No 28h cap · Eligible' },
+  { id: 'unrestricted', label: 'Work / Spouse / PR Visa', hint: 'Check contract · Eligible' },
+  { id: 'student', label: 'Student Visa (28h cap)', hint: 'Restricted for delivery apps' },
+  { id: 'other-restricted', label: 'Tourist / Digital Nomad', hint: 'No local Japanese work' },
+];
+
+const cityOptions = [
+  { id: 'tokyo', label: 'Tokyo (E-bike)' },
+  { id: 'osaka-kyoto', label: 'Osaka / Kyoto / Other city' },
+  { id: 'pre-arrival', label: 'Landing soon (not in Japan yet)' },
+];
+
+const statusOptions = [
+  { id: 'new', label: "Haven't signed up yet (need referral link + walkthrough)" },
+  { id: 'stuck', label: 'Stuck or rejected doc (Zairyu / Yucho Katakana)' },
+  { id: 'active', label: 'Already active (want Quest & rain strategy)' },
+];
+
+const defaultMessage =
+  "Hi MoveNihon Team! I'm on a Working Holiday Visa in Tokyo (e-bike) and haven't signed up for Uber Eats Japan yet. Could you share the referral invite and the free 1-on-1 anti-rejection checklist?";
+---
+
+<section
+  id="qualifier"
+  class="my-8 overflow-hidden rounded-3xl border-2 border-money bg-white shadow-[0_14px_38px_rgba(5,150,105,0.12)]"
+>
+  <div
+    class="px-5 py-6 text-white sm:px-8 sm:py-7"
+    style="background: linear-gradient(135deg, #064E3B 0%, #047857 58%, #0F766E 100%);"
+  >
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-extrabold tracking-wide text-white">
+        100% Free 1-on-1 Setup via Referral · MoveNihon Team
+      </span>
+      <span class="font-mono text-[11px] font-semibold text-emerald-100">
+        3 quick picks → custom WhatsApp message
+      </span>
+    </div>
+    <h2 class="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
+      Check your visa &amp; start Uber Eats Japan without rejections
+    </h2>
+    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-emerald-50/95 sm:text-base">
+      You pay <strong>$0</strong>. We review your Zairyu Card back-address stamp, Yucho Bank <em>Furikomi</em> conversion, and Katakana match before you submit—so you don&apos;t lose weeks in Japanese support queues.
+    </p>
+  </div>
+
+  <div class="space-y-6 p-5 sm:p-8" id="uberFunnelRoot">
+    <!-- Step 1: Visa Status (legal gate) -->
+    <fieldset class="m-0 border-0 p-0">
+      <legend class="mb-2.5 flex items-center gap-2.5 text-sm font-extrabold text-ink sm:text-base">
+        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-money font-mono text-xs font-extrabold text-white">
+          1
+        </span>
+        <span>Which visa status do you hold (or plan to arrive on)?</span>
+      </legend>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {visaOptions.map((opt, idx) => (
+          <button
+            type="button"
+            data-uber-group="visa"
+            data-uber-value={opt.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'uber-funnel-pill cursor-pointer rounded-xl border-2 px-3.5 py-2.5 text-left transition-all',
+              idx === 0
+                ? 'border-money bg-emerald-50 text-ink shadow-2xs'
+                : 'border-slate-200 bg-surface text-ink hover:border-slate-400',
+            ]}
+          >
+            <span class="block text-sm font-extrabold">{opt.label}</span>
+            <span class="mt-0.5 block text-[11px] font-semibold text-slate-500">{opt.hint}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Restricted Visa Notice (Student 28h / Tourist / Digital Nomad) -->
+    <div
+      id="uberRestrictedPanel"
+      class="hidden rounded-2xl border-2 border-amber-400 bg-amber-50 p-5 text-ink sm:p-6"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full bg-amber-200 px-2.5 py-0.5 font-mono text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
+          Referral Funnel Disabled for This Visa
+        </span>
+      </div>
+      <h3 id="uberRestrictedTitle" class="mt-3 text-lg font-extrabold text-amber-950">
+        Student Visa (28h cap) — Stick to Traditional Payroll Baito
+      </h3>
+      <p id="uberRestrictedBody" class="mt-2 text-sm leading-relaxed text-amber-950/90">
+        Under Japan&apos;s blanket 28-hour permission (<em>資格外活動許可</em>), Student Visa holders are generally cleared for regular employer payroll shifts (<em>koyo keiyaku</em>) where hours are logged on payslips. Delivery apps classify riders as independent contractors (<em>gyomu itaku</em>), which creates renewal risk and typically triggers platform restrictions—so we do not send Uber Eats referral links to Student Visa holders.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a
+          id="uberRestrictedPrimaryLink"
+          href="/guides/working-in-japan-2027-wh-vs-student"
+          class="inline-flex items-center justify-center rounded-xl bg-ink px-4 py-2.5 text-xs font-extrabold text-white no-underline transition-colors hover:bg-slate-800 sm:text-sm"
+        >
+          Read WH vs. Student 28h Work Guide →
+        </a>
+        <a
+          href="/tokyo-budget-calculator"
+          class="inline-flex items-center justify-center rounded-xl border border-amber-700/40 bg-white px-4 py-2.5 text-xs font-bold text-amber-950 no-underline transition-colors hover:bg-amber-100 sm:text-sm"
+        >
+          Simulate 28h Budget Math
+        </a>
+      </div>
+    </div>
+
+    <!-- Eligible WH / Unrestricted Flow -->
+    <div id="uberEligibleFlow" class="space-y-6">
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-2.5 flex items-center gap-2.5 text-sm font-extrabold text-ink sm:text-base">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-money font-mono text-xs font-extrabold text-white">
+            2
+          </span>
+          <span>Where are you riding?</span>
+        </legend>
+        <div class="flex flex-wrap gap-2">
+          {cityOptions.map((opt, idx) => (
+            <button
+              type="button"
+              data-uber-group="city"
+              data-uber-value={opt.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'uber-funnel-pill cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm',
+                idx === 0
+                  ? 'border-money bg-money text-white shadow-2xs'
+                  : 'border-slate-200 bg-surface text-ink hover:border-money hover:bg-emerald-50/50',
+              ]}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-2.5 flex items-center gap-2.5 text-sm font-extrabold text-ink sm:text-base">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-money font-mono text-xs font-extrabold text-white">
+            3
+          </span>
+          <span>Where are you in the signup process?</span>
+        </legend>
+        <div class="flex flex-wrap gap-2">
+          {statusOptions.map((opt, idx) => (
+            <button
+              type="button"
+              data-uber-group="status"
+              data-uber-value={opt.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'uber-funnel-pill cursor-pointer rounded-full border px-4 py-2 text-left text-xs font-bold transition-all sm:text-sm',
+                idx === 0
+                  ? 'border-money bg-money text-white shadow-2xs'
+                  : 'border-slate-200 bg-surface text-ink hover:border-money hover:bg-emerald-50/50',
+              ]}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-money-dark">
+            Message Preview
+          </span>
+          <span class="text-xs font-semibold text-emerald-800">Editable in WhatsApp before sending</span>
+        </div>
+
+        <div
+          class="rounded-2xl rounded-tl-sm border border-emerald-200 bg-white p-4 text-sm leading-relaxed text-ink shadow-2xs"
+          aria-live="polite"
+        >
+          <p id="uberFunnelPreview" class="m-0">{defaultMessage}</p>
+        </div>
+
+        <div>
+          <a
+            id="uberFunnelWhatsappBtn"
+            href={buildWhatsAppHref(defaultMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-cta="uber-funnel-wh"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-money px-6 py-4 text-center text-sm font-extrabold text-white no-underline shadow-sm transition-colors hover:bg-money-dark sm:text-base"
+          >
+            <span>Send this message to MoveNihon Team on WhatsApp →</span>
+          </a>
+          <p class="mt-2.5 mb-0 text-center text-xs text-slate-600">
+            Answered by <strong>MoveNihon Team</strong> · 100% free setup. Uber pays a referral bonus only after you complete your first trips.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ whatsappNumber: WHATSAPP_NUMBER }}>
+  (() => {
+    const root = document.getElementById('uberFunnelRoot');
+    if (!root) return;
+
+    const eligibleFlow = document.getElementById('uberEligibleFlow');
+    const restrictedPanel = document.getElementById('uberRestrictedPanel');
+    const restrictedTitle = document.getElementById('uberRestrictedTitle');
+    const restrictedBody = document.getElementById('uberRestrictedBody');
+    const restrictedPrimaryLink = document.getElementById('uberRestrictedPrimaryLink');
+    const previewEl = document.getElementById('uberFunnelPreview');
+    const waBtn = document.getElementById('uberFunnelWhatsappBtn');
+    const pills = Array.from(root.querySelectorAll('.uber-funnel-pill'));
+
+    const state = {
+      visa: 'wh',
+      city: 'tokyo',
+      status: 'new',
+    };
+
+    const visaLabel = {
+      wh: 'a Working Holiday Visa',
+      unrestricted: 'an unrestricted work/spouse/PR visa',
+    };
+
+    const cityLabel = {
+      tokyo: 'Tokyo (e-bike)',
+      'osaka-kyoto': 'Osaka / Kyoto / another city',
+      'pre-arrival': 'Japan soon (pre-arrival)',
+    };
+
+    const buildMsg = () => {
+      const v = visaLabel[state.visa] || visaLabel.wh;
+      const c = cityLabel[state.city] || cityLabel.tokyo;
+      if (state.status === 'stuck') {
+        return `Hi MoveNihon Team! I'm on ${v} in ${c} and I'm stuck on an Uber Eats Japan document check (Zairyu Card / Yucho Bank Katakana). Could you help me review what went wrong before I resubmit?`;
+      }
+      if (state.status === 'active') {
+        return `Hi MoveNihon Team! I'm on ${v} in ${c} and my Uber Eats Japan account is already active. I'd love tips on Tokyo Quest stacking, peak zones, and rain setups.`;
+      }
+      return `Hi MoveNihon Team! I'm on ${v} in ${c} and haven't signed up for Uber Eats Japan yet. Could you share the referral invite and the free 1-on-1 anti-rejection checklist?`;
+    };
+
+    const render = () => {
+      const isEligible = state.visa === 'wh' || state.visa === 'unrestricted';
+
+      if (eligibleFlow) eligibleFlow.classList.toggle('hidden', !isEligible);
+      if (restrictedPanel) restrictedPanel.classList.toggle('hidden', isEligible);
+
+      if (!isEligible) {
+        if (state.visa === 'student') {
+          if (restrictedTitle) {
+            restrictedTitle.textContent = 'Student Visa (28h cap) — Stick to Traditional Payroll Baito';
+          }
+          if (restrictedBody) {
+            restrictedBody.textContent =
+              'Under Japan’s blanket 28-hour permission (資格外活動許可), Student Visa holders are generally cleared for regular employer payroll shifts (koyo keiyaku) where hours are logged on payslips. Delivery apps classify riders as independent contractors (gyomu itaku), which creates renewal risk and typically triggers platform restrictions—so we do not send Uber Eats referral links to Student Visa holders.';
+          }
+          if (restrictedPrimaryLink) {
+            restrictedPrimaryLink.setAttribute('href', '/guides/working-in-japan-2027-wh-vs-student');
+            restrictedPrimaryLink.textContent = 'Read WH vs. Student 28h Work Guide →';
+          }
+        } else {
+          if (restrictedTitle) {
+            restrictedTitle.textContent = 'Tourist / Digital Nomad — No Local Japanese Delivery Work';
+          }
+          if (restrictedBody) {
+            restrictedBody.textContent =
+              'Tourist stays and Japan’s 6-month Digital Nomad Visa do not permit domestic Japanese income or local app delivery work. Check legal long-stay routes like Working Holiday (for 34 bilateral partner passports) or a Student Visa (28h payroll baito) instead.';
+          }
+          if (restrictedPrimaryLink) {
+            restrictedPrimaryLink.setAttribute('href', '/visa-checker');
+            restrictedPrimaryLink.textContent = 'Check Legal Visa Paths →';
+          }
+        }
+      } else {
+        const msg = buildMsg();
+        if (previewEl) previewEl.textContent = msg;
+        if (waBtn) {
+          waBtn.setAttribute(
+            'href',
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,
+          );
+          waBtn.setAttribute(
+            'data-wa-cta',
+            state.visa === 'wh' ? 'uber-funnel-wh' : 'uber-funnel-unrestricted',
+          );
+        }
+      }
+
+      pills.forEach((btn) => {
+        const group = btn.getAttribute('data-uber-group');
+        const value = btn.getAttribute('data-uber-value');
+        const isSelected = Boolean(group && value && state[group] === value);
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+        if (group === 'visa') {
+          btn.classList.remove(
+            'border-money',
+            'bg-emerald-50',
+            'border-amber-500',
+            'bg-amber-50',
+            'border-slate-200',
+            'bg-surface',
+            'shadow-2xs',
+          );
+          if (isSelected) {
+            if (value === 'student' || value === 'other-restricted') {
+              btn.classList.add('border-amber-500', 'bg-amber-50', 'shadow-2xs');
+            } else {
+              btn.classList.add('border-money', 'bg-emerald-50', 'shadow-2xs');
+            }
+          } else {
+            btn.classList.add('border-slate-200', 'bg-surface');
+          }
+        } else {
+          btn.classList.remove('border-money', 'bg-money', 'text-white', 'shadow-2xs', 'border-slate-200', 'bg-surface', 'text-ink');
+          if (isSelected) {
+            btn.classList.add('border-money', 'bg-money', 'text-white', 'shadow-2xs');
+          } else {
+            btn.classList.add('border-slate-200', 'bg-surface', 'text-ink');
+          }
+        }
+      });
+    };
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.getAttribute('data-uber-group');
+        const value = btn.getAttribute('data-uber-value');
+        if (!group || !value) return;
+        state[group] = value;
+        render();
+      });
+    });
+
+    render();
+  })();
+</script>

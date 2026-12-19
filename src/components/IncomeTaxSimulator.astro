@@ -1,0 +1,626 @@
+---
+import costsData from '../data/tokyo-costs-2027.json';
+import passportsData from '../data/passports.json';
+import type { PassportRecord, TokyoCostsData } from '../lib/calculators';
+
+export interface Props {
+  defaultMode?: 'baito' | 'uber-eats';
+  id?: string;
+}
+
+const { defaultMode = 'baito', id = 'income-tax-simulator' } = Astro.props;
+const costs = costsData as TokyoCostsData;
+const passports = passportsData as PassportRecord[];
+
+const configPayload = {
+  rates: costs.fx_reference_meta.rates_per_unit,
+  symbols: costs.fx_reference_meta.symbols,
+  asOf: costs.fx_reference_meta.as_of,
+  passportCurrencies: Object.fromEntries(passports.map((p) => [p.slug, p.currency])),
+};
+
+const currencies = Object.keys(costs.fx_reference_meta.rates_per_unit);
+const isUberDefault = defaultMode === 'uber-eats';
+---
+
+<section
+  id={id}
+  class="not-prose my-8 overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-[0_14px_38px_rgba(15,23,42,0.08)]"
+  data-income-sim-root
+  data-default-mode={defaultMode}
+>
+  <div
+    class="px-5 py-6 text-white sm:px-8 sm:py-7"
+    style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 62%, #B52B1E 100%);"
+  >
+    <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <span class="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+        Interactive Simulator · JPY + 9 Currencies
+      </span>
+      <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200">
+        <span>Currency:</span>
+        <select
+          data-sim-currency
+          class="rounded-lg border border-white/30 bg-white/15 px-2.5 py-1 font-mono text-xs font-bold text-white outline-none focus:border-white"
+        >
+          {currencies.map((cur) => (
+            <option value={cur} selected={cur === 'USD'} class="text-ink">
+              {cur}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <h2 class="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
+      Japan Income, Withholding &amp; Year-2 Juminzei Simulator
+    </h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-200">
+      Move the slider freely from <strong>0 h to 65 h/week</strong> and <strong>¥0 to ¥3,500/h</strong>. Switching to <strong>Student Visa</strong> automatically hides Uber Eats options and alerts you above the 28h legal cap without locking the slider.
+    </p>
+  </div>
+
+  <div class="space-y-6 p-5 sm:p-8">
+    <!-- 1. Visa profile -->
+    <div>
+      <div class="mb-2.5 flex items-center gap-2 text-sm font-extrabold text-ink">
+        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-xs font-extrabold text-white">
+          1
+        </span>
+        <span>Visa profile</span>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <button
+          type="button"
+          data-sim-visa="working-holiday"
+          aria-pressed="true"
+          class="cursor-pointer rounded-xl border-2 border-brand bg-rose-50/80 px-4 py-3 text-left transition-all"
+        >
+          <span class="block text-sm font-extrabold text-ink">Working Holiday / Unrestricted</span>
+          <span class="mt-0.5 block text-xs text-slate-600">No 28h statutory cap · Baito, Resort Baito, or Uber Eats</span>
+        </button>
+
+        <button
+          type="button"
+          data-sim-visa="student"
+          aria-pressed="false"
+          class="cursor-pointer rounded-xl border-2 border-slate-200 bg-surface px-4 py-3 text-left transition-all hover:border-slate-400"
+        >
+          <span class="block text-sm font-extrabold text-ink">Student Visa (28h/week cap)</span>
+          <span class="mt-0.5 block text-xs text-slate-600">Payroll baito only · Hides Uber Eats &amp; warns over 28h</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Work mode (Uber hidden automatically in Student mode) -->
+    <div>
+      <div class="mb-2.5 flex items-center gap-2 text-sm font-extrabold text-ink">
+        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-xs font-extrabold text-white">
+          2
+        </span>
+        <span>Work track</span>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <button
+          type="button"
+          data-sim-mode="baito"
+          aria-pressed={isUberDefault ? 'false' : 'true'}
+          class:list={[
+            'cursor-pointer rounded-xl border-2 px-4 py-2.5 text-left transition-all',
+            isUberDefault ? 'border-slate-200 bg-surface' : 'border-ink bg-slate-100',
+          ]}
+        >
+          <span class="block text-sm font-extrabold text-ink">Traditional Baito</span>
+          <span class="mt-0.5 block text-[11px] text-slate-600">Konbini, cafe, hotel, factory</span>
+        </button>
+
+        <button
+          type="button"
+          data-sim-mode="resort-baito"
+          aria-pressed="false"
+          class="cursor-pointer rounded-xl border-2 border-slate-200 bg-surface px-4 py-2.5 text-left transition-all hover:border-slate-400"
+        >
+          <span class="block text-sm font-extrabold text-ink">Resort Baito</span>
+          <span class="mt-0.5 block text-[11px] text-slate-600">Often ¥0 room &amp; meals</span>
+        </button>
+
+        <button
+          type="button"
+          data-sim-mode="uber-eats"
+          data-sim-uber-only
+          aria-pressed={isUberDefault ? 'true' : 'false'}
+          class:list={[
+            'cursor-pointer rounded-xl border-2 px-4 py-2.5 text-left transition-all',
+            isUberDefault ? 'border-money bg-emerald-50' : 'border-slate-200 bg-surface',
+          ]}
+        >
+          <span class="block text-sm font-extrabold text-ink">Uber Eats (WH only)</span>
+          <span class="mt-0.5 block text-[11px] text-money-dark">Quests unlock at 35h+/week</span>
+        </button>
+      </div>
+
+      <div
+        data-sim-student-note
+        class="hidden mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs leading-relaxed text-amber-950"
+      >
+        <strong>Student Visa mode active:</strong> Uber Eats and delivery-app presets are hidden because blanket 28h permission (<em>資格外活動許可</em>) generally covers payroll <em>baito</em> only—not independent contractor (<em>gyomu itaku</em>) delivery.
+      </div>
+    </div>
+
+    <!-- 3. Sliders -->
+    <div class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-surface p-4 sm:p-5 lg:grid-cols-3">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <label for={`${id}-hours`} class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            Weekly Hours
+          </label>
+          <span data-sim-hours-val class="font-mono text-lg font-extrabold text-ink tabular-nums">
+            {isUberDefault ? '38 h' : '28 h'}
+          </span>
+        </div>
+        <input
+          id={`${id}-hours`}
+          data-sim-hours
+          type="range"
+          min="0"
+          max="65"
+          step="1"
+          value={isUberDefault ? '38' : '28'}
+          class="mt-2.5 h-2.5 w-full cursor-pointer rounded-lg accent-brand"
+        />
+        <div class="mt-2 flex flex-wrap gap-1.5">
+          <button type="button" data-sim-hours-preset="0" class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">0h</button>
+          <button type="button" data-sim-hours-preset="20" class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">20h</button>
+          <button type="button" data-sim-hours-preset="28" class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">28h</button>
+          <button type="button" data-sim-hours-preset="38" data-sim-uber-preset class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">38h</button>
+          <button type="button" data-sim-hours-preset="52" data-sim-uber-preset class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">52h</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <label for={`${id}-rate`} class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            Hourly Rate (JPY)
+          </label>
+          <span data-sim-rate-val class="font-mono text-lg font-extrabold text-ink tabular-nums">
+            {isUberDefault ? '¥1,500' : '¥1,350'}
+          </span>
+        </div>
+        <input
+          id={`${id}-rate`}
+          data-sim-rate
+          type="range"
+          min="0"
+          max="3500"
+          step="50"
+          value={isUberDefault ? '1500' : '1350'}
+          class="mt-2.5 h-2.5 w-full cursor-pointer rounded-lg accent-brand"
+        />
+        <p class="mt-2 mb-0 text-[11px] text-slate-500">
+          Tokyo minimum wage: <strong>¥1,280/h</strong> (Oct 2026). Yakin night shift (+25%): ~¥1,600–¥1,950/h.
+        </p>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <label for={`${id}-months`} class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            Months Worked
+          </label>
+          <span data-sim-months-val class="font-mono text-lg font-extrabold text-ink tabular-nums">12 mo</span>
+        </div>
+        <input
+          id={`${id}-months`}
+          data-sim-months
+          type="range"
+          min="1"
+          max="24"
+          step="1"
+          value="12"
+          class="mt-2.5 h-2.5 w-full cursor-pointer rounded-lg accent-brand"
+        />
+        <div class="mt-2 flex flex-wrap gap-1.5">
+          <button type="button" data-sim-months-preset="3" class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">3m</button>
+          <button type="button" data-sim-months-preset="6" class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">6m</button>
+          <button type="button" data-sim-months-preset="12" class="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 hover:border-ink">12m</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non-blocking Student >28h warning -->
+    <div
+      data-sim-over28-alert
+      class="hidden flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400 bg-amber-50 px-4 py-3 text-xs text-amber-950 sm:text-sm"
+    >
+      <span>
+        <strong>Legal cap warning:</strong> Student Visa holders are capped at <strong>28h/week</strong> during school terms (up to 40h on official breaks). Slider stays unlocked so you can compare.
+      </span>
+      <button
+        type="button"
+        data-sim-reset-28
+        class="shrink-0 cursor-pointer rounded-lg bg-amber-900 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-amber-950"
+      >
+        Reset to 28h
+      </button>
+    </div>
+
+    <!-- Tax settings -->
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm">
+        <span>
+          <strong class="block font-bold text-ink">Tax residency status</strong>
+          <span class="text-[11px] text-slate-500">1-year WH is often Non-Resident (20.42%)</span>
+        </span>
+        <select
+          data-sim-residency
+          class="rounded-lg border border-slate-300 bg-surface px-2.5 py-1.5 text-xs font-bold text-ink"
+        >
+          <option value="non-resident">Non-Resident (20.42%)</option>
+          <option value="resident">Resident (5.105% prog.)</option>
+        </select>
+      </label>
+
+      <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm">
+        <input
+          type="checkbox"
+          data-sim-jan1
+          checked
+          class="h-4 w-4 shrink-0 rounded border-slate-300 accent-brand"
+        />
+        <span>
+          <strong class="block font-bold text-ink">Registered in Japan on Jan 1 next year?</strong>
+          <span class="text-[11px] text-slate-500">Uncheck if leaving permanently before Dec 31</span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Results grid -->
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-surface p-4 sm:p-5">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          Monthly Gross
+        </span>
+        <div data-sim-gross-jpy class="mt-1 font-mono text-2xl font-extrabold text-ink tabular-nums sm:text-3xl">
+          ¥0
+        </div>
+        <div data-sim-gross-local class="mt-0.5 font-mono text-xs font-semibold text-slate-600 tabular-nums">
+          ≈ $0 USD
+        </div>
+        <div data-sim-quest-line class="mt-2 hidden rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-money-dark"></div>
+      </div>
+
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 sm:p-5">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-money-dark">
+          Est. Take-Home / Mo
+        </span>
+        <div data-sim-net-jpy class="mt-1 font-mono text-2xl font-extrabold text-ink tabular-nums sm:text-3xl">
+          ¥0
+        </div>
+        <div data-sim-net-local class="mt-0.5 font-mono text-xs font-semibold text-money-dark tabular-nums">
+          ≈ $0 USD
+        </div>
+        <div data-sim-tax-note class="mt-2 text-[11px] leading-snug text-slate-700"></div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          Year-2 Juminzei Est.
+        </span>
+        <div data-sim-juminzei-jpy class="mt-1 font-mono text-2xl font-extrabold text-ink tabular-nums sm:text-3xl">
+          ¥0
+        </div>
+        <div data-sim-juminzei-note class="mt-1.5 text-[11px] leading-snug text-slate-600"></div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-700">
+      <span>
+        Total gross over <strong data-sim-period-label>12 months</strong>:{' '}
+        <strong data-sim-total-jpy class="font-mono tabular-nums text-ink">¥0</strong>{' '}
+        <span data-sim-total-local class="font-mono tabular-nums text-slate-500"></span>
+      </span>
+      <span data-sim-effective-rate class="font-mono font-bold text-ink"></span>
+    </div>
+
+    <!-- Contextual WH Uber CTA (strictly hidden in Student mode) -->
+    <div
+      data-sim-uber-cta
+      class:list={[
+        'flex flex-col items-start justify-between gap-3 rounded-2xl border-2 border-money bg-emerald-50/70 p-4 sm:flex-row sm:items-center',
+        !isUberDefault && 'hidden',
+      ]}
+    >
+      <p class="m-0 text-xs font-bold leading-snug text-ink sm:text-sm">
+        Working Holiday rider? Get a free 1-on-1 anti-rejection check for Zairyu Card &amp; Yucho Bank Katakana.
+      </p>
+      <a
+        href="/guides/uber-eats-japan-2027#qualifier"
+        data-wa-cta="income-sim-uber-cta"
+        class="shrink-0 whitespace-nowrap rounded-xl bg-money px-4 py-2.5 text-xs font-extrabold text-white no-underline transition-colors hover:bg-money-dark sm:text-sm"
+      >
+        Start 1-on-1 Setup →
+      </a>
+    </div>
+
+    <p class="m-0 border-t border-slate-100 pt-3 text-[11px] leading-relaxed text-slate-500">
+      Informational estimate only — <strong>not licensed Japanese tax advice (税理士)</strong>. FX reference as of {costs.fx_reference_meta.as_of}. Confirm exact withholding and <em>Kakutei Shinkoku</em> obligations with the National Tax Agency (NTA) or your local tax office (<em>Zeimusho</em>).
+    </p>
+  </div>
+
+  <script type="application/json" data-income-sim-config set:html={JSON.stringify(configPayload)} />
+</section>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-income-sim-root]');
+    roots.forEach((root) => {
+      if (root.dataset.simInit === '1') return;
+      root.dataset.simInit = '1';
+
+      const configEl = root.querySelector('[data-income-sim-config]');
+      if (!configEl || !configEl.textContent) return;
+      const cfg = JSON.parse(configEl.textContent);
+
+      const parseFinite = (val, fallback) => {
+        if (val === null || val === undefined) return fallback;
+        if (typeof val === 'string' && val.trim() === '') return fallback;
+        const n = typeof val === 'number' ? val : Number(val);
+        return Number.isFinite(n) ? n : fallback;
+      };
+
+      const questRate = (h) => {
+        if (h < 35) return 0;
+        if (h < 40) return 0.12 + (h - 35) * 0.01;
+        if (h < 50) return 0.18 + (h - 40) * 0.01;
+        return 0.28 + Math.min(h - 50, 15) * 0.005;
+      };
+
+      const fmtNum = (n) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(n));
+      const fmtLocal = (jpy, cur) => {
+        const rate = cfg.rates[cur] || 1;
+        const sym = cfg.symbols[cur] || `${cur} `;
+        if (cur === 'JPY') return `¥${fmtNum(jpy)} JPY`;
+        return `≈ ${sym}${fmtNum(jpy / rate)} ${cur}`;
+      };
+
+      const defaultMode = root.getAttribute('data-default-mode') === 'uber-eats' ? 'uber-eats' : 'baito';
+      const state = {
+        visa: 'working-holiday',
+        mode: defaultMode,
+        hours: defaultMode === 'uber-eats' ? 38 : 28,
+        rate: defaultMode === 'uber-eats' ? 1500 : 1350,
+        months: 12,
+        residency: 'non-resident',
+        jan1: true,
+        currency: 'USD',
+      };
+
+      try {
+        const savedSlug = window.localStorage.getItem('mn_passport') || '';
+        if (savedSlug && cfg.passportCurrencies[savedSlug]) {
+          state.currency = cfg.passportCurrencies[savedSlug];
+        }
+      } catch (_) {}
+
+      const curSelect = root.querySelector('[data-sim-currency]');
+      const visaBtns = Array.from(root.querySelectorAll('[data-sim-visa]'));
+      const modeBtns = Array.from(root.querySelectorAll('[data-sim-mode]'));
+      const uberOnlyEls = Array.from(root.querySelectorAll('[data-sim-uber-only]'));
+      const uberPresets = Array.from(root.querySelectorAll('[data-sim-uber-preset]'));
+      const studentNote = root.querySelector('[data-sim-student-note]');
+      const over28Alert = root.querySelector('[data-sim-over28-alert]');
+      const reset28Btn = root.querySelector('[data-sim-reset-28]');
+      const hoursInput = root.querySelector('[data-sim-hours]');
+      const rateInput = root.querySelector('[data-sim-rate]');
+      const monthsInput = root.querySelector('[data-sim-months]');
+      const residencySelect = root.querySelector('[data-sim-residency]');
+      const jan1Checkbox = root.querySelector('[data-sim-jan1]');
+      const uberCta = root.querySelector('[data-sim-uber-cta]');
+
+      const hoursValEl = root.querySelector('[data-sim-hours-val]');
+      const rateValEl = root.querySelector('[data-sim-rate-val]');
+      const monthsValEl = root.querySelector('[data-sim-months-val]');
+      const grossJpyEl = root.querySelector('[data-sim-gross-jpy]');
+      const grossLocalEl = root.querySelector('[data-sim-gross-local]');
+      const questLineEl = root.querySelector('[data-sim-quest-line]');
+      const netJpyEl = root.querySelector('[data-sim-net-jpy]');
+      const netLocalEl = root.querySelector('[data-sim-net-local]');
+      const taxNoteEl = root.querySelector('[data-sim-tax-note]');
+      const jumJpyEl = root.querySelector('[data-sim-juminzei-jpy]');
+      const jumNoteEl = root.querySelector('[data-sim-juminzei-note]');
+      const periodLabelEl = root.querySelector('[data-sim-period-label]');
+      const totalJpyEl = root.querySelector('[data-sim-total-jpy]');
+      const totalLocalEl = root.querySelector('[data-sim-total-local]');
+      const effRateEl = root.querySelector('[data-sim-effective-rate]');
+
+      if (curSelect) curSelect.value = state.currency;
+
+      const render = () => {
+        const isStudent = state.visa === 'student';
+        if (isStudent && state.mode === 'uber-eats') {
+          state.mode = 'baito';
+        }
+
+        uberOnlyEls.forEach((el) => el.classList.toggle('hidden', isStudent));
+        uberPresets.forEach((el) => el.classList.toggle('hidden', isStudent));
+        if (studentNote) studentNote.classList.toggle('hidden', !isStudent);
+
+        const h = Math.max(0, Math.min(65, parseFinite(state.hours, 0)));
+        const r = Math.max(0, Math.min(3500, parseFinite(state.rate, 0)));
+        const m = Math.max(1, Math.min(24, Math.round(parseFinite(state.months, 12))));
+
+        const monthlyBase = h === 0 || r === 0 ? 0 : Math.round((r * h * 4.33) / 1000) * 1000;
+        const qRate = !isStudent && state.mode === 'uber-eats' && h > 0 ? questRate(h) : 0;
+        const monthlyQuest = qRate > 0 ? Math.round((monthlyBase * qRate) / 1000) * 1000 : 0;
+        const monthlyGross = monthlyBase + monthlyQuest;
+        const annualGross = monthlyGross * m;
+        const effectiveHourly = h > 0 && monthlyGross > 0 ? Math.round(monthlyGross / (h * 4.33)) : 0;
+
+        let monthlyTax = 0;
+        let taxLabel = '';
+        if (state.mode === 'uber-eats') {
+          monthlyTax = 0;
+          taxLabel = '¥0 withheld per trip — track expenses & file Kakutei Shinkoku.';
+        } else if (state.residency === 'non-resident') {
+          monthlyTax = Math.round(monthlyGross * 0.2042);
+          taxLabel = `20.42% non-resident flat: -¥${fmtNum(monthlyTax)}/mo withheld.`;
+        } else if (monthlyGross < 88000) {
+          monthlyTax = 0;
+          taxLabel = 'Under ¥88k/mo (Column Kō): ¥0 monthly withholding.';
+        } else {
+          const taxable = Math.max(0, annualGross - 1030000);
+          monthlyTax = Math.round((taxable * 0.05105) / m);
+          taxLabel = `Resident progressive est.: -¥${fmtNum(monthlyTax)}/mo.`;
+        }
+
+        const netMonthly = Math.max(0, monthlyGross - monthlyTax);
+        const appliesJum = state.jan1 && annualGross > 1000000;
+        const jumAnnual = appliesJum ? Math.round((annualGross - 1000000) * 0.1) + 5000 : 0;
+        const jumMonthly = appliesJum ? Math.round(jumAnnual / 12) : 0;
+        const jumQuarterly = appliesJum ? Math.round(jumAnnual / 4) : 0;
+
+        if (hoursValEl) hoursValEl.textContent = `${h} h`;
+        if (rateValEl) rateValEl.textContent = `¥${fmtNum(r)}`;
+        if (monthsValEl) monthsValEl.textContent = `${m} mo`;
+        if (hoursInput) hoursInput.value = String(h);
+        if (rateInput) rateInput.value = String(r);
+        if (monthsInput) monthsInput.value = String(m);
+
+        if (grossJpyEl) grossJpyEl.textContent = `¥${fmtNum(monthlyGross)}`;
+        if (grossLocalEl) grossLocalEl.textContent = fmtLocal(monthlyGross, state.currency);
+        if (questLineEl) {
+          if (qRate > 0) {
+            questLineEl.textContent = `+¥${fmtNum(monthlyQuest)} Quest bonus (+${Math.round(qRate * 100)}%)`;
+            questLineEl.classList.remove('hidden');
+          } else {
+            questLineEl.classList.add('hidden');
+          }
+        }
+
+        if (netJpyEl) netJpyEl.textContent = `¥${fmtNum(netMonthly)}`;
+        if (netLocalEl) netLocalEl.textContent = fmtLocal(netMonthly, state.currency);
+        if (taxNoteEl) taxNoteEl.textContent = taxLabel;
+
+        if (jumJpyEl) jumJpyEl.textContent = `¥${fmtNum(jumAnnual)}`;
+        if (jumNoteEl) {
+          if (!state.jan1) {
+            jumNoteEl.textContent = 'Leaving before Dec 31 (Tenshutsu) = ¥0 next-year Juminzei.';
+          } else if (annualGross <= 1000000) {
+            jumNoteEl.textContent = 'Under ~¥1M floor = generally ¥0 Juminzei even if staying.';
+          } else {
+            jumNoteEl.textContent = `Billed next June: ~¥${fmtNum(jumQuarterly)} × 4 slips (or ~¥${fmtNum(jumMonthly)}/mo payroll).`;
+          }
+        }
+
+        if (periodLabelEl) periodLabelEl.textContent = m === 1 ? '1 month' : `${m} months`;
+        if (totalJpyEl) totalJpyEl.textContent = `¥${fmtNum(annualGross)}`;
+        if (totalLocalEl) totalLocalEl.textContent = `(${fmtLocal(annualGross, state.currency)})`;
+        if (effRateEl) effRateEl.textContent = effectiveHourly > 0 ? `Effective: ¥${fmtNum(effectiveHourly)}/h` : 'Effective: ¥0/h';
+
+        if (over28Alert) {
+          const showOver = isStudent && h > 28;
+          over28Alert.classList.toggle('hidden', !showOver);
+          over28Alert.classList.toggle('flex', showOver);
+        }
+
+        if (uberCta) {
+          uberCta.classList.toggle('hidden', isStudent || state.mode !== 'uber-eats');
+        }
+
+        visaBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-sim-visa') === state.visa;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.remove('border-brand', 'bg-rose-50/80', 'border-slate-200', 'bg-surface');
+          btn.classList.add(...(active ? ['border-brand', 'bg-rose-50/80'] : ['border-slate-200', 'bg-surface']));
+        });
+
+        modeBtns.forEach((btn) => {
+          const mode = btn.getAttribute('data-sim-mode');
+          const active = mode === state.mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.remove('border-ink', 'bg-slate-100', 'border-money', 'bg-emerald-50', 'border-slate-200', 'bg-surface');
+          if (active) {
+            btn.classList.add(...(mode === 'uber-eats' ? ['border-money', 'bg-emerald-50'] : ['border-ink', 'bg-slate-100']));
+          } else {
+            btn.classList.add('border-slate-200', 'bg-surface');
+          }
+        });
+      };
+
+      visaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.visa = btn.getAttribute('data-sim-visa') === 'student' ? 'student' : 'working-holiday';
+          render();
+        });
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-sim-mode');
+          if (!m) return;
+          if (state.visa === 'student' && m === 'uber-eats') return;
+          state.mode = m;
+          render();
+        });
+      });
+
+      hoursInput?.addEventListener('input', () => {
+        state.hours = parseFinite(hoursInput.value, 0);
+        render();
+      });
+
+      rateInput?.addEventListener('input', () => {
+        state.rate = parseFinite(rateInput.value, 0);
+        render();
+      });
+
+      monthsInput?.addEventListener('input', () => {
+        state.months = parseFinite(monthsInput.value, 12);
+        render();
+      });
+
+      root.querySelectorAll('[data-sim-hours-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.hours = parseFinite(btn.getAttribute('data-sim-hours-preset'), 0);
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-sim-months-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.months = parseFinite(btn.getAttribute('data-sim-months-preset'), 12);
+          render();
+        });
+      });
+
+      reset28Btn?.addEventListener('click', () => {
+        state.hours = 28;
+        render();
+      });
+
+      residencySelect?.addEventListener('change', () => {
+        state.residency = residencySelect.value === 'resident' ? 'resident' : 'non-resident';
+        render();
+      });
+
+      jan1Checkbox?.addEventListener('change', () => {
+        state.jan1 = Boolean(jan1Checkbox.checked);
+        render();
+      });
+
+      curSelect?.addEventListener('change', () => {
+        state.currency = curSelect.value;
+        render();
+      });
+
+      window.addEventListener('mn:passport-change', (ev) => {
+        const slug = ev && ev.detail && ev.detail.slug;
+        if (slug && cfg.passportCurrencies[slug]) {
+          state.currency = cfg.passportCurrencies[slug];
+          if (curSelect) curSelect.value = state.currency;
+          render();
+        }
+      });
+
+      render();
+    });
+  })();
+</script>

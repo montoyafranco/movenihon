@@ -9,11 +9,15 @@
 
 - **Brand:** MoveNihon (`https://movenihon.com`)
 - **Taglines:** *"Stop dreaming about Japan. Make the move."* / *"Real numbers for people actually making the move."*
-- **Editorial Attribution:** **`MoveNihon Editorial Team`** — an independent, impersonal editorial desk focused on relocation into Japan. Strictly prohibited to mention personal founder names, invent fake personas, or publish fabricated user testimonials.
+- **Editorial Attribution:** **`MoveNihon Team`** / **`MoveNihon Editorial Team`** — an independent, impersonal editorial desk focused on relocation into Japan. Strictly prohibited to mention personal founder names, invent fake personas, or publish fabricated user testimonials.
+- **Official WhatsApp Support & Community Channel:**
+  - Direct WhatsApp number is configured via `PUBLIC_WHATSAPP_NUMBER` (fallback `543513592220`, digits only, always with natural English pre-filled messages).
+  - English community invite link is configured via `PUBLIC_WHATSAPP_COMMUNITY_URL`. **Never** reuse the Spanish group URL (`BX8QFfb9deIJMsNnsZp1XC`); when unset, fall back to a `wa.me` message requesting the English Japan Working Holiday group link.
+  - All WhatsApp triggers carry `data-wa-cta="..."` and are tracked via global delegation in `BaseLayout.astro` emitting `whatsapp_cta_click` (strictly respecting Google Consent Mode v2).
 - **Commercial Transparency (FTC / UK ASA / EU compliant):**
   - Positioning: **`Zero school agency bias — independent platform`**.
   - Every partner/affiliate block carries a clear disclosure (*"Independent guide — some links may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math."*).
-  - All partner URLs live centrally in `src/data/affiliates.json` and render exclusively through `<PartnerLink id="..." />`.
+  - All partner URLs live centrally in `src/data/affiliates.ts` (single source of truth, including `uber-eats-jp` gated for WH vs. Student) and render through `<PartnerLink id="..." />` or `getAffiliateHref()`.
 - **Target Audience:** English-speaking movers worldwide across 12 strategic inbound markets (`usa`, `australia`, `uk`, `canada`, `new-zealand`, `ireland`, `singapore`, `germany`, `netherlands`, `france`, `hong-kong`, `malta` + global fallback) evaluating Working Holiday, Student Visa, or Digital Nomad paths into Japan in 2027+.
 - **Language & Tone:** 100% natural native English (US/International neutral). Analytical clarity, Tokyo desk rigor, and candid colleague-level honesty — zero tourist fluff, zero hard-sell agency funnel tone, and zero robotic AI clichés.
 - **Technical Stack:** Astro `^5.18.2` + Tailwind CSS `^4.3.5` (`@tailwindcss/vite`) + `@astrojs/sitemap` + TypeScript + **vanilla JS (`<script is:inline>` / `<script>`)**. **ZERO React/Vue/Svelte.**
@@ -37,13 +41,13 @@
 2. **Staging Protection (`PUBLIC_IS_STAGING`):**
    - If `PUBLIC_IS_STAGING === 'true'`: inject `<meta name="robots" content="noindex, nofollow">` and serve `Disallow: /` in `robots.txt`.
    - In production (`PUBLIC_IS_STAGING !== 'true'`): open indexing + `Sitemap: https://movenihon.com/sitemap-index.xml`.
-3. **Phase B Route Map (Indexable Core):**
-   - `/` — Hero + `PassportQuickSelector` + Featured Country Cards + 4-Layer Trust Strip + Core Tools + 6 Survival Guides + Editorial Methodology.
-   - `/countries` — Filterable directory of all markets dynamically generated from `src/data/passports.json`.
-   - `/visa-checker` — Interactive passport-to-visa matcher + side-by-side comparison matrix across all passports in `passports.json`.
+3. **V3 Route Map (Indexable Core):**
+   - `/` — `HomeJourneySticky` (passive `scroll` + `rAF`, zero `IntersectionObserver`) + Luminous Hero with active passport card + 2 Differential Super CTAs (Work & Housing) + `2×2` Bento Tools + 5-Stage Adaptive Roadmap Hub + Day-1 Stack + 1-on-1 Support & English WhatsApp Community.
+   - `/countries` — Filterable directory of all 12 markets dynamically generated from `src/data/passports.json`.
+   - `/visa-checker` — Interactive passport-to-visa matcher + side-by-side comparison matrix + vanilla JS `DepartureCountdownPlanner`.
    - `/tokyo-budget-calculator` — Calculator v2: 4-bucket model, 9 currencies (`USD`, `GBP`, `AUD`, `CAD`, `NZD`, `EUR`, `SGD`, `HKD`, `JPY`), language school tuition toggle, 28h part-time cashflow gap visualizer, URL state hydration + shareable link, and screenshot-ready summary card.
-   - `/move-from/[country]` — Statically generated from `src/data/passports.json`. Never hardcode country counts in UI or copy; derive dynamically from `passports.json`.
-   - `/guides` & `/guides/*` — Categorized editorial guide hub + 6 flagship relocation guides with `Article` and `FAQPage` JSON-LD.
+   - `/move-from/[country]` — Statically generated from `src/data/passports.json` (12 Bible-edition playbooks: 10 WH treaty countries + USA & Singapore Student/Nomad routes).
+   - `/guides` & `/guides/*` — Categorized editorial guide hub across **5 sequential stages** + **13 flagship relocation guides** with `Article` and `FAQPage` JSON-LD, supported by `UberWhatsAppFunnel`, `CounterModeCard`, and `IncomeTaxSimulator` (0 React).
    - `/about`, `/privacy-policy`, `/disclaimer`, `/404`.
 4. **Structured Data (JSON-LD in `BaseLayout.astro`):**
    - `Organization` + `WebSite` on `/`.
@@ -88,10 +92,10 @@
   - `--color-ink: #0F172A`, `--color-ink-muted: #334155`, `--color-surface: #FAFAF9`
   - `--color-money: #059669`, `--color-money-dark: #047857`, `--color-footer-bg: #0F172A`
   - Typography: `Plus Jakarta Sans` (UI/headings) + `JetBrains Mono` / `tabular-nums` (all numbers).
-- **Privacy & Analytics (GA4):** Load only when `PUBLIC_GA_ID` is set. Emit ONLY categorical events (`passport_slug`, `currency`, `budget_band`, `tuition_mode`, `partner_id`, `page_path`). Never log personal financial amounts.
+- **Privacy & Analytics (GA4 & Vercel):** Load GA4 only when `PUBLIC_GA_ID` is set and Consent Mode v2 is granted. Emit ONLY categorical events (`passport_slug`, `currency`, `budget_band`, `tuition_mode`, `partner_id`, `cta_id`, `page_path`). Never log personal financial amounts. Track `partner_cta_click` on `[data-affiliate]` and `whatsapp_cta_click` on `[data-wa-cta]`.
 - **Mandatory Quality Gate (`npm run check`):**
-  1. `npm run validate` (`scripts/validate-data.mjs`)
-  2. `npm run test` (`node --test tests/*.test.mjs`)
+  1. `npm run validate` (`scripts/validate-data.mjs` — 12 passports, 5 stages, 13 guides, 9 currencies, affiliates)
+  2. `npm run test` (`node --test tests/*.test.mjs` — budget, 28h cap, income/tax simulator, WH vs. Student separation, journey bijection)
   3. `npx astro check`
   4. `npm run build`
-  5. `npm run audit` (`scripts/audit-dist.mjs` — routes, dynamic counts, 0 broken links, valid JSON-LD incl. `FAQPage`, `robots.txt`, 0 `**` leaks, and **0 personal name mentions in `dist/`**)
+  5. `npm run audit` (`scripts/audit-dist.mjs` — 34 HTML routes, dynamic counts, 0 broken links, valid JSON-LD incl. `FAQPage`, `robots.txt`, 0 `**` leaks, 0 `IntersectionObserver`, 0 Spanish WhatsApp group leaks, valid `wa.me` links, and **0 personal name mentions in `dist/`**)

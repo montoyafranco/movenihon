@@ -1,4 +1,4 @@
-export type AffiliateCategory = 'insurance' | 'esim' | 'housing' | 'money' | 'schools';
+export type AffiliateCategory = 'insurance' | 'esim' | 'housing' | 'money' | 'schools' | 'work';
 
 export interface AffiliatePartner {
   id: string;
@@ -134,6 +134,23 @@ export const AFFILIATES: AffiliatePartner[] = [
     tagline: 'Flexible subscription travel medical coverage for transit, flight delays, and landing weeks.',
     street_note:
       'Pro: Covers your flight and the uninsured gap before you complete ward registration in Japan. Con: Does NOT replace legally mandatory National Health Insurance (NHI) for >3-month residents, and Digital Nomad applicants must verify the ¥10M+ coverage certificate wording carefully.',
+  },
+  {
+    id: 'uber-eats-jp',
+    slug: 'uber-eats-jp',
+    category: 'work',
+    label: 'Work & Delivery',
+    partner: 'Uber Eats Japan',
+    url: '',
+    active: false,
+    is_affiliate: true,
+    disclosure: DEFAULT_DISCLOSURE,
+    visaNote:
+      'Working Holiday and unrestricted work visas only (independent contractor / gyomu itaku). Student Visa blanket 28h permission generally applies to payroll baito only.',
+    tagline:
+      'Weekly-payout delivery platform in Tokyo and major Japanese cities for eligible independent-contractor visas.',
+    street_note:
+      'Pro: Weekly payouts starting Week 1 without Japanese job interviews once Zairyu Card, 070/080/090 phone, and Yucho Bank furikomi details are verified. Con: Requires an in-person Partner Center check, strict katakana matching, and is generally unavailable under Student Visa 28h blanket permission.',
   },
 ];
 

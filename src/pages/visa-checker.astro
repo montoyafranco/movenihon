@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PassportQuickSelector from '../components/PassportQuickSelector.astro';
+import DepartureCountdownPlanner from '../components/DepartureCountdownPlanner.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import FlagIcon from '../components/FlagIcon.astro';
 import passportsData from '../data/passports.json';
@@ -158,5 +159,10 @@ const symbols = costs.fx_reference_meta.symbols;
         ))}
       </ul>
     </details>
+  </section>
+
+  <!-- Reverse Departure Countdown Planner (vanilla JS, 0 React) -->
+  <section id="departure-planner" class="mx-auto max-w-6xl scroll-mt-20 border-t border-slate-200/80 px-4 py-10 sm:px-6">
+    <DepartureCountdownPlanner />
   </section>
 </BaseLayout>

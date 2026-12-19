@@ -36,7 +36,7 @@ const passportMeta = passports.map((p) => ({
 }));
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200/90 bg-surface/95 backdrop-blur-md">
+<header data-site-header class="sticky top-0 z-40 border-b border-slate-200/90 bg-surface/95 backdrop-blur-md">
   <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:gap-4 sm:px-6">
     <a href="/" class="flex shrink-0 items-center gap-2 text-ink no-underline group sm:gap-2.5">
       <BrandMark size={32} class="h-8 w-8 shrink-0 shadow-xs" />
@@ -352,6 +352,15 @@ const passportMeta = passports.map((p) => ({
       if (!panel) return;
       setPassportOpen(panel.hidden);
     });
+
+    (window as Window & { __mnOpenPassportSwitcher?: () => void }).__mnOpenPassportSwitcher = () => {
+      if (!panel || !trigger) return;
+      window.requestAnimationFrame(() => {
+        setPassportOpen(true);
+        const firstOption = panel.querySelector<HTMLButtonElement>('[data-nav-passport-option]');
+        firstOption?.focus();
+      });
+    };
 
     closeBtn?.addEventListener('click', () => {
       setPassportOpen(false);

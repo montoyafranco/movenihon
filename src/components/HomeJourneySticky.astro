@@ -1,0 +1,691 @@
+---
+import passportsData from '../data/passports.json';
+import type { PassportRecord } from '../lib/calculators';
+
+const passports = passportsData as PassportRecord[];
+
+const stagesData = [
+  {
+    id: 1,
+    kanji: '証',
+    shortName: 'Visa',
+    ctaMobile: 'Visa →',
+    href: '/move-from/australia',
+    color: '#D93829',
+    dark: '#B52B1E',
+    tint: '#FEF2F2',
+    border: '#FECACA',
+  },
+  {
+    id: 2,
+    kanji: '円',
+    shortName: 'Budget',
+    ctaMobile: 'Budget →',
+    href: '/tokyo-budget-calculator',
+    color: '#059669',
+    dark: '#047857',
+    tint: '#ECFDF5',
+    border: '#A7F3D0',
+  },
+  {
+    id: 3,
+    kanji: '印',
+    shortName: 'First 14d',
+    ctaMobile: 'Day 1–14 →',
+    href: '/guides/first-14-days-in-japan',
+    color: '#D97706',
+    dark: '#B45309',
+    tint: '#FFFBEB',
+    border: '#FDE68A',
+  },
+  {
+    id: 4,
+    kanji: '住',
+    shortName: 'Housing',
+    ctaMobile: 'Housing →',
+    href: '/guides/tokyo-sharehouses-vs-apartments',
+    color: '#0284C7',
+    dark: '#0369A1',
+    tint: '#F0F9FF',
+    border: '#BAE6FD',
+  },
+  {
+    id: 5,
+    kanji: '働',
+    shortName: 'Work & Tax',
+    ctaMobile: 'Work →',
+    href: '/guides/working-in-japan-2027-wh-vs-student',
+    color: '#0F172A',
+    dark: '#0F172A',
+    tint: '#F1F5F9',
+    border: '#CBD5E1',
+  },
+];
+
+const stage1PassportRoutes: Record<string, string> = Object.fromEntries(
+  passports.map((p) => [p.slug, `/move-from/${p.slug}`]),
+);
+
+const stage1PassportLabels: Record<string, string> = Object.fromEntries(
+  passports.map((p) => [p.slug, p.shortName]),
+);
+---
+
+<div
+  id="homeJourneySticky"
+  data-home-journey-sticky
+  aria-label="Progress across the 5 relocation stages"
+  aria-hidden="true"
+  style="top: var(--mn-nav-h, 64px);"
+  class="fixed inset-x-0 z-30 border-b border-slate-200/90 bg-white/95 shadow-md backdrop-blur-md transition-all duration-200 ease-out -translate-y-2 opacity-0 pointer-events-none"
+>
+  <!-- Desktop (lg+): horizontal kanji stepper (~58px) + dynamic active-passport CTA -->
+  <div class="mx-auto hidden h-[58px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:flex">
+    <nav aria-label="Journey stages" class="flex min-w-0 items-center gap-1.5">
+      {stagesData.map((s) => (
+        <a
+          href={`#stage-${s.id}`}
+          data-hj-step={String(s.id)}
+          class="hj-step group inline-flex items-center gap-2 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs no-underline transition-all duration-200"
+          style={`--hj-c:${s.color};--hj-d:${s.dark};--hj-t:${s.tint};--hj-b:${s.border};`}
+          data-state={s.id === 1 ? 'active' : 'pending'}
+        >
+          <span
+            data-hj-tile={String(s.id)}
+            class="hj-tile relative inline-flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg transition-all duration-200"
+            aria-hidden="true"
+          >
+            <span class="hj-kanji text-[14px] font-extrabold leading-none">{s.kanji}</span>
+            <span
+              class="hj-check absolute -bottom-0.5 -right-0.5 hidden h-3.5 w-3.5 items-center justify-center rounded-tl-md text-white"
+              style={`background:${s.color};`}
+            >
+              <svg class="h-2.5 w-2.5" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+          </span>
+          <span class="hj-label font-bold tracking-tight">{s.shortName}</span>
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href={stagesData[0].href}
+      data-hj-cta-desktop
+      class="hj-cta inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold text-white no-underline shadow-xs transition-all duration-200"
+      style={`--hj-cta-bg:${stagesData[0].color};--hj-cta-hover:${stagesData[0].dark};`}
+    >
+      <span
+        data-hj-cta-kanji
+        class="hj-kanji inline-flex h-5 w-5 items-center justify-center rounded-md bg-white/20 text-[12px] font-extrabold leading-none"
+        aria-hidden="true"
+      >
+        {stagesData[0].kanji}
+      </span>
+      <span data-hj-cta-text>Australia Checklist →</span>
+    </a>
+  </div>
+
+  <!-- Mobile (< lg): compact stamp + stage label + quick CTA (~54px) -->
+  <div class="flex h-[54px] max-w-full items-center justify-between gap-2 overflow-x-clip px-3 sm:px-4 lg:hidden">
+    <button
+      type="button"
+      id="homeJourneyMobileToggle"
+      aria-expanded="false"
+      aria-controls="homeJourneyMobileDrawer"
+      class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1 text-left"
+    >
+      <span
+        data-hj-mobile-tile
+        class="relative inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-xs transition-colors duration-200"
+        style={`background-color:${stagesData[0].color};`}
+        aria-hidden="true"
+      >
+        <span class="pointer-events-none absolute -right-2 -top-2 h-5 w-5 rotate-45 bg-white/25" aria-hidden="true"></span>
+        <span data-hj-mobile-kanji class="hj-kanji relative text-[17px] font-extrabold leading-none text-white">
+          {stagesData[0].kanji}
+        </span>
+      </span>
+
+      <span class="flex min-w-0 flex-1 flex-col justify-center leading-tight">
+        <span
+          data-hj-mobile-kicker
+          class="font-mono text-[10px] font-extrabold uppercase tracking-wider tabular-nums"
+          style={`color:${stagesData[0].dark};`}
+        >
+          STAGE <span data-hj-mobile-num>1</span>/5
+        </span>
+        <span class="inline-flex min-w-0 items-center gap-1">
+          <span data-hj-mobile-name class="min-w-0 truncate text-[13px] font-extrabold text-ink">
+            {stagesData[0].shortName}
+          </span>
+          <svg
+            data-hj-mobile-chevron
+            class="h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform duration-150"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </span>
+      </span>
+    </button>
+
+    <a
+      href={stagesData[0].href}
+      data-hj-cta-mobile
+      class="hj-cta inline-flex max-w-[132px] shrink-0 items-center justify-center truncate whitespace-nowrap rounded-xl px-2.5 py-2 text-[11px] font-extrabold text-white no-underline shadow-xs transition-all duration-200 sm:px-3 sm:text-xs"
+      style={`--hj-cta-bg:${stagesData[0].color};--hj-cta-hover:${stagesData[0].dark};`}
+    >
+      {stagesData[0].ctaMobile}
+    </a>
+  </div>
+
+  <!-- Continuous 4px multicolor progress bar (compositor-friendly clip-path) -->
+  <div class="relative h-[4px] w-full overflow-x-clip bg-slate-200" aria-hidden="true">
+    <div
+      id="homeJourneyProgressBar"
+      class="h-full w-full will-change-[clip-path]"
+      style="background: linear-gradient(90deg, #D93829 0%, #059669 25%, #D97706 50%, #0284C7 75%, #0F172A 100%); clip-path: inset(0 100% 0 0);"
+    ></div>
+  </div>
+
+  <!-- Mobile expandable 3+2 stage drawer + Super CTAs -->
+  <div
+    id="homeJourneyMobileDrawer"
+    class="hidden max-h-[68vh] overflow-y-auto border-t border-slate-200 bg-white/98 px-3 py-3 shadow-xl backdrop-blur-md lg:hidden"
+  >
+    <div class="grid grid-cols-6 gap-2">
+      {stagesData.map((s) => (
+        <a
+          href={`#stage-${s.id}`}
+          data-hj-drawer-step={String(s.id)}
+          data-state={s.id === 1 ? 'active' : 'pending'}
+          class:list={[
+            'hj-drawer-tile relative flex min-h-[76px] flex-col items-start justify-between gap-1.5 overflow-hidden rounded-xl border p-2.5 no-underline transition-all duration-150',
+            s.id <= 3 ? 'col-span-2' : 'col-span-3',
+          ]}
+          style={`--hj-c:${s.color};--hj-d:${s.dark};--hj-t:${s.tint};--hj-b:${s.border}; background: linear-gradient(145deg, ${s.tint} 0%, #FFFFFF 95%);`}
+        >
+          <span
+            class="pointer-events-none absolute -right-3.5 -top-3.5 h-9 w-9 rotate-45 opacity-90"
+            style={`background-color:${s.color};`}
+            aria-hidden="true"
+          ></span>
+          <span
+            class="hj-drawer-badge hj-kanji relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-[16px] font-extrabold leading-none shadow-xs transition-transform"
+            aria-hidden="true"
+          >
+            {s.kanji}
+          </span>
+          <div class="relative w-full min-w-0 leading-tight">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono text-[9px] font-extrabold uppercase tracking-wider tabular-nums" style={`color:${s.dark};`}>
+                Stage {s.id}
+              </span>
+              <span data-hj-drawer-dot={String(s.id)} class="hj-drawer-dot text-[9px] font-extrabold uppercase"></span>
+            </div>
+            <span class="mt-0.5 block truncate text-[12px] font-extrabold text-ink">
+              {s.shortName}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-2.5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-2.5">
+      <a
+        href="/guides/working-in-japan-2027-wh-vs-student"
+        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-ink px-3 py-2 text-center text-xs font-extrabold text-white no-underline transition-colors hover:bg-slate-800"
+      >
+        <span class="hj-kanji text-sm leading-none">働</span>
+        <span>Work →</span>
+      </a>
+      <a
+        href="/guides/tokyo-sharehouses-vs-apartments"
+        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-center text-xs font-extrabold text-white no-underline transition-colors hover:bg-brand-dark"
+      >
+        <span class="hj-kanji text-sm leading-none">住</span>
+        <span>Housing →</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hj-kanji {
+    font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  }
+
+  .hj-step[data-state='active'] {
+    background-color: var(--hj-t);
+    border-color: var(--hj-b);
+    color: var(--hj-d);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .hj-step[data-state='active'] .hj-tile {
+    background-color: var(--hj-c);
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px var(--hj-t), 0 4px 10px -2px color-mix(in srgb, var(--hj-c) 35%, transparent);
+  }
+  .hj-step[data-state='active'] .hj-check {
+    display: none;
+  }
+
+  .hj-step[data-state='completed'] {
+    background-color: transparent;
+    border-color: transparent;
+    color: #0f172a;
+  }
+  .hj-step[data-state='completed']:hover {
+    background-color: var(--hj-t);
+    border-color: var(--hj-b);
+  }
+  .hj-step[data-state='completed'] .hj-tile {
+    background-color: var(--hj-t);
+    color: var(--hj-d);
+    border: 1.5px solid var(--hj-c);
+  }
+  .hj-step[data-state='completed'] .hj-check {
+    display: inline-flex;
+  }
+
+  .hj-step[data-state='pending'] {
+    background-color: transparent;
+    border-color: transparent;
+    color: #64748b;
+  }
+  .hj-step[data-state='pending']:hover {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .hj-step[data-state='pending'] .hj-tile {
+    background-color: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+  }
+  .hj-step[data-state='pending'] .hj-check {
+    display: none;
+  }
+
+  .hj-cta {
+    background-color: var(--hj-cta-bg);
+  }
+  .hj-cta:hover {
+    background-color: var(--hj-cta-hover);
+  }
+
+  .hj-drawer-tile[data-state='active'] {
+    border-color: var(--hj-c);
+    border-width: 2px;
+    box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--hj-c) 24%, transparent);
+  }
+  .hj-drawer-tile[data-state='active'] .hj-drawer-badge {
+    background-color: var(--hj-c);
+    color: #ffffff;
+    transform: scale(1.04);
+  }
+  .hj-drawer-tile[data-state='active'] .hj-drawer-dot {
+    color: var(--hj-d);
+  }
+
+  .hj-drawer-tile[data-state='completed'] {
+    border-color: var(--hj-b);
+  }
+  .hj-drawer-tile[data-state='completed'] .hj-drawer-badge {
+    background-color: var(--hj-t);
+    color: var(--hj-d);
+    border: 1.5px solid var(--hj-c);
+  }
+  .hj-drawer-tile[data-state='completed'] .hj-drawer-dot {
+    color: var(--hj-d);
+  }
+
+  .hj-drawer-tile[data-state='pending'] {
+    border-color: #e2e8f0;
+  }
+  .hj-drawer-tile[data-state='pending'] .hj-drawer-badge {
+    background-color: #ffffff;
+    color: var(--hj-c);
+    border: 1px solid var(--hj-b);
+  }
+  .hj-drawer-tile[data-state='pending'] .hj-drawer-dot {
+    color: #94a3b8;
+  }
+</style>
+
+<script is:inline define:vars={{ stagesData, stage1PassportRoutes, stage1PassportLabels }}>
+  (() => {
+    const init = () => {
+      const root = document.getElementById('homeJourneySticky');
+      if (!root || root.dataset.hjInit === '1') return;
+      root.dataset.hjInit = '1';
+
+      const progressBar = document.getElementById('homeJourneyProgressBar');
+      const mobileToggle = document.getElementById('homeJourneyMobileToggle');
+      const mobileDrawer = document.getElementById('homeJourneyMobileDrawer');
+      const mobileTile = root.querySelector('[data-hj-mobile-tile]');
+      const mobileKanji = root.querySelector('[data-hj-mobile-kanji]');
+      const mobileKicker = root.querySelector('[data-hj-mobile-kicker]');
+      const mobileNum = root.querySelector('[data-hj-mobile-num]');
+      const mobileName = root.querySelector('[data-hj-mobile-name]');
+      const mobileChevron = root.querySelector('[data-hj-mobile-chevron]');
+      const ctaDesktop = root.querySelector('[data-hj-cta-desktop]');
+      const ctaDesktopKanji = root.querySelector('[data-hj-cta-kanji]');
+      const ctaDesktopText = root.querySelector('[data-hj-cta-text]');
+      const ctaMobile = root.querySelector('[data-hj-cta-mobile]');
+      const desktopLinks = Array.from(root.querySelectorAll('[data-hj-step]'));
+      const drawerLinks = Array.from(root.querySelectorAll('[data-hj-drawer-step]'));
+
+      const stagesById = Object.fromEntries(stagesData.map((s) => [s.id, s]));
+
+      let navHeight = 64;
+      let activeStage = 0;
+      let activePassport = 'australia';
+      let isVisible = false;
+      let ticking = false;
+
+      const getHero = () => document.querySelector('[data-home-hero]');
+      const getNav = () => document.querySelector('[data-site-header]') || document.querySelector('header');
+      const getStageElements = () =>
+        stagesData
+          .map((s) => ({ id: s.id, el: document.getElementById(`stage-${s.id}`) }))
+          .filter((item) => item.el);
+
+      const resolvePassportSlug = () => {
+        try {
+          const fromStorage = window.localStorage.getItem('mn_passport') || '';
+          if (stage1PassportRoutes[fromStorage]) return fromStorage;
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          if (tz.startsWith('Australia/')) return 'australia';
+          if (tz === 'Europe/London' || tz === 'Europe/Belfast') return 'uk';
+          if (tz === 'America/Toronto' || tz === 'America/Vancouver' || tz.startsWith('Canada/')) return 'canada';
+          if (tz === 'Pacific/Auckland' || tz === 'Pacific/Chatham') return 'new-zealand';
+          if (tz === 'Europe/Dublin') return 'ireland';
+          if (tz === 'Asia/Singapore') return 'singapore';
+          if (tz === 'Europe/Berlin') return 'germany';
+          if (tz === 'Europe/Amsterdam') return 'netherlands';
+          if (tz === 'Europe/Paris') return 'france';
+          if (tz === 'Asia/Hong_Kong') return 'hong-kong';
+          if (tz === 'Europe/Malta') return 'malta';
+          if (tz.startsWith('America/New_York') || tz.startsWith('America/Los_Angeles') || tz.startsWith('America/Chicago') || tz.startsWith('America/Denver')) return 'usa';
+        } catch (_) {}
+        return 'australia';
+      };
+
+      const getStageHref = (stageId) => {
+        if (stageId === 1) {
+          return stage1PassportRoutes[activePassport] || '/visa-checker';
+        }
+        return (stagesById[stageId] && stagesById[stageId].href) || '/';
+      };
+
+      const measureNavHeight = () => {
+        const navEl = getNav();
+        const measured = navEl ? navEl.getBoundingClientRect().height : 64;
+        navHeight = measured > 0 ? Math.round(measured) : 64;
+        root.style.setProperty('--mn-nav-h', `${navHeight}px`);
+      };
+
+      const closeDrawer = () => {
+        if (!mobileDrawer || !mobileToggle) return;
+        mobileDrawer.classList.add('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        if (mobileChevron) mobileChevron.classList.remove('rotate-180');
+      };
+
+      const setStickyVisibility = (show) => {
+        if (isVisible === show) return;
+        isVisible = show;
+        root.setAttribute('aria-hidden', show ? 'false' : 'true');
+        root.classList.toggle('-translate-y-2', !show);
+        root.classList.toggle('opacity-0', !show);
+        root.classList.toggle('pointer-events-none', !show);
+        root.classList.toggle('translate-y-0', show);
+        root.classList.toggle('opacity-100', show);
+        root.classList.toggle('pointer-events-auto', show);
+        if (!show) closeDrawer();
+      };
+
+      const renderActiveCta = (stageId) => {
+        const stage = stagesById[stageId] || stagesData[0];
+        const href = getStageHref(stage.id);
+        const passportLabel = stage1PassportLabels[activePassport] || 'Visa';
+
+        if (ctaDesktop) {
+          ctaDesktop.setAttribute('href', href);
+          ctaDesktop.style.setProperty('--hj-cta-bg', stage.color);
+          ctaDesktop.style.setProperty('--hj-cta-hover', stage.dark);
+        }
+        if (ctaDesktopKanji) {
+          ctaDesktopKanji.textContent = stage.kanji;
+        }
+        if (ctaDesktopText) {
+          ctaDesktopText.textContent =
+            stage.id === 1 ? `${passportLabel} Checklist →` : `${stage.shortName} →`;
+        }
+        if (ctaMobile) {
+          ctaMobile.setAttribute('href', href);
+          ctaMobile.style.setProperty('--hj-cta-bg', stage.color);
+          ctaMobile.style.setProperty('--hj-cta-hover', stage.dark);
+          ctaMobile.textContent = stage.id === 1 ? `${passportLabel} →` : stage.ctaMobile;
+        }
+      };
+
+      const renderActiveStage = (stageId) => {
+        const stage = stagesById[stageId] || stagesData[0];
+        root.dataset.activeStage = String(stage.id);
+
+        if (mobileTile) mobileTile.style.backgroundColor = stage.color;
+        if (mobileKanji) mobileKanji.textContent = stage.kanji;
+        if (mobileKicker) mobileKicker.style.color = stage.dark;
+        if (mobileNum) mobileNum.textContent = String(stage.id);
+        if (mobileName) mobileName.textContent = stage.shortName;
+
+        desktopLinks.forEach((link) => {
+          const id = Number(link.getAttribute('data-hj-step'));
+          if (id === stage.id) {
+            link.setAttribute('data-state', 'active');
+            link.setAttribute('aria-current', 'step');
+          } else if (id < stage.id) {
+            link.setAttribute('data-state', 'completed');
+            link.removeAttribute('aria-current');
+          } else {
+            link.setAttribute('data-state', 'pending');
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        drawerLinks.forEach((link) => {
+          const id = Number(link.getAttribute('data-hj-drawer-step'));
+          const status = link.querySelector(`[data-hj-drawer-dot="${id}"]`);
+          if (id === stage.id) {
+            link.setAttribute('data-state', 'active');
+            link.setAttribute('aria-current', 'step');
+            if (status) status.textContent = '●';
+          } else if (id < stage.id) {
+            link.setAttribute('data-state', 'completed');
+            link.removeAttribute('aria-current');
+            if (status) status.textContent = '✓';
+          } else {
+            link.setAttribute('data-state', 'pending');
+            link.removeAttribute('aria-current');
+            if (status) status.textContent = '';
+          }
+        });
+
+        renderActiveCta(stage.id);
+      };
+
+      const setProgress = (pct) => {
+        const clamped = Math.max(0, Math.min(100, pct));
+        if (progressBar) {
+          progressBar.style.clipPath = `inset(0 ${(100 - clamped).toFixed(2)}% 0 0)`;
+        }
+      };
+
+      const update = () => {
+        ticking = false;
+
+        const hero = getHero();
+        const shouldShow = hero
+          ? hero.getBoundingClientRect().bottom <= navHeight
+          : window.scrollY > 260;
+        setStickyVisibility(shouldShow);
+
+        const visibleStages = getStageElements().filter(
+          (item) => !item.el.classList.contains('hidden'),
+        );
+        if (!visibleStages.length) {
+          setProgress(0);
+          return;
+        }
+
+        const stickyH = root.getBoundingClientRect().height || 54;
+        const triggerY = navHeight + stickyH + Math.min(window.innerHeight * 0.25, 160);
+        const scrollY = window.scrollY;
+        const nearBottom =
+          scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+
+        let nextStage = visibleStages[0].id;
+        for (const item of visibleStages) {
+          if (item.el.getBoundingClientRect().top <= triggerY) {
+            nextStage = item.id;
+          }
+        }
+
+        let pct = 0;
+        if (nearBottom) {
+          nextStage = visibleStages[visibleStages.length - 1].id;
+          pct = 100;
+        } else {
+          const firstRect = visibleStages[0].el.getBoundingClientRect();
+          const lastRect = visibleStages[visibleStages.length - 1].el.getBoundingClientRect();
+          const firstTopDoc = firstRect.top + scrollY;
+          const lastBottomDoc = lastRect.bottom + scrollY;
+          const endScroll = lastBottomDoc - window.innerHeight;
+          const range = endScroll - firstTopDoc;
+          pct = range <= 1 ? (scrollY >= firstTopDoc ? 100 : 0) : ((scrollY - firstTopDoc) / range) * 100;
+        }
+
+        if (nextStage !== activeStage) {
+          activeStage = nextStage;
+          renderActiveStage(activeStage);
+        }
+
+        setProgress(pct);
+      };
+
+      const scheduleUpdate = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+      };
+
+      const handleStageClick = (ev, stageId) => {
+        const target = document.getElementById(`stage-${stageId}`);
+        closeDrawer();
+        if (!target) return;
+        ev.preventDefault();
+        if (target.classList.contains('hidden')) {
+          const allBtn = document.querySelector('[data-stage-filter="all"]');
+          if (allBtn instanceof HTMLElement) allBtn.click();
+        }
+        window.requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          scheduleUpdate();
+        });
+      };
+
+      desktopLinks.forEach((link) => {
+        link.addEventListener('click', (ev) => {
+          handleStageClick(ev, Number(link.getAttribute('data-hj-step')));
+        });
+      });
+
+      drawerLinks.forEach((link) => {
+        link.addEventListener('click', (ev) => {
+          handleStageClick(ev, Number(link.getAttribute('data-hj-drawer-step')));
+        });
+      });
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const isClosed = mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', !isClosed);
+          mobileToggle.setAttribute('aria-expanded', isClosed ? 'true' : 'false');
+          if (mobileChevron) mobileChevron.classList.toggle('rotate-180', isClosed);
+        });
+      }
+
+      document.addEventListener('click', (ev) => {
+        if (ev.target instanceof Node && !root.contains(ev.target)) {
+          closeDrawer();
+        }
+      });
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') closeDrawer();
+      });
+
+      document.addEventListener(
+        'toggle',
+        (ev) => {
+          if (ev.target instanceof Element && ev.target.matches('details[data-stage-other-details]')) {
+            scheduleUpdate();
+          }
+        },
+        true,
+      );
+
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener(
+        'resize',
+        () => {
+          measureNavHeight();
+          scheduleUpdate();
+        },
+        { passive: true },
+      );
+      window.addEventListener('load', () => {
+        measureNavHeight();
+        scheduleUpdate();
+      });
+
+      window.addEventListener('mn:passport-change', (ev) => {
+        const slug = ev && ev.detail && ev.detail.slug;
+        if (slug && stage1PassportRoutes[slug]) {
+          activePassport = slug;
+        } else {
+          activePassport = resolvePassportSlug();
+        }
+        renderActiveCta(activeStage || 1);
+        scheduleUpdate();
+      });
+
+      document.querySelectorAll('[data-stage-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.requestAnimationFrame(scheduleUpdate);
+        });
+      });
+
+      activePassport = resolvePassportSlug();
+      measureNavHeight();
+      activeStage = 1;
+      renderActiveStage(1);
+      update();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+      init();
+    }
+  })();
+</script>

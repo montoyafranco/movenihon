@@ -20,6 +20,7 @@ Before adding any redirect below to `vercel.json`:
 | `sakura-house` | `/go/sakura-house` | Sakura House | `housing` | Pending referral URL (`is_affiliate: false`) |
 | `gg-house` | `/go/gg-house` | GG House | `housing` | Pending referral URL (`is_affiliate: false`) |
 | `safetywing` | `/go/safetywing` | SafetyWing | `insurance` | Pending referral URL (`is_affiliate: false`) |
+| `uber-eats-jp` | `/go/uber-eats-jp` | Uber Eats Japan | `work` | Pending referral URL (`active: false`, `is_affiliate: true` — WH/unrestricted visas only; Student 28h applies to traditional baito) |
 
 ## Example `vercel.json` Snippet (Once Approved)
 

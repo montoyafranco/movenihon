@@ -260,16 +260,34 @@ for (const customBlock of extraJsonLd) {
       document.addEventListener('click', function (event) {
         var target = event.target;
         if (!target || typeof target.closest !== 'function') return;
+
         var link = target.closest('[data-affiliate], [data-partner-id]');
-        if (!link) return;
-        var partnerId = link.getAttribute('data-affiliate') || link.getAttribute('data-partner-id');
-        var partnerCategory = link.getAttribute('data-partner-category') || 'unknown';
-        if (window.__mnGaLoaded && typeof window.gtag === 'function' && partnerId) {
-          window.gtag('event', 'partner_cta_click', {
-            partner_id: partnerId,
-            partner_category: partnerCategory,
-            page_path: window.location.pathname,
-          });
+        if (link) {
+          var partnerId = link.getAttribute('data-affiliate') || link.getAttribute('data-partner-id');
+          var partnerCategory = link.getAttribute('data-partner-category') || 'unknown';
+          if (window.__mnGaLoaded && typeof window.gtag === 'function' && partnerId) {
+            window.gtag('event', 'partner_cta_click', {
+              partner_id: partnerId,
+              partner_category: partnerCategory,
+              page_path: window.location.pathname,
+            });
+          }
+        }
+
+        var waLink = target.closest('[data-wa-cta], a[href*="wa.me"], a[href*="chat.whatsapp.com"]');
+        if (waLink) {
+          var waCtaId = waLink.getAttribute('data-wa-cta') || 'whatsapp-link';
+          if (window.__mnGaLoaded && typeof window.gtag === 'function') {
+            window.gtag('event', 'whatsapp_cta_click', {
+              cta_id: waCtaId,
+              page_path: window.location.pathname,
+            });
+          }
+          if (typeof window.va === 'function') {
+            try {
+              window.va('event', { name: 'whatsapp_cta_click', cta_id: waCtaId, page_path: window.location.pathname });
+            } catch (_) {}
+          }
         }
       });
     </script>

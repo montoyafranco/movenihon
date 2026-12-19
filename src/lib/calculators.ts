@@ -723,3 +723,186 @@ export function evaluatePassportPaths(
     calculatorUrl: `/tokyo-budget-calculator?country=${passport.slug}&currency=${passport.currency}`,
   };
 }
+
+export type IncomeVisaProfile = 'working-holiday' | 'student';
+export type IncomeWorkMode = 'baito' | 'uber-eats' | 'resort-baito';
+export type TaxResidencyMode = 'non-resident' | 'resident';
+
+export interface JapanIncomeTaxInput {
+  visaProfile: IncomeVisaProfile;
+  workMode: IncomeWorkMode;
+  weeklyHours: number;
+  hourlyRateJpy: number;
+  monthsWorked: number;
+  taxResidency: TaxResidencyMode;
+  registeredOnJan1: boolean;
+  currency: CurrencyCode;
+}
+
+export interface JapanIncomeTaxResult {
+  visaProfile: IncomeVisaProfile;
+  requestedWorkMode: IncomeWorkMode;
+  effectiveWorkMode: IncomeWorkMode;
+  uberBlockedForStudent: boolean;
+  weeklyHours: number;
+  overStudentCap: boolean;
+  hourlyRateJpy: number;
+  monthsWorked: number;
+  monthlyHours: number;
+  monthlyBaseJpy: number;
+  questBonusRate: number;
+  monthlyQuestBonusJpy: number;
+  monthlyGrossJpy: number;
+  monthlyGrossLocal: number;
+  effectiveHourlyJpy: number;
+  annualGrossJpy: number;
+  annualGrossLocal: number;
+  withheldAtSource: boolean;
+  incomeTaxRateLabel: string;
+  monthlyIncomeTaxJpy: number;
+  annualIncomeTaxJpy: number;
+  estimatedNetMonthlyJpy: number;
+  estimatedNetMonthlyLocal: number;
+  exceedsJuminzeiFloor: boolean;
+  year2JuminzeiAnnualJpy: number;
+  year2JuminzeiMonthlyJpy: number;
+  year2JuminzeiQuarterlyJpy: number;
+  currency: CurrencyCode;
+  disclaimer: string;
+}
+
+export function getUberQuestBonusRate(weeklyHours: number): number {
+  const h = Math.max(0, parseFinite(weeklyHours, 0));
+  if (h < 35) return 0;
+  if (h < 40) return 0.12 + (h - 35) * 0.01;
+  if (h < 50) return 0.18 + (h - 40) * 0.01;
+  return 0.28 + Math.min(h - 50, 15) * 0.005;
+}
+
+export function calculateJapanIncomeAndTax(
+  input: JapanIncomeTaxInput,
+  costsData: TokyoCostsData,
+): JapanIncomeTaxResult {
+  const rates = costsData.fx_reference_meta.rates_per_unit;
+  const WEEKS_PER_MONTH = 4.33;
+  const JUMINZEI_FLOOR_JPY = 1000000;
+
+  const visaProfile: IncomeVisaProfile =
+    input.visaProfile === 'student' ? 'student' : 'working-holiday';
+  const requestedWorkMode: IncomeWorkMode = input.workMode;
+  const uberBlockedForStudent =
+    visaProfile === 'student' && requestedWorkMode === 'uber-eats';
+  const effectiveWorkMode: IncomeWorkMode = uberBlockedForStudent
+    ? 'baito'
+    : requestedWorkMode;
+
+  const rawHours = parseFinite(input.weeklyHours, 0);
+  const weeklyHours = Math.max(0, Math.min(65, rawHours));
+  const overStudentCap = visaProfile === 'student' && weeklyHours > 28;
+
+  const rawRate = parseFinite(input.hourlyRateJpy, 0);
+  const hourlyRateJpy = Math.max(0, Math.min(5000, Math.round(rawRate)));
+
+  const rawMonths = parseFinite(input.monthsWorked, 12);
+  const monthsWorked = Math.max(1, Math.min(24, Math.round(rawMonths)));
+
+  const monthlyHours = Math.round(weeklyHours * WEEKS_PER_MONTH);
+  const monthlyBaseJpy =
+    weeklyHours === 0 || hourlyRateJpy === 0
+      ? 0
+      : Math.round((hourlyRateJpy * weeklyHours * WEEKS_PER_MONTH) / 1000) * 1000;
+
+  const questBonusRate =
+    visaProfile === 'working-holiday' &&
+    effectiveWorkMode === 'uber-eats' &&
+    weeklyHours > 0
+      ? getUberQuestBonusRate(weeklyHours)
+      : 0;
+  const monthlyQuestBonusJpy =
+    questBonusRate > 0 ? Math.round((monthlyBaseJpy * questBonusRate) / 1000) * 1000 : 0;
+
+  const monthlyGrossJpy = monthlyBaseJpy + monthlyQuestBonusJpy;
+  const annualGrossJpy = monthlyGrossJpy * monthsWorked;
+  const effectiveHourlyJpy =
+    weeklyHours > 0 && monthlyGrossJpy > 0
+      ? Math.round(monthlyGrossJpy / (weeklyHours * WEEKS_PER_MONTH))
+      : 0;
+
+  let withheldAtSource = true;
+  let incomeTaxRateLabel = '20.42% non-resident flat';
+  let monthlyIncomeTaxJpy = 0;
+  let annualIncomeTaxJpy = 0;
+
+  if (effectiveWorkMode === 'uber-eats') {
+    withheldAtSource = false;
+    incomeTaxRateLabel = '0% withheld (file Kakutei Shinkoku)';
+    monthlyIncomeTaxJpy = 0;
+    annualIncomeTaxJpy = 0;
+  } else if (input.taxResidency === 'non-resident') {
+    withheldAtSource = true;
+    incomeTaxRateLabel = '20.42% non-resident flat';
+    monthlyIncomeTaxJpy = Math.round(monthlyGrossJpy * 0.2042);
+    annualIncomeTaxJpy = monthlyIncomeTaxJpy * monthsWorked;
+  } else {
+    withheldAtSource = true;
+    incomeTaxRateLabel =
+      monthlyGrossJpy < 88000
+        ? '¥0/mo (Column Kō under ¥88k)'
+        : '5.105% progressive resident est.';
+    if (monthlyGrossJpy < 88000) {
+      monthlyIncomeTaxJpy = 0;
+      annualIncomeTaxJpy = 0;
+    } else {
+      const taxableAnnual = Math.max(0, annualGrossJpy - 1030000);
+      annualIncomeTaxJpy = Math.round(taxableAnnual * 0.05105);
+      monthlyIncomeTaxJpy = Math.round(annualIncomeTaxJpy / monthsWorked);
+    }
+  }
+
+  const estimatedNetMonthlyJpy = Math.max(0, monthlyGrossJpy - monthlyIncomeTaxJpy);
+
+  const exceedsJuminzeiFloor = annualGrossJpy > JUMINZEI_FLOOR_JPY;
+  const appliesJuminzei = input.registeredOnJan1 && exceedsJuminzeiFloor;
+  const year2JuminzeiAnnualJpy = appliesJuminzei
+    ? Math.round((annualGrossJpy - JUMINZEI_FLOOR_JPY) * 0.1) + 5000
+    : 0;
+  const year2JuminzeiMonthlyJpy = appliesJuminzei
+    ? Math.round(year2JuminzeiAnnualJpy / 12)
+    : 0;
+  const year2JuminzeiQuarterlyJpy = appliesJuminzei
+    ? Math.round(year2JuminzeiAnnualJpy / 4)
+    : 0;
+
+  return {
+    visaProfile,
+    requestedWorkMode,
+    effectiveWorkMode,
+    uberBlockedForStudent,
+    weeklyHours,
+    overStudentCap,
+    hourlyRateJpy,
+    monthsWorked,
+    monthlyHours,
+    monthlyBaseJpy,
+    questBonusRate,
+    monthlyQuestBonusJpy,
+    monthlyGrossJpy,
+    monthlyGrossLocal: convertFromJpy(monthlyGrossJpy, input.currency, rates),
+    effectiveHourlyJpy,
+    annualGrossJpy,
+    annualGrossLocal: convertFromJpy(annualGrossJpy, input.currency, rates),
+    withheldAtSource,
+    incomeTaxRateLabel,
+    monthlyIncomeTaxJpy,
+    annualIncomeTaxJpy,
+    estimatedNetMonthlyJpy,
+    estimatedNetMonthlyLocal: convertFromJpy(estimatedNetMonthlyJpy, input.currency, rates),
+    exceedsJuminzeiFloor,
+    year2JuminzeiAnnualJpy,
+    year2JuminzeiMonthlyJpy,
+    year2JuminzeiQuarterlyJpy,
+    currency: input.currency,
+    disclaimer:
+      'Informational estimate only — not licensed Japanese tax advice (税理士). Confirm your exact filing obligations with the NTA or your local tax office (Zeimusho).',
+  };
+}
