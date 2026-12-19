@@ -5,7 +5,16 @@ import costsData from '../data/tokyo-costs-2027.json';
 import type { PassportRecord, TokyoCostsData } from '../lib/calculators';
 
 export interface Props {
-  guideTopic?: 'budget' | 'schools' | 'housing' | 'sim' | 'banking' | 'insurance';
+  guideTopic?:
+    | 'budget'
+    | 'schools'
+    | 'housing'
+    | 'sim'
+    | 'banking'
+    | 'insurance'
+    | 'arrival'
+    | 'work'
+    | 'living';
 }
 
 const { guideTopic } = Astro.props;
@@ -147,6 +156,7 @@ const configPayload = {
 
 <script>
   import { getFlagSvg, resolveFlagCode } from '../lib/flags';
+  import { inferPassportFromTimezone } from '../lib/timezone-passport';
 
   interface PcbPassport {
     slug: string;
@@ -243,6 +253,21 @@ const configPayload = {
           ? `Insurance note (${entry.shortName}): Working Holiday (>3 mo) requires municipal NHI enrollment at City Hall—private travel cover is for transit and repatriation only.`
           : `Insurance note (${entry.shortName}): Student Visa holders must join municipal NHI; 6-month Digital Nomads cannot join NHI and must prove ¥10M+ private medical coverage.`;
       }
+      if (topic === 'arrival') {
+        return entry.whEligible
+          ? `Arrival note (${entry.shortName}): Working Holiday holders receive their Zairyu Card at airport immigration and skip the 28h work-permission stamp—head straight to SIM → City Hall → NHI → Yucho.`
+          : `Arrival note (${entry.shortName}): Student Visa holders should request the 28h work-permission stamp (資格外活動許可) right at the airport counter; Digital Nomads do not receive a Zairyu Card.`;
+      }
+      if (topic === 'work') {
+        return entry.whEligible
+          ? `Work note (${entry.shortName}): Working Holiday holders have NO 28h/week statutory cap—unlike Student Visa holders who face strict 28h/week limits across all jobs.`
+          : `Work note (${entry.shortName}): Without Working Holiday, Student Visa work is capped at 28h/week (with 資格外活動許可), while Digital Nomads cannot take local Japanese employer pay.`;
+      }
+      if (topic === 'living') {
+        return entry.whEligible
+          ? `Exit note (${entry.shortName}): After a 1- to 2-year Working Holiday, submit Tenshutsu-todoke 14 days before leaving and review pension lump-sum withdrawal rules if you enrolled in Nenkin.`
+          : `Exit note (${entry.shortName}): Student Visa holders can use student commuter passes (teikiken) to cut Tokyo rail costs, and must settle NHI/Juminzei before filing Tenshutsu-todoke at departure.`;
+      }
       return null;
     };
 
@@ -267,7 +292,7 @@ const configPayload = {
 
       if (persistAndBroadcast) {
         try {
-          window.localStorage.removeItem(STORAGE_KEY);
+          window.localStorage.setItem(STORAGE_KEY, 'universal');
         } catch (_) {}
         window.dispatchEvent(
           new CustomEvent('mn:passport-change', {
@@ -374,13 +399,22 @@ const configPayload = {
       }
     });
 
-    // Hydrate from localStorage on initial load
+    // Hydrate from localStorage on initial load; if unset, silently hint from timezone (0ms, no auto-redirect)
+    let saved: string | null = null;
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved && passportMap.has(saved)) {
-        applyPassportState(saved, false);
-      }
+      saved = window.localStorage.getItem(STORAGE_KEY);
     } catch (_) {}
+
+    if (saved === 'universal') {
+      applyUniversalState(false);
+    } else if (saved && passportMap.has(saved)) {
+      applyPassportState(saved, false);
+    } else {
+      const inferred = inferPassportFromTimezone();
+      if (inferred && passportMap.has(inferred)) {
+        applyPassportState(inferred, false);
+      }
+    }
 
     // Stay in sync with Navbar passport pill
     window.addEventListener('mn:passport-change', (ev: Event) => {

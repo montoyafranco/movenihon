@@ -227,6 +227,7 @@ const passportMeta = passports.map((p) => ({
 
 <script>
   import { getFlagSvg, resolveFlagCode } from '../lib/flags';
+  import { inferPassportFromTimezone } from '../lib/timezone-passport';
 
   interface NavPassportMeta {
     slug: string;
@@ -378,17 +379,27 @@ const passportMeta = passports.map((p) => ({
       }
     });
 
-    // Sync on initial load: route passport takes display priority, else localStorage (no auto-redirect)
+    // Sync on initial load: route passport takes display priority, else localStorage,
+    // else silent 0ms timezone hint (never persisted until clicked, never auto-redirects)
     const routeSlug = wrap?.dataset.routeSlug ?? '';
     if (routeSlug && passportMap.has(routeSlug)) {
       applyPassportUi(routeSlug, false);
     } else {
+      let saved: string | null = null;
       try {
-        const saved = window.localStorage.getItem(STORAGE_KEY);
-        if (saved && passportMap.has(saved)) {
-          applyPassportUi(saved, false);
-        }
+        saved = window.localStorage.getItem(STORAGE_KEY);
       } catch (_) {}
+
+      if (saved === 'universal') {
+        resetPassportUi();
+      } else if (saved && passportMap.has(saved)) {
+        applyPassportUi(saved, false);
+      } else {
+        const inferred = inferPassportFromTimezone();
+        if (inferred && passportMap.has(inferred)) {
+          applyPassportUi(inferred, false);
+        }
+      }
     }
 
     // Listen for selections made in PassportQuickSelector or PassportContextBar

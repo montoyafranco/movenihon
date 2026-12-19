@@ -1,0 +1,125 @@
+import { GUIDES, type GuideMeta } from './guides.ts';
+
+export interface JourneyToolLink {
+  href: string;
+  label: string;
+}
+
+export interface JourneyStage {
+  stage: 1 | 2 | 3 | 4 | 5;
+  id: string;
+  title: string;
+  shortTitle: string;
+  tagline: string;
+  accentColor: 'brand' | 'money' | 'sky' | 'amber' | 'slate';
+  tools: JourneyToolLink[];
+  guideSlugs: string[];
+}
+
+export const JOURNEY_STAGES: JourneyStage[] = [
+  {
+    stage: 1,
+    id: 'stage-1',
+    title: 'Eligibility & Visas',
+    shortTitle: 'Eligibility & Visas',
+    tagline:
+      'Confirm your passport route first—Working Holiday, Student Visa COE, or Digital Nomad—and understand real school costs with zero agency bias.',
+    accentColor: 'brand',
+    tools: [
+      { href: '/visa-checker', label: 'Visa Checker' },
+      { href: '/countries', label: 'All Country Playbooks' },
+    ],
+    guideSlugs: ['japan-language-schools-without-agency-bias'],
+  },
+  {
+    stage: 2,
+    id: 'stage-2',
+    title: 'Money & Pre-Departure',
+    shortTitle: 'Money & Pre-Departure',
+    tagline:
+      'Build your real 4-bucket Tokyo launch budget, separate embassy liquidity from expenses, and cover your flight gap before NHI begins.',
+    accentColor: 'money',
+    tools: [{ href: '/tokyo-budget-calculator', label: '2027 Budget Calculator' }],
+    guideSlugs: ['tokyo-cost-of-living-2027', 'japan-health-travel-insurance'],
+  },
+  {
+    stage: 3,
+    id: 'stage-3',
+    title: 'Landing & First 14 Days',
+    shortTitle: 'First 14 Days',
+    tagline:
+      'Execute the exact airport-to-ward-office dependency order so you leave Week 2 with your Zairyu Card, registered address, My Number, NHI, and bank.',
+    accentColor: 'amber',
+    tools: [],
+    guideSlugs: ['first-14-days-in-japan'],
+  },
+  {
+    stage: 4,
+    id: 'stage-4',
+    title: 'Housing, Phone & Banking',
+    shortTitle: 'Housing, Phone & Bank',
+    tagline:
+      'Avoid the 5× apartment move-in trap, secure a real Japanese 070/080/090 voice number, and wire JPY cleanly without retail bank spreads.',
+    accentColor: 'sky',
+    tools: [],
+    guideSlugs: [
+      'tokyo-sharehouses-vs-apartments',
+      'japan-sim-esim-phone-number',
+      'banking-wise-money-japan',
+    ],
+  },
+  {
+    stage: 5,
+    id: 'stage-5',
+    title: 'Work, Taxes & Living / Leaving',
+    shortTitle: 'Work, Living & Leaving',
+    tagline:
+      'Navigate WH vs. Student 28h/week work legality, Tokyo hourly pay, Year-2 Juminzei, daily transit, mandatory bike insurance, and a clean departure.',
+    accentColor: 'slate',
+    tools: [],
+    guideSlugs: [
+      'working-in-japan-2027-wh-vs-student',
+      'transit-daily-life-and-leaving-japan',
+    ],
+  },
+];
+
+export const JOURNEY_GUIDE_ORDER: string[] = JOURNEY_STAGES.flatMap((s) => s.guideSlugs);
+
+export function getStageForGuide(slug: string): JourneyStage | undefined {
+  return JOURNEY_STAGES.find((stage) => stage.guideSlugs.includes(slug));
+}
+
+export function getGuidesForStage(stage: JourneyStage): GuideMeta[] {
+  return stage.guideSlugs
+    .map((slug) => GUIDES.find((g) => g.slug === slug))
+    .filter((g): g is GuideMeta => Boolean(g));
+}
+
+export function getAdjacentJourneyGuides(currentSlug: string): {
+  currentStage: JourneyStage | undefined;
+  orderIndex: number;
+  totalGuides: number;
+  prevGuide: GuideMeta | null;
+  prevStage: JourneyStage | undefined;
+  nextGuide: GuideMeta | null;
+  nextStage: JourneyStage | undefined;
+} {
+  const idx = JOURNEY_GUIDE_ORDER.indexOf(currentSlug);
+  const prevSlug = idx > 0 ? JOURNEY_GUIDE_ORDER[idx - 1] : null;
+  const nextSlug =
+    idx >= 0 && idx < JOURNEY_GUIDE_ORDER.length - 1 ? JOURNEY_GUIDE_ORDER[idx + 1] : null;
+
+  const prevGuide = prevSlug ? GUIDES.find((g) => g.slug === prevSlug) ?? null : null;
+  const nextGuide = nextSlug ? GUIDES.find((g) => g.slug === nextSlug) ?? null : null;
+
+  return {
+    currentStage: getStageForGuide(currentSlug),
+    orderIndex: idx,
+    totalGuides: JOURNEY_GUIDE_ORDER.length,
+    prevGuide,
+    prevStage: prevGuide ? getStageForGuide(prevGuide.slug) : undefined,
+    nextGuide,
+    nextStage: nextGuide ? getStageForGuide(nextGuide.slug) : undefined,
+  };
+}
