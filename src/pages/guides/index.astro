@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SourceBadge from '../../components/SourceBadge.astro';
+import StageHeader from '../../components/StageHeader.astro';
+import GuideCard from '../../components/GuideCard.astro';
 import { GUIDES } from '../../data/guides';
-import { JOURNEY_STAGES, getGuidesForStage } from '../../data/journey';
+import { JOURNEY_STAGES, getGuidesForStage, getStageTheme } from '../../data/journey';
 import passportsData from '../../data/passports.json';
 import costsData from '../../data/tokyo-costs-2027.json';
 import type { PassportRecord, TokyoCostsData } from '../../lib/calculators';
@@ -34,85 +36,43 @@ const costs = costsData as TokyoCostsData;
       </p>
 
       <div class="mt-6 flex flex-wrap gap-2">
-        {JOURNEY_STAGES.map((stage) => (
-          <a
-            href={`#${stage.id}`}
-            class="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-ink no-underline shadow-2xs transition-colors hover:border-ink hover:bg-slate-50"
-          >
-            <span class="font-mono text-brand">0{stage.stage}</span> · {stage.shortTitle}
-          </a>
-        ))}
+        {JOURNEY_STAGES.map((stage) => {
+          const theme = getStageTheme(stage.stage);
+          return (
+            <a
+              href={`#${stage.id}`}
+              class={`rounded-full border bg-white px-3.5 py-1.5 text-xs font-bold text-ink no-underline shadow-2xs transition-colors hover:bg-slate-50 ${theme.borderClass} ${theme.cardHoverBorderClass}`}
+            >
+              <span class="font-mono font-extrabold" style={`color:${theme.solidHex};`}>0{stage.stage}</span> · {stage.shortTitle}
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-12">
+  <section class="mx-auto max-w-6xl space-y-11 px-4 py-10 sm:px-6 sm:space-y-12">
     {JOURNEY_STAGES.map((stage) => {
+      const theme = getStageTheme(stage.stage);
       const stageGuides = getGuidesForStage(stage);
-      const pillClass = {
-        brand: 'bg-rose-50 text-brand-dark ring-1 ring-brand/15',
-        money: 'bg-emerald-50 text-money-dark ring-1 ring-money/20',
-        amber: 'bg-amber-50 text-amber-900 ring-1 ring-amber-400/30',
-        sky: 'bg-sky-50 text-sky-900 ring-1 ring-sky-400/25',
-        slate: 'bg-slate-100 text-ink ring-1 ring-slate-300/60',
-      }[stage.accentColor];
+      const countLabel = `${stageGuides.length} ${stageGuides.length === 1 ? 'guide' : 'guides'}`;
 
       return (
-        <div id={stage.id} class="scroll-mt-24">
-          <div class="flex flex-col gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span class={`inline-block rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${pillClass}`}>
-                Stage {stage.stage} of {JOURNEY_STAGES.length}
-              </span>
-              <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-                {stage.title}
-              </h2>
-              <p class="mt-1 max-w-2xl text-sm text-ink-muted">
-                {stage.tagline}
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              {stage.tools.map((tool) => (
-                <a
-                  href={tool.href}
-                  class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-ink no-underline transition-colors hover:border-ink hover:bg-slate-50"
-                >
-                  {tool.label} &rarr;
-                </a>
-              ))}
-              <span class="font-mono text-xs font-semibold text-slate-500">
-                {stageGuides.length} {stageGuides.length === 1 ? 'guide' : 'guides'}
-              </span>
-            </div>
-          </div>
+        <div
+          id={stage.id}
+          class={`scroll-mt-24 border-l-2 pl-3.5 sm:pl-5 ${theme.railClass}`}
+        >
+          <StageHeader
+            stage={stage}
+            totalStages={JOURNEY_STAGES.length}
+            countLabel={countLabel}
+            headingTag="h2"
+            showTools={true}
+          />
 
-          <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div class="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {stageGuides.map((guide) => (
-              <a
-                href={`/guides/${guide.slug}`}
-                class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="rounded-full bg-rose-50 px-2.5 py-0.5 font-bold text-brand-dark">
-                      {guide.category}
-                    </span>
-                    <span class="font-mono text-slate-500">{guide.readTime}</span>
-                  </div>
-                  <h3 class="mt-3 text-lg font-extrabold leading-snug text-ink group-hover:text-brand transition-colors">
-                    {guide.title}
-                  </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {guide.summary}
-                  </p>
-                </div>
-                <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                  <span class="font-mono text-slate-500">Verified {guide.dateModified}</span>
-                  <span class="font-bold text-ink group-hover:text-brand">
-                    Read guide &rarr;
-                  </span>
-                </div>
-              </a>
+              <GuideCard guide={guide} stage={stage} headingTag="h3" useFullTitle={true} />
             ))}
           </div>
         </div>

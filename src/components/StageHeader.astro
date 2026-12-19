@@ -1,0 +1,92 @@
+---
+import type { JourneyStage } from '../data/journey';
+import { getStageTheme } from '../lib/stage-themes';
+
+export interface Props {
+  stage: JourneyStage;
+  totalStages: number;
+  countLabel: string;
+  headingTag?: 'h2' | 'h3';
+  showTools?: boolean;
+}
+
+const {
+  stage,
+  totalStages,
+  countLabel,
+  headingTag = 'h3',
+  showTools = false,
+} = Astro.props;
+
+const theme = getStageTheme(stage.stage);
+const Heading = headingTag;
+---
+
+<div
+  class={`relative mb-4 overflow-hidden rounded-2xl border p-4 shadow-2xs sm:mb-5 sm:flex sm:items-center sm:justify-between sm:gap-5 sm:p-5 ${theme.headerBgClass} ${theme.borderClass}`}
+>
+  <!-- Subtle top-right decorative diagonal wedge -->
+  <span
+    class="pointer-events-none absolute -top-9 -right-9 h-24 w-24 rotate-45 opacity-15 sm:opacity-20"
+    style={`background-color:${theme.solidHex};`}
+    aria-hidden="true"
+  ></span>
+
+  <!-- Bottom-right tinted kanji watermark -->
+  <span
+    class="stage-kanji pointer-events-none absolute right-3 -bottom-3 select-none text-[68px] font-extrabold leading-none opacity-15 sm:right-5 sm:-bottom-4 sm:text-[86px]"
+    style={`color:${theme.solidHex};`}
+    aria-hidden="true"
+  >
+    {theme.kanji}
+  </span>
+
+  <div class="relative min-w-0 flex-1">
+    <!-- Top inline row: kanji icon sits beside badge on mobile so heading/description span 100% width -->
+    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <span
+        class={`stage-kanji inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[18px] font-extrabold leading-none shadow-xs sm:h-11 sm:w-11 sm:text-[22px] ${theme.solidStaticClass}`}
+        aria-hidden="true"
+      >
+        {theme.kanji}
+      </span>
+      <span
+        class={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider sm:text-[11px] ${theme.badgeClass}`}
+      >
+        Stage {stage.stage} of {totalStages}
+      </span>
+      {theme.isCoreStage && (
+        <span
+          class="text-[11px] font-extrabold uppercase tracking-wider"
+          style={`color:${theme.darkHex};`}
+        >
+          ★ Core Stage
+        </span>
+      )}
+    </div>
+
+    <Heading class="mt-2.5 text-lg font-extrabold leading-snug tracking-tight text-ink sm:text-2xl">
+      {stage.title}
+    </Heading>
+    <p class="mt-1 mb-0 max-w-2xl text-xs leading-relaxed text-ink-muted sm:text-sm">
+      {stage.tagline}
+    </p>
+  </div>
+
+  <div class="relative mt-3 flex shrink-0 flex-wrap items-center gap-2 sm:mt-0 sm:self-center">
+    {showTools &&
+      stage.tools.map((tool) => (
+        <a
+          href={tool.href}
+          class="inline-flex items-center rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-ink no-underline shadow-2xs transition-colors hover:border-ink hover:bg-slate-50"
+        >
+          {tool.label} &rarr;
+        </a>
+      ))}
+    <span
+      class={`inline-flex items-center rounded-full border px-3 py-1 font-mono text-xs font-bold shadow-2xs ${theme.counterClass}`}
+    >
+      {countLabel}
+    </span>
+  </div>
+</div>

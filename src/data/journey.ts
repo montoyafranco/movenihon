@@ -1,4 +1,7 @@
 import { GUIDES, type GuideMeta } from './guides.ts';
+import { STAGE_THEMES, getStageTheme } from '../lib/stage-themes.ts';
+
+export { STAGE_THEMES, getStageTheme };
 
 export interface JourneyToolLink {
   href: string;
@@ -11,7 +14,7 @@ export interface JourneyStage {
   title: string;
   shortTitle: string;
   tagline: string;
-  accentColor: 'brand' | 'money' | 'sky' | 'amber' | 'slate';
+  accentColor: 'rose' | 'emerald' | 'sky' | 'teal' | 'orange';
   tools: JourneyToolLink[];
   guideSlugs: string[];
 }
@@ -24,7 +27,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortTitle: 'Eligibility & Visas',
     tagline:
       'Confirm your passport route first—Working Holiday, Student Visa COE, or Digital Nomad—and understand real school costs with zero agency bias.',
-    accentColor: 'brand',
+    accentColor: 'rose',
     tools: [
       { href: '/visa-checker', label: 'Visa Checker' },
       { href: '/countries', label: 'All Country Playbooks' },
@@ -38,7 +41,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortTitle: 'Money & Pre-Departure',
     tagline:
       'Build your real 4-bucket Tokyo launch budget, separate embassy liquidity from expenses, and cover your flight gap before NHI begins.',
-    accentColor: 'money',
+    accentColor: 'emerald',
     tools: [{ href: '/tokyo-budget-calculator', label: '2027 Budget Calculator' }],
     guideSlugs: ['tokyo-cost-of-living-2027', 'japan-health-travel-insurance'],
   },
@@ -49,7 +52,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortTitle: 'First 14 Days',
     tagline:
       'Execute the exact airport-to-ward-office dependency order so you leave Week 2 with your Zairyu Card, registered address, My Number, NHI, and bank.',
-    accentColor: 'amber',
+    accentColor: 'sky',
     tools: [],
     guideSlugs: ['first-14-days-in-japan'],
   },
@@ -60,7 +63,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortTitle: 'Housing & Daily Life',
     tagline:
       'Choose your landing city or ward, avoid the 5× apartment move-in trap, cut daily Tokyo spend with local supermarkets and waribiki hours, lock a 070/080/090 voice number, and open Yucho Bank.',
-    accentColor: 'sky',
+    accentColor: 'teal',
     tools: [],
     guideSlugs: [
       'best-cities-japan-working-holiday-2027',
@@ -77,7 +80,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortTitle: 'Work, Taxes & Exit',
     tagline:
       'Navigate WH vs. Student 28h/week work legality, Uber Eats onboarding, 20.42% withholding, Year-2 Juminzei, Tax-Free rules, transit, and leaving Japan cleanly.',
-    accentColor: 'slate',
+    accentColor: 'orange',
     tools: [],
     guideSlugs: [
       'working-in-japan-2027-wh-vs-student',

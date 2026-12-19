@@ -18,7 +18,12 @@ import {
 } from '../src/lib/calculators.ts';
 import { AFFILIATE_REL, getAffiliateHref } from '../src/data/affiliates.ts';
 import { GUIDES } from '../src/data/guides.ts';
-import { JOURNEY_GUIDE_ORDER, JOURNEY_STAGES, getAdjacentJourneyGuides } from '../src/data/journey.ts';
+import {
+  JOURNEY_GUIDE_ORDER,
+  JOURNEY_STAGES,
+  STAGE_THEMES,
+  getAdjacentJourneyGuides,
+} from '../src/data/journey.ts';
 import { inferPassportFromLanguage, inferPassportFromTimezone } from '../src/lib/timezone-passport.ts';
 import { getFlagSvg, resolveFlagCode } from '../src/lib/flags.ts';
 import {
@@ -663,4 +668,22 @@ test('PassportComparator helpers parse URL slugs, classify quota traffic light, 
   assert.equal(formatComparatorProofOfFunds(uk, symbols).label, 'Confirm w/ Embassy');
   assert.equal(formatComparatorProofOfFunds(us, symbols).status, 'student_ref');
   assert.equal(formatComparatorProofOfFunds(us, symbols).label, '¥1.5M–¥2.0M (Student COE)');
+});
+
+test('STAGE_THEMES enforces WCAG AA hexes and all 14 guides have icon + concise cardSummary', () => {
+  assert.equal(STAGE_THEMES[1].solidHex, '#B52B1E');
+  assert.equal(STAGE_THEMES[2].solidHex, '#065F46');
+  assert.equal(STAGE_THEMES[3].solidHex, '#0369A1');
+  assert.equal(STAGE_THEMES[4].solidHex, '#0F766E');
+  assert.equal(STAGE_THEMES[5].solidHex, '#C2410C');
+  assert.equal(STAGE_THEMES[4].isCoreStage, true);
+  assert.equal(STAGE_THEMES[5].isCoreStage, true);
+
+  for (const g of GUIDES) {
+    assert.ok(typeof g.icon === 'string' && g.icon.length > 0, `${g.slug}: missing icon`);
+    assert.ok(
+      typeof g.cardSummary === 'string' && g.cardSummary.length > 40 && g.cardSummary.length <= 120,
+      `${g.slug}: cardSummary length out of range (${g.cardSummary?.length})`,
+    );
+  }
 });

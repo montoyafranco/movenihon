@@ -668,3 +668,7 @@ dialog::backdrop {
   background-color: rgba(15, 23, 42, 0.72);
   backdrop-filter: blur(4px);
 }
+
+.stage-kanji {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}

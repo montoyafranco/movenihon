@@ -1,5 +1,6 @@
 ---
 import passportsData from '../data/passports.json';
+import { STAGE_THEMES } from '../lib/stage-themes';
 import type { PassportRecord } from '../lib/calculators';
 
 const passports = passportsData as PassportRecord[];
@@ -7,58 +8,58 @@ const passports = passportsData as PassportRecord[];
 const stagesData = [
   {
     id: 1,
-    kanji: '証',
-    shortName: 'Visa',
-    ctaMobile: 'Visa →',
+    kanji: STAGE_THEMES[1].kanji,
+    shortName: 'Visas',
+    ctaMobile: 'Visas →',
     href: '/move-from/australia',
-    color: '#BE2B1E',
-    dark: '#9F2217',
-    tint: '#FEF2F2',
-    border: '#FECACA',
+    color: STAGE_THEMES[1].solidHex,
+    dark: STAGE_THEMES[1].darkHex,
+    tint: STAGE_THEMES[1].tintHex,
+    border: STAGE_THEMES[1].borderHex,
   },
   {
     id: 2,
-    kanji: '円',
+    kanji: STAGE_THEMES[2].kanji,
     shortName: 'Budget',
     ctaMobile: 'Budget →',
     href: '/tokyo-budget-calculator',
-    color: '#065F46',
-    dark: '#047857',
-    tint: '#ECFDF5',
-    border: '#A7F3D0',
+    color: STAGE_THEMES[2].solidHex,
+    dark: STAGE_THEMES[2].darkHex,
+    tint: STAGE_THEMES[2].tintHex,
+    border: STAGE_THEMES[2].borderHex,
   },
   {
     id: 3,
-    kanji: '印',
+    kanji: STAGE_THEMES[3].kanji,
     shortName: 'First 14d',
-    ctaMobile: 'Day 1–14 →',
+    ctaMobile: 'First 14d →',
     href: '/guides/first-14-days-in-japan',
-    color: '#B45309',
-    dark: '#92400E',
-    tint: '#FFFBEB',
-    border: '#FDE68A',
+    color: STAGE_THEMES[3].solidHex,
+    dark: STAGE_THEMES[3].darkHex,
+    tint: STAGE_THEMES[3].tintHex,
+    border: STAGE_THEMES[3].borderHex,
   },
   {
     id: 4,
-    kanji: '住',
+    kanji: STAGE_THEMES[4].kanji,
     shortName: 'Housing',
     ctaMobile: 'Housing →',
     href: '/guides/tokyo-sharehouses-vs-apartments',
-    color: '#0369A1',
-    dark: '#075985',
-    tint: '#F0F9FF',
-    border: '#BAE6FD',
+    color: STAGE_THEMES[4].solidHex,
+    dark: STAGE_THEMES[4].darkHex,
+    tint: STAGE_THEMES[4].tintHex,
+    border: STAGE_THEMES[4].borderHex,
   },
   {
     id: 5,
-    kanji: '働',
+    kanji: STAGE_THEMES[5].kanji,
     shortName: 'Work & Tax',
     ctaMobile: 'Work →',
     href: '/guides/working-in-japan-2027-wh-vs-student',
-    color: '#0F172A',
-    dark: '#0F172A',
-    tint: '#F1F5F9',
-    border: '#CBD5E1',
+    color: STAGE_THEMES[5].solidHex,
+    dark: STAGE_THEMES[5].darkHex,
+    tint: STAGE_THEMES[5].tintHex,
+    border: STAGE_THEMES[5].borderHex,
   },
 ];
 
@@ -127,23 +128,22 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
     </a>
   </div>
 
-  <!-- Mobile (< lg): compact stamp + stage label + quick CTA (~54px) -->
-  <div class="flex h-[54px] max-w-full items-center justify-between gap-2 overflow-x-clip px-3 sm:px-4 lg:hidden">
+  <!-- Mobile (< lg): compact kanji circle + stage label + quick CTA (~54px) -->
+  <div class="flex h-[54px] max-w-full items-center justify-between gap-2 overflow-hidden px-3 sm:px-4 lg:hidden">
     <button
       type="button"
       id="homeJourneyMobileToggle"
       aria-expanded="false"
       aria-controls="homeJourneyMobileDrawer"
-      class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1 text-left"
+      class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2 py-1 text-left"
     >
       <span
         data-hj-mobile-tile
-        class="relative inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-xs transition-colors duration-200"
+        class="relative inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full shadow-xs transition-colors duration-200"
         style={`background-color:${stagesData[0].color};`}
         aria-hidden="true"
       >
-        <span class="pointer-events-none absolute -right-2 -top-2 h-5 w-5 rotate-45 bg-white/25" aria-hidden="true"></span>
-        <span data-hj-mobile-kanji class="hj-kanji relative text-[17px] font-extrabold leading-none text-white">
+        <span data-hj-mobile-kanji class="hj-kanji relative text-[16px] font-extrabold leading-none text-white">
           {stagesData[0].kanji}
         </span>
       </span>
@@ -178,19 +178,19 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
     <a
       href={stagesData[0].href}
       data-hj-cta-mobile
-      class="hj-cta inline-flex max-w-[132px] shrink-0 items-center justify-center truncate whitespace-nowrap rounded-xl px-2.5 py-2 text-[11px] font-extrabold text-white no-underline shadow-xs transition-all duration-200 sm:px-3 sm:text-xs"
+      class="hj-cta inline-flex max-w-[116px] shrink-0 items-center justify-center truncate whitespace-nowrap rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold text-white no-underline shadow-xs transition-all duration-200 sm:max-w-[132px] sm:px-3 sm:py-2 sm:text-xs"
       style={`--hj-cta-bg:${stagesData[0].color};--hj-cta-hover:${stagesData[0].dark};`}
     >
       {stagesData[0].ctaMobile}
     </a>
   </div>
 
-  <!-- Continuous 4px multicolor progress bar (compositor-friendly clip-path) -->
-  <div class="relative h-[4px] w-full overflow-x-clip bg-slate-200" aria-hidden="true">
+  <!-- Continuous 3px stage-colored progress bar (compositor-friendly scaleX) -->
+  <div class="relative h-[3px] w-full overflow-hidden bg-slate-200" aria-hidden="true">
     <div
       id="homeJourneyProgressBar"
-      class="h-full w-full will-change-[clip-path]"
-      style="background: linear-gradient(90deg, #D93829 0%, #059669 25%, #D97706 50%, #0284C7 75%, #0F172A 100%); clip-path: inset(0 100% 0 0);"
+      class="h-full w-full origin-left will-change-transform transition-colors duration-200"
+      style={`background-color:${stagesData[0].color}; transform: scaleX(0);`}
     ></div>
   </div>
 
@@ -240,14 +240,14 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
     <div class="mt-2.5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-2.5">
       <a
         href="/guides/working-in-japan-2027-wh-vs-student"
-        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-ink px-3 py-2 text-center text-xs font-extrabold text-white no-underline transition-colors hover:bg-slate-800"
+        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#C2410C] px-3 py-2 text-center text-xs font-extrabold text-white no-underline transition-colors hover:bg-[#9A3412]"
       >
         <span class="hj-kanji text-sm leading-none">働</span>
         <span>Work →</span>
       </a>
       <a
         href="/guides/tokyo-sharehouses-vs-apartments"
-        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#BE2B1E] px-3 py-2 text-center text-xs font-extrabold text-white no-underline transition-colors hover:bg-[#9F2217]"
+        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F766E] px-3 py-2 text-center text-xs font-extrabold text-white no-underline transition-colors hover:bg-[#115E59]"
       >
         <span class="hj-kanji text-sm leading-none">住</span>
         <span>Housing →</span>
@@ -356,6 +356,14 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
   }
   .hj-drawer-tile[data-state='pending'] .hj-drawer-dot {
     color: #94a3b8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hj-step,
+    .hj-tile,
+    #homeJourneyProgressBar {
+      transition: none;
+    }
   }
 </style>
 
@@ -473,7 +481,7 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
           ctaMobile.setAttribute('href', href);
           ctaMobile.style.setProperty('--hj-cta-bg', stage.color);
           ctaMobile.style.setProperty('--hj-cta-hover', stage.dark);
-          ctaMobile.textContent = stage.id === 1 ? `${passportLabel} →` : stage.ctaMobile;
+          ctaMobile.textContent = stage.ctaMobile;
         }
       };
 
@@ -486,6 +494,7 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
         if (mobileKicker) mobileKicker.style.color = stage.dark;
         if (mobileNum) mobileNum.textContent = String(stage.id);
         if (mobileName) mobileName.textContent = stage.shortName;
+        if (progressBar) progressBar.style.backgroundColor = stage.color;
 
         desktopLinks.forEach((link) => {
           const id = Number(link.getAttribute('data-hj-step'));
@@ -525,7 +534,7 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
       const setProgress = (pct) => {
         const clamped = Math.max(0, Math.min(100, pct));
         if (progressBar) {
-          progressBar.style.clipPath = `inset(0 ${(100 - clamped).toFixed(2)}% 0 0)`;
+          progressBar.style.transform = `scaleX(${(clamped / 100).toFixed(4)})`;
         }
       };
 
