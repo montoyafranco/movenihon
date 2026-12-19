@@ -287,19 +287,12 @@ for (const p of passports) {
   assert(linkRx.test(countriesHtml), `countries.html: missing static <a href="/move-from/${p.slug}"> link`);
 }
 
-// Sprint D Check 2: HeroInboundMap inline SVG has aria-hidden="true", zero <img>, and <= 10 KB weight
-const heroSvgMatch = indexHtml.match(/<svg[^>]*data-hero-inbound-map[^>]*>[\s\S]*?<\/svg>/i);
-assert(heroSvgMatch, 'index.html: missing HeroInboundMap inline SVG ([data-hero-inbound-map])');
-const heroSvg = heroSvgMatch[0];
-const heroSvgOpenTag = heroSvg.slice(0, heroSvg.indexOf('>') + 1);
-assert(/aria-hidden="true"/i.test(heroSvgOpenTag), 'HeroInboundMap SVG must have aria-hidden="true"');
-assert(!/<img\b/i.test(heroSvg), 'HeroInboundMap SVG must not contain <img> elements');
-const heroSvgBytes = Buffer.byteLength(heroSvg, 'utf8');
+// Turn 5 Guard: ensure HeroInboundMap SVG was removed
 assert(
-  heroSvgBytes > 0 && heroSvgBytes <= 10 * 1024,
-  `HeroInboundMap SVG must be > 0 and <= 10 KB (got ${heroSvgBytes} bytes)`,
+  !/data-hero-inbound-map/i.test(indexHtml),
+  'index.html: forbidden HeroInboundMap SVG ([data-hero-inbound-map]) must be removed',
 );
 
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${passports.length} static /move-from links on / & /countries, HeroInboundMap ${(heroSvgBytes / 1024).toFixed(2)} KB (${heroSvgBytes} B) aria-hidden OK, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
 );
