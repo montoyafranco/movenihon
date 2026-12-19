@@ -5,6 +5,7 @@ import {
   calculateMonthlyCashflowGap,
   calculateYearOneProjection,
   formatCurrency,
+  getPlanningCycle,
   type CurrencyCode,
   type PassportRecord,
   type TokyoCostsData,
@@ -15,6 +16,7 @@ export interface Props {
 }
 
 const costs = costsData as TokyoCostsData;
+const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
 const passports = passportsData as PassportRecord[];
 const { initialCurrency = 'USD' } = Astro.props;
 
@@ -61,6 +63,7 @@ const initialCashflow = calculateMonthlyCashflowGap(
     hourlyWageJpy: costs.student_work_28h.hourly_wage_jpy.default,
     monthlyBurnJpy: initialProjection.monthlyBurnJpy,
     currency: initialCurrency,
+    visaPath: 'working-holiday',
   },
   costs,
 );
@@ -103,7 +106,7 @@ const breakdown = costs.tokyo_monthly_breakdown;
         MoveNihon Calculator v2 · 4-Bucket Separation
       </span>
       <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-        2027 Tokyo Landing Cushion, Tuition &amp; 28h Cashflow Planner
+        {cycle.planningYear} Tokyo Landing Cushion, Tuition &amp; Part-Time Cashflow Planner
       </h2>
       <p class="mt-1 text-sm text-ink-muted">
         FX reference as of <span class="font-mono font-semibold text-ink">{costs.fx_reference_meta.as_of}</span>.
@@ -350,27 +353,33 @@ const breakdown = costs.tokyo_monthly_breakdown;
 
         <div class="mt-4 space-y-4">
           <div>
-            <div class="flex justify-between text-xs">
-              <span class="font-semibold text-ink">Weekly part-time hours (0–28h legal Student Visa cap)</span>
-              <span class="font-mono font-bold text-ink tabular-nums" data-calc-hours-display>
+            <div class="flex justify-between gap-2 text-xs">
+              <span class="font-semibold text-ink" data-calc-hours-label>
+                Weekly part-time hours (free slider 0–40h; Student cap 28h/wk)
+              </span>
+              <span class="shrink-0 font-mono font-bold text-ink tabular-nums" data-calc-hours-display>
                 {initialCashflow.clampedHours}h / week
               </span>
             </div>
             <input
               type="range"
               min="0"
-              max="28"
+              max="40"
               step="1"
               value={costs.student_work_28h.default_weekly_hours}
               data-calc-hours-slider
               aria-label="Weekly part-time work hours"
               class="mt-1.5 w-full accent-money cursor-pointer"
             />
+            <p
+              data-calc-hours-warning
+              class="mt-1.5 hidden rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-950"
+            ></p>
           </div>
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-ink">Tokyo hourly wage (2027 realistic range)</span>
+              <span class="font-semibold text-ink">Tokyo hourly wage ({cycle.planningYear} realistic range)</span>
               <div class="flex items-center gap-1.5">
                 {wagePresets.map((preset) => (
                   <button
@@ -435,9 +444,15 @@ const breakdown = costs.tokyo_monthly_breakdown;
 
             <div class="border-t border-slate-100 pt-2.5 text-[11px] leading-relaxed text-slate-600">
               <strong class="text-ink">¥78k/mo living basics breakdown:</strong> Food ¥{(breakdown.food_groceries_jpy / 1000).toFixed(0)}k · Transit ¥{(breakdown.transit_jpy / 1000).toFixed(0)}k · Phone/Utils ¥{(breakdown.phone_utilities_misc_jpy / 1000).toFixed(0)}k · Yr-1 NHI ¥{(breakdown.nhi_insurance_first_year_jpy / 1000).toFixed(0)}k.
-              <span class="block mt-1">
-                <strong>Legal limit:</strong> Student Visa holders are strictly capped at <strong>28h/week</strong> across all jobs during school terms (up to 40h/week on official school breaks).
-              </span>
+              <div data-calc-work-wh class="mt-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1.5 text-emerald-950">
+                <strong>Working Holiday work rule:</strong> No 28h/week legal cap. Full-time shifts and independent contractor work (<em>gyomu itaku</em>, e.g. delivery apps) are generally allowed depending on contract terms. Adult entertainment (<em>fuzoku</em>) remains prohibited.
+              </div>
+              <div data-calc-work-student class="mt-1.5 hidden rounded-lg border border-sky-200 bg-sky-50/70 px-2.5 py-1.5 text-sky-950">
+                <strong>Student Visa work rule (strict 28h/week cap):</strong> Requires ISA permission (<code>資格外活動許可</code>). Capped at <strong>28h/week</strong> across all jobs during terms (40h/week on official school breaks). Independent contractor gigs / delivery apps are generally restricted because hours cannot be objectively verified by ISA.
+              </div>
+              <div data-calc-work-dn class="mt-1.5 hidden rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-800">
+                <strong>Digital Nomad Visa rule:</strong> Local employment inside Japan is prohibited. Income offset is modeled at ¥0 local wages; qualify with ¥10,000,000+/yr overseas remote income.
+              </div>
             </div>
           </div>
         </div>
@@ -457,7 +472,7 @@ const breakdown = costs.tokyo_monthly_breakdown;
                 Move<span class="text-brand">Nihon</span>.com
               </span>
               <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                2027 Plan
+                {cycle.cycleLabel} Plan
               </span>
             </div>
             <span class="font-mono text-[11px] text-slate-300" data-calc-summary-meta>
@@ -534,10 +549,10 @@ const breakdown = costs.tokyo_monthly_breakdown;
         </div>
 
         <!-- Strictly Separate Bucket 4 -->
-        <div class="rounded-xl border border-amber-300 bg-amber-50 p-4">
+        <div class="rounded-xl border-2 border-dashed border-slate-700 bg-slate-50 p-4 text-ink">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950">
-              ④ Proof of Funds (Liquidity — NOT Expense)
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ink">
+              ④ Required Liquidity — NOT an expense
             </span>
           </div>
           <p class="mt-1.5 font-mono text-sm font-bold text-ink tabular-nums" data-calc-b4-range>
@@ -547,12 +562,12 @@ const breakdown = costs.tokyo_monthly_breakdown;
                     ? ` – ${formatCurrency(initialProjection.bucket4ProofOfFunds.maxLocal, initialCurrency, symbols)}`
                     : '+'
                 }`
-              : 'Varies by embassy'}
+              : 'Pending embassy confirmation'}
           </p>
-          <p class="mt-1 text-xs font-semibold text-amber-950" data-calc-b4-label>
+          <p class="mt-1 text-xs font-semibold text-slate-700" data-calc-b4-label>
             {initialProjection.bucket4ProofOfFunds.label}
           </p>
-          <p class="mt-1 text-xs leading-relaxed text-amber-900">
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">
             Never summed into your move expense above — you keep this liquid balance in your bank account to satisfy visa checks.
           </p>
         </div>
@@ -569,6 +584,8 @@ const breakdown = costs.tokyo_monthly_breakdown;
     calculateMonthlyCashflowGap,
     calculateYearOneProjection,
     formatCurrency,
+    parseFinite,
+    PENDING_EMBASSY_LABEL,
     type CurrencyCode,
     type HousingTierId,
     type TokyoCostsData,
@@ -646,24 +663,32 @@ const breakdown = costs.tokyo_monthly_breakdown;
       const initialHousing: HousingTierId =
         urlHousing && VALID_HOUSING.includes(urlHousing) ? urlHousing : 'standard-sharehouse';
 
-      const urlMonths = Number(params.get('months'));
+      const rawMonths = parseFinite(
+        params.get('months'),
+        costs.landing_cushion.default_cushion_months,
+      );
       const initialMonths =
-        Number.isFinite(urlMonths) && urlMonths >= 1 && urlMonths <= 3
-          ? Math.round(urlMonths)
+        rawMonths >= 1 && rawMonths <= 3
+          ? Math.round(rawMonths)
           : costs.landing_cushion.default_cushion_months;
 
-      const urlHours = Number(params.get('hours'));
+      const rawHours = parseFinite(
+        params.get('hours'),
+        costs.student_work_28h.default_weekly_hours,
+      );
       const initialHours =
-        params.has('hours') && Number.isFinite(urlHours) && urlHours >= 0 && urlHours <= 28
-          ? Math.round(urlHours)
+        rawHours >= 0 && rawHours <= 40
+          ? Math.round(rawHours)
           : costs.student_work_28h.default_weekly_hours;
 
-      const urlWage = Number(params.get('wage'));
+      const rawWage = parseFinite(
+        params.get('wage'),
+        costs.student_work_28h.hourly_wage_jpy.default,
+      );
       const initialWage =
-        Number.isFinite(urlWage) &&
-        urlWage >= costs.student_work_28h.hourly_wage_jpy.min &&
-        urlWage <= costs.student_work_28h.hourly_wage_jpy.max
-          ? Math.round(urlWage)
+        rawWage >= costs.student_work_28h.hourly_wage_jpy.min &&
+        rawWage <= costs.student_work_28h.hourly_wage_jpy.max
+          ? Math.round(rawWage)
           : costs.student_work_28h.hourly_wage_jpy.default;
 
       const urlTuition = params.get('tuition') as TuitionMode | null;
@@ -717,6 +742,10 @@ const breakdown = costs.tokyo_monthly_breakdown;
 
       const hoursSliderEl = root.querySelector<HTMLInputElement>('[data-calc-hours-slider]');
       const hoursDisplayEl = root.querySelector<HTMLElement>('[data-calc-hours-display]');
+      const hoursWarningEl = root.querySelector<HTMLElement>('[data-calc-hours-warning]');
+      const workWhEl = root.querySelector<HTMLElement>('[data-calc-work-wh]');
+      const workStudentEl = root.querySelector<HTMLElement>('[data-calc-work-student]');
+      const workDnEl = root.querySelector<HTMLElement>('[data-calc-work-dn]');
       const wageSliderEl = root.querySelector<HTMLInputElement>('[data-calc-wage-slider]');
       const wageDisplayEl = root.querySelector<HTMLElement>('[data-calc-wage-display]');
 
@@ -844,6 +873,7 @@ const breakdown = costs.tokyo_monthly_breakdown;
             hourlyWageJpy: state.hourlyWageJpy,
             monthlyBurnJpy: projection.monthlyBurnJpy,
             currency: state.currency,
+            visaPath: effectiveVisaForFunds,
           },
           costs,
         );
@@ -898,13 +928,41 @@ const breakdown = costs.tokyo_monthly_breakdown;
                 : '';
             b4RangeEl.textContent = `${minStr}${maxStr}${jpyNote}`;
           } else {
-            b4RangeEl.textContent = 'Varies by embassy';
+            b4RangeEl.textContent = PENDING_EMBASSY_LABEL;
           }
         }
         if (b4LabelEl) b4LabelEl.textContent = projection.bucket4ProofOfFunds.label;
 
-        if (hoursDisplayEl) hoursDisplayEl.textContent = `${cashflow.clampedHours}h / week`;
+        if (hoursDisplayEl) {
+          hoursDisplayEl.textContent =
+            cashflow.capWasApplied && effectiveVisaForFunds === 'student'
+              ? `${state.weeklyHours}h req · ${cashflow.clampedHours}h counted`
+              : `${cashflow.clampedHours}h / week`;
+        }
         if (wageDisplayEl) wageDisplayEl.textContent = `¥${cashflow.hourlyWageJpy.toLocaleString('en-US')}/hr`;
+
+        if (workWhEl) workWhEl.classList.toggle('hidden', effectiveVisaForFunds !== 'working-holiday');
+        if (workStudentEl) workStudentEl.classList.toggle('hidden', effectiveVisaForFunds !== 'student');
+        if (workDnEl) workDnEl.classList.toggle('hidden', effectiveVisaForFunds !== 'digital-nomad');
+
+        if (hoursWarningEl) {
+          if (effectiveVisaForFunds === 'student' && state.weeklyHours > 28) {
+            hoursWarningEl.classList.remove('hidden');
+            hoursWarningEl.textContent =
+              'Non-blocking reminder: Student Visa term-time work is legally capped at 28h/week (40h only during official school vacations). Income above uses the 28h cap.';
+          } else if (effectiveVisaForFunds === 'working-holiday' && state.weeklyHours > 35) {
+            hoursWarningEl.classList.remove('hidden');
+            hoursWarningEl.textContent =
+              'Working Holiday note: No 28h legal cap applies. Plan for income tax withholding and confirm real shift availability before relying on 36–40h/week.';
+          } else if (effectiveVisaForFunds === 'digital-nomad' && state.weeklyHours > 0) {
+            hoursWarningEl.classList.remove('hidden');
+            hoursWarningEl.textContent =
+              'Digital Nomad note: Local Japanese part-time jobs are not permitted on this visa. Income offset is set to ¥0 local wages.';
+          } else {
+            hoursWarningEl.classList.add('hidden');
+            hoursWarningEl.textContent = '';
+          }
+        }
 
         if (gapBadgeEl) {
           if (cashflow.coversBasics) {
@@ -990,9 +1048,9 @@ const breakdown = costs.tokyo_monthly_breakdown;
 
       monthBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const m = Number(btn.dataset.calcMonths);
+          const m = parseFinite(btn.dataset.calcMonths, state.cushionMonths);
           if (m >= 1 && m <= 3) {
-            state.cushionMonths = m;
+            state.cushionMonths = Math.round(m);
             render(true);
           }
         });
@@ -1000,12 +1058,10 @@ const breakdown = costs.tokyo_monthly_breakdown;
 
       wagePresetBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const preset = Number(btn.dataset.calcWagePreset);
-          if (Number.isFinite(preset)) {
-            state.hourlyWageJpy = preset;
-            if (wageSliderEl) wageSliderEl.value = String(preset);
-            render(true);
-          }
+          const preset = parseFinite(btn.dataset.calcWagePreset, state.hourlyWageJpy);
+          state.hourlyWageJpy = preset;
+          if (wageSliderEl) wageSliderEl.value = String(preset);
+          render(true);
         });
       });
 
@@ -1015,7 +1071,7 @@ const breakdown = costs.tokyo_monthly_breakdown;
       });
 
       flightSliderEl?.addEventListener('input', () => {
-        state.flightJpy = Number(flightSliderEl.value);
+        state.flightJpy = parseFinite(flightSliderEl.value, state.flightJpy);
         render(false);
       });
 
@@ -1025,12 +1081,12 @@ const breakdown = costs.tokyo_monthly_breakdown;
       });
 
       hoursSliderEl?.addEventListener('input', () => {
-        state.weeklyHours = Number(hoursSliderEl.value);
+        state.weeklyHours = parseFinite(hoursSliderEl.value, 0);
         render(false);
       });
 
       wageSliderEl?.addEventListener('input', () => {
-        state.hourlyWageJpy = Number(wageSliderEl.value);
+        state.hourlyWageJpy = parseFinite(wageSliderEl.value, state.hourlyWageJpy);
         render(false);
       });
 

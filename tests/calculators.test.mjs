@@ -10,6 +10,10 @@ import {
   calculateYearOneProjection,
   convertFromJpy,
   evaluatePassportPaths,
+  formatOfficialAmount,
+  getPlanningCycle,
+  parseFinite,
+  PENDING_EMBASSY_LABEL,
 } from '../src/lib/calculators.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -178,4 +182,117 @@ test('FX conversion accurately converts across all 9 supported currencies includ
   assert.equal(convertFromJpy(123456, 'JPY', rates), 123456);
 
   assert.throws(() => convertFromJpy(100000, 'ZZZ', rates), /Unsupported or invalid currency/);
+});
+
+test('parseFinite preserves 0 and "0" while falling back on invalid or empty values', () => {
+  assert.equal(parseFinite(0, 20), 0);
+  assert.equal(parseFinite('0', 20), 0);
+  assert.equal(parseFinite(' 0 ', 20), 0);
+  assert.equal(parseFinite('', 20), 20);
+  assert.equal(parseFinite('   ', 20), 20);
+  assert.equal(parseFinite(null, 20), 20);
+  assert.equal(parseFinite(undefined, 20), 20);
+  assert.equal(parseFinite('abc', 20), 20);
+  assert.equal(parseFinite(Number.NaN, 20), 20);
+  assert.equal(parseFinite(Number.POSITIVE_INFINITY, 20), 20);
+  assert.equal(parseFinite(12, 20), 12);
+
+  const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
+  assert.equal(cycle.verifiedYear, 2026);
+  assert.equal(cycle.planningYear, 2027);
+  assert.equal(cycle.cycleLabel, '2026/2027');
+});
+
+test('0 h simulation returns zero income without coercing to defaults', () => {
+  const work = calculateStudentWork28h(
+    {
+      weeklyHours: 0,
+      hourlyWageJpy: 1300,
+      monthlyBurnJpy: 156000,
+      currency: 'USD',
+      visaPath: 'student',
+    },
+    costs,
+  );
+  assert.equal(work.clampedHours, 0);
+  assert.equal(work.monthlyGrossJpy, 0);
+  assert.equal(work.coveragePercent, 0);
+  assert.equal(work.capWasApplied, false);
+
+  const cashflow = calculateMonthlyCashflowGap(
+    {
+      weeklyHours: 0,
+      hourlyWageJpy: 1300,
+      monthlyBurnJpy: 156000,
+      currency: 'USD',
+      visaPath: 'working-holiday',
+    },
+    costs,
+  );
+  assert.equal(cashflow.clampedHours, 0);
+  assert.equal(cashflow.monthlyIncomeJpy, 0);
+  assert.equal(cashflow.coveragePercent, 0);
+});
+
+test('WH vs. Student Visa work cap separation allows 38h on WH and caps Student at 28h', () => {
+  const wh = calculateStudentWork28h(
+    {
+      weeklyHours: 38,
+      hourlyWageJpy: 1300,
+      monthlyBurnJpy: 156000,
+      currency: 'AUD',
+      visaPath: 'working-holiday',
+    },
+    costs,
+  );
+  assert.equal(wh.clampedHours, 38);
+  assert.equal(wh.capWasApplied, false);
+
+  const student = calculateStudentWork28h(
+    {
+      weeklyHours: 38,
+      hourlyWageJpy: 1300,
+      monthlyBurnJpy: 156000,
+      currency: 'USD',
+      visaPath: 'student',
+    },
+    costs,
+  );
+  assert.equal(student.clampedHours, 28);
+  assert.equal(student.capWasApplied, true);
+
+  const nomad = calculateStudentWork28h(
+    {
+      weeklyHours: 20,
+      hourlyWageJpy: 1300,
+      monthlyBurnJpy: 156000,
+      currency: 'USD',
+      visaPath: 'digital-nomad',
+    },
+    costs,
+  );
+  assert.equal(nomad.clampedHours, 0);
+  assert.equal(nomad.monthlyGrossJpy, 0);
+  assert.equal(nomad.capWasApplied, true);
+});
+
+test('null official amounts never render as 0 and display Pending embassy confirmation', () => {
+  const symbols = costs.fx_reference_meta.symbols;
+  assert.equal(formatOfficialAmount(null, 'GBP', symbols), PENDING_EMBASSY_LABEL);
+  assert.equal(formatOfficialAmount(undefined, 'EUR', symbols), PENDING_EMBASSY_LABEL);
+  assert.equal(
+    formatOfficialAmount(0, 'JPY', symbols, { zeroLabel: 'Free (0)' }),
+    'Free (0)',
+  );
+
+  for (const partialSlug of ['uk', 'hong-kong', 'malta']) {
+    const record = passports.find((p) => p.slug === partialSlug);
+    const evaluated = evaluatePassportPaths(record, costs);
+    if (record.working_holiday.proof_of_funds_local === null) {
+      assert.equal(evaluated.workingHoliday.proofOfFundsDisplay, PENDING_EMBASSY_LABEL);
+    }
+    if (record.working_holiday.official_fee_local === null) {
+      assert.equal(evaluated.workingHoliday.officialFeeDisplay, PENDING_EMBASSY_LABEL);
+    }
+  }
 });

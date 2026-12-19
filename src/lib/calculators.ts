@@ -171,6 +171,7 @@ export interface StudentWorkInput {
   hourlyWageJpy: number;
   monthlyBurnJpy: number;
   currency: CurrencyCode;
+  visaPath?: VisaPath;
 }
 
 export interface StudentWorkResult {
@@ -193,6 +194,7 @@ export interface MonthlyCashflowGapInput {
   monthlyBurnJpy: number;
   currency: CurrencyCode;
   initialSavingsJpy?: number;
+  visaPath?: VisaPath;
 }
 
 export interface MonthlyCashflowGapResult {
@@ -260,6 +262,30 @@ export interface PassportEvaluation {
   calculatorUrl: string;
 }
 
+export const PENDING_EMBASSY_LABEL = 'Pending embassy confirmation';
+
+export function parseFinite(value: unknown, fallback: number): number {
+  if (value === null || value === undefined) return fallback;
+  if (typeof value === 'string' && value.trim() === '') return fallback;
+  const parsed = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+export function getPlanningCycle(asOf: string): {
+  verifiedYear: number;
+  planningYear: number;
+  cycleLabel: string;
+} {
+  const match = /^(\d{4})/.exec(asOf);
+  const verifiedYear = match ? Number(match[1]) : 2026;
+  const planningYear = verifiedYear + 1;
+  return {
+    verifiedYear,
+    planningYear,
+    cycleLabel: `${verifiedYear}/${planningYear}`,
+  };
+}
+
 export function convertFromJpy(
   jpy: number,
   currency: CurrencyCode,
@@ -288,6 +314,21 @@ export function formatCurrency(
   return `${sign}${symbol}${absFormatted}`;
 }
 
+export function formatOfficialAmount(
+  amount: number | null | undefined,
+  currency: CurrencyCode,
+  symbols: Record<string, string>,
+  options?: { zeroLabel?: string },
+): string {
+  if (amount === null || amount === undefined || !Number.isFinite(amount)) {
+    return PENDING_EMBASSY_LABEL;
+  }
+  if (amount === 0 && options?.zeroLabel) {
+    return options.zeroLabel;
+  }
+  return formatCurrency(amount, currency, symbols);
+}
+
 export function calculateLandingBudget(
   input: LandingBudgetInput,
   costsData: TokyoCostsData,
@@ -297,10 +338,10 @@ export function calculateLandingBudget(
   const bucket1OfficialFeesJpy = typeof rawFee === 'number' ? rawFee : 0;
 
   const flightBounds = costsData.pre_departure.flight_jpy;
-  const clampedFlightJpy = Math.max(
-    flightBounds.min,
-    Math.min(flightBounds.max, Math.round(input.flightJpy)),
-  );
+  const rawFlightJpy = parseFinite(input.flightJpy, flightBounds.default);
+  const clampedFlightJpy = input.includeFlight
+    ? Math.max(0, Math.min(flightBounds.max, Math.round(rawFlightJpy)))
+    : 0;
 
   const insuranceTotalJpy =
     costsData.pre_departure.insurance_monthly_jpy *
@@ -315,7 +356,11 @@ export function calculateLandingBudget(
     costsData.landing_cushion.housing_tiers.find((t) => t.id === input.housingTierId) ??
     costsData.landing_cushion.housing_tiers[1];
 
-  const months = Math.max(1, Math.min(3, Math.round(input.cushionMonths)));
+  const rawMonths = parseFinite(
+    input.cushionMonths,
+    costsData.landing_cushion.default_cushion_months,
+  );
+  const months = Math.max(1, Math.min(3, Math.round(rawMonths)));
   const monthlyBurnJpy = tier.monthly_jpy + costsData.landing_cushion.monthly_living_jpy;
   const starterKitJpy = input.includeStarterKit
     ? costsData.landing_cushion.day1_starter_kit_jpy
@@ -390,24 +435,37 @@ export function calculateStudentWork28h(
   const rates = costsData.fx_reference_meta.rates_per_unit;
   const legalWeeklyCap = costsData.student_work_28h.legal_weekly_cap_hours;
   const wageBounds = costsData.student_work_28h.hourly_wage_jpy;
+  const visaPath: VisaPath = input.visaPath ?? 'student';
 
-  const requestedHours = Math.max(0, input.weeklyHours);
-  const clampedHours = Math.min(legalWeeklyCap, requestedHours);
-  const capWasApplied = input.weeklyHours > legalWeeklyCap;
+  const parsedHours = parseFinite(input.weeklyHours, 0);
+  const requestedHours = Math.max(0, parsedHours);
+  let clampedHours = Math.min(legalWeeklyCap, requestedHours);
+  let capWasApplied = requestedHours > legalWeeklyCap;
 
+  if (visaPath === 'working-holiday') {
+    clampedHours = Math.min(60, requestedHours);
+    capWasApplied = false;
+  } else if (visaPath === 'digital-nomad') {
+    clampedHours = 0;
+    capWasApplied = requestedHours > 0;
+  }
+
+  const parsedWage = parseFinite(input.hourlyWageJpy, wageBounds.default);
   const hourlyWageJpy = Math.max(
     wageBounds.min,
-    Math.min(wageBounds.max, Math.round(input.hourlyWageJpy)),
+    Math.min(wageBounds.max, Math.round(parsedWage)),
   );
+
+  const parsedBurn = Math.max(0, Math.round(parseFinite(input.monthlyBurnJpy, 0)));
 
   const monthlyGrossJpy = Math.round(
     clampedHours * hourlyWageJpy * costsData.student_work_28h.weeks_per_month,
   );
   const coveragePercent =
-    input.monthlyBurnJpy > 0
-      ? Math.min(100, Math.round((monthlyGrossJpy / input.monthlyBurnJpy) * 100))
+    parsedBurn > 0
+      ? Math.min(100, Math.round((monthlyGrossJpy / parsedBurn) * 100))
       : 0;
-  const remainingMonthlyGapJpy = Math.max(0, input.monthlyBurnJpy - monthlyGrossJpy);
+  const remainingMonthlyGapJpy = Math.max(0, parsedBurn - monthlyGrossJpy);
 
   return {
     currency: input.currency,
@@ -429,18 +487,19 @@ export function calculateMonthlyCashflowGap(
   costsData: TokyoCostsData,
 ): MonthlyCashflowGapResult {
   const rates = costsData.fx_reference_meta.rates_per_unit;
+  const monthlyBurnJpy = Math.max(0, Math.round(parseFinite(input.monthlyBurnJpy, 0)));
   const work = calculateStudentWork28h(
     {
       weeklyHours: input.weeklyHours,
       hourlyWageJpy: input.hourlyWageJpy,
-      monthlyBurnJpy: input.monthlyBurnJpy,
+      monthlyBurnJpy,
       currency: input.currency,
+      visaPath: input.visaPath,
     },
     costsData,
   );
 
   const monthlyIncomeJpy = work.monthlyGrossJpy;
-  const monthlyBurnJpy = Math.max(0, Math.round(input.monthlyBurnJpy));
   const netMonthlyBalanceJpy = monthlyIncomeJpy - monthlyBurnJpy;
   const coversBasics = netMonthlyBalanceJpy >= 0;
   const coveragePercent =
@@ -542,8 +601,8 @@ export function evaluatePassportPaths(
         ageRange: null,
         maxStay: null,
         repeatRule: null,
-        officialFeeDisplay: 'Confirm with Embassy',
-        proofOfFundsDisplay: 'Confirm with Embassy',
+        officialFeeDisplay: PENDING_EMBASSY_LABEL,
+        proofOfFundsDisplay: PENDING_EMBASSY_LABEL,
         hasUnverifiedConsularFields: true,
       },
       studentVisa: {
@@ -584,17 +643,13 @@ export function evaluatePassportPaths(
 
   const officialFeeDisplay = !wh.eligible
     ? 'N/A'
-    : wh.official_fee_local === null
-      ? 'Confirm with Embassy'
-      : wh.official_fee_local === 0
-        ? 'Free (0)'
-        : formatCurrency(wh.official_fee_local, feeCurrency, symbols);
+    : formatOfficialAmount(wh.official_fee_local, feeCurrency, symbols, {
+        zeroLabel: 'Free (0)',
+      });
 
   const proofOfFundsDisplay = !wh.eligible
     ? 'N/A'
-    : wh.proof_of_funds_local === null
-      ? 'Confirm with Embassy'
-      : formatCurrency(wh.proof_of_funds_local, fundsCurrency, symbols);
+    : formatOfficialAmount(wh.proof_of_funds_local, fundsCurrency, symbols);
 
   const hasUnverifiedConsularFields =
     wh.eligible && (wh.official_fee_local === null || wh.proof_of_funds_local === null);

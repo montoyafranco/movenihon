@@ -9,6 +9,7 @@ import { GUIDES } from '../../data/guides';
 import {
   calculateLandingBudget,
   formatCurrency,
+  formatOfficialAmount,
   type PassportRecord,
   type TokyoCostsData,
   type VisaPath,
@@ -46,25 +47,17 @@ const budget2Mo = calculateLandingBudget(
 
 const feeDisplay = !passport.working_holiday.eligible
   ? 'Not applicable'
-  : passport.working_holiday.official_fee_local === null
-    ? 'Unverified — Confirm with Embassy'
-    : passport.working_holiday.official_fee_local === 0
-      ? 'Free (0)'
-      : formatCurrency(
-          passport.working_holiday.official_fee_local,
-          passport.currency,
-          symbols,
-        );
+  : formatOfficialAmount(passport.working_holiday.official_fee_local, passport.currency, symbols, {
+      zeroLabel: 'Free (0)',
+    });
 
 const fundsDisplay = !passport.working_holiday.eligible
   ? 'Not applicable'
-  : passport.working_holiday.proof_of_funds_local === null
-    ? 'Unverified — Confirm with Embassy'
-    : formatCurrency(
-        passport.working_holiday.proof_of_funds_local,
-        passport.currency,
-        symbols,
-      );
+  : formatOfficialAmount(
+      passport.working_holiday.proof_of_funds_local,
+      passport.currency,
+      symbols,
+    );
 
 const whHasNulls =
   passport.working_holiday.eligible &&
