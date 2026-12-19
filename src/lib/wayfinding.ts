@@ -6,12 +6,37 @@ interface HeadingEntry {
 
 let initialized = false;
 let ticking = false;
+let lastActiveId = '';
 
 const ACTIVE_SIDEBAR_CLASSES = ['border-brand', 'text-brand', 'font-bold', 'bg-rose-50/50'];
 const INACTIVE_SIDEBAR_CLASSES = ['border-transparent', 'text-ink-muted', 'font-medium'];
 
 const ACTIVE_MOBILE_CLASSES = ['bg-rose-50', 'text-brand', 'font-bold'];
 const INACTIVE_MOBILE_CLASSES = ['text-ink-muted', 'font-medium'];
+
+function keepLinkVisibleInAside(aside: HTMLElement | null, activeLink: HTMLAnchorElement | null): void {
+  if (!aside || !activeLink || aside.scrollHeight <= aside.clientHeight) {
+    return;
+  }
+
+  const asideRect = aside.getBoundingClientRect();
+  const linkRect = activeLink.getBoundingClientRect();
+  const padding = 20;
+
+  if (linkRect.top < asideRect.top + padding) {
+    const delta = linkRect.top - asideRect.top - padding;
+    aside.scrollTo({
+      top: Math.max(0, aside.scrollTop + delta),
+      behavior: 'smooth',
+    });
+  } else if (linkRect.bottom > asideRect.bottom - padding) {
+    const delta = linkRect.bottom - asideRect.bottom + padding;
+    aside.scrollTo({
+      top: aside.scrollTop + delta,
+      behavior: 'smooth',
+    });
+  }
+}
 
 export function initGuideWayfinding(): void {
   if (initialized || typeof window === 'undefined' || typeof document === 'undefined') {
@@ -20,8 +45,11 @@ export function initGuideWayfinding(): void {
   initialized = true;
 
   const progressBars = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-reading-progress], [data-mobile-toc-progress]'),
+    document.querySelectorAll<HTMLElement>(
+      '#guide-desktop-progress-bar [data-desktop-progress-fill], [data-reading-progress], [data-mobile-toc-progress], [data-sidebar-toc-progress]',
+    ),
   );
+  const sidebarAside = document.querySelector<HTMLElement>('[data-sidebar-toc-aside]');
   const sidebarLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('[data-sidebar-toc-link]'),
   );
@@ -30,6 +58,8 @@ export function initGuideWayfinding(): void {
   );
   const mobileCounter = document.querySelector<HTMLElement>('[data-mobile-toc-counter]');
   const mobileCurrent = document.querySelector<HTMLElement>('[data-mobile-toc-current]');
+  const sidebarCounter = document.querySelector<HTMLElement>('[data-sidebar-toc-counter]');
+  const sidebarPct = document.querySelector<HTMLElement>('[data-sidebar-toc-pct]');
 
   const seenIds = new Set<string>();
   const headings: HeadingEntry[] = [];
@@ -52,16 +82,22 @@ export function initGuideWayfinding(): void {
 
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    const widthVal = `${pct.toFixed(1)}%`;
+    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+    const pct = Math.round(ratio * 100);
+    const scaleVal = `scaleX(${ratio.toFixed(4)})`;
 
     for (const bar of progressBars) {
-      bar.style.width = widthVal;
+      bar.style.transform = scaleVal;
+    }
+
+    if (sidebarPct) {
+      sidebarPct.textContent = `${pct}%`;
     }
 
     if (headings.length === 0) return;
 
-    const activationOffset = 136;
+    const isDesktop = window.innerWidth >= 1024;
+    const activationOffset = isDesktop ? 112 : 140;
     let activeIdx = 0;
 
     for (let i = 0; i < headings.length; i += 1) {
@@ -76,37 +112,51 @@ export function initGuideWayfinding(): void {
     }
 
     const activeEntry = headings[activeIdx];
+    const counterText = `${activeIdx + 1}/${headings.length}`;
 
     if (mobileCounter) {
-      mobileCounter.textContent = `${activeIdx + 1}/${headings.length}`;
+      mobileCounter.textContent = counterText;
+    }
+    if (sidebarCounter) {
+      sidebarCounter.textContent = counterText;
     }
     if (mobileCurrent) {
       mobileCurrent.textContent = activeEntry.label;
     }
 
-    for (const link of sidebarLinks) {
-      const isActive = link.dataset.sidebarTocLink === activeEntry.id;
-      if (isActive) {
-        link.setAttribute('aria-current', 'location');
-        link.classList.remove(...INACTIVE_SIDEBAR_CLASSES);
-        link.classList.add(...ACTIVE_SIDEBAR_CLASSES);
-      } else {
-        link.removeAttribute('aria-current');
-        link.classList.remove(...ACTIVE_SIDEBAR_CLASSES);
-        link.classList.add(...INACTIVE_SIDEBAR_CLASSES);
-      }
-    }
+    if (activeEntry.id !== lastActiveId) {
+      lastActiveId = activeEntry.id;
+      let activeSidebarLink: HTMLAnchorElement | null = null;
 
-    for (const link of mobileLinks) {
-      const isActive = link.dataset.mobileTocLink === activeEntry.id;
-      if (isActive) {
-        link.setAttribute('aria-current', 'location');
-        link.classList.remove(...INACTIVE_MOBILE_CLASSES);
-        link.classList.add(...ACTIVE_MOBILE_CLASSES);
-      } else {
-        link.removeAttribute('aria-current');
-        link.classList.remove(...ACTIVE_MOBILE_CLASSES);
-        link.classList.add(...INACTIVE_MOBILE_CLASSES);
+      for (const link of sidebarLinks) {
+        const isActive = link.dataset.sidebarTocLink === activeEntry.id;
+        if (isActive) {
+          activeSidebarLink = link;
+          link.setAttribute('aria-current', 'location');
+          link.classList.remove(...INACTIVE_SIDEBAR_CLASSES);
+          link.classList.add(...ACTIVE_SIDEBAR_CLASSES);
+        } else {
+          link.removeAttribute('aria-current');
+          link.classList.remove(...ACTIVE_SIDEBAR_CLASSES);
+          link.classList.add(...INACTIVE_SIDEBAR_CLASSES);
+        }
+      }
+
+      for (const link of mobileLinks) {
+        const isActive = link.dataset.mobileTocLink === activeEntry.id;
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+          link.classList.remove(...INACTIVE_MOBILE_CLASSES);
+          link.classList.add(...ACTIVE_MOBILE_CLASSES);
+        } else {
+          link.removeAttribute('aria-current');
+          link.classList.remove(...ACTIVE_MOBILE_CLASSES);
+          link.classList.add(...INACTIVE_MOBILE_CLASSES);
+        }
+      }
+
+      if (isDesktop) {
+        keepLinkVisibleInAside(sidebarAside, activeSidebarLink);
       }
     }
   };

@@ -8,16 +8,47 @@ export interface SidebarTocItem {
 export interface Props {
   items: SidebarTocItem[];
   currentSlug?: string;
+  countrySlug?: string;
+  countryCurrency?: string;
 }
 
-const { items } = Astro.props;
+const { items, countrySlug, countryCurrency } = Astro.props;
+const calcHref =
+  countrySlug && countryCurrency
+    ? `/tokyo-budget-calculator?country=${countrySlug}&currency=${countryCurrency}`
+    : '/tokyo-budget-calculator';
+const calcLabel = countryCurrency
+  ? `Budget in ${countryCurrency}`
+  : '2027 Budget Calculator';
 ---
 
-<aside class="hidden lg:block sticky top-24 space-y-4">
+<aside
+  data-sidebar-toc-aside
+  class="hidden lg:block lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scrollbar-none space-y-4 pr-0.5"
+>
   <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-      On This Page
-    </h2>
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+        On This Page
+      </h2>
+      <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold tabular-nums">
+        <span
+          data-sidebar-toc-counter
+          class="rounded bg-slate-100 px-1.5 py-0.5 text-ink"
+        >
+          1/{items.length}
+        </span>
+        <span data-sidebar-toc-pct class="text-money-dark">0%</span>
+      </div>
+    </div>
+
+    <div class="mt-2.5 h-[2px] w-full overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+      <div
+        data-sidebar-toc-progress
+        class="guide-desktop-progress-fill h-full w-full"
+      ></div>
+    </div>
+
     <nav aria-label="Desktop table of contents" class="mt-3">
       <ol class="space-y-1 text-xs">
         {items.map((item, idx) => (
@@ -62,10 +93,10 @@ const { items } = Astro.props;
       </li>
       <li>
         <a
-          href="/tokyo-budget-calculator"
+          href={calcHref}
           class="flex items-center justify-between rounded-lg bg-brand px-3 py-2 font-bold text-white no-underline transition-colors hover:bg-brand-dark"
         >
-          <span>2027 Budget Calculator</span>
+          <span>{calcLabel}</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
       </li>

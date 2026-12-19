@@ -1,59 +1,88 @@
 ---
 export interface Props {
-  type: 'official' | 'math' | 'street' | 'warning';
+  type?: 'official' | 'summary' | 'math' | 'tip' | 'street' | 'community' | 'warning';
+  variant?: 'official' | 'summary' | 'math' | 'tip' | 'street' | 'community' | 'warning';
   title?: string;
   date?: string;
 }
 
-const { type, title, date } = Astro.props;
+const { type, variant, title, date } = Astro.props;
+const kind = variant ?? type ?? 'official';
 
 const displayDate =
-  date ?? (type === 'official' || type === 'warning' ? '2026-12-15' : undefined);
+  date ?? (kind === 'official' || kind === 'warning' ? '2026-12-19' : undefined);
 
-const styles = {
+const stylesMap = {
   official: {
     defaultTitle: 'Official Primary Rule',
-    wrapper: 'border-emerald-200 border-l-4 border-l-emerald-600 bg-emerald-50/70 text-emerald-950',
-    badge: 'bg-emerald-100 text-emerald-900',
+    wrapper: 'border-teal-200 border-l-4 border-l-emerald-600 bg-teal-50/60 text-emerald-950',
+    badge: 'bg-teal-100 text-emerald-900',
     iconColor: 'text-emerald-700',
+    icon: 'shield',
+  },
+  summary: {
+    defaultTitle: 'Key Summary',
+    wrapper: 'border-teal-200 border-l-4 border-l-emerald-600 bg-teal-50/60 text-emerald-950',
+    badge: 'bg-teal-100 text-emerald-900',
+    iconColor: 'text-emerald-700',
+    icon: 'shield',
   },
   math: {
     defaultTitle: 'MoveNihon Real Math',
     wrapper: 'border-sky-200 border-l-4 border-l-sky-600 bg-sky-50/70 text-sky-950',
     badge: 'bg-sky-100 text-sky-900',
     iconColor: 'text-sky-700',
+    icon: 'calc',
+  },
+  tip: {
+    defaultTitle: 'Practical Tip',
+    wrapper: 'border-sky-200 border-l-4 border-l-sky-600 bg-sky-50/70 text-sky-950',
+    badge: 'bg-sky-100 text-sky-900',
+    iconColor: 'text-sky-700',
+    icon: 'calc',
   },
   street: {
     defaultTitle: 'Tokyo Street Note',
-    wrapper: 'border-amber-200 border-l-4 border-l-amber-500 bg-amber-50/70 text-amber-950',
-    badge: 'bg-amber-100 text-amber-900',
-    iconColor: 'text-amber-700',
+    wrapper: 'border-indigo-200/90 border-l-4 border-l-indigo-600 bg-slate-50/90 text-slate-900',
+    badge: 'bg-indigo-100 text-indigo-900',
+    iconColor: 'text-indigo-700',
+    icon: 'info',
+  },
+  community: {
+    defaultTitle: 'Street Reality',
+    wrapper: 'border-indigo-200/90 border-l-4 border-l-indigo-600 bg-slate-50/90 text-slate-900',
+    badge: 'bg-indigo-100 text-indigo-900',
+    iconColor: 'text-indigo-700',
+    icon: 'info',
   },
   warning: {
     defaultTitle: 'Watch Out — Common Trap',
     wrapper: 'border-rose-200 border-l-4 border-l-rose-600 bg-rose-50/70 text-rose-950',
     badge: 'bg-rose-100 text-rose-900',
     iconColor: 'text-rose-700',
+    icon: 'alert',
   },
-}[type];
+} as const;
+
+const styles = stylesMap[kind];
 ---
 
 <aside class={`my-6 rounded-xl border p-4 sm:p-5 ${styles.wrapper}`}>
   <div class="flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2">
-      {type === 'official' && (
+      {styles.icon === 'shield' && (
         <svg class={`h-4 w-4 shrink-0 ${styles.iconColor}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           <path d="m9 12 2 2 4-4" />
         </svg>
       )}
-      {type === 'warning' && (
+      {styles.icon === 'alert' && (
         <svg class={`h-4 w-4 shrink-0 ${styles.iconColor}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
           <path d="M12 9v4M12 17h.01" />
         </svg>
       )}
-      {type === 'math' && (
+      {styles.icon === 'calc' && (
         <svg class={`h-4 w-4 shrink-0 ${styles.iconColor}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="4" y="2" width="16" height="20" rx="2" />
           <line x1="8" y1="6" x2="16" y2="6" />
@@ -65,7 +94,7 @@ const styles = {
           <line x1="16" y1="16" x2="16.01" y2="16" />
         </svg>
       )}
-      {type === 'street' && (
+      {styles.icon === 'info' && (
         <svg class={`h-4 w-4 shrink-0 ${styles.iconColor}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path d="M12 16v-4M12 8h.01" />
