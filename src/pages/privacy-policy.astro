@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Privacy Policy | MoveNihon"
-  description="MoveNihon privacy-first analytics policy: conditional GA4, strictly categorical events, and zero collection of personal financial figures."
+  description="MoveNihon privacy policy: local browser-only calculations, cookieless Vercel Web Analytics, and opt-in GA4 with Google Consent Mode v2."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Privacy Policy', path: '/privacy-policy' },
@@ -14,33 +14,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1 class="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
       Privacy Policy
     </h1>
-    <p class="mt-2 text-xs font-mono text-slate-500">Effective date: 2026-12-15</p>
+    <p class="mt-2 text-xs font-mono text-slate-500">Effective date: 2026-12-19</p>
 
     <h2>1. Calculations Run Locally in Your Browser</h2>
     <p>
       All passport checks and 2027 Tokyo budget calculations execute locally inside your browser using static reference data. MoveNihon does not require account registration and does not store your personal bank balances, exact income figures, or passport numbers on any server.
     </p>
 
-    <h2>2. Strictly Categorical Analytics (Conditional GA4)</h2>
+    <h2>2. Vercel Web Analytics (Cookieless Aggregate Metrics)</h2>
     <p>
-      Google Analytics 4 (GA4) is only loaded in production environments where <code>PUBLIC_GA_ID</code> is explicitly configured, with IP anonymization enabled. When active, MoveNihon emits strictly categorical events only:
+      MoveNihon uses <strong>Vercel Web Analytics</strong> to measure aggregate page views, referrers, device categories, and Web Vitals without setting advertising or tracking cookies. Standard aggregate request metadata (such as country-level region and user agent family) is processed by Vercel under its privacy framework; we do not receive individual visitor profiles.
+    </p>
+
+    <h2>3. Optional Google Analytics 4 (Consent Mode v2 — Basic)</h2>
+    <p>
+      Because visitors come from the UK, Ireland, Germany, Netherlands, France, Malta, and other privacy-regulated regions, <strong>Google Analytics 4 (GA4) operates under Google Consent Mode v2 (Basic)</strong>:
     </p>
     <ul>
-      <li><code>passport_slug</code> (e.g., <code>usa</code>, <code>uk</code>, <code>australia</code>)</li>
-      <li><code>currency</code> (e.g., <code>USD</code>, <code>GBP</code>, <code>AUD</code>)</li>
-      <li><code>budget_band</code> (broad range tier such as <code>500k-800k</code> — never your exact inputs)</li>
-      <li><code>partner_id</code> and <code>page_path</code> on outbound partner link clicks</li>
+      <li>All four consent signals (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, and <code>analytics_storage</code>) default to <code>denied</code>.</li>
+      <li>The GA4 script and <code>gtag(&apos;config&apos;, ...)</code> execute <strong>only</strong> after you click <em>Accept analytics</em> in the bottom preference bar (and only when <code>PUBLIC_GA_ID</code> is configured in production).</li>
+      <li>Your preference is saved in <code>localStorage</code> under <code>movenihon_cookie_consent</code> and can be changed or revoked anytime via <strong>Cookie preferences</strong> in the footer.</li>
+      <li>When enabled, MoveNihon emits strictly categorical events only: <code>passport_slug</code>, <code>currency</code>, broad <code>budget_band</code>, <code>tuition_mode</code>, <code>partner_id</code>, and <code>page_path</code>.</li>
     </ul>
     <p>
-      We never log personal financial figures, immigration numbers, names, or personally identifiable information (PII) to analytics.
+      We never send personal financial figures, immigration numbers, names, or email addresses to analytics.
     </p>
 
-    <h2>3. External Partner &amp; Official Links</h2>
+    <h2>4. External Partner &amp; Official Links</h2>
     <p>
-      When you click an outbound link to MOFA Japan, ISA Japan, a Japanese Embassy, or a relocation partner (tagged with <code>rel=&quot;noopener noreferrer sponsored&quot;</code>), that third-party website operates under its own privacy policy.
+      When you click an outbound link to MOFA Japan, ISA Japan, a Japanese Embassy, or a listed relocation partner (tagged with <code>rel=&quot;sponsored noopener noreferrer&quot;</code>), that third-party website operates under its own privacy policy.
     </p>
 
-    <h2>4. Contact</h2>
+    <h2>5. Contact</h2>
     <p>
       For privacy inquiries, reach the MoveNihon Editorial Team at <a href="mailto:hello@movenihon.com">hello@movenihon.com</a>.
     </p>

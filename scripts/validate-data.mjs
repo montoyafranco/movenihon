@@ -142,17 +142,32 @@ assert(
   'tokyo_monthly_breakdown must sum exactly to landing_cushion.monthly_living_jpy',
 );
 
-// 3. Validate affiliates.json
-const affiliates = readJson('src/data/affiliates.json');
-assert(Array.isArray(affiliates), 'affiliates.json must be an array');
+// 3. Validate affiliates.ts (single source of truth)
+const affiliatesMod = await import('../src/data/affiliates.ts');
+const affiliates = affiliatesMod.AFFILIATES;
+const getAffiliateHref = affiliatesMod.getAffiliateHref;
+assert(Array.isArray(affiliates), 'affiliates.ts must export AFFILIATES array');
+assert(
+  affiliatesMod.AFFILIATE_REL === 'sponsored noopener noreferrer',
+  'affiliates.ts must export AFFILIATE_REL = "sponsored noopener noreferrer"',
+);
+const validAffiliateCategories = new Set(['insurance', 'esim', 'housing', 'money', 'schools']);
 const requiredPartnerIds = ['wise', 'mobal', 'sakura-mobile', 'oakhouse', 'sakura-house', 'gg-house', 'safetywing'];
 const partnerIds = new Set(affiliates.map((a) => a.id));
 for (const reqId of requiredPartnerIds) {
-  assert(partnerIds.has(reqId), `affiliates.json missing required partner "${reqId}"`);
+  assert(partnerIds.has(reqId), `affiliates.ts missing required partner "${reqId}"`);
 }
 for (const partner of affiliates) {
-  assert(isValidHttpsUrl(partner.url), `affiliates.json partner "${partner.id}" has invalid URL`);
-  assert(typeof partner.street_note === 'string' && partner.street_note.trim().length > 10, `affiliates.json partner "${partner.id}" missing honest street_note`);
+  assert(validAffiliateCategories.has(partner.category), `affiliates.ts partner "${partner.id}" has invalid category "${partner.category}"`);
+  assert(typeof partner.slug === 'string' && /^[a-z0-9-]+$/.test(partner.slug), `affiliates.ts partner "${partner.id}" has invalid slug`);
+  assert(typeof partner.partner === 'string' && partner.partner.length > 0, `affiliates.ts partner "${partner.id}" missing partner name`);
+  assert(typeof partner.disclosure === 'string' && partner.disclosure.length > 10, `affiliates.ts partner "${partner.id}" missing disclosure`);
+  assert(typeof partner.street_note === 'string' && partner.street_note.trim().length > 10, `affiliates.ts partner "${partner.id}" missing honest street_note`);
+  if (partner.active) {
+    assert(isValidHttpsUrl(getAffiliateHref(partner.id)), `affiliates.ts active partner "${partner.id}" has invalid URL`);
+  } else {
+    assert(getAffiliateHref(partner.id) === null, `affiliates.ts inactive partner "${partner.id}" must return null href`);
+  }
 }
 
 // 4. Validate guides.ts slugs match src/pages/guides/*.astro

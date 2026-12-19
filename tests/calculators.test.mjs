@@ -15,6 +15,7 @@ import {
   parseFinite,
   PENDING_EMBASSY_LABEL,
 } from '../src/lib/calculators.ts';
+import { AFFILIATE_REL, getAffiliateHref } from '../src/data/affiliates.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -295,4 +296,10 @@ test('null official amounts never render as 0 and display Pending embassy confir
       assert.equal(evaluated.workingHoliday.officialFeeDisplay, PENDING_EMBASSY_LABEL);
     }
   }
+});
+
+test('affiliates.ts returns null for unknown IDs and valid HTTPS URLs for active partners', () => {
+  assert.equal(AFFILIATE_REL, 'sponsored noopener noreferrer');
+  assert.equal(getAffiliateHref('does-not-exist'), null);
+  assert.ok(getAffiliateHref('wise')?.startsWith('https://'));
 });

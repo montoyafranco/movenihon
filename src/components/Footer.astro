@@ -1,11 +1,14 @@
 ---
 import passportsData from '../data/passports.json';
+import costsData from '../data/tokyo-costs-2027.json';
 import FlagIcon from './FlagIcon.astro';
 import BrandMark from './BrandMark.astro';
 import { GUIDES } from '../data/guides';
-import type { PassportRecord } from '../lib/calculators';
+import { getPlanningCycle, type PassportRecord, type TokyoCostsData } from '../lib/calculators';
 
 const passports = passportsData as PassportRecord[];
+const costs = costsData as TokyoCostsData;
+const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
 ---
 
 <footer class="mt-20 bg-footer-bg text-slate-300 border-t border-slate-800">
@@ -84,6 +87,15 @@ const passports = passportsData as PassportRecord[];
           <li>
             <a href="/disclaimer" class="hover:text-white transition-colors">Legal &amp; Affiliate Disclaimer</a>
           </li>
+          <li>
+            <button
+              type="button"
+              data-open-cookie-prefs
+              class="cursor-pointer text-left hover:text-white transition-colors"
+            >
+              Cookie preferences
+            </button>
+          </li>
         </ul>
       </div>
     </div>
@@ -96,8 +108,19 @@ const passports = passportsData as PassportRecord[];
         <strong class="text-slate-200 font-semibold">Legal Notice:</strong> MoveNihon provides general informational tools and does not provide licensed Japanese immigration scriveners (行政書士) or tax (税理士) advice. Always verify current requirements directly with MOFA Japan, ISA Japan, or your local Embassy of Japan.
       </p>
       <p class="pt-1 text-slate-500">
-        &copy; 2026 MoveNihon Editorial Team · Independent Relocation Desk. Data verified as of 2026-12-15.
+        &copy; {cycle.verifiedYear} MoveNihon Editorial Team · Independent Relocation Desk. Data verified as of {costs.fx_reference_meta.as_of}.
       </p>
     </div>
   </div>
+  <script is:inline>
+    (function () {
+      var btn = document.querySelector('[data-open-cookie-prefs]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        if (typeof window.mnOpenCookiePreferences === 'function') {
+          window.mnOpenCookiePreferences();
+        }
+      });
+    })();
+  </script>
 </footer>
