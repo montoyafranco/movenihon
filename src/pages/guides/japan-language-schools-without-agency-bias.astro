@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import GuideMobileToc from '../../components/GuideMobileToc.astro';
 import GuideNextPrev from '../../components/GuideNextPrev.astro';
@@ -73,6 +74,7 @@ const faqs: FaqItem[] = [
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
         <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="schools" />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -105,7 +107,7 @@ const faqs: FaqItem[] = [
 
           <h2 id="agency-model">1. How &quot;Free&quot; School Agencies Actually Make Money</h2>
           <p>
-            Placement agencies rarely charge applicants a service fee because schools pay them a referral commission once you enroll—commonly <strong>10% to 20% of your first-year tuition</strong> (roughly ¥85,000–¥170,000 per student). That incentive creates two predictable blind spots:
+            Placement agencies rarely charge applicants a service fee because schools pay them a referral commission once you enroll—commonly <strong>10% to 20% of your first-year tuition</strong> (roughly <span data-jpy="85000">¥85,000</span>–<span data-jpy="170000">¥170,000</span> per student). That incentive creates two predictable blind spots:
           </p>
           <ul>
             <li><strong>Selective shortlists:</strong> Agencies almost never recommend non-partner schools, university <em>Bekka</em> programs, or lower-fee public-adjacent institutes that refuse to pay referral fees.</li>
@@ -159,7 +161,7 @@ const faqs: FaqItem[] = [
 
           <h2 id="real-tuition-costs">3. 2027 Tuition, Intakes &amp; COE Lead Times</h2>
           <p>
-            Tokyo language school tuition is not paid like a monthly gym membership. Once ISA approves your COE (roughly 4–6 weeks before classes start), schools issue an invoice requiring <strong>6 months (~¥460,000) or 12 months (~¥850,000) upfront</strong> via international bank transfer before mailing your COE for embassy visa stamping.
+            Tokyo language school tuition is not paid like a monthly gym membership. Once ISA approves your COE (roughly 4–6 weeks before classes start), schools issue an invoice requiring <strong>6 months (~<span data-jpy="460000">¥460,000</span>) or 12 months (~<span data-jpy="850000">¥850,000</span>) upfront</strong> via international bank transfer before mailing your COE for embassy visa stamping.
           </p>
 
           <div class="guide-table-wrap guide-table-cards my-5">

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import GuideMobileToc from '../../components/GuideMobileToc.astro';
 import GuideNextPrev from '../../components/GuideNextPrev.astro';
@@ -73,6 +74,7 @@ const faqs: FaqItem[] = [
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
         <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="budget" />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -105,7 +107,7 @@ const faqs: FaqItem[] = [
 
           <h2 id="monthly-tiers">1. 2027 Monthly Cost Tiers (JPY + Home Currency)</h2>
           <p>
-            These three monthly operating tiers exclude one-off flight tickets, upfront move-in fees, and language school tuition. Each tier uses MoveNihon&apos;s baseline <strong>¥78,000/month</strong> essentials block for the Budget and Balanced rows (¥40,000 groceries, ¥12,000 commuter transit, ¥16,000 phone/misc, ¥10,000 Year-1 NHI).
+            These three monthly operating tiers exclude one-off flight tickets, upfront move-in fees, and language school tuition. Each tier uses MoveNihon&apos;s baseline <strong><span data-jpy="78000">¥78,000</span>/month</strong> essentials block for the Budget and Balanced rows (¥40,000 groceries, ¥12,000 commuter transit, ¥16,000 phone/misc, ¥10,000 Year-1 NHI).
           </p>
 
           <div class="guide-table-wrap guide-table-scroll-hint my-5">
@@ -124,21 +126,21 @@ const faqs: FaqItem[] = [
                   <td class="font-bold text-ink">Budget</td>
                   <td>Outer-ward sharehouse (¥58,000, utils incl.)</td>
                   <td>¥78,000 (frugal groceries + transit)</td>
-                  <td class="font-mono font-bold text-ink tabular-nums">¥136,000</td>
+                  <td class="font-mono font-bold text-ink tabular-nums"><span data-jpy="136000">¥136,000</span></td>
                   <td class="font-mono text-xs tabular-nums">$841 / £654 / A$1,301</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-ink">Balanced</td>
                   <td>Standard private-room sharehouse (¥78,000, utils incl.)</td>
                   <td>¥78,000 (groceries, Suica, phone, Yr-1 NHI)</td>
-                  <td class="font-mono font-bold text-ink tabular-nums">¥156,000</td>
+                  <td class="font-mono font-bold text-ink tabular-nums"><span data-jpy="156000">¥156,000</span></td>
                   <td class="font-mono text-xs tabular-nums">$964 / £751 / A$1,493</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-ink">Comfortable</td>
                   <td>Furnished 1R/1K studio (¥115,000 + ¥15,000 utils/net)</td>
                   <td>¥88,000 (dining out, gym, social buffer)</td>
-                  <td class="font-mono font-bold text-ink tabular-nums">¥218,000</td>
+                  <td class="font-mono font-bold text-ink tabular-nums"><span data-jpy="218000">¥218,000</span></td>
                   <td class="font-mono text-xs tabular-nums">$1,347 / £1,049 / A$2,086</td>
                 </tr>
               </tbody>
@@ -147,7 +149,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox type="math" title="MoveNihon Real Math — Don't Confuse Monthly Burn With Day-1 Cash">
             <p>
-              Monthly living costs tell only half the story. Landing in Tokyo also requires upfront move-in fees (¥30,000–¥95,000), a Day-1 starter kit (¥28,000 for bedding and ward setup), and your initial flight—putting total 2-month launch cash around <strong>¥592,500 (~$3,662 USD)</strong> on a balanced sharehouse plan.
+              Monthly living costs tell only half the story. Landing in Tokyo also requires upfront move-in fees (¥30,000–¥95,000), a Day-1 starter kit (¥28,000 for bedding and ward setup), and your initial flight—putting total 2-month launch cash around <strong><span data-jpy="592500">¥592,500</span> (~$3,662 USD)</strong> on a balanced sharehouse plan.
             </p>
           </CalloutBox>
 

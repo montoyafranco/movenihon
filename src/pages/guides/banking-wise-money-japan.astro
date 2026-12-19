@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import GuideMobileToc from '../../components/GuideMobileToc.astro';
 import GuideNextPrev from '../../components/GuideNextPrev.astro';
@@ -73,6 +74,7 @@ const faqs: FaqItem[] = [
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
         <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="banking" />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -163,7 +165,7 @@ const faqs: FaqItem[] = [
 
           <h2 id="moving-cash-cheaply">4. Moving Tuition &amp; Savings Without Bank FX Spreads</h2>
           <p>
-            Traditional home-country banks often advertise &quot;$0 wire fee&quot; while hiding a 3% to 4.5% markup inside the JPY exchange rate. On a ¥850,000 language school tuition transfer plus ¥400,000 in initial Tokyo rent cushion, a 3.5% FX spread quietly costs <strong>¥43,750 (~$270 USD)</strong>.
+            Traditional home-country banks often advertise &quot;$0 wire fee&quot; while hiding a 3% to 4.5% markup inside the JPY exchange rate. On a <span data-jpy="850000">¥850,000</span> language school tuition transfer plus <span data-jpy="400000">¥400,000</span> in initial Tokyo rent cushion, a 3.5% FX spread quietly costs <strong><span data-jpy="43750">¥43,750</span> (~$270 USD)</strong>.
           </p>
           <p>
             Wise solves that transfer layer cleanly: you convert USD, GBP, AUD, CAD, NZD, EUR, SGD, or HKD at the mid-market rate with upfront fees and send JPY directly to your school&apos;s bank or sharehouse provider, or withdraw JPY cash at 7-Bank ATMs on arrival. Just remember the boundary: <strong>Wise is your FX bridge, not a substitute for opening Yucho or Sony Bank once you register your Tokyo address.</strong>
@@ -176,7 +178,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox type="street" title="Tokyo Street Note — Cash Still Matters in Month 1">
             <p>
-              Keep ¥30,000–¥40,000 in physical yen notes during Week 1 for ward office certificates, initial IC card loading (if not using Apple Wallet Suica/PASMO), and coin-operated laundromats in budget sharehouses.
+              Keep <span data-jpy="30000">¥30,000</span>–<span data-jpy="40000">¥40,000</span> in physical yen notes during Week 1 for ward office certificates, initial IC card loading (if not using Apple Wallet Suica/PASMO), and coin-operated laundromats in budget sharehouses.
             </p>
           </CalloutBox>
 

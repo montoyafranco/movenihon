@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import GuideMobileToc from '../../components/GuideMobileToc.astro';
 import GuideNextPrev from '../../components/GuideNextPrev.astro';
@@ -73,6 +74,7 @@ const faqs: FaqItem[] = [
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
         <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="sim" />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -138,21 +140,21 @@ const faqs: FaqItem[] = [
                   <td class="font-bold text-ink">Tourist Data eSIM</td>
                   <td>No (data only)</td>
                   <td>Yes</td>
-                  <td class="font-mono tabular-nums">¥1,500–¥3,500</td>
+                  <td class="font-mono tabular-nums"><span data-jpy="1500">¥1,500</span>–¥3,500</td>
                   <td>Short trips &amp; 6-mo Digital Nomads (no Residence Card)</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-ink">Arrival Voice SIM (Mobal / Sakura)</td>
                   <td>Yes</td>
                   <td>Yes (passport + home card)</td>
-                  <td class="font-mono tabular-nums">¥3,200–¥6,500+</td>
+                  <td class="font-mono tabular-nums"><span data-jpy="3200">¥3,200</span>–<span data-jpy="6500">¥6,500</span>+</td>
                   <td>Working Holiday &amp; Student Visa Weeks 1–12</td>
                 </tr>
                 <tr>
                   <td class="font-bold text-ink">Domestic MVNO (IIJmio / LINEMO / Rakuten)</td>
                   <td>Yes</td>
                   <td>Rarely (needs Zairyu + ward address + local payment)</td>
-                  <td class="font-mono tabular-nums">¥990–¥3,278</td>
+                  <td class="font-mono tabular-nums"><span data-jpy="990">¥990</span>–<span data-jpy="3278">¥3,278</span></td>
                   <td>Long-term residents once bank &amp; ward registration finish</td>
                 </tr>
               </tbody>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import GuideMobileToc from '../../components/GuideMobileToc.astro';
 import GuideNextPrev from '../../components/GuideNextPrev.astro';
@@ -73,6 +74,7 @@ const faqs: FaqItem[] = [
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
         <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="insurance" />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -120,7 +122,7 @@ const faqs: FaqItem[] = [
             NHI premiums are calculated based on your previous calendar year&apos;s taxable income earned inside Japan, plus a flat per-capita household component set by your Tokyo ward.
           </p>
           <ul>
-            <li><strong>Year 1 (Prior-year Japan income = ¥0):</strong> Newcomers automatically qualify for statutory low-income reductions (often 70% off the base fee), keeping Tokyo monthly premiums roughly <strong>¥2,000–¥10,000/month</strong> (MoveNihon budgets ¥10,000/month conservatively).</li>
+            <li><strong>Year 1 (Prior-year Japan income = ¥0):</strong> Newcomers automatically qualify for statutory low-income reductions (often 70% off the base fee), keeping Tokyo monthly premiums roughly <strong><span data-jpy="2000">¥2,000</span>–<span data-jpy="10000">¥10,000</span>/month</strong> (MoveNihon budgets ¥10,000/month conservatively).</li>
             <li><strong>Year 2 (Starting June after Year-1 earnings):</strong> Once you earn wages in Japan, your June assessment reflects that income. Working 20–28 hours/week typically nudges Year-2 NHI up alongside municipal residence tax (<em>Juminzei</em>).</li>
           </ul>
 
@@ -168,7 +170,7 @@ const faqs: FaqItem[] = [
             For <strong>Working Holiday and Student Visa movers</strong>, flexible subscription cover like SafetyWing makes sense specifically for your flight over, emergency repatriation protection, and the initial weeks before you finish ward registration and receive your NHI card/MyNumber link. Once you are settled and enrolled in NHI, cancel ongoing travel subscriptions if you no longer need evacuation or side-trip coverage—never pay for two overlapping policies by accident.
           </p>
           <p>
-            For <strong>6-month Digital Nomad Visa applicants</strong>, the rule flips: you do not get a Residence Card and <strong>cannot</strong> join NHI. ISA strictly requires private medical insurance providing at least <strong>¥10,000,000</strong> in treatment coverage for the entire stay—verify that your policy wording and USD/JPY limits clearly satisfy embassy document checks before applying.
+            For <strong>6-month Digital Nomad Visa applicants</strong>, the rule flips: you do not get a Residence Card and <strong>cannot</strong> join NHI. ISA strictly requires private medical insurance providing at least <strong><span data-jpy="10000000">¥10,000,000</span></strong> in treatment coverage for the entire stay—verify that your policy wording and USD/JPY limits clearly satisfy embassy document checks before applying.
           </p>
 
           <AffiliateDisclosure class="not-prose mt-6 mb-3" />

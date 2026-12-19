@@ -1,0 +1,401 @@
+---
+import FlagIcon from './FlagIcon.astro';
+import passportsData from '../data/passports.json';
+import costsData from '../data/tokyo-costs-2027.json';
+import type { PassportRecord, TokyoCostsData } from '../lib/calculators';
+
+export interface Props {
+  guideTopic?: 'budget' | 'schools' | 'housing' | 'sim' | 'banking' | 'insurance';
+}
+
+const { guideTopic } = Astro.props;
+const passports = passportsData as PassportRecord[];
+const costs = costsData as TokyoCostsData;
+
+const configPayload = {
+  guideTopic: guideTopic ?? null,
+  rates: costs.fx_reference_meta.rates_per_unit,
+  symbols: costs.fx_reference_meta.symbols,
+  passports: passports.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    shortName: p.shortName,
+    currency: p.currency,
+    whEligible: p.working_holiday.eligible,
+    stayDisplay: p.wh_highlights.stay_display,
+  })),
+};
+---
+
+<div
+  class="mb-5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-xs shadow-2xs sm:text-sm"
+  data-passport-context-bar
+  data-guide-topic={guideTopic ?? ''}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <!-- Default Universal State -->
+    <div class="flex min-w-0 items-center gap-2 text-ink-muted" data-pcb-universal>
+      <svg
+        class="h-4 w-4 shrink-0 text-slate-500"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+      </svg>
+      <span class="min-w-0 truncate">
+        <strong class="font-bold text-ink">Universal Japan Guide</strong>
+        <span class="ml-1 font-mono text-[11px] font-semibold text-slate-500">(JPY / USD)</span>
+      </span>
+    </div>
+
+    <!-- Selected Passport State -->
+    <div class="hidden min-w-0 items-center gap-2 text-ink-muted" data-pcb-active>
+      <span
+        data-pcb-flag
+        class="inline-flex h-4 aspect-[4/3] shrink-0 overflow-hidden rounded-[3px] ring-1 ring-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+        aria-hidden="true"
+      ></span>
+      <span class="min-w-0 truncate">
+        Viewing for <strong class="font-bold text-ink" data-pcb-name></strong>
+        <span class="ml-1 text-slate-600">
+          (<span class="font-mono font-semibold text-ink" data-pcb-currency></span> · <span data-pcb-eligibility></span>)
+        </span>
+      </span>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex shrink-0 items-center gap-2 text-xs">
+      <button
+        type="button"
+        data-pcb-toggle
+        aria-expanded="false"
+        aria-controls="pcb-picker-panel"
+        class="cursor-pointer font-bold text-brand transition-colors hover:text-brand-dark whitespace-nowrap"
+      >
+        Select your passport
+      </button>
+      <span hidden data-pcb-sep class="text-slate-300" aria-hidden="true">&middot;</span>
+      <a
+        hidden
+        data-pcb-country-link
+        href="/countries"
+        class="font-bold text-ink no-underline transition-colors hover:text-brand whitespace-nowrap"
+      >
+        Visa Guide &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Optional 1-line visa context note (shown only when rules split by visa) -->
+  <p
+    hidden
+    data-visa-context
+    class="mt-2 border-t border-slate-100 pt-2 text-xs leading-snug text-ink-muted"
+  ></p>
+
+  <!-- Inline mini-picker -->
+  <div
+    id="pcb-picker-panel"
+    hidden
+    data-pcb-picker
+    class="mt-2.5 border-t border-slate-100 pt-2.5"
+  >
+    <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+      {passports.map((country) => (
+        <button
+          type="button"
+          data-pcb-option={country.slug}
+          aria-pressed="false"
+          class="flex min-h-[34px] min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-slate-200 bg-surface px-2 py-1.5 text-left text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-white"
+        >
+          <span class="flex min-w-0 items-center gap-1.5">
+            <FlagIcon code={country.slug} size="xs" />
+            <span class="truncate">{country.shortName}</span>
+          </span>
+          <span class="shrink-0 font-mono text-[10px] font-semibold text-slate-500">
+            {country.currency}
+          </span>
+        </button>
+      ))}
+    </div>
+    <div class="mt-2 flex items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px]">
+      <button
+        type="button"
+        data-pcb-reset
+        class="cursor-pointer font-semibold text-slate-600 transition-colors hover:text-ink"
+      >
+        Reset to Universal (JPY / USD)
+      </button>
+      <button
+        type="button"
+        data-pcb-close
+        class="cursor-pointer font-bold text-slate-600 transition-colors hover:text-ink"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script type="application/json" data-pcb-config set:html={JSON.stringify(configPayload)} />
+</div>
+
+<script>
+  import { getFlagSvg, resolveFlagCode } from '../lib/flags';
+
+  interface PcbPassport {
+    slug: string;
+    name: string;
+    shortName: string;
+    currency: string;
+    whEligible: boolean;
+    stayDisplay: string;
+  }
+
+  interface PcbConfig {
+    guideTopic: string | null;
+    rates: Record<string, number>;
+    symbols: Record<string, string>;
+    passports: PcbPassport[];
+  }
+
+  function initPassportContextBar() {
+    const STORAGE_KEY = 'mn_passport';
+    const root = document.querySelector<HTMLElement>('[data-passport-context-bar]');
+    if (!root) return;
+
+    const configEl = root.querySelector<HTMLScriptElement>('script[data-pcb-config]');
+    if (!configEl?.textContent) return;
+    const config: PcbConfig = JSON.parse(configEl.textContent);
+    const passportMap = new Map(config.passports.map((p) => [p.slug, p]));
+
+    const universalEl = root.querySelector<HTMLElement>('[data-pcb-universal]');
+    const activeEl = root.querySelector<HTMLElement>('[data-pcb-active]');
+    const flagEl = root.querySelector<HTMLElement>('[data-pcb-flag]');
+    const nameEl = root.querySelector<HTMLElement>('[data-pcb-name]');
+    const currencyEl = root.querySelector<HTMLElement>('[data-pcb-currency]');
+    const eligEl = root.querySelector<HTMLElement>('[data-pcb-eligibility]');
+    const toggleBtn = root.querySelector<HTMLButtonElement>('[data-pcb-toggle]');
+    const sepEl = root.querySelector<HTMLElement>('[data-pcb-sep]');
+    const countryLink = root.querySelector<HTMLAnchorElement>('[data-pcb-country-link]');
+    const visaContextEl = root.querySelector<HTMLElement>('[data-visa-context]');
+    const pickerEl = root.querySelector<HTMLElement>('[data-pcb-picker]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-pcb-reset]');
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-pcb-close]');
+    const optionBtns = root.querySelectorAll<HTMLButtonElement>('[data-pcb-option]');
+
+    const fmt = new Intl.NumberFormat('en-US');
+
+    const setPickerOpen = (open: boolean) => {
+      if (!pickerEl || !toggleBtn) return;
+      pickerEl.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    const updateJpyConversions = (currency: string | null) => {
+      const targets = document.querySelectorAll<HTMLElement>('[data-jpy]');
+      targets.forEach((el) => {
+        const existing = el.querySelector<HTMLElement>('[data-pcb-fx]');
+        if (!currency || currency === 'JPY') {
+          existing?.remove();
+          return;
+        }
+        const rate = config.rates[currency];
+        const jpy = Number(el.dataset.jpy);
+        if (!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(jpy) || jpy <= 0) {
+          existing?.remove();
+          return;
+        }
+        const symbol = config.symbols[currency] ?? `${currency} `;
+        const converted = Math.round(jpy / rate);
+        const text = `(~${symbol}${fmt.format(converted)})`;
+        if (existing) {
+          existing.textContent = text;
+        } else {
+          const span = document.createElement('span');
+          span.setAttribute('data-pcb-fx', '');
+          span.className = 'ml-1 font-mono text-[0.85em] font-semibold text-money-dark tabular-nums whitespace-nowrap';
+          span.textContent = text;
+          el.appendChild(span);
+        }
+      });
+    };
+
+    const buildVisaContextNote = (entry: PcbPassport): string | null => {
+      const topic = config.guideTopic;
+      if (topic === 'schools') {
+        return entry.whEligible
+          ? `Working Holiday path (${entry.shortName}): You can work without the 28h/week Student cap (${entry.stayDisplay}) and skip mandatory school enrollment; use a Student Visa if you want 1–2 years of formal study or are over 30.`
+          : `Visa note (${entry.shortName}): No Japan Working Holiday agreement—a Student Visa (up to 2 yrs, strict 28h/week work cap) is your main long-stay route alongside the 6-month Digital Nomad Visa.`;
+      }
+      if (topic === 'budget') {
+        return entry.whEligible
+          ? `Budget note (${entry.shortName}): Working Holiday avoids upfront language school tuition and the 28h/week cap—key JPY figures below now display ~${entry.currency} equivalents.`
+          : `Budget note (${entry.shortName}): Without Working Holiday, include upfront Student Visa tuition (¥460k–¥850k) and the 28h/week work cap in your plan—key JPY figures below now display ~${entry.currency} equivalents.`;
+      }
+      if (topic === 'insurance') {
+        return entry.whEligible
+          ? `Insurance note (${entry.shortName}): Working Holiday (>3 mo) requires municipal NHI enrollment at City Hall—private travel cover is for transit and repatriation only.`
+          : `Insurance note (${entry.shortName}): Student Visa holders must join municipal NHI; 6-month Digital Nomads cannot join NHI and must prove ¥10M+ private medical coverage.`;
+      }
+      return null;
+    };
+
+    const applyUniversalState = (persistAndBroadcast: boolean) => {
+      universalEl?.classList.remove('hidden');
+      universalEl?.classList.add('flex');
+      activeEl?.classList.add('hidden');
+      activeEl?.classList.remove('flex');
+      if (toggleBtn) toggleBtn.textContent = 'Select your passport';
+      if (sepEl) sepEl.hidden = true;
+      if (countryLink) countryLink.hidden = true;
+      if (visaContextEl) {
+        visaContextEl.textContent = '';
+        visaContextEl.hidden = true;
+      }
+      optionBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className =
+          'flex min-h-[34px] min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-slate-200 bg-surface px-2 py-1.5 text-left text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-white';
+      });
+      updateJpyConversions(null);
+
+      if (persistAndBroadcast) {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        window.dispatchEvent(
+          new CustomEvent('mn:passport-change', {
+            detail: { slug: '', source: 'context-bar' },
+          }),
+        );
+      }
+    };
+
+    const applyPassportState = (slug: string, persistAndBroadcast: boolean) => {
+      const entry = passportMap.get(slug);
+      if (!entry) return;
+
+      universalEl?.classList.add('hidden');
+      universalEl?.classList.remove('flex');
+      activeEl?.classList.remove('hidden');
+      activeEl?.classList.add('flex');
+
+      if (flagEl) {
+        flagEl.innerHTML = getFlagSvg(resolveFlagCode(entry.slug));
+      }
+      if (nameEl) nameEl.textContent = entry.name;
+      if (currencyEl) currencyEl.textContent = entry.currency;
+      if (eligEl) {
+        eligEl.textContent = entry.whEligible ? 'Working Holiday eligible' : 'Student / Nomad route';
+      }
+      if (toggleBtn) toggleBtn.textContent = 'Change';
+      if (sepEl) sepEl.hidden = false;
+      if (countryLink) {
+        countryLink.href = `/move-from/${entry.slug}`;
+        countryLink.textContent = `${entry.shortName} Visa Guide →`;
+        countryLink.hidden = false;
+      }
+
+      if (visaContextEl) {
+        const note = buildVisaContextNote(entry);
+        if (note) {
+          visaContextEl.textContent = note;
+          visaContextEl.hidden = false;
+        } else {
+          visaContextEl.textContent = '';
+          visaContextEl.hidden = true;
+        }
+      }
+
+      optionBtns.forEach((btn) => {
+        const active = btn.dataset.pcbOption === entry.slug;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'flex min-h-[34px] min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-ink bg-slate-100 px-2 py-1.5 text-left text-xs font-bold text-ink transition-colors'
+          : 'flex min-h-[34px] min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-slate-200 bg-surface px-2 py-1.5 text-left text-xs font-bold text-ink transition-colors hover:border-slate-400 hover:bg-white';
+      });
+
+      updateJpyConversions(entry.currency);
+
+      if (persistAndBroadcast) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, entry.slug);
+        } catch (_) {}
+        window.dispatchEvent(
+          new CustomEvent('mn:passport-change', {
+            detail: { slug: entry.slug, source: 'context-bar' },
+          }),
+        );
+      }
+    };
+
+    toggleBtn?.addEventListener('click', () => {
+      if (!pickerEl) return;
+      setPickerOpen(pickerEl.hidden);
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      setPickerOpen(false);
+      toggleBtn?.focus();
+    });
+
+    optionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.pcbOption;
+        if (slug) {
+          applyPassportState(slug, true);
+          setPickerOpen(false);
+        }
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      applyUniversalState(true);
+      setPickerOpen(false);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!pickerEl || pickerEl.hidden) return;
+      if (!root.contains(event.target as Node)) {
+        setPickerOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && pickerEl && !pickerEl.hidden) {
+        setPickerOpen(false);
+        toggleBtn?.focus();
+      }
+    });
+
+    // Hydrate from localStorage on initial load
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved && passportMap.has(saved)) {
+        applyPassportState(saved, false);
+      }
+    } catch (_) {}
+
+    // Stay in sync with Navbar passport pill
+    window.addEventListener('mn:passport-change', (ev: Event) => {
+      const custom = ev as CustomEvent<{ slug?: string; source?: string }>;
+      if (custom.detail?.source === 'context-bar') return;
+      const nextSlug = custom.detail?.slug ?? '';
+      if (nextSlug === '') {
+        applyUniversalState(false);
+        return;
+      }
+      if (passportMap.has(nextSlug)) {
+        applyPassportState(nextSlug, false);
+      }
+    });
+  }
+
+  initPassportContextBar();
+</script>

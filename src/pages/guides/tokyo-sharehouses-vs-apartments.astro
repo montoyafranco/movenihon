@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
 import GuideMobileToc from '../../components/GuideMobileToc.astro';
 import GuideNextPrev from '../../components/GuideNextPrev.astro';
@@ -73,6 +74,7 @@ const faqs: FaqItem[] = [
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
         <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="housing" />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -97,7 +99,7 @@ const faqs: FaqItem[] = [
 
         <div class="guide-prose mt-6">
           <p>
-            Advertised Tokyo rent numbers deceive first-time movers. Seeing a ¥85,000/month studio on a listing site makes it look affordable until the invoice arrives for <strong>¥430,000+ in move-in fees</strong>—before you have bought a refrigerator, washing machine, or mattress.
+            Advertised Tokyo rent numbers deceive first-time movers. Seeing a <span data-jpy="85000">¥85,000</span>/month studio on a listing site makes it look affordable until the invoice arrives for <strong><span data-jpy="430000">¥430,000</span>+ in move-in fees</strong>—before you have bought a refrigerator, washing machine, or mattress.
           </p>
           <p>
             For the first 2 to 6 months in Japan, a sharehouse is usually a cashflow shield rather than a compromise. Here is the exact math separating traditional leases, furnished monthly studios, and Tokyo sharehouses in 2027.
@@ -108,7 +110,7 @@ const faqs: FaqItem[] = [
             Traditional Japanese rental contracts assume a 2-year stay, a Japanese emergency contact, and local income verification. When you land on Day 1 without a Japanese bank account or local credit history, landlords either reject the application outright or add extra guarantor layers.
           </p>
           <p>
-            Even on a modest <strong>¥90,000/month</strong> unfurnished 1K apartment, standard initial charges stack rapidly:
+            Even on a modest <strong><span data-jpy="90000">¥90,000</span>/month</strong> unfurnished 1K apartment, standard initial charges stack rapidly:
           </p>
           <ul>
             <li><strong>First month&apos;s rent + management fee:</strong> ¥90,000–¥98,000</li>
@@ -121,7 +123,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox type="math" title="MoveNihon Real Math — ¥570,000+ Before Month 2">
             <p>
-              Even before buying groceries, an unfurnished ¥90,000/month Tokyo studio typically absorbs <strong>¥560,000–¥650,000 (~$3,460–$4,015 USD)</strong> in cash during Week 1. A standard sharehouse private room (¥78,000 rent + ¥45,000 move-in fee, furnished with Wi-Fi) launches at <strong>¥123,000 (~$760 USD)</strong>.
+              Even before buying groceries, an unfurnished ¥90,000/month Tokyo studio typically absorbs <strong>¥560,000–¥650,000 (~$3,460–$4,015 USD)</strong> in cash during Week 1. A standard sharehouse private room (<span data-jpy="78000">¥78,000</span> rent + <span data-jpy="45000">¥45,000</span> move-in fee, furnished with Wi-Fi) launches at <strong><span data-jpy="123000">¥123,000</span> (~$760 USD)</strong>.
             </p>
           </CalloutBox>
 
