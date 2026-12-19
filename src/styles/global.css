@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* PALETA OFICIAL - NO ALTERAR */
 @theme {
   --color-brand: #D93829;
   --color-brand-dark: #B52B1E;
@@ -20,6 +21,7 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   body {
@@ -28,6 +30,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
   }
 }
 

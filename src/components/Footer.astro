@@ -1,6 +1,7 @@
 ---
 import passportsData from '../data/passports.json';
 import FlagIcon from './FlagIcon.astro';
+import BrandMark from './BrandMark.astro';
 import { GUIDES } from '../data/guides';
 import type { PassportRecord } from '../lib/calculators';
 
@@ -12,7 +13,7 @@ const passports = passportsData as PassportRecord[];
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-3">
         <a href="/" class="inline-flex items-center gap-2.5 text-white no-underline">
-          <img src="/favicon.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-md" />
+          <BrandMark size={28} class="h-7 w-7 shrink-0" />
           <span class="text-base font-extrabold tracking-tight">
             Move<span class="text-brand">Nihon</span>
           </span>

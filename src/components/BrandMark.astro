@@ -1,0 +1,29 @@
+---
+export interface Props {
+  size?: number;
+  accentColor?: string;
+  class?: string;
+}
+
+const { size = 32, accentColor = '#D93829', class: className = '' } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  aria-hidden="true"
+  class={className}
+>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0F172A" />
+  <circle cx="32" cy="22" r="9.5" fill={accentColor} />
+  <path
+    d="M17 47L32 33L47 47"
+    stroke="#FAFAF9"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
