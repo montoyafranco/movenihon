@@ -36,10 +36,10 @@ const STAGE_VISUAL: Record<
   number,
   { kanji: string; color: string; dark: string; tint: string; border: string }
 > = {
-  1: { kanji: '証', color: '#D93829', dark: '#B52B1E', tint: '#FEF2F2', border: '#FECACA' },
-  2: { kanji: '円', color: '#059669', dark: '#047857', tint: '#ECFDF5', border: '#A7F3D0' },
-  3: { kanji: '印', color: '#D97706', dark: '#B45309', tint: '#FFFBEB', border: '#FDE68A' },
-  4: { kanji: '住', color: '#0284C7', dark: '#0369A1', tint: '#F0F9FF', border: '#BAE6FD' },
+  1: { kanji: '証', color: '#BE2B1E', dark: '#9F2217', tint: '#FEF2F2', border: '#FECACA' },
+  2: { kanji: '円', color: '#065F46', dark: '#047857', tint: '#ECFDF5', border: '#A7F3D0' },
+  3: { kanji: '印', color: '#B45309', dark: '#92400E', tint: '#FFFBEB', border: '#FDE68A' },
+  4: { kanji: '住', color: '#0369A1', dark: '#075985', tint: '#F0F9FF', border: '#BAE6FD' },
   5: { kanji: '働', color: '#0F172A', dark: '#0F172A', tint: '#F1F5F9', border: '#CBD5E1' },
 };
 
@@ -163,7 +163,7 @@ const passportSyncPayload = Object.fromEntries(
           <div class="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
             <a
               href="#super-ctas"
-              class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-extrabold text-white no-underline shadow-[0_10px_24px_rgba(217,56,41,0.26)] transition-all hover:-translate-y-0.5 hover:bg-brand-dark sm:text-base"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#BE2B1E] px-6 py-3.5 text-sm font-extrabold text-white no-underline shadow-[0_10px_24px_rgba(190,43,30,0.26)] transition-all hover:-translate-y-0.5 hover:bg-[#9F2217] sm:text-base"
             >
               <span>Explore Work &amp; Housing →</span>
             </a>
@@ -207,8 +207,8 @@ const passportSyncPayload = Object.fromEntries(
                     class:list={[
                       'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold',
                       isWh
-                        ? 'bg-emerald-100 text-emerald-900'
-                        : 'bg-amber-100 text-amber-900',
+                        ? 'bg-emerald-100 text-emerald-950'
+                        : 'bg-amber-100 text-amber-950',
                     ]}
                   >
                     {isWh ? 'WH Active' : 'No WH Treaty'}
@@ -294,22 +294,22 @@ const passportSyncPayload = Object.fromEntries(
           <h3 class="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
             Work in Japan: earn from Week 1
           </h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-200 sm:text-base">
             Real jobs without JLPT N2 (Resort Baito, <em>Yakin</em> night-shift factories, hospitality, teaching) plus the WH-only Uber Eats anti-rejection onboarding guide.
           </p>
 
           <div class="my-6 grid grid-cols-3 gap-2 text-center">
             <div class="rounded-xl border border-white/10 bg-white/8 p-2.5">
               <div class="font-mono text-xs font-extrabold text-white sm:text-sm">¥1,200–¥1,800/h</div>
-              <div class="mt-0.5 text-[10px] text-slate-300 sm:text-[11px]">Base range</div>
+              <div class="mt-0.5 text-[10px] text-slate-200 sm:text-[11px]">Base range</div>
             </div>
             <div class="rounded-xl border border-white/10 bg-white/8 p-2.5">
               <div class="font-mono text-xs font-extrabold text-emerald-300 sm:text-sm">Week 1</div>
-              <div class="mt-0.5 text-[10px] text-slate-300 sm:text-[11px]">Uber Eats (WH)</div>
+              <div class="mt-0.5 text-[10px] text-slate-200 sm:text-[11px]">Uber Eats (WH)</div>
             </div>
             <div class="rounded-xl border border-white/10 bg-white/8 p-2.5">
               <div class="font-mono text-xs font-extrabold text-white sm:text-sm">No N2</div>
-              <div class="mt-0.5 text-[10px] text-slate-300 sm:text-[11px]">Real roles</div>
+              <div class="mt-0.5 text-[10px] text-slate-200 sm:text-[11px]">Real roles</div>
             </div>
           </div>
         </div>
@@ -317,14 +317,14 @@ const passportSyncPayload = Object.fromEntries(
         <div class="relative flex flex-col gap-3 sm:flex-row">
           <a
             href="/guides/working-in-japan-2027-wh-vs-student"
-            class="inline-flex flex-1 items-center justify-center rounded-xl bg-brand px-5 py-3.5 text-center text-sm font-extrabold text-white no-underline shadow-sm transition-colors hover:bg-brand-dark sm:text-base"
+            class="inline-flex flex-1 items-center justify-center rounded-xl bg-[#BE2B1E] px-5 py-3.5 text-center text-sm font-extrabold text-white no-underline shadow-sm transition-colors hover:bg-[#9F2217] sm:text-base"
           >
             Read Work Guide →
           </a>
           <a
             href="/guides/uber-eats-japan-2027#qualifier"
             data-wa-cta="home-banner-uber-free"
-            class="inline-flex items-center justify-center rounded-xl bg-money px-4 py-3.5 text-center text-xs font-bold text-white no-underline transition-colors hover:bg-money-dark sm:whitespace-nowrap sm:text-sm"
+            class="inline-flex items-center justify-center rounded-xl bg-[#065F46] px-4 py-3.5 text-center text-xs font-bold text-white no-underline transition-colors hover:bg-[#047857] sm:whitespace-nowrap sm:text-sm"
           >
             Free 1-on-1 Uber Eats Setup
           </a>
@@ -335,7 +335,7 @@ const passportSyncPayload = Object.fromEntries(
       <article class="flex flex-col justify-between rounded-3xl border-2 border-brand/30 bg-white p-5 text-ink shadow-xs sm:p-8">
         <div>
           <div class="mb-4 flex items-center justify-between gap-3">
-            <span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand">
+            <span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#9F2217]">
               Pillar #2 · Housing &amp; Daily Life
             </span>
           </div>
@@ -454,7 +454,7 @@ const passportSyncPayload = Object.fromEntries(
   <section id="guides" class="scroll-mt-20 px-4 py-10 sm:px-6 sm:py-14">
     <div class="mx-auto max-w-6xl">
       <div class="mx-auto mb-6 max-w-2xl text-center">
-        <span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand">
+        <span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#9F2217]">
           Step-by-Step Roadmap · {JOURNEY_STAGES.length} Stages · {GUIDES.length} Guides
         </span>
         <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
@@ -563,7 +563,7 @@ const passportSyncPayload = Object.fromEntries(
                       >
                         <div>
                           <div class="mb-3 flex items-center justify-between gap-2">
-                            <span class="rounded-full bg-rose-50 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-brand">
+                            <span class="rounded-full bg-rose-50 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#9F2217]">
                               Your Active Passport
                             </span>
                             <span class="font-mono text-[11px] font-bold text-money-dark">
@@ -664,7 +664,7 @@ const passportSyncPayload = Object.fromEntries(
                         </p>
                       </div>
                       <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-bold">
-                        <span class="font-mono text-[11px] text-slate-400">{g.dateModified}</span>
+                        <span class="font-mono text-[11px] text-slate-600">{g.dateModified}</span>
                         <span class="text-brand">Read guide →</span>
                       </div>
                     </a>
@@ -794,7 +794,7 @@ const passportSyncPayload = Object.fromEntries(
           <a
             href="/guides/uber-eats-japan-2027#qualifier"
             data-wa-cta="home-uber-free"
-            class="inline-flex w-full items-center justify-center rounded-xl bg-money px-6 py-3.5 text-center text-sm font-extrabold text-white no-underline shadow-xs transition-colors hover:bg-money-dark sm:text-base"
+            class="inline-flex w-full items-center justify-center rounded-xl bg-[#065F46] px-6 py-3.5 text-center text-sm font-extrabold text-white no-underline shadow-xs transition-colors hover:bg-[#047857] sm:text-base"
           >
             Check Visa &amp; Start Free Setup →
           </a>
@@ -848,8 +848,8 @@ const passportSyncPayload = Object.fromEntries(
       <div class="mb-7 grid grid-cols-1 gap-4 md:grid-cols-3">
         <article class="rounded-2xl border border-slate-200 bg-surface p-4">
           <div class="mb-2 flex items-center justify-between gap-2 text-[11px]">
-            <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-extrabold text-emerald-900">Sayonara Sales</span>
-            <span class="font-mono text-slate-400">Tokyo</span>
+            <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-extrabold text-emerald-950">Sayonara Sales</span>
+            <span class="font-mono text-slate-600">Tokyo</span>
           </div>
           <p class="m-0 text-xs leading-relaxed text-ink sm:text-sm">
             &ldquo;Flying out in 10 days—giving away a rice cooker and U-lock in Adachi-ku. Anyone free to pick up?&rdquo;
@@ -858,8 +858,8 @@ const passportSyncPayload = Object.fromEntries(
 
         <article class="rounded-2xl border border-rose-200/80 bg-rose-50/45 p-4">
           <div class="mb-2 flex items-center justify-between gap-2 text-[11px]">
-            <span class="rounded-full bg-rose-100 px-2.5 py-0.5 font-extrabold text-brand-dark">Live Paperwork Updates</span>
-            <span class="font-mono text-slate-400">Today</span>
+            <span class="rounded-full bg-rose-100 px-2.5 py-0.5 font-extrabold text-[#9F2217]">Live Paperwork Updates</span>
+            <span class="font-mono text-slate-600">Today</span>
           </div>
           <p class="m-0 text-xs leading-relaxed text-ink sm:text-sm">
             &ldquo;Quick update: opened Yucho Bank near Kita-Senju with printed Juminhyo and zero hanko—done in 25 minutes.&rdquo;
@@ -868,8 +868,8 @@ const passportSyncPayload = Object.fromEntries(
 
         <article class="rounded-2xl border border-amber-200/80 bg-amber-50/45 p-4">
           <div class="mb-2 flex items-center justify-between gap-2 text-[11px]">
-            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-extrabold text-amber-900">Tokyo Meetups</span>
-            <span class="font-mono text-slate-400">20:15</span>
+            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-extrabold text-amber-950">Tokyo Meetups</span>
+            <span class="font-mono text-slate-600">20:15</span>
           </div>
           <p class="m-0 text-xs leading-relaxed text-ink sm:text-sm">
             &ldquo;Anyone around Shinjuku tonight for cheap dinner at Saizeriya or a walk through Yoyogi tomorrow?&rdquo;
@@ -892,7 +892,7 @@ const passportSyncPayload = Object.fromEntries(
           target="_blank"
           rel="noopener noreferrer"
           data-wa-cta="home-community"
-          class="inline-flex w-full items-center justify-center rounded-xl bg-money px-7 py-3.5 text-center text-sm font-extrabold text-white no-underline shadow-sm transition-colors hover:bg-money-dark md:w-auto md:whitespace-nowrap sm:text-base"
+          class="inline-flex w-full items-center justify-center rounded-xl bg-[#065F46] px-7 py-3.5 text-center text-sm font-extrabold text-white no-underline shadow-sm transition-colors hover:bg-[#047857] md:w-auto md:whitespace-nowrap sm:text-base"
         >
           Join English WhatsApp Community ↗
         </a>

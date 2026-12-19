@@ -391,7 +391,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #64748b;
+    color: #475569;
   }
 }
 
@@ -426,8 +426,46 @@
 
 @media (min-width: 768px) {
   .city-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .city-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* Wahori-adapted MoveNihon Editorial Note (.community-tip) */
+.community-tip {
+  margin: 1.5rem 0;
+  border-radius: 0.875rem;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #334155;
+  background-color: #f8fafc;
+  padding: 1rem 1.25rem;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.community-tip-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+  padding: 0.15rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  margin-bottom: 0.5rem;
+}
+
+.community-tip p:last-child {
+  margin-bottom: 0;
 }
 
 .city-card {
@@ -469,7 +507,7 @@
   padding: 0.15rem 0.625rem;
   font-size: 0.6875rem;
   font-weight: 700;
-  color: var(--color-money-dark);
+  color: #065f46;
   white-space: nowrap;
 }
 

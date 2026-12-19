@@ -475,13 +475,13 @@ const breakdown = costs.tokyo_monthly_breakdown;
                 {cycle.cycleLabel} Plan
               </span>
             </div>
-            <span class="font-mono text-[11px] text-slate-300" data-calc-summary-meta>
+            <span class="font-mono text-[11px] text-slate-200" data-calc-summary-meta>
               {initialProjection.housingLabel} · {initialProjection.cushionMonths} mo
             </span>
           </div>
 
           <div class="mt-4">
-            <span class="text-xs font-semibold uppercase tracking-wide text-slate-300">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-200">
               Total Launch Cash Needed (① + ② + ③{initialProjection.tuitionJpy > 0 ? ' + Tuition' : ''})
             </span>
             <div class="mt-1 font-mono text-3xl font-extrabold text-white tabular-nums sm:text-4xl" data-calc-total-local>
@@ -494,19 +494,19 @@ const breakdown = costs.tokyo_monthly_breakdown;
 
           <div class="mt-5 space-y-2.5 border-t border-slate-700 pt-4 text-xs sm:text-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-slate-300">① Official Government Fees</span>
+              <span class="text-slate-200">① Official Government Fees</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-b1>
                 {formatCurrency(initialProjection.bucket1OfficialFeesLocal, initialCurrency, symbols)}
               </span>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-slate-300">② Pre-Departure Setup</span>
+              <span class="text-slate-200">② Pre-Departure Setup</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-b2>
                 {formatCurrency(initialProjection.bucket2PreDepartureLocal, initialCurrency, symbols)}
               </span>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-slate-300">③ Tokyo Landing Cushion</span>
+              <span class="text-slate-200">③ Tokyo Landing Cushion</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-b3>
                 {formatCurrency(initialProjection.bucket3LandingCushionLocal, initialCurrency, symbols)}
               </span>
@@ -520,13 +520,13 @@ const breakdown = costs.tokyo_monthly_breakdown;
           </div>
 
           <div class="mt-4 rounded-xl bg-slate-800/90 p-3 text-xs space-y-1.5">
-            <div class="flex items-center justify-between text-slate-300">
+            <div class="flex items-center justify-between text-slate-200">
               <span>Ongoing monthly burn</span>
               <span class="font-mono font-bold text-white tabular-nums" data-calc-monthly-burn>
                 {formatCurrency(initialProjection.monthlyBurnLocal, initialCurrency, symbols)}/mo ({formatCurrency(initialProjection.monthlyBurnJpy, 'JPY', symbols)})
               </span>
             </div>
-            <div class="flex items-center justify-between text-slate-400">
+            <div class="flex items-center justify-between text-slate-200">
               <span>28h income offset</span>
               <span class="font-mono font-semibold text-emerald-300 tabular-nums" data-calc-summary-income>
                 {formatCurrency(initialCashflow.monthlyIncomeLocal, initialCurrency, symbols)}/mo ({initialCashflow.coveragePercent}%)
@@ -535,7 +535,7 @@ const breakdown = costs.tokyo_monthly_breakdown;
           </div>
 
           <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-700 pt-3">
-            <span class="font-mono text-[11px] text-slate-400">
+            <span class="font-mono text-[11px] text-slate-200">
               FX ref: {costs.fx_reference_meta.as_of}
             </span>
             <button

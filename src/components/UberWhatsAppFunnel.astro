@@ -52,7 +52,7 @@ const defaultMessage =
     <!-- Step 1: Visa Status (legal gate) -->
     <fieldset class="m-0 border-0 p-0">
       <legend class="mb-2.5 flex items-center gap-2.5 text-sm font-extrabold text-ink sm:text-base">
-        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-money font-mono text-xs font-extrabold text-white">
+        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#065F46] font-mono text-xs font-extrabold text-white">
           1
         </span>
         <span>Which visa status do you hold (or plan to arrive on)?</span>
@@ -117,7 +117,7 @@ const defaultMessage =
     <div id="uberEligibleFlow" class="space-y-6">
       <fieldset class="m-0 border-0 p-0">
         <legend class="mb-2.5 flex items-center gap-2.5 text-sm font-extrabold text-ink sm:text-base">
-          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-money font-mono text-xs font-extrabold text-white">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#065F46] font-mono text-xs font-extrabold text-white">
             2
           </span>
           <span>Where are you riding?</span>
@@ -132,8 +132,8 @@ const defaultMessage =
               class:list={[
                 'uber-funnel-pill cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm',
                 idx === 0
-                  ? 'border-money bg-money text-white shadow-2xs'
-                  : 'border-slate-200 bg-surface text-ink hover:border-money hover:bg-emerald-50/50',
+                  ? 'border-[#065F46] bg-[#065F46] text-white shadow-2xs'
+                  : 'border-slate-200 bg-surface text-ink hover:border-[#065F46] hover:bg-emerald-50/50',
               ]}
             >
               {opt.label}
@@ -144,7 +144,7 @@ const defaultMessage =
 
       <fieldset class="m-0 border-0 p-0">
         <legend class="mb-2.5 flex items-center gap-2.5 text-sm font-extrabold text-ink sm:text-base">
-          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-money font-mono text-xs font-extrabold text-white">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#065F46] font-mono text-xs font-extrabold text-white">
             3
           </span>
           <span>Where are you in the signup process?</span>
@@ -159,8 +159,8 @@ const defaultMessage =
               class:list={[
                 'uber-funnel-pill cursor-pointer rounded-full border px-4 py-2 text-left text-xs font-bold transition-all sm:text-sm',
                 idx === 0
-                  ? 'border-money bg-money text-white shadow-2xs'
-                  : 'border-slate-200 bg-surface text-ink hover:border-money hover:bg-emerald-50/50',
+                  ? 'border-[#065F46] bg-[#065F46] text-white shadow-2xs'
+                  : 'border-slate-200 bg-surface text-ink hover:border-[#065F46] hover:bg-emerald-50/50',
               ]}
             >
               {opt.label}
@@ -191,7 +191,7 @@ const defaultMessage =
             target="_blank"
             rel="noopener noreferrer"
             data-wa-cta="uber-funnel-wh"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-money px-6 py-4 text-center text-sm font-extrabold text-white no-underline shadow-sm transition-colors hover:bg-money-dark sm:text-base"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#065F46] px-6 py-4 text-center text-sm font-extrabold text-white no-underline shadow-sm transition-colors hover:bg-[#047857] sm:text-base"
           >
             <span>Send this message to MoveNihon Team on WhatsApp →</span>
           </a>
@@ -320,9 +320,9 @@ const defaultMessage =
             btn.classList.add('border-slate-200', 'bg-surface');
           }
         } else {
-          btn.classList.remove('border-money', 'bg-money', 'text-white', 'shadow-2xs', 'border-slate-200', 'bg-surface', 'text-ink');
+          btn.classList.remove('border-[#065F46]', 'bg-[#065F46]', 'text-white', 'shadow-2xs', 'border-slate-200', 'bg-surface', 'text-ink');
           if (isSelected) {
-            btn.classList.add('border-money', 'bg-money', 'text-white', 'shadow-2xs');
+            btn.classList.add('border-[#065F46]', 'bg-[#065F46]', 'text-white', 'shadow-2xs');
           } else {
             btn.classList.add('border-slate-200', 'bg-surface', 'text-ink');
           }

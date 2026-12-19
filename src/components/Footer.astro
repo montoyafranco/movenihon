@@ -21,16 +21,16 @@ const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
             Move<span class="text-brand">Nihon</span>
           </span>
         </a>
-        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+        <p class="mt-3 text-sm leading-relaxed text-slate-200">
           Real numbers for people actually making the move to Japan in 2027. Independent editorial publication — zero school agency bias.
         </p>
-        <p class="mt-3 text-xs text-slate-400">
-          Contact: <a href="mailto:hello@movenihon.com" class="text-slate-200 underline hover:text-white">hello@movenihon.com</a>
+        <p class="mt-3 text-xs text-slate-200">
+          Contact: <a href="mailto:hello@movenihon.com" class="text-white underline hover:text-emerald-300">hello@movenihon.com</a>
         </p>
       </div>
 
       <div class="md:col-span-3">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">
           Tools &amp; Survival Guides ({GUIDES.length})
         </h2>
         <ul class="mt-3 space-y-2 text-sm">
@@ -48,7 +48,7 @@ const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
           </li>
           {GUIDES.map((guide) => (
             <li>
-              <a href={`/guides/${guide.slug}`} class="text-xs text-slate-400 hover:text-white transition-colors">
+              <a href={`/guides/${guide.slug}`} class="text-xs text-slate-200 hover:text-white transition-colors">
                 {guide.shortTitle}
               </a>
             </li>
@@ -57,7 +57,7 @@ const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
       </div>
 
       <div class="md:col-span-4">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">
           Passport Playbooks ({passports.length})
         </h2>
         <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -76,7 +76,7 @@ const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
       </div>
 
       <div class="md:col-span-2">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Editorial &amp; Legal</h2>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Editorial &amp; Legal</h2>
         <ul class="mt-3 space-y-2 text-sm">
           <li>
             <a href="/about" class="hover:text-white transition-colors">About &amp; Methodology</a>
@@ -100,14 +100,14 @@ const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
       </div>
     </div>
 
-    <div class="mt-10 border-t border-slate-800 pt-6 text-xs leading-relaxed text-slate-400 space-y-2">
+    <div class="mt-10 border-t border-slate-800 pt-6 text-xs leading-relaxed text-slate-200 space-y-2">
       <p>
-        <strong class="text-slate-200 font-semibold">Commercial Transparency:</strong> Independent guide — some partner links may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math.
+        <strong class="text-white font-semibold">Commercial Transparency:</strong> Independent guide — some partner links may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math.
       </p>
       <p>
-        <strong class="text-slate-200 font-semibold">Legal Notice:</strong> MoveNihon provides general informational tools and does not provide licensed Japanese immigration scriveners (行政書士) or tax (税理士) advice. Always verify current requirements directly with MOFA Japan, ISA Japan, or your local Embassy of Japan.
+        <strong class="text-white font-semibold">Legal Notice:</strong> MoveNihon provides general informational tools and does not provide licensed Japanese immigration scriveners (行政書士) or tax (税理士) advice. Always verify current requirements directly with MOFA Japan, ISA Japan, or your local Embassy of Japan.
       </p>
-      <p class="pt-1 text-slate-500">
+      <p class="pt-1 text-slate-200">
         &copy; {cycle.verifiedYear} MoveNihon Editorial Team · Independent Relocation Desk. Data verified as of {costs.fx_reference_meta.as_of}.
       </p>
     </div>

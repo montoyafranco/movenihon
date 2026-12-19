@@ -70,7 +70,7 @@ const dialogId = `counter-fullscreen-${cards.map((c) => c.id).join('-').slice(0,
               data-counter-extra={card.japaneseExtra ?? ''}
               data-counter-romaji={card.romaji}
               data-counter-en={card.englishMeaning}
-              class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-extrabold text-white transition-colors hover:bg-brand-dark"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#BE2B1E] px-3.5 py-2 text-xs font-extrabold text-white transition-colors hover:bg-[#9F2217]"
             >
               Full Screen
             </button>
@@ -104,7 +104,7 @@ const dialogId = `counter-fullscreen-${cards.map((c) => c.id).join('-').slice(0,
           <p class="m-0 font-bold text-amber-300">
             Romaji: <span class="italic">{card.romaji}</span>
           </p>
-          <p class="mt-1 mb-0 leading-relaxed text-slate-300">
+          <p class="mt-1 mb-0 leading-relaxed text-slate-200">
             {card.englishMeaning}
           </p>
         </div>
@@ -124,9 +124,9 @@ const dialogId = `counter-fullscreen-${cards.map((c) => c.id).join('-').slice(0,
         <div>
           <span
             data-dialog-tag
-            class="inline-block rounded-full bg-brand px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-white"
+            class="inline-block rounded-full bg-[#BE2B1E] px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-white"
           ></span>
-          <h1 id={`${dialogId}-title`} data-dialog-title class="mt-2 text-base font-bold text-slate-300 sm:text-lg"></h1>
+          <h1 id={`${dialogId}-title`} data-dialog-title class="mt-2 text-base font-bold text-slate-200 sm:text-lg"></h1>
         </div>
         <form method="dialog">
           <button
@@ -155,7 +155,7 @@ const dialogId = `counter-fullscreen-${cards.map((c) => c.id).join('-').slice(0,
 
       <div class="rounded-2xl border border-white/10 bg-white/5 p-4 text-center text-sm">
         <p data-dialog-romaji class="m-0 font-bold italic text-amber-300"></p>
-        <p data-dialog-en class="mt-1.5 mb-0 text-slate-300"></p>
+        <p data-dialog-en class="mt-1.5 mb-0 text-slate-200"></p>
       </div>
     </div>
   </dialog>
@@ -199,10 +199,10 @@ const dialogId = `counter-fullscreen-${cards.map((c) => c.id).join('-').slice(0,
         const original = btn.textContent;
         btn.textContent = 'Copied!';
         btn.classList.remove('bg-white', 'text-ink');
-        btn.classList.add('bg-money', 'text-white');
+        btn.classList.add('bg-[#065F46]', 'text-white');
         window.setTimeout(() => {
           btn.textContent = original || 'Copy Japanese';
-          btn.classList.remove('bg-money', 'text-white');
+          btn.classList.remove('bg-[#065F46]', 'text-white');
           btn.classList.add('bg-white', 'text-ink');
         }, 1800);
       });
