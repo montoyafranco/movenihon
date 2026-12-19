@@ -303,3 +303,27 @@ test('affiliates.ts returns null for unknown IDs and valid HTTPS URLs for active
   assert.equal(getAffiliateHref('does-not-exist'), null);
   assert.ok(getAffiliateHref('wise')?.startsWith('https://'));
 });
+
+test('Turn 4 consular closure locks UK, Hong Kong, and Malta primary sources and fees', () => {
+  const uk = passports.find((p) => p.slug === 'uk');
+  assert.ok(uk);
+  assert.equal(uk.last_verified, '2026-12-19');
+  assert.equal(uk.field_sources.working_holiday.url, 'https://www.uk.emb-japan.go.jp/itpr_en/index_000072.html');
+  assert.equal(uk.working_holiday.proof_of_funds_local, null);
+
+  const hk = passports.find((p) => p.slug === 'hong-kong');
+  assert.ok(hk);
+  assert.equal(hk.last_verified, '2026-12-19');
+  assert.equal(hk.field_sources.working_holiday.url, 'https://www.hk.emb-japan.go.jp/itpr_en/working_holiday.html');
+  assert.equal(hk.field_sources.working_holiday.secondary_url, 'https://www.hk.emb-japan.go.jp/files/100442135.pdf');
+
+  const malta = passports.find((p) => p.slug === 'malta');
+  assert.ok(malta);
+  assert.equal(malta.last_verified, '2026-12-19');
+  assert.equal(malta.working_holiday.official_fee_local, 0);
+  assert.equal(evaluatePassportPaths(malta, costs).workingHoliday.officialFeeDisplay, 'Free (0)');
+  assert.equal(malta.working_holiday.proof_of_funds_local, null);
+  assert.equal(malta.field_sources.working_holiday.url, 'https://www.mt.emb-japan.go.jp/itpr_en/WorkingHolidayVisa.html');
+  assert.equal(malta.field_sources.working_holiday.secondary_url, 'https://www.mt.emb-japan.go.jp/itpr_en/consular_service.html');
+  assert.doesNotMatch(JSON.stringify(malta), /it\.emb-japan\.go\.jp|20260401/i);
+});

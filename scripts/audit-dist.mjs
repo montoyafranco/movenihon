@@ -278,6 +278,28 @@ for (const relHtml of htmlFiles) {
   }
 }
 
+// Sprint D Check 1: All /move-from/* routes exist as real <a href> links in static / and /countries HTML
+const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+const countriesHtml = fs.readFileSync(path.join(distDir, 'countries.html'), 'utf8');
+for (const p of passports) {
+  const linkRx = new RegExp(`<a\\b[^>]*\\bhref="/move-from/${p.slug}"`, 'i');
+  assert(linkRx.test(indexHtml), `index.html: missing static <a href="/move-from/${p.slug}"> link`);
+  assert(linkRx.test(countriesHtml), `countries.html: missing static <a href="/move-from/${p.slug}"> link`);
+}
+
+// Sprint D Check 2: HeroInboundMap inline SVG has aria-hidden="true", zero <img>, and <= 10 KB weight
+const heroSvgMatch = indexHtml.match(/<svg[^>]*data-hero-inbound-map[^>]*>[\s\S]*?<\/svg>/i);
+assert(heroSvgMatch, 'index.html: missing HeroInboundMap inline SVG ([data-hero-inbound-map])');
+const heroSvg = heroSvgMatch[0];
+const heroSvgOpenTag = heroSvg.slice(0, heroSvg.indexOf('>') + 1);
+assert(/aria-hidden="true"/i.test(heroSvgOpenTag), 'HeroInboundMap SVG must have aria-hidden="true"');
+assert(!/<img\b/i.test(heroSvg), 'HeroInboundMap SVG must not contain <img> elements');
+const heroSvgBytes = Buffer.byteLength(heroSvg, 'utf8');
+assert(
+  heroSvgBytes > 0 && heroSvgBytes <= 10 * 1024,
+  `HeroInboundMap SVG must be > 0 and <= 10 KB (got ${heroSvgBytes} bytes)`,
+);
+
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${passports.length} static /move-from links on / & /countries, HeroInboundMap ${(heroSvgBytes / 1024).toFixed(2)} KB (${heroSvgBytes} B) aria-hidden OK, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
 );
