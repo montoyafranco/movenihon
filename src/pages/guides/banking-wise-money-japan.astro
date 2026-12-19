@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
-import TableOfContents from '../../components/TableOfContents.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -63,10 +67,12 @@ const faqs: FaqItem[] = [
   extraJsonLd={[buildFaqJsonLd(faqs)]}
 >
   <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
 
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
+        <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -75,6 +81,7 @@ const faqs: FaqItem[] = [
           verifiedDate={guide.dateModified}
           badgeType="street"
           badgeLabel="Admin Sequence · Tokyo 2027"
+          hideBreadcrumb={true}
         />
 
         <QuickSummaryCard
@@ -87,8 +94,6 @@ const faqs: FaqItem[] = [
             'Use Wise for converting home currency to JPY for tuition and move-in costs—do not expect it to replace a domestic payroll bank account.',
           ]}
         />
-
-        <TableOfContents items={tocItems} variant="mobile" />
 
         <div class="guide-prose mt-6">
           <p>
@@ -119,7 +124,7 @@ const faqs: FaqItem[] = [
 
           <h2 id="best-first-accounts">3. Japan Post Bank (Yucho) vs. Sony Bank vs. Wise</h2>
 
-          <div class="guide-table-wrap my-5">
+          <div class="guide-table-wrap guide-table-scroll-hint my-5">
             <table class="guide-table">
               <thead>
                 <tr>
@@ -164,7 +169,8 @@ const faqs: FaqItem[] = [
             Wise solves that transfer layer cleanly: you convert USD, GBP, AUD, CAD, NZD, EUR, SGD, or HKD at the mid-market rate with upfront fees and send JPY directly to your school&apos;s bank or sharehouse provider, or withdraw JPY cash at 7-Bank ATMs on arrival. Just remember the boundary: <strong>Wise is your FX bridge, not a substitute for opening Yucho or Sony Bank once you register your Tokyo address.</strong>
           </p>
 
-          <div class="not-prose my-6 max-w-md">
+          <AffiliateDisclosure class="not-prose mt-6 mb-3" />
+          <div class="not-prose mb-6 max-w-md">
             <PartnerLink id="wise" ctaText="Compare Wise JPY transfer rates" />
           </div>
 
@@ -189,10 +195,11 @@ const faqs: FaqItem[] = [
         </div>
 
         <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
       </article>
 
       <div class="lg:col-span-4">
-        <TableOfContents items={tocItems} variant="desktop" />
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
       </div>
     </div>
   </div>

@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
-import TableOfContents from '../../components/TableOfContents.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -63,10 +67,12 @@ const faqs: FaqItem[] = [
   extraJsonLd={[buildFaqJsonLd(faqs)]}
 >
   <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
 
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
+        <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -75,6 +81,7 @@ const faqs: FaqItem[] = [
           verifiedDate={guide.dateModified}
           badgeType="math"
           badgeLabel="MoveNihon Real Math · 2027"
+          hideBreadcrumb={true}
         />
 
         <QuickSummaryCard
@@ -87,8 +94,6 @@ const faqs: FaqItem[] = [
             'Year-2 warning: residence tax (Juminzei) and higher NHI premiums start hitting from June after your first tax year.',
           ]}
         />
-
-        <TableOfContents items={tocItems} variant="mobile" />
 
         <div class="guide-prose mt-6">
           <p>
@@ -103,7 +108,7 @@ const faqs: FaqItem[] = [
             These three monthly operating tiers exclude one-off flight tickets, upfront move-in fees, and language school tuition. Each tier uses MoveNihon&apos;s baseline <strong>¥78,000/month</strong> essentials block for the Budget and Balanced rows (¥40,000 groceries, ¥12,000 commuter transit, ¥16,000 phone/misc, ¥10,000 Year-1 NHI).
           </p>
 
-          <div class="guide-table-wrap my-5">
+          <div class="guide-table-wrap guide-table-scroll-hint my-5">
             <table class="guide-table">
               <thead>
                 <tr>
@@ -154,7 +159,7 @@ const faqs: FaqItem[] = [
             Japan&apos;s commuter rail network makes outer 23-ward neighborhoods practical for daily life. Living near Kita-Senju (Adachi-ku), Nerima, or Akabane adds roughly 15–20 minutes on the train compared to Shinjuku, yet frees ¥35,000+ every month.
           </p>
 
-          <div class="guide-table-wrap my-5">
+          <div class="guide-table-wrap guide-table-cards my-5">
             <table class="guide-table">
               <thead>
                 <tr>
@@ -223,9 +228,7 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <h3>Practical Tools to Keep 2027 Tokyo Costs Predictable</h3>
-          <p>
-            <em>Commercial note:</em> Some links below may earn a referral fee at no extra cost to you. Partner choices never alter our math or cost assumptions.
-          </p>
+          <AffiliateDisclosure class="not-prose my-3" />
 
           <div class="not-prose my-6 grid gap-4 sm:grid-cols-3">
             <PartnerLink id="wise" ctaText="Check JPY FX rates" />
@@ -248,10 +251,11 @@ const faqs: FaqItem[] = [
         </div>
 
         <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
       </article>
 
       <div class="lg:col-span-4">
-        <TableOfContents items={tocItems} variant="desktop" />
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
       </div>
     </div>
   </div>

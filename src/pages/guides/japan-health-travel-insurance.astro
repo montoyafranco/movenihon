@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
-import TableOfContents from '../../components/TableOfContents.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -63,10 +67,12 @@ const faqs: FaqItem[] = [
   extraJsonLd={[buildFaqJsonLd(faqs)]}
 >
   <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
 
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
+        <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -75,6 +81,7 @@ const faqs: FaqItem[] = [
           verifiedDate={guide.dateModified}
           badgeType="official"
           badgeLabel="Statutory NHI + Travel Cover Rules"
+          hideBreadcrumb={true}
         />
 
         <QuickSummaryCard
@@ -87,8 +94,6 @@ const faqs: FaqItem[] = [
             'Digital Nomad Visa holders (6 months, no Residence Card) cannot join NHI and must hold private medical insurance with ¥10,000,000+ coverage.',
           ]}
         />
-
-        <TableOfContents items={tocItems} variant="mobile" />
 
         <div class="guide-prose mt-6">
           <p>
@@ -124,7 +129,7 @@ const faqs: FaqItem[] = [
             Because NHI covers domestic Japanese clinics so well, many movers drop private insurance altogether—or never buy it before flying. That leaves four real gaps:
           </p>
 
-          <div class="guide-table-wrap my-5">
+          <div class="guide-table-wrap guide-table-cards my-5">
             <table class="guide-table">
               <thead>
                 <tr>
@@ -166,7 +171,8 @@ const faqs: FaqItem[] = [
             For <strong>6-month Digital Nomad Visa applicants</strong>, the rule flips: you do not get a Residence Card and <strong>cannot</strong> join NHI. ISA strictly requires private medical insurance providing at least <strong>¥10,000,000</strong> in treatment coverage for the entire stay—verify that your policy wording and USD/JPY limits clearly satisfy embassy document checks before applying.
           </p>
 
-          <div class="not-prose my-6 max-w-md">
+          <AffiliateDisclosure class="not-prose mt-6 mb-3" />
+          <div class="not-prose mb-6 max-w-md">
             <PartnerLink id="safetywing" ctaText="Review landing & transit medical cover" />
           </div>
 
@@ -191,10 +197,11 @@ const faqs: FaqItem[] = [
         </div>
 
         <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
       </article>
 
       <div class="lg:col-span-4">
-        <TableOfContents items={tocItems} variant="desktop" />
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
       </div>
     </div>
   </div>

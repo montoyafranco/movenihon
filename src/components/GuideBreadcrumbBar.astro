@@ -1,0 +1,26 @@
+---
+import type { GuideCategory } from '../data/guides';
+
+export interface Props {
+  category: GuideCategory;
+  shortTitle: string;
+}
+
+const { category, shortTitle } = Astro.props;
+const categorySlug = category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<nav
+  aria-label="Guide breadcrumb"
+  class="mb-4 flex min-w-0 flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500"
+>
+  <a href="/" class="shrink-0 transition-colors hover:text-ink">Home</a>
+  <span aria-hidden="true" class="text-slate-400">&rsaquo;</span>
+  <a href="/guides" class="shrink-0 transition-colors hover:text-ink">Guides</a>
+  <span aria-hidden="true" class="text-slate-400">&rsaquo;</span>
+  <a href={`/guides#${categorySlug}`} class="shrink-0 transition-colors hover:text-ink">
+    {category}
+  </a>
+  <span aria-hidden="true" class="text-slate-400">&rsaquo;</span>
+  <span class="min-w-0 truncate font-semibold text-ink">{shortTitle}</span>
+</nav>

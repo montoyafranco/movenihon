@@ -1,9 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
 import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
-import TableOfContents from '../../components/TableOfContents.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -63,10 +67,12 @@ const faqs: FaqItem[] = [
   extraJsonLd={[buildFaqJsonLd(faqs)]}
 >
   <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
 
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <div class="grid gap-10 lg:grid-cols-12">
       <article class="lg:col-span-8 min-w-0">
+        <GuideBreadcrumbBar category={guide.category} shortTitle={guide.shortTitle} />
         <GuideHeader
           title={guide.title}
           summary={guide.summary}
@@ -75,6 +81,7 @@ const faqs: FaqItem[] = [
           verifiedDate={guide.dateModified}
           badgeType="official"
           badgeLabel="ISA Rules + Unbiased School Math"
+          hideBreadcrumb={true}
         />
 
         <QuickSummaryCard
@@ -87,8 +94,6 @@ const faqs: FaqItem[] = [
             'Student Visa holders face a strict 28h/week work cap and must maintain >= 80% class attendance.',
           ]}
         />
-
-        <TableOfContents items={tocItems} variant="mobile" />
 
         <div class="guide-prose mt-6">
           <p>
@@ -118,7 +123,7 @@ const faqs: FaqItem[] = [
             Accredited schools with English admissions staff handle your Certificate of Eligibility (COE) filing with ISA regardless of whether you contact them directly or through a broker. Tuition is the same either way—Japanese schools do not charge extra when you apply direct.
           </p>
 
-          <div class="guide-table-wrap my-5">
+          <div class="guide-table-wrap guide-table-cards my-5">
             <table class="guide-table">
               <thead>
                 <tr>
@@ -157,7 +162,7 @@ const faqs: FaqItem[] = [
             Tokyo language school tuition is not paid like a monthly gym membership. Once ISA approves your COE (roughly 4–6 weeks before classes start), schools issue an invoice requiring <strong>6 months (~¥460,000) or 12 months (~¥850,000) upfront</strong> via international bank transfer before mailing your COE for embassy visa stamping.
           </p>
 
-          <div class="guide-table-wrap my-5">
+          <div class="guide-table-wrap guide-table-cards my-5">
             <table class="guide-table">
               <thead>
                 <tr>
@@ -214,13 +219,18 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <p>
+            <strong>Working Holiday vs. Student Visa work rules:</strong> Working Holiday holders face no 28-hour cap and may generally accept standard shifts or independent contractor arrangements (<em>gyomu itaku</em>, including delivery apps) depending on contract terms. Student Visa holders are strictly capped at <strong>28h/week</strong> with 資格外活動許可, and independent contractor or app-based delivery gigs are generally restricted or discouraged because ISA requires objectively verifiable shift hours.
+          </p>
+
+          <p>
             Meanwhile, schools report attendance monthly to ISA. Keep attendance above <strong>85–90%</strong> (80% is the hard danger threshold); dipping below 80% makes visa extensions and future work-visa conversions dramatically harder. Check your exact nationality&apos;s alternatives first on our <a href="/visa-checker">Passport Visa Checker</a>—if you qualify for Working Holiday, you avoid tuition and the 28-hour cap altogether during Year 1.
           </p>
 
           <h3>Smart Infrastructure for Direct Applicants</h3>
-          <p>
-            <em>Commercial note:</em> Some links below may earn a commission at no extra cost to you. MoveNihon never takes commissions from language schools.
-          </p>
+          <AffiliateDisclosure
+            class="not-prose my-3"
+            text="Independent editorial guide — some links below may earn a commission at no extra cost to you. MoveNihon never takes commissions from language schools."
+          />
 
           <div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
             <PartnerLink id="wise" ctaText="Wire tuition at mid-market FX" />
@@ -242,10 +252,11 @@ const faqs: FaqItem[] = [
         </div>
 
         <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
       </article>
 
       <div class="lg:col-span-4">
-        <TableOfContents items={tocItems} variant="desktop" />
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
       </div>
     </div>
   </div>

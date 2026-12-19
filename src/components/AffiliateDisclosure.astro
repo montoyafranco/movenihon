@@ -1,0 +1,17 @@
+---
+export interface Props {
+  text?: string;
+  class?: string;
+}
+
+const {
+  text = 'Independent editorial guide — some partner links may earn a commission at no extra cost to you. Commercial links never alter visa rules or calculator math.',
+  class: className = '',
+} = Astro.props;
+---
+
+<p
+  class={`rounded-lg border border-slate-200 bg-slate-50/75 px-3.5 py-2 text-xs leading-relaxed text-slate-600 ${className}`}
+>
+  {text}
+</p>
