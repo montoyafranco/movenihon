@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TokyoBudgetCalculator from '../components/TokyoBudgetCalculator.astro';
 import PartnerLink from '../components/PartnerLink.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import costsData from '../data/tokyo-costs-2027.json';
 import { type CurrencyCode, type TokyoCostsData } from '../lib/calculators';
@@ -44,7 +45,7 @@ const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
         <p class="mt-1 text-sm text-ink-muted">
           Modeled for single newcomers landing in Tokyo without a Japanese guarantor.
         </p>
-        <div class="mt-4 guide-table-wrap">
+        <div class="mt-4 guide-table-wrap guide-table-cards">
           <table class="guide-table">
             <thead>
               <tr>
@@ -100,7 +101,7 @@ const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
         <p class="mt-1 text-sm text-ink-muted">
           {costs.fx_reference_meta.source_note}
         </p>
-        <div class="mt-4 guide-table-wrap">
+        <div class="mt-4 guide-table-wrap guide-table-cards">
           <table class="guide-table">
             <thead>
               <tr>
@@ -140,9 +141,7 @@ const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
         <h2 class="text-2xl font-extrabold tracking-tight text-ink">
           Practical Landing Setup (Zero School Agency Bias)
         </h2>
-        <p class="mt-1 text-sm text-ink-muted">
-          Independent guide — some links below may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math.
-        </p>
+        <AffiliateDisclosure class="mt-2" />
       </div>
     </div>
 

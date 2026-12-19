@@ -258,7 +258,7 @@ const recommendedGuides = recommendedGuideSlugs
       <h2 class="text-xl font-extrabold tracking-tight text-ink">
         Verified Primary Government Sources
       </h2>
-      <div class="mt-4 guide-table-wrap">
+      <div class="mt-4 guide-table-wrap guide-table-scroll-hint">
         <table class="guide-table">
           <thead>
             <tr>
@@ -373,21 +373,32 @@ const recommendedGuides = recommendedGuideSlugs
         </div>
       </div>
 
-      <div class="mt-4 flex flex-col gap-3 rounded-xl bg-ink p-4 text-white sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Total Out-of-Pocket Estimate (① + ② + ③)
+      <div class="mt-4 rounded-xl border border-solid border-slate-800 bg-ink p-4 text-white">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+          Total Out-of-Pocket Estimate (① + ② + ③)
+        </span>
+        <div class="font-mono text-2xl font-extrabold tabular-nums">
+          {formatCurrency(budget2Mo.outOfPocketTotalLocal, passport.currency, symbols)}
+          <span class="ml-2 text-sm font-semibold text-slate-300">
+            ({formatCurrency(budget2Mo.outOfPocketTotalJpy, 'JPY', symbols)})
           </span>
-          <div class="font-mono text-2xl font-extrabold tabular-nums">
-            {formatCurrency(budget2Mo.outOfPocketTotalLocal, passport.currency, symbols)}
-            <span class="ml-2 text-sm font-semibold text-slate-300">
-              ({formatCurrency(budget2Mo.outOfPocketTotalJpy, 'JPY', symbols)})
-            </span>
-          </div>
         </div>
-        <div class="rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-          <strong>④ Proof of Funds (Liquidity):</strong> kept separate in your bank account, never summed into expenses.
+      </div>
+
+      <div class="mt-3 rounded-xl border-2 border-dashed border-slate-700 bg-slate-50 p-4 text-ink">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-ink">
+            ④ Required Liquidity — NOT an expense
+          </span>
+          <span class="font-mono text-sm font-bold text-ink tabular-nums">
+            {passport.working_holiday.eligible
+              ? fundsDisplay
+              : `${formatCurrency(costs.proof_of_funds_reference.student_min_jpy, 'JPY', symbols)}–${formatCurrency(costs.proof_of_funds_reference.student_max_jpy, 'JPY', symbols)}+`}
+          </span>
         </div>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600">
+          Required bank balance proof kept in your account to qualify for the visa — never summed into your out-of-pocket launch total above.
+        </p>
       </div>
     </section>
 
@@ -438,9 +449,7 @@ const recommendedGuides = recommendedGuideSlugs
       <h2 class="text-2xl font-extrabold tracking-tight text-ink">
         Day-1 Tokyo Setup Checklist
       </h2>
-      <p class="mt-1 text-xs leading-relaxed text-ink-muted">
-        Independent guide — some links below may earn a commission at no extra cost to you. Partner relationships never alter visa eligibility logic or calculator math.
-      </p>
+      <AffiliateDisclosure class="mt-2" />
 
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <PartnerLink id="wise" ctaText={`Prepare ${passport.currency} to JPY`} />

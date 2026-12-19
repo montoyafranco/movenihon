@@ -199,6 +199,25 @@ for (const customBlock of extraJsonLd) {
     <Footer />
 
     <script is:inline>
+      (function () {
+        document.querySelectorAll('.guide-table-cards table').forEach(function (table) {
+          var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+            return (th.textContent || '').trim();
+          });
+          table.querySelectorAll('tbody tr').forEach(function (row) {
+            row.querySelectorAll('td').forEach(function (td, idx) {
+              if (!td.hasAttribute('data-label') && headers[idx]) {
+                td.setAttribute('data-label', headers[idx]);
+              }
+            });
+          });
+        });
+        document.querySelectorAll('.guide-table-scroll-hint').forEach(function (wrap) {
+          if (!wrap.hasAttribute('tabindex')) wrap.setAttribute('tabindex', '0');
+          if (!wrap.hasAttribute('role')) wrap.setAttribute('role', 'region');
+          if (!wrap.hasAttribute('aria-label')) wrap.setAttribute('aria-label', 'Scrollable data table');
+        });
+      })();
       document.addEventListener('click', function (event) {
         var target = event.target;
         if (!target || typeof target.closest !== 'function') return;

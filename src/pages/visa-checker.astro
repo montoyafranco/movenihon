@@ -57,7 +57,7 @@ const symbols = costs.fx_reference_meta.symbols;
       </div>
     </div>
 
-    <div class="mt-5 guide-table-wrap">
+    <div class="mt-5 guide-table-wrap guide-table-scroll-hint">
       <table class="guide-table">
         <thead>
           <tr>
@@ -138,5 +138,25 @@ const symbols = costs.fx_reference_meta.symbols;
         </tbody>
       </table>
     </div>
+
+    <details class="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-ink">
+        <span>Quick directory: jump to any of the {passports.length} country playbooks</span>
+        <span class="font-mono text-xs text-slate-500">+</span>
+      </summary>
+      <ul class="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 lg:grid-cols-4">
+        {passports.map((country) => (
+          <li>
+            <a
+              href={`/move-from/${country.slug}`}
+              class="flex items-center gap-2 rounded-lg border border-slate-200 bg-surface px-3 py-2 text-xs font-bold text-ink no-underline transition-colors hover:border-ink hover:bg-white"
+            >
+              <FlagIcon code={country.slug} size="sm" />
+              <span class="min-w-0 truncate">{country.shortName}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   </section>
 </BaseLayout>
