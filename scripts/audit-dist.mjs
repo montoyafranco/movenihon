@@ -149,7 +149,9 @@ let internalDotHtmlCount = 0;
 let affiliateLinksChecked = 0;
 let waLinksChecked = 0;
 
-// Check JS bundles for zero IntersectionObserver usage
+// Check JS & CSS bundles for zero IntersectionObserver, orphan classes, TAJ leaks, or decorative kanji classes
+const leakedTajClassRx = /\btaj-(marker|ink)\b/i;
+const removedKanjiClassRx = /\b(stage-kanji|hj-kanji)\b/i;
 const astroAssetsDir = path.join(distDir, '_astro');
 if (fs.existsSync(astroAssetsDir)) {
   for (const file of fs.readdirSync(astroAssetsDir)) {
@@ -164,6 +166,80 @@ if (fs.existsSync(astroAssetsDir)) {
         !orphanJsMatch,
         `_astro/${file}: forbidden orphan CSS class "${orphanJsMatch?.[1]}" found`,
       );
+      assert(
+        !leakedTajClassRx.test(js),
+        `_astro/${file}: forbidden leaked TAJ marker class found`,
+      );
+      assert(
+        !removedKanjiClassRx.test(js),
+        `_astro/${file}: forbidden removed decorative kanji class found`,
+      );
+    } else if (file.endsWith('.css')) {
+      const css = fs.readFileSync(path.join(astroAssetsDir, file), 'utf8');
+      assert(
+        !leakedTajClassRx.test(css),
+        `_astro/${file}: forbidden leaked TAJ marker class found`,
+      );
+      assert(
+        !removedKanjiClassRx.test(css),
+        `_astro/${file}: forbidden removed decorative kanji class found`,
+      );
+    }
+  }
+}
+
+const soberNoMarkerPages = new Set(['privacy-policy.html', 'disclaimer.html', '404.html']);
+const voidHtmlTags = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta',
+  'param', 'source', 'track', 'wbr', 'path', 'circle', 'ellipse', 'line',
+  'polygon', 'polyline', 'rect', 'stop', 'use',
+]);
+
+function checkMarkerRulesInHtml(html, relHtml) {
+  const sanitized = html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '');
+  const tagRx = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
+  const stack = [];
+  let match;
+  while ((match = tagRx.exec(sanitized)) !== null) {
+    const isClose = match[1] === '/';
+    const tagName = match[2].toLowerCase();
+    const attrs = match[3] || '';
+    const isSelfClosing = attrs.trimEnd().endsWith('/') || voidHtmlTags.has(tagName);
+
+    if (isClose) {
+      for (let i = stack.length - 1; i >= 0; i -= 1) {
+        if (stack[i].tag === tagName) {
+          stack.splice(i);
+          break;
+        }
+      }
+      continue;
+    }
+
+    const classMatch = attrs.match(/\bclass="([^"]*)"/i);
+    const tokens = classMatch ? classMatch[1].trim().split(/\s+/).map((t) => t.toLowerCase()) : [];
+    const isDark = tokens.includes('bg-ink') || tokens.includes('bg-slate-950');
+    const hasMarker = tokens.some((t) => t === 'mn-marker' || t.startsWith('mn-marker--'));
+    const hasInk = tokens.some((t) => t === 'mn-ink-gradient' || t.startsWith('mn-ink--'));
+
+    assert(
+      !(hasMarker && hasInk),
+      `${relHtml}: element <${tagName}> combines .mn-marker and .mn-ink-* on the same node (must use 2 nested <span>s)`,
+    );
+
+    if (hasMarker || hasInk) {
+      const darkAncestor = isDark ? tagName : stack.find((entry) => entry.isDark)?.tag;
+      assert(
+        !darkAncestor,
+        `${relHtml}: forbidden .mn-marker/.mn-ink inside dark surface (${darkAncestor} with bg-ink/bg-slate-950)`,
+      );
+    }
+
+    if (!isSelfClosing) {
+      stack.push({ tag: tagName, isDark });
     }
   }
 }
@@ -190,6 +266,21 @@ for (const relHtml of htmlFiles) {
     !orphanHtmlMatch,
     `${relHtml}: forbidden orphan CSS class "${orphanHtmlMatch?.[1]}" found in compiled HTML`,
   );
+  assert(
+    !leakedTajClassRx.test(html),
+    `${relHtml}: forbidden leaked TAJ marker class found in compiled HTML`,
+  );
+  assert(
+    !removedKanjiClassRx.test(html),
+    `${relHtml}: forbidden removed decorative kanji class found in compiled HTML`,
+  );
+  if (soberNoMarkerPages.has(relHtml)) {
+    assert(
+      !/\bmn-marker\b/i.test(html),
+      `${relHtml}: sober page must not use .mn-marker`,
+    );
+  }
+  checkMarkerRulesInHtml(html, relHtml);
 
   const classAttrMatches = [...html.matchAll(/\bclass="([^"]*)"/gi)];
   for (const cm of classAttrMatches) {
@@ -447,5 +538,5 @@ for (const marker of ['city-grid', 'city-card', 'guide-table-cards', 'community-
 }
 
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, PassportComparator OK, ${GUIDES.length} guides w/ full wayfinding & FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 broken links, 0 personal names, 0 IntersectionObserver, 0 orphan CSS classes, 0 low-contrast white-on-light-green elements)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, PassportComparator OK, ${GUIDES.length} guides w/ full wayfinding & FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 taj-marker/taj-ink leaks, 0 decorative kanji classes, 0 .mn-marker on dark/legal/404 surfaces, 0 broken links, 0 personal names, 0 IntersectionObserver, 0 orphan CSS classes, 0 low-contrast white-on-light-green elements)`,
 );
