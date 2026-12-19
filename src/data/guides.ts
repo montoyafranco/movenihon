@@ -1,8 +1,10 @@
 export type GuideCategory =
-  | 'Money & Budgeting'
   | 'Visas & Schools'
+  | 'Money & Budgeting'
+  | 'Day-1 Logistics'
   | 'Housing'
-  | 'Day-1 Logistics';
+  | 'Work & Taxes'
+  | 'Living & Leaving';
 
 export interface GuideMeta {
   slug: string;
@@ -95,5 +97,44 @@ export const GUIDES: GuideMeta[] = [
     dateModified: '2026-12-15',
     featured: true,
     relatedPartners: ['safetywing'],
+  },
+  {
+    slug: 'first-14-days-in-japan',
+    title: 'Your First 14 Days in Japan: Airport Zairyu Card to Yucho Bank Account',
+    shortTitle: 'First 14 Days in Japan',
+    category: 'Day-1 Logistics',
+    readTime: '8 min read',
+    summary:
+      'The exact legal dependency sequence after landing: airport Residence Card and 28h stamp, 070/080/090 phone activation, 14-day ward office registration, My Number, NHI, and opening Japan Post Bank without getting bounced.',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    featured: true,
+    relatedPartners: ['mobal', 'wise', 'safetywing'],
+  },
+  {
+    slug: 'working-in-japan-2027-wh-vs-student',
+    title: 'Working in Japan 2027: Working Holiday vs. Student Visa 28h Cap & Taxes',
+    shortTitle: 'Working in Japan (WH vs Student)',
+    category: 'Work & Taxes',
+    readTime: '8 min read',
+    summary:
+      'Legal work rules compared side by side—Working Holiday vs. Student Visa 28h/week cap vs. Digital Nomad—plus real 2027 Tokyo hourly wages, 20.42% withholding, and Year-2 Juminzei math.',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    featured: true,
+    relatedPartners: ['wise'],
+  },
+  {
+    slug: 'transit-daily-life-and-leaving-japan',
+    title: 'Transit, Daily Life & Leaving Japan Cleanly (2027 Checklist)',
+    shortTitle: 'Transit, Daily Life & Leaving',
+    category: 'Living & Leaving',
+    readTime: '8 min read',
+    summary:
+      'Suica/PASMO and commuter passes, Tokyo supermarket strategy, mandatory bicycle liability insurance, address updates, and the clean exit checklist—Tenshutsu-todoke, taxes, pension lump-sum withdrawal, and closing accounts.',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    featured: true,
+    relatedPartners: ['wise'],
   },
 ];

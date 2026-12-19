@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'transit-daily-life-and-leaving-japan')!;
+
+const tocItems = [
+  { id: 'ic-cards-teikiken', label: 'Suica, PASMO & Commuter Passes' },
+  { id: 'supermarkets', label: 'Tokyo Groceries Without Konbini Creep' },
+  { id: 'bicycle-insurance', label: 'Mandatory Bicycle Insurance (Tokyo)' },
+  { id: 'moving-address', label: 'Changing Sharehouse or Ward' },
+  { id: 'leaving-checklist', label: 'Clean Departure Checklist' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Should I use Apple Wallet Suica or a physical IC card in Tokyo?',
+    answer:
+      'Apple Wallet Suica or PASMO is faster for daily top-ups and works straight from your iPhone or Watch. Android users without Japanese Osaifu-Keitai hardware should pick up a regular physical Suica or PASMO card at a major JR/Metro station ticket office—registered with your name so it can be replaced if lost.',
+  },
+  {
+    question: 'Is bicycle liability insurance really mandatory in Tokyo?',
+    answer:
+      'Yes. Under the Tokyo Metropolitan Ordinance, cyclists riding anywhere in Tokyo MUST carry personal bicycle liability insurance (Jitensha Hoken). Policies are cheap—often ¥150–¥400/month via convenience stores (7-Eleven, Lawson, FamilyMart) or major insurers—and can save you from massive out-of-pocket accident claims.',
+  },
+  {
+    question: 'When should I submit my Moving-Out Notice (Tenshutsu-todoke) before leaving Japan?',
+    answer:
+      'File Tenshutsu-todoke at your local City Hall within 14 days before your departure date. It cleanly stops future National Health Insurance (NHI) billing, updates your resident tax records, and protects you if you ever return to Japan on a future visa.',
+  },
+  {
+    question: 'Can I claim a pension refund (Lump-sum Withdrawal) after leaving Japan?',
+    answer:
+      'Yes, if you contributed to Japan’s National Pension (Kokumin Nenkin) or Employees’ Pension (Kosei Nenkin) for at least 6 months, hold non-Japanese nationality, and leave Japan cleanly. You have up to 2 years after departing to file the Lump-sum Withdrawal Payment (Dattai Ichijikin) claim.',
+  },
+  {
+    question: 'Can I keep my Japanese bank account open after I permanently move away?',
+    answer:
+      'Usually no—standard resident accounts require an active Japanese address and Zairyu Card. Close your bank account cleanly (or follow your bank’s specific temporary-payout rules for a final paycheck or pension refund) rather than abandoning an open account with a foreign address.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
+
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideBreadcrumbBar slug={guide.slug} category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="living" />
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="street"
+          badgeLabel="Daily Living & Clean Exit · 2027"
+          hideBreadcrumb={true}
+        />
+
+        <QuickSummaryCard
+          metricLabel="Exit Filing"
+          metricValue="14 Days Prior"
+          bullets={[
+            'Buy a commuter pass (teikiken) only when you ride the same route ~18+ days/month; Student passes slash fares heavily.',
+            'Shopping at OK Store, Gyomu Super, or Life cuts monthly food spend 30–40% compared with daily konbini stops.',
+            'Tokyo mandates bicycle liability insurance (Jitensha Hoken) by ordinance—grab a ~¥200–¥400/mo plan at a konbini.',
+            'Never leave Japan by just tossing your Zairyu Card: file Tenshutsu-todoke, settle NHI/Juminzei, and claim eligible Nenkin refunds within 2 years.',
+          ]}
+        />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Relocation guides usually stop the moment you open a bank account. Real Tokyo life—and keeping your immigration record spotless when you eventually fly home—comes down to daily transit habits, affordable groceries, mandatory bike insurance, and closing out your municipality cleanly.
+          </p>
+
+          <h2 id="ic-cards-teikiken">1. Suica, PASMO &amp; Commuter Passes (Teikiken)</h2>
+          <p>
+            Tap-and-go IC cards work seamlessly across JR East, Tokyo Metro, Toei Subway, buses, and convenience stores. On iPhone, add <strong>Mobile Suica or PASMO</strong> directly in Apple Wallet. On international Android phones lacking Japanese FeliCa/Osaifu-Keitai support, buy a registered physical card (<strong><span data-jpy="500">¥500</span> refundable deposit</strong>) at any station office.
+          </p>
+          <p>
+            If you commute to the same language school or workplace at least <strong>4–5 days per week</strong>, load a 1-, 3-, or 6-month <strong><em>teikiken</em> (commuter pass)</strong> directly onto your card. Student commuter passes (available once your accredited school issues a commuting certificate) drop fares by up to 40–60%—and grant unlimited free hop-on/hop-off rides at every station between your home stop and school stop.
+          </p>
+
+          <h2 id="supermarkets">2. Tokyo Supermarkets Without Konbini Creep</h2>
+          <p>
+            Convenience stores (7-Eleven, FamilyMart, Lawson) are engineered for frictionless convenience—not low budgets. Spending <span data-jpy="1200">¥1,200</span>–<span data-jpy="1800">¥1,800</span> a day on bento boxes, coffee, and snacks pushes food past <span data-jpy="55000">¥55,000</span>/month quickly.
+          </p>
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Chain</th>
+                  <th>Price Tier</th>
+                  <th>Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">OK Store / Gyomu Super</td>
+                  <td class="font-mono text-money-dark font-bold">Lowest</td>
+                  <td>Frozen staples, rice, pasta, bulk meats, everyday cooking</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Life / Summit / Ito-Yokado</td>
+                  <td class="font-mono text-sky-900 font-bold">Mid / Balanced</td>
+                  <td>Fresh produce, evening half-price bento markdowns (after 19:30–20:30)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">MyBasket (Aeon)</td>
+                  <td class="font-mono text-slate-700 font-bold">Urban compact</td>
+                  <td>Quick neighborhood milk, eggs, and fruit on late walks home</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Konbini (7-11 / Lawson / FM)</td>
+                  <td class="font-mono text-brand font-bold">Convenience</td>
+                  <td>Bill slips, ATM cash, printing PDFs—not primary weekly grocery runs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="bicycle-insurance">3. Mandatory Bicycle Liability Insurance (Tokyo)</h2>
+          <p>
+            Buying a second-hand bicycle in an outer ward like Adachi, Nerima, or Itabashi saves transit money—but two legal steps are non-negotiable in Tokyo:
+          </p>
+          <ul>
+            <li><strong>Anti-Theft Registration (<em>Bohan Toroku</em>):</strong> Mandatory across Japan when buying a bike (~<span data-jpy="660">¥660</span> at the bike shop). Keep the receipt and sticker intact so police routine checks clear quickly.</li>
+            <li><strong>Bicycle Liability Insurance (<em>Jitensha Hoken</em>):</strong> Legally mandatory under Tokyo Metropolitan Ordinance. Standard coverage costs roughly <strong><span data-jpy="200">¥200</span>–<span data-jpy="400">¥400</span>/month</strong> at convenience-store kiosks or through mobile insurers, shielding you against multi-million-yen pedestrian accident liability.</li>
+          </ul>
+
+          <CalloutBox variant="warning" title="Don't Ride Drunk or Share Your Bike Without Registration">
+            <p>
+              Japan treats riding a bicycle after drinking alcohol similarly to DUI, carrying heavy fines under updated traffic laws. If you buy a used bike from a departing expat, insist on the signed transfer certificate (<em>Joto Shomeisho</em>) and re-register <em>Bohan Toroku</em> in your own name immediately.
+            </p>
+          </CalloutBox>
+
+          <h2 id="moving-address">4. Moving Between Sharehouses or Tokyo Wards</h2>
+          <p>
+            Relocating mid-year follows a two-step municipal rule:
+          </p>
+          <ul>
+            <li><strong>Same ward:</strong> File a change-of-address form (<em>Tenkyo-todoke</em>) at your current ward office within 14 days of moving in.</li>
+            <li><strong>Different ward/city:</strong> File a Moving-Out Notice (<em>Tenshutsu-todoke</em>) at your old ward office first, then hand the printed certificate (<em>Tenshutsu Shomeisho</em>) to your new ward office within 14 days.</li>
+            <li><strong>Cascade updates:</strong> Refresh your address immediately with your bank, mobile carrier, school/employer, and National Health Insurance desk so tax slips and final pay stubs do not bounce.</li>
+          </ul>
+
+          <h2 id="leaving-checklist">5. Clean Departure Checklist (Leaving Japan Permanently)</h2>
+          <p>
+            Leaving Japan cleanly protects your credit, immigration record, and future visa eligibility—even if you are certain you will not move back soon.
+          </p>
+          <ol class="step-list">
+            <li>
+              <strong>Cancel housing, internet &amp; mobile contracts (30–60 days before):</strong> Sharehouses typically require 30 days written notice; traditional apartments and fiber lines often enforce 30–60 days or break fees.
+            </li>
+            <li>
+              <strong>File Moving-Out Notice (<em>Tenshutsu-todoke</em>) at City Hall (up to 14 days before):</strong> Bring your Zairyu Card and passport. This terminates ongoing NHI accrual cleanly on your exit date.
+            </li>
+            <li>
+              <strong>Settle final NHI &amp; Juminzei (or appoint a Tax Representative):</strong> If you leave between January 2 and May 31 after earning taxable income the previous year, pay remaining balances or designate a trusted local <em>Nozei Kanrinin</em> (Tax Representative) to settle bills mailed in June.
+            </li>
+            <li>
+              <strong>Transfer remaining JPY home before closing your bank:</strong> Wire funds out with transparent FX spreads while your domestic Japanese bank login and SMS number remain live.
+            </li>
+            <li>
+              <strong>Close bank accounts, utilities &amp; SIM cleanly (Final week):</strong> Clear final electricity/gas/water readings (often payable in cash at a konbini before flying) and close your mobile line once final bank 2FA codes finish.
+            </li>
+            <li>
+              <strong>Claim eligible Pension Lump-Sum Withdrawal (Within 2 years after leaving):</strong> If you paid into <em>Kokumin Nenkin</em> or <em>Kosei Nenkin</em> for 6+ months, file the <em>Dattai Ichijikin</em> refund packet with the Japan Pension Service after returning home. Hand your Zairyu Card to airport immigration so they punch it void—confirming your legal departure.
+            </li>
+          </ol>
+
+          <AffiliateDisclosure class="mt-6" />
+          <div class="mt-4">
+            <PartnerLink id="wise" ctaText="Send remaining JPY back home at low FX spread" />
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

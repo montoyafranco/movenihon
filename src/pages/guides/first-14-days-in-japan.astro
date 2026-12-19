@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'first-14-days-in-japan')!;
+
+const tocItems = [
+  { id: 'airport-zairyu', label: 'Airport Arrival & Zairyu Card' },
+  { id: 'dependency-order', label: 'The Strict Day 1–14 Sequence' },
+  { id: 'ward-office', label: 'Ward Office, My Number & NHI' },
+  { id: 'yucho-bank', label: 'Opening Japan Post Bank (Yucho)' },
+  { id: 'admin-matrix', label: 'Admin Dependency Matrix' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Do I get my Zairyu Card at every Japanese airport?',
+    answer:
+      'Long-term Residence Cards (Zairyu Cards) are issued immediately at immigration in Narita, Haneda, Kansai, Chubu, New Chitose, Hiroshima, and Fukuoka airports. If you enter through a smaller regional port, you receive a stamp and your card is mailed after you register your address at City Hall.',
+  },
+  {
+    question: 'Can Student Visa holders get the 28-hour work stamp right at the airport?',
+    answer:
+      'Yes—and you should. Submit the completed Permission to Engage in Activity Other Than That Permitted (資格外活動許可) form directly to the airport immigration officer when collecting your Zairyu Card. Getting it at arrival saves a separate trip and 2–4 week wait at a regional Immigration Bureau.',
+  },
+  {
+    question: 'What happens if I register my address after the 14-day legal deadline?',
+    answer:
+      'Japan’s Immigration Control Act requires registering your fixed residential address (転入届 / Tenshutsu-todoke inbound move-in) within 14 days of settling into your housing. Late filing without a valid reason can trigger administrative fines and complicate future visa renewals.',
+  },
+  {
+    question: 'Why do banks reject newcomers during Week 1?',
+    answer:
+      'Two missing prerequisites cause most Day-1 rejections: no registered ward address printed on the back of your Zairyu Card, and no active Japanese 070/080/090 voice phone number for SMS verification. Complete both before walking into Japan Post Bank (Yucho).',
+  },
+  {
+    question: 'Do I need a hanko (personal seal) to open Japan Post Bank in 2027?',
+    answer:
+      'For many foreign applicants, Japan Post Bank now accepts a handwritten signature matching your passport instead of a carved hanko—though bringing a simple ¥500–¥1,000 katakana stamp still speeds up older branch forms and part-time job paperwork.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
+
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideBreadcrumbBar slug={guide.slug} category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="arrival" />
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="official"
+          badgeLabel="Official Admin Sequence · 2027"
+          hideBreadcrumb={true}
+        />
+
+        <QuickSummaryCard
+          metricLabel="Legal Window"
+          metricValue="14 Days"
+          bullets={[
+            'Step order is locked by dependency: Zairyu Card → 070/080/090 phone → Ward Office (address + My Number + NHI) → Yucho bank.',
+            'Student Visa arrivals: ask for the 28h/week work-permission stamp (資格外活動許可) at the airport counter on Day 1.',
+            'Do not book non-registerable tourist hostels as your move-in address—City Hall needs a fixed address supporting Juminhyo.',
+            'Carry ¥30,000–¥50,000 in cash for your first week; many municipal fees and transit top-ups run cash-first.',
+          ]}
+        />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Your first two weeks in Japan are a strict admin chain: almost every counter asks for the document issued by the step before it. Show up at a bank before visiting City Hall, or visit City Hall with a tourist eSIM and no Japanese phone number, and you get sent home to start over.
+          </p>
+          <p>
+            Follow the exact sequence below to walk into Week 3 with a stamped Residence Card, active voice number, registered address, National Health Insurance card, and working domestic bank account.
+          </p>
+
+          <h2 id="airport-zairyu">1. Airport Arrival &amp; Your Zairyu Card</h2>
+          <p>
+            When entering Japan on a Working Holiday or Student Visa through <strong>Narita, Haneda, Kansai, Chubu, New Chitose, Hiroshima, or Fukuoka</strong>, proceed to the long-term resident lane—never the automated tourist gates. The immigration officer scans your visa and prints your <strong>Zairyu Card (Residence Card)</strong> on the spot with the address field left blank.
+          </p>
+
+          <CalloutBox variant="warning" title="Student Visa Arrivals — Get the 28h Stamp Immediately">
+            <p>
+              Print the 1-page ISA form for <em>Permission to Engage in Activity Other Than That Permitted</em> (資格外活動許可) before boarding your flight and hand it to the officer with your passport. Skipping this at the airport means a second visit to the crowded Tokyo Regional Immigration Bureau later, where processing commonly takes 2–4 weeks. Working Holiday holders do not need this stamp.
+            </p>
+          </CalloutBox>
+
+          <p>
+            Before leaving the terminal, withdraw roughly <strong><span data-jpy="35000">¥35,000</span>–<span data-jpy="50000">¥50,000</span></strong> from a Seven Bank ATM inside arrivals. Even with Apple Wallet Suica ready, small ward-office certificates, coin lockers, and older ramen shops still rely on cash.
+          </p>
+
+          <h2 id="dependency-order">2. The Strict Day 1–14 Dependency Sequence</h2>
+          <ol class="step-list">
+            <li>
+              <strong>Activate your Japanese 070/080/090 voice SIM (Day 1–2):</strong> Pick up your pre-ordered arrival voice SIM at the airport counter or insert it right after checking into your sharehouse. Tourist data-only eSIMs fail bank SMS verification and job applications.
+            </li>
+            <li>
+              <strong>Confirm exact kanji address formatting (Day 2–3):</strong> Copy your building name, ward (<em>-ku</em>), <em>chome</em>, block, and room number directly from your lease or sharehouse welcome sheet. Japanese ward counters match building labels character-for-character.
+            </li>
+            <li>
+              <strong>File your Move-In Notification (転入届) at City Hall (Day 3–10, legal max 14 days):</strong> Bring your passport, Zairyu Card, and tenancy proof to the local municipal office (<em>Kuyakusho</em>). They print your registered address on the back of your Zairyu Card and trigger your <strong>My Number</strong> mail notice.
+            </li>
+            <li>
+              <strong>Enroll in National Health Insurance (NHI) at the same visit (Day 3–10):</strong> Walk to the next counter in the same building to join <em>Kokumin Kenko Hoken</em> (NHI). It covers 70% of standard medical and dental costs immediately. First-year premiums average roughly <strong><span data-jpy="10000">¥10,000</span>/month</strong> in Tokyo, billed by mail/convenience-store slip.
+            </li>
+            <li>
+              <strong>Receive your My Number notification letter (Week 2–3):</strong> The municipality mails your 12-digit My Number notice directly to your registered mailbox. Keep this paper safe—employers and banks ask for it.
+            </li>
+            <li>
+              <strong>Apply for Japan Post Bank (Yucho) (Day 7–14):</strong> Bring your updated Zairyu Card (with printed address), passport, active 070/080/090 number, and student ID (if applicable). Yucho is the primary domestic bank welcoming arrivals under the 6-month residency threshold.
+            </li>
+          </ol>
+
+          <h2 id="ward-office">3. What Actually Happens at City Hall (Kuyakusho)</h2>
+          <p>
+            Budget <strong>2 to 3 hours</strong> for your municipal registration—especially in high-arrival wards like Shinjuku-ku, Shibuya-ku, or Setagaya-ku during late March and early April. Take a numbered ticket at the resident-affairs desk (<em>Jumin-ka</em>) first, then move to the health-insurance desk (<em>Kokumin Kenko Hoken-ka</em>).
+          </p>
+          <p>
+            Buy one printed copy of your <strong>Juminhyo (Residence Certificate)</strong>—typically <strong><span data-jpy="300">¥300</span></strong>—showing your My Number omitted (unless a bank specifically requests it). Employers, mobile carriers, and bike shops sometimes ask for a recent certificate issued within 3 months.
+          </p>
+
+          <CalloutBox variant="street" title="Tokyo Street Note — The National Pension (Nenkin) Slip">
+            <p>
+              Residents aged 20–59 on long-term visas are legally registered for National Pension (<em>Kokumin Nenkin</em>), around <span data-jpy="17500">¥17,500</span>/month at standard full rates. If you are a full-time language-school student with low Japanese income, ask the pension desk immediately about the <strong>Student Payment Special Exception</strong> (<em>Gakusei Nofu Tokurei</em>). Working Holiday holders with low initial earnings can also inquire about income-based partial/full exemptions—never silently ignore sealed envelopes from the pension office.
+            </p>
+          </CalloutBox>
+
+          <h2 id="yucho-bank">4. Opening Japan Post Bank (Yucho) Without Getting Bounced</h2>
+          <p>
+            Major Japanese megabanks (MUFG, SMBC, Mizuho) generally refuse new non-working residents until you have lived in Japan for <strong>6 full months</strong>. Japan Post Bank (<em>Yucho Ginko</em>) is the realistic Day-10 starter account—though note that Yucho enforces a strict transfer limit and restricted overseas remittance features during your first 6 months.
+          </p>
+          <p>
+            Walk into a branch located <strong>near your registered home address or school</strong>—distant branches frequently decline applicants outside their local service zone. Once your account opens, cash cards and passbooks arrive by registered mail within 1–2 weeks, so verify your full romaji name is taped inside/on your sharehouse mailbox.
+          </p>
+
+          <h2 id="admin-matrix">5. Day 1–14 Admin Dependency Matrix</h2>
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Deadline</th>
+                  <th>Requires First</th>
+                  <th>Typical Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Zairyu Card + 28h Stamp</td>
+                  <td>Day 1 (Airport)</td>
+                  <td>Valid visa / COE</td>
+                  <td class="font-mono"><span data-jpy="0">¥0</span> (Free)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">070/080/090 Voice SIM</td>
+                  <td>Days 1–2</td>
+                  <td>Passport + Visa</td>
+                  <td class="font-mono">~<span data-jpy="6500">¥6,500</span> setup + mo plan</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Ward Registration (転入届)</td>
+                  <td>Within 14 days</td>
+                  <td>Zairyu Card + fixed address</td>
+                  <td class="font-mono"><span data-jpy="300">¥300</span> per Juminhyo copy</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">NHI Health Insurance</td>
+                  <td>Same day as ward</td>
+                  <td>Completed move-in form</td>
+                  <td class="font-mono">~<span data-jpy="10000">¥10,000</span>/mo (Yr-1)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Japan Post Bank (Yucho)</td>
+                  <td>Days 7–14</td>
+                  <td>Address on Zairyu + JP phone</td>
+                  <td class="font-mono"><span data-jpy="0">¥0</span> account open</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <AffiliateDisclosure class="mt-6" />
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <PartnerLink id="mobal" ctaText="Order 070/080/090 SIM" />
+            <PartnerLink id="wise" ctaText="Prepare JPY launch funds" />
+          </div>
+          <div class="mt-4">
+            <PartnerLink id="safetywing" ctaText="Bridge flight-to-NHI gap" />
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

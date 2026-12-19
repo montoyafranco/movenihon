@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'working-in-japan-2027-wh-vs-student')!;
+
+const tocItems = [
+  { id: 'wh-vs-student', label: 'WH vs. Student vs. Digital Nomad' },
+  { id: 'student-28h-rule', label: 'Strict 28h Student Work Cap' },
+  { id: 'delivery-and-baito', label: 'Baito, Ski Work & Delivery Apps' },
+  { id: 'tokyo-wages', label: 'Real 2027 Tokyo Hourly Pay' },
+  { id: 'taxes-juminzei', label: 'Income Tax & Year-2 Juminzei' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Does the 28-hour weekly limit apply to Working Holiday visa holders?',
+    answer:
+      'No. Working Holiday visa holders do NOT face the 28-hour/week Student Visa cap. You may work full-time shifts across hospitality, ski resorts, teaching, retail, or permitted freelance contracts—as long as adult entertainment venues (fuzoku) remain strictly excluded and holiday/cultural exchange remains your primary purpose.',
+  },
+  {
+    question: 'How strictly does Immigration enforce the 28-hour Student Visa cap?',
+    answer:
+      'Very strictly. It is a rolling 7-day ceiling across ALL employers combined—never averaged over a month. Employers report annual wages (Gensen Choshuhyo) to your ward office, which makes over-hours clearly visible during visa renewals.',
+  },
+  {
+    question: 'Can Student Visa holders work for food delivery apps like Uber Eats?',
+    answer:
+      'Generally no under blanket permission. Delivery platforms classify riders as independent contractors (gyomu itaku) where hours are hard to prove on payroll slips. Immigration treats blanket 28h permission primarily for regular employment—working app-based delivery without individual ISA permission risks renewal denial.',
+  },
+  {
+    question: 'Why are Working Holiday workers sometimes taxed 20.42% on their first paychecks?',
+    answer:
+      'During the first 12 months, tax rules treat many Working Holiday arrivals staying one year or less as non-residents for income tax purposes, triggering a flat 20.42% withholding on Japanese-source wages. Residents staying >1 year (such as long-term Students or 2-year WH participants) typically follow progressive resident brackets with lower monthly withholding.',
+  },
+  {
+    question: 'When does Year-2 municipal residence tax (Juminzei) actually start?',
+    answer:
+      'Juminzei (~10% of prior calendar year taxable income) is assessed on January 1 and billed starting in June of the following year. If you earned ¥0 in Japan during your first calendar year, Year-1 Juminzei stays near zero—then steps up gradually in Year 2 once your prior-year local income is recorded.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
+
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-8 min-w-0">
+        <GuideBreadcrumbBar slug={guide.slug} category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="work" />
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="official"
+          badgeLabel="Legal Work & Tax Rules · 2027"
+          hideBreadcrumb={true}
+        />
+
+        <QuickSummaryCard
+          metricLabel="Student Cap"
+          metricValue="28 h / week"
+          bullets={[
+            'Working Holiday has NO 28h statutory weekly limit—it supports full-time seasonal, cafe, retail, and teaching shifts.',
+            'Student Visa requires 資格外活動許可 and enforces a strict 28h/week rolling ceiling across all jobs (40h on official school breaks).',
+            'Digital Nomad holders cannot earn wages from Japanese employers inside Japan—only overseas income qualifies.',
+            'Typical 2027 Tokyo entry-level hourly pay runs ¥1,250–¥1,550; Year-2 Juminzei (~10% of prior taxable income) is manageable if planned ahead.',
+          ]}
+        />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Work legality in Japan depends entirely on the visa status stamped on your Zairyu Card—not on how urgently you need rent money. Mixing up Working Holiday freedom with the Student Visa 28-hour rule is one of the fastest ways to jeopardize a visa renewal.
+          </p>
+
+          <h2 id="wh-vs-student">1. Working Holiday vs. Student Visa vs. Digital Nomad</h2>
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Visa Route</th>
+                  <th>Weekly Hours Cap</th>
+                  <th>Permitted Work Types</th>
+                  <th>Prohibited / Restricted</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Working Holiday</td>
+                  <td class="font-mono font-bold text-money-dark">No 28h cap</td>
+                  <td>Baito, cafes, ski/tourism resorts, English teaching, permitted freelance &amp; contractor roles</td>
+                  <td>Adult entertainment (<em>fuzoku</em>), bars/clubs offering hostess or late-night companion services</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Student Visa</td>
+                  <td class="font-mono font-bold text-brand">28h / week max</td>
+                  <td>Standard shift-based part-time work (with 資格外活動許可); 40h/wk on official school breaks</td>
+                  <td><em>Fuzoku</em> ban; rolling 7-day cap across ALL jobs; delivery apps &amp; self-employment restricted</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Digital Nomad</td>
+                  <td class="font-mono font-bold text-slate-700">0h local work</td>
+                  <td>Remote work exclusively for overseas employers / non-Japanese clients (¥10M+/yr income)</td>
+                  <td>Any local Japanese employer payroll or domestic part-time shifts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="student-28h-rule">2. How the Student Visa 28-Hour Rule Actually Works</h2>
+          <p>
+            Under Japan&apos;s Immigration Services Agency (ISA) rules, Student Visa holders holding blanket <em>Shikakugai Katsudo Kyoka</em> (資格外活動許可) may work up to <strong>28 hours in any rolling 7-day window</strong>—not an average of 112 hours per month. Working 35 hours one week and 21 the next violates your status.
+          </p>
+          <p>
+            During official long school vacations (summer/winter breaks defined in the school&apos;s academic calendar), the cap temporarily rises to <strong>40 hours per week</strong> (max 8 hours/day). Always keep written school vacation dates on file before accepting extra shifts.
+          </p>
+
+          <CalloutBox variant="warning" title="Don't Assume Overtime Is Invisible">
+            <p>
+              Japanese employers submit payroll summaries to local tax offices annually. When you apply to renew a Student Visa or switch to a Work Visa, ISA can request your municipal tax certificate (<em>Kazei Shomeisho</em>). If declared annual income vastly exceeds 28h × hourly rate, renewal approvals stall immediately.
+            </p>
+          </CalloutBox>
+
+          <h2 id="delivery-and-baito">3. Baito, Seasonal Work &amp; Delivery Apps</h2>
+          <p>
+            Most newcomers pick one of three work tracks in Tokyo:
+          </p>
+          <ul>
+            <li><strong>Hospitality, konbini &amp; cafes (<em>baito</em>):</strong> Accessible even at JLPT N4–N3 in tourist-heavy wards (Shinjuku, Shibuya, Asakusa). Reliable payslips, clear shift records, and safe for Student Visa renewals.</li>
+            <li><strong>English teaching &amp; tourism/ski seasons:</strong> Higher hourly rates (often <span data-jpy="1600">¥1,600</span>–<span data-jpy="2800">¥2,800</span>/hr for conversational tutoring or winter resort roles in Nagano/Hokkaido). Popular with Working Holiday holders who have full schedule flexibility.</li>
+            <li><strong>Independent-contractor delivery apps (<em>gyomu itaku</em>):</strong> Available to eligible Working Holiday holders under platform verification rules, because WH holders lack the 28h cap. Student Visa holders should generally stick to payroll-documented jobs rather than app delivery platforms unless granted individual ISA permission.</li>
+          </ul>
+
+          <h2 id="tokyo-wages">4. Real 2027 Tokyo Hourly Pay (Gross vs. Net)</h2>
+          <p>
+            Tokyo&apos;s statutory minimum wage floor pushes entry-level city hospitality and retail shifts reliably into the <strong><span data-jpy="1250">¥1,250</span>–<span data-jpy="1550">¥1,550</span>/hour</strong> band, with late-night shifts (22:00–05:00) legally adding a <strong>+25% surcharge</strong>.
+          </p>
+          <p>
+            Model that against monthly living costs using our <a href="/tokyo-budget-calculator">2027 Tokyo Budget Calculator</a>:
+          </p>
+          <ul>
+            <li><strong>Student at 20 h/week × ¥1,300:</strong> ~<span data-jpy="112580">¥112,580</span>/mo gross — leaves a real gap against a balanced <span data-jpy="156000">¥156,000</span> sharehouse budget.</li>
+            <li><strong>Student at max 28 h/week × ¥1,350:</strong> ~<span data-jpy="163674">¥163,674</span>/mo gross — roughly breaks even on basics before taxes, with zero room for tuition.</li>
+            <li><strong>Working Holiday at 38 h/week × ¥1,350:</strong> ~<span data-jpy="222129">¥222,129</span>/mo gross — comfortably covers balanced Tokyo living plus savings if withholding stays managed.</li>
+          </ul>
+
+          <h2 id="taxes-juminzei">5. Income Tax Withholding &amp; Year-2 Juminzei (Without the Drama)</h2>
+          <p>
+            Taxes in Japan feel confusing mostly because two different systems bill on different clocks:
+          </p>
+          <ul>
+            <li><strong>National Income Tax (<em>Shotokuzei</em>):</strong> Withheld from each paycheck. Working Holiday participants staying 1 year or less are frequently categorized as <em>non-residents</em> for tax purposes and withheld at a flat <strong>20.42%</strong> on Japanese wages. Long-term residents (&gt;1 year, including most Student Visa holders) use lower progressive brackets—and often receive small refunds after year-end adjustment (<em>Nenmatsu Chosei</em>) or filing <em>Kakutei Shinkoku</em>.</li>
+            <li><strong>Municipal Residence Tax (<em>Juminzei</em>):</strong> Roughly <strong>10% of prior calendar year taxable income</strong> (plus a modest flat per-capita amount), assessed only if you are a registered resident on January 1. That is why Year 1 stays near zero—you earned ¥0 in Japan the year before—and why Year 2 introduces manageable monthly/quarterly bills starting every June.</li>
+          </ul>
+
+          <CalloutBox variant="math" title="Calm Year-2 Planning Rule">
+            <p>
+              Set aside roughly <strong>8–10% of any net Japanese income</strong> earned during your first calendar year if you plan to remain past January 1 of Year 2. That simple buffer removes any surprise when the green municipal Juminzei slips arrive in June—turning an infamous Tokyo shock into a predictable bill.
+            </p>
+          </CalloutBox>
+
+          <AffiliateDisclosure class="mt-6" />
+          <div class="mt-4">
+            <PartnerLink id="wise" ctaText="Transfer savings cleanly while job-hunting" />
+          </div>
+        </div>
+
+        <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
