@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'tax-free-shopping-japan-2027')!;
+
+const tocItems = [
+  { id: 'residents-excluded', label: 'Why Zairyu Card Residents Do NOT Qualify' },
+  { id: 'nov-2026-reform', label: 'Nov 2026 Reform: Airport Refunds' },
+  { id: 'airport-steps', label: 'Scan Before Checking Luggage' },
+  { id: 'resident-alternatives', label: 'Smart Discounts for Residents' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Do Working Holiday or Student Visa holders qualify for Tax-Free shopping in Japan?',
+    answer:
+      'No. Tax-Free shopping applies exclusively to temporary short-term visitors (stays under 6 months, typically tourists). Once you enter on a Zairyu Card for Working Holiday, study, or work exceeding 6 months, you are a Japanese resident and pay the standard 10% consumption tax.',
+  },
+  {
+    question: 'How does the November 1, 2026 Tax-Free airport refund reform work?',
+    answer:
+      'Instead of deducting 10% at the shop register, short-term visitors pay the full tax-inclusive price upfront, register purchases with their passport, and receive the 10% refund only after scanning their passport at an airport Customs Tax-Free Kiosk before departure.',
+  },
+  {
+    question: 'Are sealed plastic Tax-Free bags and the ¥500,000 consumables cap gone?',
+    answer:
+      'Yes. The November 2026 reform eliminates mandatory sealed plastic bags and unifies consumables (snacks, cosmetics, OTC medicine) with general goods (electronics, clothes) without the former ¥500,000 daily consumables ceiling. You still must spend at least ¥5,000 before tax per store/day and export items unused within 90 days.',
+  },
+  {
+    question: 'What happens if I check in my suitcase before scanning at the Customs Kiosk?',
+    answer:
+      'If customs flags your passport for random or high-value inspection (red light) and your purchases are already in the aircraft cargo hold, you cannot present them for verification—and you lose the 10% refund entirely. Always scan BEFORE bag drop.',
+  },
+  {
+    question: 'Where can Working Holiday residents save money without Tax-Free?',
+    answer:
+      'Use free store Point Cards at Bic Camera and Yodobashi Camera (often up to 10% back in points), Don Quijote’s Jonetz house brand, Matsumoto Kiyoshi / Sundrug for daily pharmacy items, Mercari and Amazon JP, plus 2nd STREET and Book Off Super Bazaar for clothing and electronics.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
+
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="min-w-0 lg:col-span-8">
+        <GuideBreadcrumbBar slug={guide.slug} category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="living" />
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="official"
+          badgeLabel="JTA / NTA Reform · Nov 2026"
+          hideBreadcrumb={true}
+        />
+
+        <QuickSummaryCard
+          metricLabel="Resident Eligibility"
+          metricValue="Not Eligible (10%)"
+          bullets={[
+            'Zairyu Card holders (>6 months: WH, Student, Work) do NOT qualify for Tax-Free—only short-term visitors (<6 months) do.',
+            'Since Nov 1, 2026, short-term visitors pay full price in store and claim the 10% refund after airport customs verification.',
+            'Sealed plastic bags and the ¥500,000 consumables cap are eliminated; minimum remains ¥5,000 pre-tax per store/day.',
+            'Residents beat tourist pricing via Bic Camera/Yodobashi Point Cards, Donki Jonetz, Mercari, and 2nd STREET.',
+          ]}
+        />
+
+        <div class="guide-prose mt-6">
+          <CalloutBox variant="warning" title="Critical Rule: Zairyu Card Residents Do NOT Qualify">
+            <p>
+              If you entered Japan on a <strong>Working Holiday Visa, Student Visa, or Work Visa (&gt;6 months)</strong> and hold a <strong>Zairyu Card</strong>, you are a Japanese resident—you <strong>cannot</strong> claim Tax-Free shopping. Presenting your passport as if you were a short-term tourist is a tax and customs violation. Use the resident alternatives below instead.
+            </p>
+          </CalloutBox>
+
+          <h2 id="residents-excluded">1. Who Still Qualifies (And Who Doesn&apos;t)</h2>
+          <p>
+            This guide matters to Working Holiday and Student residents for two practical reasons: (1) avoiding accidental tax violations at checkout, and (2) knowing the exact rules when family or friends visit you in Tokyo after the <strong>November 1, 2026</strong> reform.
+          </p>
+          <ul>
+            <li><strong>Short-term visitors (&lt;6 months, Temporary Visitor stamp):</strong> Eligible for Tax-Free refunds.</li>
+            <li><strong>Working Holiday / Student / Work Visa holders (Zairyu Card &gt;6 months):</strong> Not eligible. Always pay the standard 10% consumption tax (8% on takeaway food and groceries).</li>
+            <li><strong>Japanese citizens living abroad:</strong> Only under strict 2-year overseas residency proof documentation—verify directly with the Japan Tourism Agency (JTA).</li>
+          </ul>
+
+          <h2 id="nov-2026-reform">2. What Changed on November 1, 2026</h2>
+          <p>
+            To curb illegal domestic resale of duty-free goods, Japan replaced instant in-store tax discounts with an <strong>Airport Refund</strong> system on November 1, 2026:
+          </p>
+
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Old System (Through Oct 2026)</th>
+                  <th>Current System (From Nov 1, 2026)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">When you get 10% back</td>
+                  <td>Instant discount at the shop register</td>
+                  <td>Pay full price in store; refund issued at exit after customs check</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Sealed plastic bags</td>
+                  <td>Mandatory for snacks, cosmetics, OTC meds</td>
+                  <td>Abolished—pack items normally inside luggage</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">¥500k consumables cap</td>
+                  <td>Separate categories w/ ¥500,000 daily cap</td>
+                  <td>Unified into one single rule without the ¥500k cap</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Minimum spend</td>
+                  <td>¥5,000 pre-tax (same store, same day)</td>
+                  <td>Unchanged: ¥5,000 pre-tax (same store, same day)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Export deadline</td>
+                  <td>Unused consumables taken out</td>
+                  <td>All items exported unused within 90 days</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="airport-steps">3. Visiting Family/Friends? Scan Before Checking Luggage</h2>
+          <ol class="step-list">
+            <li>
+              <strong>Arrive 3 hours early (Narita, Haneda, Kansai):</strong> Pack Tax-Free purchases where an inspector can reach them quickly. Keep factory seals intact until leaving Japan.
+            </li>
+            <li>
+              <strong>Scan passport / Visit Japan Web QR BEFORE bag drop:</strong> Stop at the automated <em>Customs Tax-Free Kiosk</em> in the departures hall <strong>before</strong> handing checked bags to the airline counter.
+            </li>
+            <li>
+              <strong>Green Light vs. Red Light:</strong> Green approves your export automatically—drop your bag and collect your refund via your linked card, e-wallet, or designated airport counter. Red triggers physical inspection; if any receipted item is missing or already checked in cargo, the 10% refund is denied.
+            </li>
+          </ol>
+
+          <h2 id="resident-alternatives">4. Smart Shopping Alternatives for Residents (Beat the 10% Tax)</h2>
+          <p>
+            Living in Japan gives you access to discounts tourists rarely tap:
+          </p>
+
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Chain / Platform</th>
+                  <th>Best For</th>
+                  <th>How Residents Save</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-recommended">
+                  <td class="font-bold text-ink">Bic Camera / Yodobashi</td>
+                  <td>Electronics, cables, rice cookers, cameras</td>
+                  <td>Free <strong>Point Card</strong> earns up to <strong>10% back in points</strong> for future buys</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Don Quijote (Donki)</td>
+                  <td>Suitcases, snacks, late-night essentials</td>
+                  <td><em>Jonetz</em> house brand beats standard retail prices (watch voltage: 100V)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Matsumoto Kiyoshi / Sundrug</td>
+                  <td>Sunscreen, skincare, OTC medicine</td>
+                  <td>Residential-ward Sundrug branches undercut central tourist drugstores</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Mercari &amp; Amazon JP</td>
+                  <td>Used gear, home basics, books</td>
+                  <td>Often cheaper than retail after domestic shipping—requires JP address &amp; card/konbini pay</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">2nd STREET / Book Off</td>
+                  <td>Winter jackets, apparel, small appliances</td>
+                  <td>Near-mint items at 30%–60% below new retail</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <CalloutBox variant="tip" title="Daily Food & Living Savings Go Even Further">
+            <p>
+              Pair these shopping strategies with our <a href="/guides/cheap-living-tokyo-street-hacks">Cheap Living Tokyo Street Hacks</a> guide—supermarket <em>waribiki</em> hours save residents far more every month than a one-time 10% Tax-Free rebate ever could.
+            </p>
+          </CalloutBox>
+        </div>
+
+        <AffiliateDisclosure class="mt-6 mb-3" />
+        <div class="mb-6 max-w-md">
+          <PartnerLink id="wise" ctaText="Pay JPY cleanly with Wise debit card" />
+        </div>
+
+        <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

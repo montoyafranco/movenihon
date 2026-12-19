@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import IncomeTaxSimulator from '../../components/IncomeTaxSimulator.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'japan-taxes-juminzei-pension')!;
+
+const tocItems = [
+  { id: 'withholding-2042', label: '20.42% Non-Resident vs. Resident Tax' },
+  { id: 'kakutei-shinkoku', label: 'Uber Eats & Kakutei Shinkoku' },
+  { id: 'juminzei-year2', label: 'Year-2 Juminzei (Jan 1 Rule)' },
+  { id: 'furusato-nozei', label: 'Furusato Nozei Explained Simply' },
+  { id: 'pension-menjo', label: 'Pension, Menjo & Lump-Sum Refund' },
+  { id: 'income-tax-simulator', label: 'Interactive Income & Tax Simulator' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Why did my first Working Holiday paycheck deduct exactly 20.42%?',
+    answer:
+      'Japan’s National Tax Agency (NTA) classifies arrivals staying less than one full year (such as a standard 1-year Working Holiday) as Non-Residents for income tax purposes (Hikyojusha). Non-residents face a flat 20.42% withholding on Japanese-source salary without personal deductions.',
+  },
+  {
+    question: 'Will I owe municipal residence tax (Juminzei) during Year 1?',
+    answer:
+      'No. Juminzei is calculated on your prior calendar year’s net Japanese income and billed starting in June only if you held a registered address (Juminhyo) on January 1. Most newcomers earn ¥0 in Japan the year before arriving, so Year-1 Juminzei is ¥0.',
+  },
+  {
+    question: 'If I leave Japan before December 31 with Tenshutsu-todoke, do I pay next year’s Juminzei?',
+    answer:
+      'No. Juminzei liability is locked on January 1. If you submit your moving-out notice (Tenshutsu-todoke) and depart Japan permanently before December 31, the June billing cycle for the following year does not apply to you.',
+  },
+  {
+    question: 'Do Uber Eats riders have to file Kakutei Shinkoku?',
+    answer:
+      'Usually yes if net profit (gross payouts minus deductible expenses like e-bike, thermal bag, phone mount, and work-share mobile plan) exceeds ¥480,000/year as your sole income, or ¥200,000/year alongside a primary payroll job. Filing runs February 16 to March 15.',
+  },
+  {
+    question: 'What happens if I ignore Kokumin Nenkin pension bills instead of applying for Menjo?',
+    answer:
+      'Do not ignore them. Unpaid pension slips (~¥17,000/month) accumulate delinquency records that can block future visa renewals or permanent residency and trigger collection letters. Apply at City Hall for the low-income exemption (Menjo) right after moving in.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
+
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="min-w-0 lg:col-span-8">
+        <GuideBreadcrumbBar slug={guide.slug} category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="work" />
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="official"
+          badgeLabel="NTA & Nenkin Rules · 2027"
+          hideBreadcrumb={true}
+        />
+
+        <QuickSummaryCard
+          metricLabel="Non-Resident Rate"
+          metricValue="20.42% Flat"
+          bullets={[
+            'Year 1 Working Holiday workers staying ≤1 year are often withheld 20.42%; long-term residents (>1 year) follow progressive brackets from 5.105%.',
+            'Juminzei (~10% of prior taxable income) is ¥0 in Year 1 and only bills in June if registered on January 1 and above the ~¥930k–¥1M floor.',
+            'Independent riders (Uber Eats) file Kakutei Shinkoku (Feb 16–Mar 15) and deduct real gear receipts (Keihi).',
+            'Never ignore Kokumin Nenkin pension slips (~¥17,000/mo)—request the Menjo exemption at your ward office.',
+          ]}
+        />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Japanese taxes look intimidating on social media mostly because two separate calendars—<strong>national income tax</strong> and <strong>municipal residence tax (Juminzei)</strong>—bill at different times. Once you understand those two clocks, the math is straightforward.
+          </p>
+
+          <CalloutBox variant="street" title="Educational Overview — Not Licensed Tax Advice (税理士)">
+            <p>
+              This guide summarizes standard National Tax Agency (NTA) and municipal rules for relocating workers and students. For high incomes, cross-border business structures, or complex treaty claims, confirm directly with a licensed Japanese tax accountant (<em>Zeirishi</em>) or your local tax office (<em>Zeimusho</em>).
+            </p>
+          </CalloutBox>
+
+          <h2 id="withholding-2042">1. Reading Your Payslip (Kyuyo Meisai): 20.42% vs. Resident Brackets</h2>
+          <p>
+            On your first paycheck (<em>kyuyo meisai</em>), check the income tax line (<em>shotokuzei</em>). Japan determines withholding rate strictly by expected length of stay:
+          </p>
+
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>NTA Status</th>
+                  <th>Who Typically Qualifies</th>
+                  <th>Withholding on Wages</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Non-Resident (<em>Hikyojusha</em>)</td>
+                  <td>Expected stay <strong>under 1 year</strong> (standard 1-year WH without contract &gt;1 year)</td>
+                  <td class="font-mono font-bold text-brand">20.42% flat on gross salary</td>
+                </tr>
+                <tr class="row-recommended">
+                  <td class="font-bold text-ink">Resident (<em>Kyojusha</em>)</td>
+                  <td>Expected stay <strong>over 1 year</strong> (2-year Student, Work Visa, 2-year WH path)</td>
+                  <td class="font-mono font-bold text-money-dark">5.105%+ progressive after deductions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <strong>Street reality on payroll Column Kō (甲欄):</strong> Some part-time employers enroll newcomers under the standard resident payroll table after collecting the <em>Fuyo Kojo-to Shinkokusho</em> form. Under Column Kō, monthly taxable wages below <strong><span data-jpy="88000">¥88,000</span></strong> see <strong>¥0</strong> monthly income tax withheld. Conversely, if you switch from Working Holiday to a multi-year Work Visa and HR forgets to stop deducting 20.42%, hand them your updated Zairyu Card and ask to shift to Column Kō immediately.
+          </p>
+
+          <h2 id="kakutei-shinkoku">2. Uber Eats &amp; Freelancers: Kakutei Shinkoku (Feb 16 – Mar 15)</h2>
+          <p>
+            Platform delivery riders (<a href="/guides/uber-eats-japan-2027">Uber Eats Japan</a>, Wolt, Rocket Now) and freelancers are classified as sole proprietors (<em>Kojin Jigyonushi</em>). Platforms withhold <strong>¥0</strong> per payout, so you must self-file between <strong>February 16 and March 15</strong> if your <strong>net profit</strong> (gross income minus business expenses) exceeds:
+          </p>
+          <ul>
+            <li><strong><span data-jpy="480000">¥480,000</span>/year</strong> if delivery/freelancing is your only Japanese income.</li>
+            <li><strong><span data-jpy="200000">¥200,000</span>/year</strong> if you also hold a primary salaried job or regular <em>baito</em>.</li>
+          </ul>
+          <p>
+            <strong>White (<em>Shiroiro</em>) vs. Blue (<em>Aoiro</em>) filing:</strong> Most 1-year Working Holiday movers use simple White Filing—just track income and receipts (<em>ryoshusho</em>) in a spreadsheet. If staying long term, applying in advance for Blue Filing with double-entry bookkeeping (e.g., Freee or Money Forward) unlocks up to an extra <strong><span data-jpy="650000">¥650,000</span></strong> deduction via e-Tax, cutting income tax, Year-2 Juminzei, and NHI premiums simultaneously.
+          </p>
+          <p>
+            <strong>Deductible expenses (<em>Keihi</em>) to keep receipts for:</strong> bicycle/e-bike purchase or rental, spare battery, repairs, thermal bag, phone mount, powerbank, rain gear, helmet, and the work-use share of your mobile plan.
+          </p>
+
+          <h2 id="juminzei-year2">3. Year-2 Juminzei Without the Panic (The January 1 Rule)</h2>
+          <p>
+            Juminzei (~<strong>10%</strong> of prior calendar year taxable income plus roughly <strong><span data-jpy="5000">¥5,000</span></strong> flat per-capita levy) is often called the "Year-2 tax shock"—but most 1-year Working Holiday travelers never actually receive a slip for four simple reasons:
+          </p>
+          <ul>
+            <li><strong>The January 1 snapshot:</strong> You only owe next year&apos;s Juminzei if you still hold a registered address (<em>Juminhyo</em>) in Japan on <strong>January 1</strong>. Leave permanently with <em>Tenshutsu-todoke</em> before December 31 and no June bill is generated.</li>
+            <li><strong>Exempt income floor:</strong> Most Tokyo wards waive Juminzei when prior-year earnings fall below roughly <strong><span data-jpy="930000">¥930,000</span>–<span data-jpy="1000000">¥1,000,000</span></strong>.</li>
+            <li><strong>Automatic payroll split (<em>Tokubetsu Choshu</em>):</strong> Full-time employees staying past Year 1 pay in 12 quiet monthly deductions from June to May.</li>
+            <li><strong>Paper slips (<em>Futsu Choshu</em>):</strong> Independent riders, students switching visas, or workers who leave a company mid-year receive 4 quarterly slips in June (due June, August, October, and January). Simply park 8–10% of net earnings aside and pay cleanly.</li>
+          </ul>
+
+          <h2 id="furusato-nozei">4. Furusato Nozei (Only Worth It for Fiscal Residents)</h2>
+          <p>
+            If you become a fiscal resident owing Juminzei next year, <strong>Furusato Nozei</strong> redirects part of your tax bill to rural Japanese municipalities for a flat <strong><span data-jpy="2000">¥2,000</span></strong> net fee in exchange for local goods (rice, fruit, wagyu, or household staples worth ~30% of the donation). Use Rakuten Furusato Nozei, Satoful, or Furunavi calculators to stay below your cap, and file up to 5 municipalities via One-Stop Exception. <strong>Skip it in Year 1</strong> if you are leaving before January 1 or staying on flat 20.42% non-resident status—you will get zero credit back.
+          </p>
+
+          <h2 id="pension-menjo">5. National Pension (Kokumin Nenkin), Menjo &amp; Lump-Sum Refunds</h2>
+          <p>
+            Residents aged 20–59 are automatically enrolled in <strong>Kokumin Nenkin</strong> (~<strong><span data-jpy="17000">¥17,000</span>–<span data-jpy="17510">¥17,510</span>/month</strong>) unless covered by company pension (<em>Kosei Nenkin</em>). If you just landed with zero prior-year Japanese income, go to your ward office pension desk with your Zairyu Card and request the <strong>Full Low-Income Exemption (<em>Zengaku Menjo</em>)</strong>. Renew it every July if staying on—never throw sealed blue envelopes in the trash.
+          </p>
+          <p>
+            If you actually <strong>paid</strong> into Kokumin Nenkin or Kosei Nenkin for <strong>6+ months</strong> (exempt <em>Menjo</em> months do not count), you can claim a <strong>Lump-sum Withdrawal (<em>Dattai Ichijikin</em>)</strong> within 2 years after leaving Japan and deregistering your address. Note that Kosei Nenkin refunds withhold 20.42%—appoint a trusted Japanese-resident Tax Representative (<em>Nozei Kanrinin</em>) before leaving to reclaim that withheld slice via Wise or a local bank account.
+          </p>
+        </div>
+
+        <IncomeTaxSimulator defaultMode="baito" id="income-tax-simulator" />
+
+        <AffiliateDisclosure class="mt-6 mb-3" />
+        <div class="mb-6 max-w-md">
+          <PartnerLink id="wise" ctaText="Receive JPY savings or refunds cleanly" />
+        </div>
+
+        <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

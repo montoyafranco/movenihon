@@ -11,6 +11,7 @@ import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
+import CounterModeCard from '../../components/CounterModeCard.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
@@ -21,8 +22,35 @@ const tocItems = [
   { id: 'nhi-mandatory', label: 'National Health Insurance (NHI): Mandatory for >3 Months' },
   { id: 'year1-vs-year2', label: 'What NHI Costs in Year 1 vs. Year 2' },
   { id: 'what-nhi-misses', label: 'What NHI Does NOT Cover (Flights, Repatriation & Gap Weeks)' },
+  { id: 'bringing-medications', label: 'Bringing Medications into Japan (Yunyu Kakunin-sho)' },
+  { id: 'clinic-counter-cards', label: 'Show-at-the-Counter: Clinic & Pharmacy' },
   { id: 'travel-insurance-fit', label: 'Where Travel Medical Cover Fits (And Digital Nomad Rules)' },
   { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const healthCounterCards = [
+  {
+    id: 'clinic-nhi',
+    tag: 'Local Clinic · Reception',
+    title: 'First Visit With National Health Insurance (初診)',
+    japaneseMain: '初めてです。国民健康保険証を持っています。',
+    romaji: 'Hajimete desu. Kokumin Kenkō Hokenshō o motte imasu.',
+    japaneseExtra: '英語が話せる先生はいらっしゃいますか？',
+    englishMeaning:
+      '"It is my first visit. I have my National Health Insurance card. Is there a doctor who speaks English?"',
+    copyText: '初めてです。国民健康保険証を持っています。',
+  },
+  {
+    id: 'pharmacy-okusuri',
+    tag: 'Pharmacy · Chozai Yakkyoku',
+    title: 'Prescription Pickup & Okusuri Techo (処方箋)',
+    japaneseMain: '処方箋をお願いします。お薬手帳はありません。',
+    romaji: 'Shohōsen o onegaishimasu. Okusuri techō wa arimasen.',
+    japaneseExtra: 'アレルギーはありません。ジェネリック医薬品でも大丈夫です。',
+    englishMeaning:
+      '"Here is my prescription, please. I do not have a medicine notebook yet. I have no allergies and generic medicine is fine."',
+    copyText: '処方箋をお願いします。お薬手帳はありません。ジェネリック医薬品でも大丈夫です。',
+  },
 ];
 
 const faqs: FaqItem[] = [
@@ -165,7 +193,35 @@ const faqs: FaqItem[] = [
             </table>
           </div>
 
-          <h2 id="travel-insurance-fit">4. Where Travel Medical Cover Fits (And Digital Nomad Rules)</h2>
+          <h2 id="bringing-medications">4. Bringing Medications into Japan: Limits, Yunyu Kakunin-sho &amp; Customs Reality</h2>
+          <p>
+            MHLW pharmaceutical import rules apply equally to <strong>every traveler entering Japan</strong>—short-term visitors, students, and Working Holiday arrivals alike. Without advance paperwork, personal-use limits are:
+          </p>
+          <ul>
+            <li><strong>Prescription medicine:</strong> Up to <strong>1 month</strong> supply.</li>
+            <li><strong>Over-the-counter (OTC) &amp; external use</strong> (creams, eye drops, patches): Up to <strong>2 months</strong> supply (max 24 units per item type).</li>
+            <li><strong>Multiple asthma inhalers / pre-filled autoinjectors / &gt;1 month Rx:</strong> Apply online (100% free) for a <strong>Yunyu Kakunin-sho</strong> import certificate via <a href="https://impconf.mhlw.go.jp/" target="_blank" rel="noopener noreferrer">impconf.mhlw.go.jp</a> <strong>2–4 weeks before flying</strong> with an English prescription and flight itinerary.</li>
+          </ul>
+
+          <CalloutBox variant="warning" title="Zero-Tolerance Red Zone — Never Pack These Without Checking Ingredients">
+            <p>
+              Check active generic ingredients in English, not just brand names. Japan enforces strict zero tolerance on amphetamines/stimulants (such as <strong>Adderall</strong>, illegal even with a foreign prescription), cold/flu meds containing high concentrations of <strong>pseudoephedrine</strong> or <strong>codeine</strong>, <strong>narcotics</strong> (separate Narcotics Control Department approval required via <a href="https://www.ncd.mhlw.go.jp/en/application2.html" target="_blank" rel="noopener noreferrer">ncd.mhlw.go.jp</a>), and any product containing <strong>THC traces</strong> (be cautious with CBD oils). Always keep medicine in original factory blisters with a copy of your English prescription.
+            </p>
+          </CalloutBox>
+
+          <p>
+            <strong>Practical clinic &amp; emergency numbers in Tokyo:</strong> Start at a local neighborhood clinic (<em>Kuriniiku</em>) rather than walking straight into a large hospital without a referral letter (<em>Shokaijo</em>), or you face a non-insured <strong>Sentei Ryo</strong> surcharge of <strong><span data-jpy="7700">¥7,700</span>–<span data-jpy="11000">¥11,000</span></strong>. Save <strong>Himawari</strong> (<code>03-5285-8181</code>, daily 09:00–20:00 multilingual Tokyo doctor finder), <strong>#7119</strong> (24/7 nurse triage line), and <strong>119</strong> (free state ambulance for true emergencies).
+          </p>
+
+          <div id="clinic-counter-cards" class="scroll-mt-24">
+            <CounterModeCard
+              heading="Show-at-the-Counter: Clinic & Pharmacy"
+              intro="Keep these cards ready for your first doctor visit in Japan—tap Full Screen to show reception."
+              cards={healthCounterCards}
+            />
+          </div>
+
+          <h2 id="travel-insurance-fit">5. Where Travel Medical Cover Fits (And Digital Nomad Rules)</h2>
           <p>
             For <strong>Working Holiday and Student Visa movers</strong>, flexible subscription cover like SafetyWing makes sense specifically for your flight over, emergency repatriation protection, and the initial weeks before you finish ward registration and receive your NHI card/MyNumber link. Once you are settled and enrolled in NHI, cancel ongoing travel subscriptions if you no longer need evacuation or side-trip coverage—never pay for two overlapping policies by accident.
           </p>

@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import GuideBreadcrumbBar from '../../components/GuideBreadcrumbBar.astro';
+import PassportContextBar from '../../components/PassportContextBar.astro';
+import GuideHeader from '../../components/GuideHeader.astro';
+import GuideMobileToc from '../../components/GuideMobileToc.astro';
+import GuideNextPrev from '../../components/GuideNextPrev.astro';
+import GuideSidebarAside from '../../components/GuideSidebarAside.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
+import CalloutBox from '../../components/CalloutBox.astro';
+import PartnerLink from '../../components/PartnerLink.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { GUIDES } from '../../data/guides';
+import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
+
+const guide = GUIDES.find((g) => g.slug === 'cheap-living-tokyo-street-hacks')!;
+
+const tocItems = [
+  { id: 'supermarkets-waribiki', label: 'Supermarkets & Waribiki Stickers' },
+  { id: 'budget-dining', label: 'Saizeriya, Matsuya & Sushiro' },
+  { id: 'karaoke-sento-parks', label: 'Utahiroba Karaoke, Sento & Parks' },
+  { id: 'second-hand', label: '2nd STREET, Hard Off & Daiso' },
+  { id: 'budget-wards', label: 'Affordable Tokyo Wards (.city-grid)' },
+  { id: 'tourist-vs-street', label: 'Tourist Mode vs. Street Mode' },
+  { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What time do Tokyo supermarkets put out 50% OFF (hangaku) stickers?',
+    answer:
+      'Most neighborhood chains (Life, Seiyu, Summit, Maruetsu) apply 20%–30% OFF waribiki stickers between 19:00 and 19:30 on bentos, karaage, salads, and sushi, then drop remaining trays to 50% OFF (hangaku / 半額) between 20:00 and 21:00 prior to closing.',
+  },
+  {
+    question: 'Can you bring your own supermarket food and drinks into Utahiroba karaoke?',
+    answer:
+      'Yes. Utahiroba allows mochikomi (bringing outside food and drinks). Register in the official Uta-hiro app before entering for discounted member or Free Time rates, enjoy the included soft-drink bar, and ask reception for free glasses of ice.',
+  },
+  {
+    question: 'How much does a full meal and drink bar cost at Saizeriya?',
+    answer:
+      'A classic Peperoncino pasta (~¥300) or Milano Doria (~¥300) paired with the unlimited espresso, tea, and soda Drink Bar (~¥200 with a main dish) totals roughly ¥500–¥600—cheaper than a single specialty coffee in Shibuya.',
+  },
+  {
+    question: 'Is street drinking allowed in Tokyo parks?',
+    answer:
+      'Neighborhood parks (koen) generally allow quiet drinks if you carry all trash home and keep voices low at night. However, avoid public street drinking in restricted nightlife zones with active municipal bans such as central Shibuya and designated Shinjuku blocks.',
+  },
+  {
+    question: 'Which Tokyo wards keep rent lowest without isolating you from central lines?',
+    answer:
+      'Adachi-ku (Kita-Senju, Ayase, Takenotsuka), Nerima-ku, and Itabashi / Kita-ku reliably keep private sharehouse rooms around ¥48,000–¥65,000/month with fast direct metro or JR access into Shinjuku, Ikebukuro, and Ueno.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | MoveNihon`}
+  description={guide.summary}
+  isGuide={true}
+  publishedAt={guide.datePublished}
+  modifiedAt={guide.dateModified}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides' },
+    { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqs)]}
+>
+  <ReadingProgress />
+  <GuideMobileToc items={tocItems} />
+
+  <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <article class="min-w-0 lg:col-span-8">
+        <GuideBreadcrumbBar slug={guide.slug} category={guide.category} shortTitle={guide.shortTitle} />
+        <PassportContextBar guideTopic="budget" />
+        <GuideHeader
+          title={guide.title}
+          summary={guide.summary}
+          category={guide.category}
+          readTime={guide.readTime}
+          verifiedDate={guide.dateModified}
+          badgeType="street"
+          badgeLabel="Tokyo Local Playbook · 2027"
+          hideBreadcrumb={true}
+        />
+
+        <QuickSummaryCard
+          metricLabel="Daily Spend Gap"
+          metricValue="~¥2,500 vs ¥11k+"
+          bullets={[
+            'Stop buying daily groceries at konbini (35–60% markup)—use Gyomu Super, OK Store, MyBasket, and post-19:30 waribiki stickers.',
+            'Saizeriya (~¥500–¥600 pasta + unlimited Drink Bar) and Matsuya/Sukiya (~¥450–¥650) replace ¥2,000+ tourist lunches.',
+            'Utahiroba karaoke permits outside food/drinks (mochikomi) plus free ice cups and app member pricing.',
+            'Living in Adachi-ku, Nerima-ku, or Itabashi/Kita-ku cuts rent by ¥25,000–¥40,000/mo vs. central wards.',
+          ]}
+        />
+
+        <div class="guide-prose mt-6">
+          <p>
+            Tokyo has a reputation for draining savings, yet newcomers living like locals spend dramatically less than visitors stuck in Shibuya restaurants and convenience stores. Drop tourist habits in Week 1 and your monthly cushion stretches twice as far.
+          </p>
+
+          <h2 id="supermarkets-waribiki">1. Supermarkets First &amp; Evening Waribiki Stickers</h2>
+          <p>
+            7-Eleven, Lawson, and FamilyMart are unbeatable at 2:00 a.m., but doing everyday grocery runs there adds a quiet <strong>35%–60% markup</strong>. A 500 ml bottle costing ¥170 at a konbini sits at ¥90–¥110 inside a real supermarket:
+          </p>
+          <ul>
+            <li><strong>Gyomu Super (業務スーパー):</strong> Public warehouse chain—lowest prices on frozen food, udon, rice, sauces, and bulk drinks.</li>
+            <li><strong>OK Store (オーケー):</strong> Razor-thin margins on meat, dairy, and ready-to-eat meals. Pay a one-time ~¥200 cash membership card to knock an extra ~3% off groceries.</li>
+            <li><strong>MyBasket, Life &amp; Seiyu:</strong> Reliable neighborhood supermarkets (many Seiyu branches stay open late or 24h) stocked for quick weekday dinners.</li>
+            <li><strong><em>Waribiki</em> (割引) &amp; <em>Hangaku</em> (半額):</strong> Between <strong>19:00 and 19:30</strong>, staff apply 20%–30% OFF yellow stickers to fresh bentos, karaage, and sushi. By <strong>20:00–21:00</strong>, remaining boxes drop to <strong>50% OFF</strong>—turning a ¥600 dinner into ¥300.</li>
+          </ul>
+
+          <h2 id="budget-dining">2. Fast, Hot Meals Under ¥650: Saizeriya, Matsuya &amp; Sushiro</h2>
+          <ul>
+            <li><strong>Saizeriya (サイゼリヤ):</strong> The undisputed resident staple. Pair a Peperoncino pasta (~<span data-jpy="300">¥300</span>) or Milano Doria (~<span data-jpy="300">¥300</span>) with the unlimited espresso, cappuccino, tea, and soda <strong>Drink Bar (~<span data-jpy="200">¥200</span>)</strong> for a <strong>~<span data-jpy="500">¥500</span>–<span data-jpy="600">¥600</span></strong> warm meal and off-peak work table.</li>
+            <li><strong>Matsuya, Sukiya &amp; Yoshinoya:</strong> Counter-style beef bowls (<em>gyudon</em>), curry, and breakfast sets for <strong><span data-jpy="450">¥450</span>–<span data-jpy="650">¥650</span></strong> with free hot tea and fast service.</li>
+            <li><strong>Sushiro / Kura Sushi / Hama Sushi:</strong> Conveyor-belt sushi starting around <strong><span data-jpy="120">¥120</span>–<span data-jpy="150">¥150</span> per plate</strong> with free hot water and matcha powder at every seat. Seven to ten plates keep dinner around ¥1,000–¥1,500—book a slot in the app to skip Friday lines.</li>
+          </ul>
+
+          <h2 id="karaoke-sento-parks">3. Utahiroba Karaoke, Super Sentos &amp; Recovery Drinks</h2>
+          <p>
+            Social nights do not require ¥800 bar pours plus mandatory <em>otoshi</em> table charges:
+          </p>
+          <ul>
+            <li><strong>Utahiroba (ウタヒロバ):</strong> Download the official <em>Uta-hiro</em> app before checking in for member rates and multi-hour <strong>Free Time</strong> plans (~¥700–¥1,300 off-peak). Unlike stricter chains, Utahiroba allows <strong><em>mochikomi</em> (持ち込み)</strong>—walk straight in with supermarket snacks and drinks, enjoy the included soft-drink bar, and ask reception for free glasses of ice (<em>&ldquo;Kōri iri no gurasu o kudasai&rdquo;</em>).</li>
+            <li><strong>Super Sentos &amp; Neighborhood Sento:</strong> Unwind in hot mineral baths and saunas for ~¥550 (standard public sento) to ~¥1,200–¥1,800 (larger day-spa super sentos) instead of pricey gym memberships.</li>
+            <li><strong>Konbini Hydration &amp; Recovery:</strong> Keep <em>Pocari Sweat</em> or <em>Aquarius</em> (~¥140–¥170), <em>Ukon no Chikara</em> turmeric shots (~¥220–¥260), <em>Hepalyse</em> (~¥280–¥350), and <em>C1000</em> (~¥130–¥160) on your radar—always cheaper bought in supermarkets than convenience stores.</li>
+            <li><strong>Park (<em>koen</em>) etiquette:</strong> Bring your own trash bag (public bins are rare), keep voices down near apartments, and avoid street drinking in restricted nightlife zones like central Shibuya or marked Shinjuku blocks.</li>
+          </ul>
+
+          <h2 id="second-hand">4. Second-Hand Tokyo: 2nd STREET, Hard Off, Book Off &amp; Daiso</h2>
+          <p>
+            Japan&apos;s strict disposal fees (<em>Sodai Gomi</em>) keep second-hand markets stocked with near-mint items:
+          </p>
+          <ul>
+            <li><strong>2nd STREET &amp; Book Off Super Bazaar:</strong> Winter coats, Uniqlo/North Face layers, backpacks, and small appliances at 30%–60% below retail.</li>
+            <li><strong>Hard Off:</strong> Used monitors, keyboards, audio gear, and cables—essential for setting up a desk on a budget.</li>
+            <li><strong>Daiso, Seria &amp; 3COINS:</strong> Kitchen tools, laundry nets, hangers, and room storage starting at ¥110–¥330.</li>
+            <li><strong>Jimoty (ジモティー):</strong> Local classifieds where departing residents give away microwaves, rice cookers, bikes, and beds for ¥0 if you pick them up in person.</li>
+          </ul>
+
+          <h2 id="budget-wards">5. Affordable Tokyo Wards vs. Central Tokyo</h2>
+          <p>
+            Choosing an outer 23-ward station saves more money every month than skipping twenty coffees combined:
+          </p>
+
+          <div class="not-prose city-grid">
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Adachi-ku</h3>
+                <span class="city-badge">Best Value</span>
+              </div>
+              <div class="city-rent">¥48,000–¥64,000 / mo (sharehouse)</div>
+              <div class="city-tags">
+                <span class="city-tag">Kita-Senju</span>
+                <span class="city-tag">Ayase</span>
+                <span class="city-tag">Takenotsuka</span>
+              </div>
+              <p>
+                Lowest average rents inside Tokyo&apos;s 23 wards with dense Gyomu Super and OK Store coverage plus flat cycling routes.
+              </p>
+              <ul>
+                <li>Chiyoda &amp; Hibiya lines direct to Ueno / Akihabara</li>
+                <li>Easy quiet parks &amp; Arakawa River bike path</li>
+              </ul>
+            </article>
+
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Nerima-ku</h3>
+                <span class="city-badge">Calm West</span>
+              </div>
+              <div class="city-rent">¥52,000–¥68,000 / mo (sharehouse)</div>
+              <div class="city-tags">
+                <span class="city-tag">Nerima</span>
+                <span class="city-tag">Ekoda</span>
+                <span class="city-tag">Oizumi-gakuen</span>
+              </div>
+              <p>
+                Leafy residential ward with cheap local shotengai shopping streets and fast runs into western Tokyo hubs.
+              </p>
+              <ul>
+                <li>Seibu Ikebukuro &amp; Oedo lines direct to Shinjuku</li>
+                <li>Large parks &amp; strong budget supermarket mix</li>
+              </ul>
+            </article>
+
+            <article class="city-card">
+              <div class="city-card-header">
+                <h3 class="city-name">Itabashi &amp; Kita-ku</h3>
+                <span class="city-badge">Transit Hub</span>
+              </div>
+              <div class="city-rent">¥50,000–¥66,000 / mo (sharehouse)</div>
+              <div class="city-tags">
+                <span class="city-tag">Akabane</span>
+                <span class="city-tag">Oyama</span>
+                <span class="city-tag">Itabashi</span>
+              </div>
+              <p>
+                North-side commuter sweet spot—Akabane connects multiple JR lines while Oyama hosts one of Tokyo&apos;s best budget covered markets.
+              </p>
+              <ul>
+                <li>Fast JR links to Ikebukuro, Shinjuku &amp; Shibuya</li>
+                <li>Compared to central wards (~¥85k–¥120k), huge monthly savings</li>
+              </ul>
+            </article>
+          </div>
+
+          <h2 id="tourist-vs-street">6. Tourist Mode vs. Street Mode (One Full Social Day)</h2>
+
+          <div class="guide-table-wrap guide-table-cards my-5">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Part of the Day</th>
+                  <th>Tourist Mode (Full Price)</th>
+                  <th>Street Mode (Local Hacks)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Lunch / Study Cafe</td>
+                  <td>Restaurant + chain latte: ~¥2,000–¥2,800</td>
+                  <td>Saizeriya pasta + Drink Bar: ~¥500–¥600</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Dinner &amp; Pre-Drinks</td>
+                  <td>Konbini / izakaya w/ otoshi: ~¥3,500–¥5,000</td>
+                  <td>OK Store / Gyomu + 19:30 waribiki: ~¥600–¥900</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Night Out / Karaoke</td>
+                  <td>Walk-in karaoke + bar drinks: ~¥3,800–¥5,500</td>
+                  <td>Utahiroba app + mochikomi + free ice: ~¥800–¥1,300</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Hydration / Next Morning</td>
+                  <td>Brunch + vending drinks: ~¥1,500+</td>
+                  <td>Supermarket Pocari + C1000: ~¥250–¥400</td>
+                </tr>
+                <tr class="row-total">
+                  <td class="font-bold text-ink">Daily Total</td>
+                  <td class="font-mono font-bold text-brand tabular-nums">~¥10,800–¥14,800+</td>
+                  <td class="font-mono font-bold text-money-dark tabular-nums">~¥2,150–¥3,200</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <CalloutBox variant="tip" title="Compare With Your Full Monthly Tokyo Budget">
+            <p>
+              Pair these daily hacks with a no-guarantor outer-ward sharehouse in our <a href="/guides/tokyo-sharehouses-vs-apartments">Sharehouses vs. Apartments Guide</a> and model your full 2027 runway inside the <a href="/tokyo-budget-calculator">9-Currency Tokyo Budget Calculator</a>.
+            </p>
+          </CalloutBox>
+        </div>
+
+        <AffiliateDisclosure class="mt-6 mb-3" />
+        <div class="mb-6 grid gap-4 sm:grid-cols-2">
+          <PartnerLink id="gg-house" ctaText="Browse outer-ward budget rooms" />
+          <PartnerLink id="wise" ctaText="Avoid hidden FX card fees" />
+        </div>
+
+        <FaqAccordion items={faqs} />
+        <GuideNextPrev currentSlug={guide.slug} />
+      </article>
+
+      <div class="lg:col-span-4">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

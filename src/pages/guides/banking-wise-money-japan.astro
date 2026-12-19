@@ -11,6 +11,7 @@ import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
+import CounterModeCard from '../../components/CounterModeCard.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
@@ -21,8 +22,23 @@ const tocItems = [
   { id: 'exact-sequence', label: 'The Exact Day-1 to Week-2 Admin Sequence' },
   { id: 'six-month-rule', label: 'Why Megabanks Reject Newcomers (The 6-Month Rule)' },
   { id: 'best-first-accounts', label: 'Japan Post Bank (Yucho) vs. Sony Bank vs. Wise' },
+  { id: 'yucho-counter-card', label: 'Show-at-the-Counter: Yucho Bank Card' },
   { id: 'moving-cash-cheaply', label: 'Moving Tuition & Savings Without Bank FX Spreads' },
   { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const yuchoCounterCards = [
+  {
+    id: 'yucho-new-account',
+    tag: 'Japan Post Bank · Yucho Branch',
+    title: 'Opening a New Bank Account (新規口座開設)',
+    japaneseMain: '新規口座開設をお願いします。',
+    romaji: 'Shinki kōza kaisetsu o onegaishimasu.',
+    japaneseExtra: 'ワーキングホリデー（または留学）で、給料受取用です。住民票を持参しました。',
+    englishMeaning:
+      '"I would like to open a new bank account. I am on a Working Holiday (or Student) Visa to receive wages, and I brought my printed Juminhyo."',
+    copyText: '新規口座開設をお願いします。ワーキングホリデーで、給料受取用です。住民票を持参しました。',
+  },
 ];
 
 const faqs: FaqItem[] = [
@@ -162,6 +178,20 @@ const faqs: FaqItem[] = [
               </tbody>
             </table>
           </div>
+
+          <div id="yucho-counter-card" class="scroll-mt-24">
+            <CounterModeCard
+              heading="Show-at-the-Counter: Japan Post Bank (Yucho)"
+              intro="Visit the branch closest to your registered address with your Zairyu Card, passport, active 070/080/090 number, and printed Juminhyo."
+              cards={yuchoCounterCards}
+            />
+          </div>
+
+          <CalloutBox type="tip" title="Katakana & Furikomi Tip — Save Yourself Future Payroll Bounces">
+            <p>
+              When Yucho prints your bank book, write down your <strong>exact Katakana spelling</strong> (including middle-name spacing) and convert the passbook&apos;s <em>Kigo</em> / <em>Bango</em> into the standard interbank <strong>Furikomi</strong> format (3-digit branch code + 7-digit account number). Both employers and Working Holiday delivery platforms (<a href="/guides/uber-eats-japan-2027">Uber Eats Japan</a>) require the Furikomi format—not the front-cover passbook numbers.
+            </p>
+          </CalloutBox>
 
           <h2 id="moving-cash-cheaply">4. Moving Tuition &amp; Savings Without Bank FX Spreads</h2>
           <p>

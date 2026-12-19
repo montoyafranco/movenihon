@@ -11,6 +11,7 @@ import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
+import CounterModeCard from '../../components/CounterModeCard.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
@@ -18,12 +19,49 @@ import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 const guide = GUIDES.find((g) => g.slug === 'first-14-days-in-japan')!;
 
 const tocItems = [
-  { id: 'airport-zairyu', label: 'Airport Arrival & Zairyu Card' },
+  { id: 'airport-zairyu', label: 'Airport Arrival, Visit Japan Web & Zairyu Card' },
   { id: 'dependency-order', label: 'The Strict Day 1–14 Sequence' },
   { id: 'ward-office', label: 'Ward Office, My Number & NHI' },
+  { id: 'counter-mode', label: 'Show-at-the-Counter: Kuyakusho Cards' },
   { id: 'yucho-bank', label: 'Opening Japan Post Bank (Yucho)' },
   { id: 'admin-matrix', label: 'Admin Dependency Matrix' },
   { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const kuyakushoCards = [
+  {
+    id: 'kuyakusho-move-in',
+    tag: 'Kuyakusho · Desk 1',
+    title: 'Address Registration & 3 Juminhyo Copies (転入届)',
+    japaneseMain: '住民登録（転入届）をお願いします。',
+    romaji: 'Jūmin tōroku (Tennyū todoke) o onegaishimasu.',
+    japaneseExtra: 'マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
+    englishMeaning:
+      '"Please register my address (Tennyu-todoke). I would like 2 copies of my Juminhyo with My Number printed and 1 copy without."',
+    copyText: '住民登録（転入届）をお願いします。マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
+  },
+  {
+    id: 'kuyakusho-nhi',
+    tag: 'Kuyakusho · Health Desk',
+    title: 'National Health Insurance Enrollment (国民健康保険)',
+    japaneseMain: '国民健康保険に加入したいです。',
+    romaji: 'Kokumin Kenkō Hoken ni kanyū shitai desu.',
+    japaneseExtra: '去年は日本に住んでいなかったので、日本での収入はありません。',
+    englishMeaning:
+      '"I would like to enroll in National Health Insurance (NHI). I did not live in Japan last year, so I had zero Japanese income."',
+    copyText: '国民健康保険に加入したいです。去年は日本に住んでいなかったので、日本での収入はありません。',
+  },
+  {
+    id: 'kuyakusho-menjo',
+    tag: 'Kuyakusho · Pension Desk',
+    title: 'National Pension Low-Income Exemption (国民年金免除申請)',
+    japaneseMain: '国民年金の免除申請をお願いします。',
+    romaji: 'Kokumin Nenkin no Menjo shinsei o onegaishimasu.',
+    japaneseExtra: '来日したばかりで、昨年の日本での所得がありません。',
+    englishMeaning:
+      '"I would like to apply for the National Pension exemption (Menjo). I just arrived and had no income in Japan last year."',
+    copyText: '国民年金の免除申請をお願いします。来日したばかりで、昨年の日本での所得がありません。',
+  },
 ];
 
 const faqs: FaqItem[] = [
@@ -121,6 +159,12 @@ const faqs: FaqItem[] = [
             Before leaving the terminal, withdraw roughly <strong><span data-jpy="35000">¥35,000</span>–<span data-jpy="50000">¥50,000</span></strong> from a Seven Bank ATM inside arrivals. Even with Apple Wallet Suica ready, small ward-office certificates, coin lockers, and older ramen shops still rely on cash.
           </p>
 
+          <CalloutBox variant="tip" title="Pre-Flight: Visit Japan Web QR Is 100% Free (.go.jp Only)">
+            <p>
+              Generate your Immigration and Customs QR code before boarding exclusively at <a href="https://services.digital.go.jp/en/visit-japan-web/" target="_blank" rel="noopener noreferrer">services.digital.go.jp</a> (¥0). Ignore paid search ads charging $30–$60—the official portal never asks for a credit card. Need prescription meds over 1 month? Review our <a href="/guides/japan-health-travel-insurance#bringing-medications">Yunyu Kakunin-sho medication guide</a> first.
+            </p>
+          </CalloutBox>
+
           <h2 id="dependency-order">2. The Strict Day 1–14 Dependency Sequence</h2>
           <ol class="step-list">
             <li>
@@ -151,11 +195,19 @@ const faqs: FaqItem[] = [
             Buy one printed copy of your <strong>Juminhyo (Residence Certificate)</strong>—typically <strong><span data-jpy="300">¥300</span></strong>—showing your My Number omitted (unless a bank specifically requests it). Employers, mobile carriers, and bike shops sometimes ask for a recent certificate issued within 3 months.
           </p>
 
-          <CalloutBox variant="street" title="Tokyo Street Note — The National Pension (Nenkin) Slip">
+          <CalloutBox variant="street" title="Tokyo Street Note — The National Pension (Nenkin) Slip & Hanko Reality">
             <p>
-              Residents aged 20–59 on long-term visas are legally registered for National Pension (<em>Kokumin Nenkin</em>), around <span data-jpy="17500">¥17,500</span>/month at standard full rates. If you are a full-time language-school student with low Japanese income, ask the pension desk immediately about the <strong>Student Payment Special Exception</strong> (<em>Gakusei Nofu Tokurei</em>). Working Holiday holders with low initial earnings can also inquire about income-based partial/full exemptions—never silently ignore sealed envelopes from the pension office.
+              Residents aged 20–59 on long-term visas are legally registered for National Pension (<em>Kokumin Nenkin</em>), around <span data-jpy="17500">¥17,500</span>/month at standard full rates. If you are a full-time language-school student with low Japanese income, ask the pension desk immediately about the <strong>Student Payment Special Exception</strong> (<em>Gakusei Nofu Tokurei</em>). Working Holiday holders with low initial earnings can apply for <strong>Menjo</strong> exemption—never silently ignore sealed envelopes. Also note that in 2027 a carved <strong>hanko</strong> seal is <em>optional</em> at almost all ward offices and Yucho Bank branches; a handwritten passport-matching signature works fine.
             </p>
           </CalloutBox>
+
+          <div id="counter-mode" class="scroll-mt-24">
+            <CounterModeCard
+              heading="Show-at-the-Counter: 3 Essential Kuyakusho Cards"
+              intro="Tap Full Screen at City Hall to hand the clerk the exact Japanese phrase for registration, NHI, and pension exemption."
+              cards={kuyakushoCards}
+            />
+          </div>
 
           <h2 id="yucho-bank">4. Opening Japan Post Bank (Yucho) Without Getting Bounced</h2>
           <p>

@@ -56,14 +56,15 @@ export const JOURNEY_STAGES: JourneyStage[] = [
   {
     stage: 4,
     id: 'stage-4',
-    title: 'Housing, Phone & Banking',
-    shortTitle: 'Housing, Phone & Bank',
+    title: 'Housing, Daily Life & Banking',
+    shortTitle: 'Housing & Daily Life',
     tagline:
-      'Avoid the 5× apartment move-in trap, secure a real Japanese 070/080/090 voice number, and wire JPY cleanly without retail bank spreads.',
+      'Avoid the 5× apartment move-in trap, cut daily Tokyo spend with local supermarkets and waribiki hours, lock a 070/080/090 voice number, and open Yucho Bank.',
     accentColor: 'sky',
     tools: [],
     guideSlugs: [
       'tokyo-sharehouses-vs-apartments',
+      'cheap-living-tokyo-street-hacks',
       'japan-sim-esim-phone-number',
       'banking-wise-money-japan',
     ],
@@ -71,14 +72,17 @@ export const JOURNEY_STAGES: JourneyStage[] = [
   {
     stage: 5,
     id: 'stage-5',
-    title: 'Work, Taxes & Living / Leaving',
-    shortTitle: 'Work, Living & Leaving',
+    title: 'Work, Taxes & Exit',
+    shortTitle: 'Work, Taxes & Exit',
     tagline:
-      'Navigate WH vs. Student 28h/week work legality, Tokyo hourly pay, Year-2 Juminzei, daily transit, mandatory bike insurance, and a clean departure.',
+      'Navigate WH vs. Student 28h/week work legality, Uber Eats onboarding, 20.42% withholding, Year-2 Juminzei, Tax-Free rules, transit, and leaving Japan cleanly.',
     accentColor: 'slate',
     tools: [],
     guideSlugs: [
       'working-in-japan-2027-wh-vs-student',
+      'uber-eats-japan-2027',
+      'japan-taxes-juminzei-pension',
+      'tax-free-shopping-japan-2027',
       'transit-daily-life-and-leaving-japan',
     ],
   },
