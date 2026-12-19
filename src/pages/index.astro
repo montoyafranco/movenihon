@@ -92,20 +92,15 @@ const passportSyncPayload = Object.fromEntries(
 
 <BaseLayout
   title="MoveNihon — Japan Working Holiday 2027 Playbook"
-  description={`Real street playbook for Japan Working Holiday 2027 (${whCount} WH treaty passports + Student/Nomad paths): Week-1 work, no-guarantor sharehouses, ${GUIDES.length} guides, and interactive Tokyo calculators.`}
+  description={`Embassy checklists, real Tokyo math, and Day 1 guides for Japan Working Holiday 2027 (${whCount} WH treaty passports + Student 28h and Digital Nomad routes), plus ${GUIDES.length} guides and Tokyo calculators.`}
 >
   <HomeJourneySticky />
 
-  <!-- BLOCK 1: Luminous Wahori Hero + Adaptive TAJ Passport Capsule -->
+  <!-- BLOCK 1: Luminous Editorial Hero + Adaptive Passport Capsule -->
   <section
     data-home-hero
     class="hero-luminous-travel relative overflow-x-clip border-b border-slate-200/80"
   >
-    <div
-      class="hero-editorial-grid pointer-events-none absolute inset-0 z-0"
-      aria-hidden="true"
-    ></div>
-
     <div class="relative z-10 mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12 sm:pb-14">
       <!-- Top pill row: 1-line WH badge + interactive passport switcher pill -->
       <div class="mb-5 flex flex-wrap items-center justify-between gap-2.5 sm:mb-7">
@@ -145,12 +140,13 @@ const passportSyncPayload = Object.fromEntries(
 
       <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
         <!-- Left column: H1 + crisp subtitle + 2 clean CTAs -->
-        <div class="lg:col-span-7">
-          <h1 class="text-[2rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.35rem]">
-            Japan Working Holiday <span class="text-brand">2027</span>: your real street playbook.
+        <div class="lg:col-span-7 min-w-0">
+          <h1 class="text-[2rem] font-extrabold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[2.45rem] lg:text-[2.15rem] xl:text-[2.5rem]">
+            Japan Working Holiday 2027,<br class="hidden sm:inline" />{' '}
+            <span class="mn-marker mn-marker--hero"><span class="mn-ink-gradient mn-ink--hero">live and work on your own.</span></span>
           </h1>
-          <p class="mt-3.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:mt-4 sm:text-lg">
-            Unbiased embassy checklists, Week-1 work options, and no-guarantor Tokyo sharehouses—plus clear <strong>Student 28h / Digital Nomad</strong> redirects for USA, Singapore, and non-treaty passports.
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            Embassy checklists, real Tokyo math, and Day 1 guides for Working Holiday movers, plus clear Student 28h and Digital Nomad routes if your passport has no treaty.
           </p>
 
           <div class="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -165,7 +161,7 @@ const passportSyncPayload = Object.fromEntries(
               href={`/move-from/${defaultPassport.slug}`}
               class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-ink no-underline shadow-2xs transition-colors hover:border-ink hover:bg-slate-50 sm:text-base"
             >
-              <span data-home-hero-checklist-text>Open {defaultPassport.shortName} checklist ✦</span>
+              <span data-home-hero-checklist-text>Open {defaultPassport.shortName} checklist →</span>
             </a>
           </div>
         </div>
@@ -259,8 +255,8 @@ const passportSyncPayload = Object.fromEntries(
         <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand">
           The Two Decisions That Shape Your Year
         </span>
-        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-          Work from Week 1 &amp; land without lease traps
+        <h2 class="mt-1 text-2xl font-extrabold leading-[1.16] tracking-[-0.025em] text-ink sm:text-3xl">
+          <span class="mn-marker mn-marker--hero"><span class="mn-ink-gradient mn-ink--hero">Work from Week 1</span></span> and land without lease traps
         </h2>
       </div>
       <p class="m-0 text-xs text-ink-muted sm:text-sm">
@@ -384,8 +380,8 @@ const passportSyncPayload = Object.fromEntries(
         <span class="inline-flex items-center rounded-full border border-slate-200 bg-surface px-3 py-0.5 font-mono text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
           Free Interactive Tools · Zero Signup
         </span>
-        <h2 id="bento-tools-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-          Run your real numbers before booking flights
+        <h2 id="bento-tools-heading" class="mt-2 text-2xl font-extrabold leading-[1.16] tracking-[-0.025em] text-ink sm:text-3xl">
+          Run your <span class="mn-marker mn-marker--stage2"><span class="mn-ink-gradient mn-ink--stage2">real numbers</span></span> before booking flights
         </h2>
       </div>
 
@@ -450,8 +446,8 @@ const passportSyncPayload = Object.fromEntries(
         <span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-[#9F2217]">
           Step-by-Step Roadmap · {JOURNEY_STAGES.length} Stages · {GUIDES.length} Guides
         </span>
-        <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
-          Your entire move, sequenced into 5 stages
+        <h2 class="mt-2.5 text-2xl font-extrabold leading-[1.14] tracking-[-0.025em] text-ink sm:text-4xl">
+          Your entire move, sequenced into <span class="mn-marker mn-marker--hero"><span class="mn-ink-gradient mn-ink--hero">5 stages</span></span>
         </h2>
         <p class="mt-2 text-sm text-ink-muted sm:text-base">
           Stage 1 highlights your active passport automatically; all {passports.length} country playbooks remain one tap away.
@@ -691,8 +687,8 @@ const passportSyncPayload = Object.fromEntries(
       <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-money-dark">
         Peer-to-Peer Support · MoveNihon Team
       </span>
-      <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
-        Direct help when paperwork gets messy
+      <h2 class="mt-2.5 text-2xl font-extrabold leading-[1.14] tracking-[-0.025em] text-ink sm:text-4xl">
+        <span class="mn-marker mn-marker--stage2"><span class="mn-ink-gradient mn-ink--stage2">Direct help</span></span> when paperwork gets messy
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
         Every guide and calculator on MoveNihon is free and open. If you want a second pair of eyes from the <strong>MoveNihon Team</strong> before submitting Uber Eats documents or locking your flight plan, reach out directly.
@@ -959,7 +955,7 @@ const passportSyncPayload = Object.fromEntries(
         card.classList.toggle('hidden', !match);
       });
       if (heroChecklist) heroChecklist.setAttribute('href', `/move-from/${p.slug}`);
-      if (heroChecklistText) heroChecklistText.textContent = `Open ${p.shortName} checklist ✦`;
+      if (heroChecklistText) heroChecklistText.textContent = `Open ${p.shortName} checklist →`;
     };
 
     syncPassport(inferSlug());

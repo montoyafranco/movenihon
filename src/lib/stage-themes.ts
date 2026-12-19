@@ -2,7 +2,7 @@ export type StageNumber = 1 | 2 | 3 | 4 | 5;
 
 export interface StageTheme {
   stage: StageNumber;
-  kanji: string;
+  code: string;
   isCoreStage: boolean;
   solidHex: string;
   darkHex: string;
@@ -25,7 +25,7 @@ export interface StageTheme {
 export const STAGE_THEMES: Record<StageNumber, StageTheme> = {
   1: {
     stage: 1,
-    kanji: '証',
+    code: '01',
     isCoreStage: false,
     solidHex: '#B52B1E',
     darkHex: '#9F2217',
@@ -47,7 +47,7 @@ export const STAGE_THEMES: Record<StageNumber, StageTheme> = {
   },
   2: {
     stage: 2,
-    kanji: '円',
+    code: '02',
     isCoreStage: false,
     solidHex: '#065F46',
     darkHex: '#047857',
@@ -69,7 +69,7 @@ export const STAGE_THEMES: Record<StageNumber, StageTheme> = {
   },
   3: {
     stage: 3,
-    kanji: '印',
+    code: '03',
     isCoreStage: false,
     solidHex: '#0369A1',
     darkHex: '#075985',
@@ -91,7 +91,7 @@ export const STAGE_THEMES: Record<StageNumber, StageTheme> = {
   },
   4: {
     stage: 4,
-    kanji: '住',
+    code: '04',
     isCoreStage: true,
     solidHex: '#0F766E',
     darkHex: '#115E59',
@@ -113,7 +113,7 @@ export const STAGE_THEMES: Record<StageNumber, StageTheme> = {
   },
   5: {
     stage: 5,
-    kanji: '働',
+    code: '05',
     isCoreStage: true,
     solidHex: '#C2410C',
     darkHex: '#9A3412',

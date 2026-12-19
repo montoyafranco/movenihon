@@ -158,10 +158,8 @@ const tocItems = [
 
     <!-- Wahori Card Hero Header -->
     <header
-      class={`overflow-hidden rounded-2xl border border-slate-200 border-t-[3px] shadow-xs ${
-        isWh
-          ? 'border-t-money bg-gradient-to-br from-teal-50/60 via-white to-sky-50/40'
-          : 'border-t-brand bg-gradient-to-br from-rose-50/50 via-white to-amber-50/35'
+      class={`overflow-hidden rounded-2xl border border-slate-200 border-t-[3px] bg-white shadow-xs ${
+        isWh ? 'border-t-money' : 'border-t-brand'
       }`}
     >
       <div class="p-5 sm:p-8">
@@ -182,9 +180,9 @@ const tocItems = [
           </span>
         </div>
 
-        <h1 class="mt-4 flex flex-wrap items-center gap-3.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <h1 class="mt-4 flex flex-wrap items-center gap-3.5 text-2xl font-extrabold leading-[1.12] tracking-[-0.025em] text-ink sm:text-4xl">
           <FlagIcon code={passport.slug} size="lg" class="ring-2 ring-white shadow-sm" />
-          <span>Moving to Japan from {passport.name} (2027)</span>
+          <span>Moving to Japan from <span class="mn-marker mn-marker--stage1"><span class="mn-ink-gradient mn-ink--stage1">{passport.name}</span></span> (2027)</span>
         </h1>
         <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
           Direction: <strong class="font-semibold text-ink">{passport.name} Passport &rarr; Japan</strong>. {passport.card_hook}

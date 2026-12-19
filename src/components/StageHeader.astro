@@ -32,23 +32,14 @@ const Heading = headingTag;
     aria-hidden="true"
   ></span>
 
-  <!-- Bottom-right tinted kanji watermark -->
-  <span
-    class="stage-kanji pointer-events-none absolute right-3 -bottom-3 select-none text-[68px] font-extrabold leading-none opacity-15 sm:right-5 sm:-bottom-4 sm:text-[86px]"
-    style={`color:${theme.solidHex};`}
-    aria-hidden="true"
-  >
-    {theme.kanji}
-  </span>
-
   <div class="relative min-w-0 flex-1">
-    <!-- Top inline row: kanji icon sits beside badge on mobile so heading/description span 100% width -->
+    <!-- Top inline row: numeric stage badge sits beside label on mobile so heading/description span 100% width -->
     <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
       <span
-        class={`stage-kanji inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[18px] font-extrabold leading-none shadow-xs sm:h-11 sm:w-11 sm:text-[22px] ${theme.solidStaticClass}`}
+        class={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-extrabold leading-none tabular-nums shadow-xs sm:h-11 sm:w-11 sm:text-base ${theme.solidStaticClass}`}
         aria-hidden="true"
       >
-        {theme.kanji}
+        {theme.code}
       </span>
       <span
         class={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider sm:text-[11px] ${theme.badgeClass}`}
