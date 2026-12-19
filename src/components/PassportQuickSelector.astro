@@ -27,22 +27,39 @@ const initialRecord = passports.find((p) => p.slug === initialSlug) ?? passports
 const initialEval = evaluatePassportPaths(initialRecord, costs);
 const symbols = costs.fx_reference_meta.symbols;
 
-function getPillClass(type: 'wh' | 'student-nomad' | 'other', active: boolean): string {
-  const base =
-    'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-bold transition-all cursor-pointer';
+const TIER1_SLUGS = ['usa', 'australia', 'uk', 'canada', 'new-zealand', 'ireland'] as const;
+const tier1Set = new Set<string>(TIER1_SLUGS);
+const COMPACT_LABELS: Record<string, string> = {
+  usa: 'USA',
+  australia: 'Australia',
+  uk: 'UK',
+  canada: 'Canada',
+  'new-zealand': 'NZ',
+  ireland: 'Ireland',
+};
+const tier1Passports = TIER1_SLUGS
+  .map((slug) => passports.find((p) => p.slug === slug))
+  .filter((p): p is PassportRecord => Boolean(p));
+const otherPassports = passports.filter((p) => !tier1Set.has(p.slug));
+const initialIsExtra = initialEval.slug === 'other' || !tier1Set.has(initialEval.slug);
+
+function getPillClass(type: 'wh' | 'student-nomad' | 'other', active: boolean, compact = false): string {
+  const base = compact
+    ? 'flex min-h-[40px] w-full min-w-0 items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 text-xs font-bold transition-all cursor-pointer sm:gap-2 sm:px-2.5 sm:text-sm'
+    : 'flex min-h-[38px] w-full min-w-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-all cursor-pointer';
   if (type === 'wh') {
     return active
       ? `${base} border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-400/45 shadow-sm`
-      : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 hover:-translate-y-0.5 hover:shadow-xs`;
+      : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 hover:shadow-xs`;
   }
   if (type === 'student-nomad') {
     return active
       ? `${base} border-brand bg-rose-50 text-slate-950 ring-2 ring-brand/35 shadow-sm`
-      : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-brand hover:bg-rose-50 hover:text-slate-950 hover:-translate-y-0.5 hover:shadow-xs`;
+      : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-brand hover:bg-rose-50 hover:text-slate-950 hover:shadow-xs`;
   }
   return active
     ? `${base} border-sky-500 bg-sky-50 text-sky-950 ring-2 ring-sky-400/40 shadow-sm`
-    : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-sky-400 hover:bg-sky-50 hover:text-sky-950 hover:-translate-y-0.5 hover:shadow-xs`;
+    : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-sky-400 hover:bg-sky-50 hover:text-sky-950 hover:shadow-xs`;
 }
 
 function getBannerClass(whEligible: boolean | null): string {
@@ -75,20 +92,20 @@ function getWhIconClass(whEligible: boolean | null): string {
 >
   <div class="tokyo-transit-bar" aria-hidden="true"></div>
 
-  <div class="p-5 sm:p-7">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <h2 class="text-lg font-extrabold tracking-tight text-ink sm:text-xl">{heading}</h2>
-      <span class="text-xs font-medium text-slate-500">
-        Verified against MOFA &amp; ISA · {costs.fx_reference_meta.as_of}
+  <div class="p-3.5 sm:p-6">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-sm font-extrabold tracking-tight text-ink sm:text-lg">{heading}</h2>
+      <span class="font-mono text-[11px] font-semibold text-slate-600 sm:text-xs">
+        {passports.length} markets · Select yours
       </span>
     </div>
 
     <div
-      class="mt-4 flex gap-2 overflow-x-auto pb-1.5 scrollbar-none sm:flex-wrap sm:overflow-visible sm:pb-0"
+      class="mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2"
       role="group"
-      aria-label="Passport selector"
+      aria-label="Primary passport selector"
     >
-      {passports.map((country) => {
+      {tier1Passports.map((country) => {
         const isActive = country.slug === initialEval.slug;
         const pType = country.working_holiday.eligible ? 'wh' : 'student-nomad';
         return (
@@ -96,25 +113,69 @@ function getWhIconClass(whEligible: boolean | null): string {
             type="button"
             data-passport-btn={country.slug}
             data-passport-type={pType}
+            data-passport-tier="tier1"
             aria-pressed={isActive ? 'true' : 'false'}
-            class={getPillClass(pType, isActive)}
+            class={getPillClass(pType, isActive, true)}
           >
             <FlagIcon code={country.slug} size="sm" />
-            <span>{country.shortName}</span>
+            <span class="truncate">{COMPACT_LABELS[country.slug] ?? country.shortName}</span>
           </button>
         );
       })}
-      <button
-        type="button"
-        data-passport-btn="other"
-        data-passport-type="other"
-        aria-pressed={initialEval.slug === 'other' ? 'true' : 'false'}
-        class={getPillClass('other', initialEval.slug === 'other')}
-      >
-        <FlagIcon code="other" size="sm" />
-        <span>Other passport</span>
-      </button>
     </div>
+
+    <details
+      class="group mt-2 rounded-xl border border-slate-200/90 bg-slate-50/75"
+      data-pqs-more
+      open={initialIsExtra}
+    >
+      <summary class="flex min-h-[38px] cursor-pointer list-none items-center justify-between gap-2 px-3 py-1.5 text-xs font-bold text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+        <span class="flex min-w-0 items-center gap-2">
+          <span class="truncate">+ {otherPassports.length} more markets &amp; other passport</span>
+          <span
+            data-pqs-active-extra-chip
+            class={`shrink-0 rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold text-white ${initialIsExtra ? 'inline-flex' : 'hidden'}`}
+          >
+            {initialIsExtra ? initialEval.name : ''}
+          </span>
+        </span>
+        <span class="inline-block shrink-0 text-slate-500 transition-transform duration-150 group-open:rotate-180" aria-hidden="true">&#9662;</span>
+      </summary>
+      <div
+        class="grid grid-cols-2 gap-1.5 border-t border-slate-200/70 p-2.5 sm:grid-cols-4 sm:gap-2"
+        role="group"
+        aria-label="Additional passport selector"
+      >
+        {otherPassports.map((country) => {
+          const isActive = country.slug === initialEval.slug;
+          const pType = country.working_holiday.eligible ? 'wh' : 'student-nomad';
+          return (
+            <button
+              type="button"
+              data-passport-btn={country.slug}
+              data-passport-type={pType}
+              data-passport-tier="extra"
+              aria-pressed={isActive ? 'true' : 'false'}
+              class={getPillClass(pType, isActive, false)}
+            >
+              <FlagIcon code={country.slug} size="sm" />
+              <span class="truncate">{country.shortName}</span>
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          data-passport-btn="other"
+          data-passport-type="other"
+          data-passport-tier="extra"
+          aria-pressed={initialEval.slug === 'other' ? 'true' : 'false'}
+          class={getPillClass('other', initialEval.slug === 'other', false)}
+        >
+          <FlagIcon code="other" size="sm" />
+          <span class="truncate">Other passport</span>
+        </button>
+      </div>
+    </details>
 
     <div
       class="mt-5 overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 shadow-xs"
@@ -293,14 +354,18 @@ function getWhIconClass(whEligible: boolean | null): string {
               data-pqs-guide-link
               class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-slate-50"
             >
-              <span data-pqs-guide-text>Open {initialEval.name} Guide</span>
+              <span data-pqs-guide-text>
+                {initialEval.isOtherFallback ? 'Compare Core Passports' : `Open ${initialEval.name} 2027 Guide`}
+              </span>
+              <span aria-hidden="true" class="ml-1">&rarr;</span>
             </a>
             <a
               href={initialEval.calculatorUrl}
               data-pqs-calc-link
               class="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-brand-dark"
             >
-              <span data-pqs-calc-text>Customize in {initialEval.currency}</span>
+              <span data-pqs-calc-text>Simulate budget ({initialEval.currency})</span>
+              <span aria-hidden="true" class="ml-1">&rarr;</span>
             </a>
           </div>
         </div>
@@ -321,20 +386,26 @@ function getWhIconClass(whEligible: boolean | null): string {
   } from '../lib/calculators';
   import { getFlagSvg, resolveFlagCode } from '../lib/flags';
 
-  const PILL_CLASSES = {
-    whActive:
-      'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-emerald-500 bg-emerald-50 px-3.5 py-2 text-sm font-bold text-emerald-950 ring-2 ring-emerald-400/45 shadow-sm transition-all cursor-pointer',
-    whInactive:
-      'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-slate-200 bg-slate-50/90 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 hover:-translate-y-0.5 hover:shadow-xs cursor-pointer',
-    snActive:
-      'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-brand bg-rose-50 px-3.5 py-2 text-sm font-bold text-slate-950 ring-2 ring-brand/35 shadow-sm transition-all cursor-pointer',
-    snInactive:
-      'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-slate-200 bg-slate-50/90 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-brand hover:bg-rose-50 hover:text-slate-950 hover:-translate-y-0.5 hover:shadow-xs cursor-pointer',
-    otherActive:
-      'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-sky-500 bg-sky-50 px-3.5 py-2 text-sm font-bold text-sky-950 ring-2 ring-sky-400/40 shadow-sm transition-all cursor-pointer',
-    otherInactive:
-      'inline-flex shrink-0 min-h-[42px] items-center gap-2 rounded-full border border-slate-200 bg-slate-50/90 px-3.5 py-2 text-sm font-bold text-ink transition-all hover:border-sky-400 hover:bg-sky-50 hover:text-sky-950 hover:-translate-y-0.5 hover:shadow-xs cursor-pointer',
-  };
+  const STORAGE_KEY = 'mn_passport';
+
+  function getBtnClasses(pType: string | undefined, active: boolean, compact: boolean): string {
+    const base = compact
+      ? 'flex min-h-[40px] w-full min-w-0 items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 text-xs font-bold transition-all cursor-pointer sm:gap-2 sm:px-2.5 sm:text-sm'
+      : 'flex min-h-[38px] w-full min-w-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-all cursor-pointer';
+    if (pType === 'wh') {
+      return active
+        ? `${base} border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-400/45 shadow-sm`
+        : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-950 hover:shadow-xs`;
+    }
+    if (pType === 'student-nomad') {
+      return active
+        ? `${base} border-brand bg-rose-50 text-slate-950 ring-2 ring-brand/35 shadow-sm`
+        : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-brand hover:bg-rose-50 hover:text-slate-950 hover:shadow-xs`;
+    }
+    return active
+      ? `${base} border-sky-500 bg-sky-50 text-sky-950 ring-2 ring-sky-400/40 shadow-sm`
+      : `${base} border-slate-200 bg-slate-50/90 text-ink hover:border-sky-400 hover:bg-sky-50 hover:text-sky-950 hover:shadow-xs`;
+  }
 
   function initPassportSelectors() {
     const roots = document.querySelectorAll<HTMLElement>('[data-passport-selector]');
@@ -348,6 +419,8 @@ function getWhIconClass(whEligible: boolean | null): string {
       const symbols = costs.fx_reference_meta.symbols;
 
       const buttons = root.querySelectorAll<HTMLButtonElement>('[data-passport-btn]');
+      const moreDetailsEl = root.querySelector<HTMLDetailsElement>('[data-pqs-more]');
+      const activeExtraChipEl = root.querySelector<HTMLElement>('[data-pqs-active-extra-chip]');
       const bannerEl = root.querySelector<HTMLElement>('[data-pqs-banner]');
       const flagEl = root.querySelector<HTMLElement>('[data-pqs-flag]');
       const nameEl = root.querySelector<HTMLElement>('[data-pqs-name]');
@@ -368,22 +441,36 @@ function getWhIconClass(whEligible: boolean | null): string {
       const calcLinkEl = root.querySelector<HTMLAnchorElement>('[data-pqs-calc-link]');
       const calcTextEl = root.querySelector<HTMLElement>('[data-pqs-calc-text]');
 
-      const render = (slug: string, emitEvent: boolean) => {
+      const validSlugs = new Set([...passports.map((p) => p.slug), 'other']);
+
+      const render = (slug: string, emitEvent: boolean, broadcast: boolean) => {
         const record = slug === 'other' ? null : passports.find((p) => p.slug === slug) ?? null;
         const result = evaluatePassportPaths(record, costs);
 
+        let isExtraSelected = false;
         buttons.forEach((btn) => {
           const active = btn.dataset.passportBtn === slug;
           const pType = btn.dataset.passportType;
+          const compact = btn.dataset.passportTier === 'tier1';
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-          if (pType === 'wh') {
-            btn.className = active ? PILL_CLASSES.whActive : PILL_CLASSES.whInactive;
-          } else if (pType === 'student-nomad') {
-            btn.className = active ? PILL_CLASSES.snActive : PILL_CLASSES.snInactive;
-          } else {
-            btn.className = active ? PILL_CLASSES.otherActive : PILL_CLASSES.otherInactive;
-          }
+          btn.className = getBtnClasses(pType, active, compact);
+          if (active && !compact) isExtraSelected = true;
         });
+
+        if (activeExtraChipEl) {
+          if (isExtraSelected) {
+            activeExtraChipEl.textContent = result.name;
+            activeExtraChipEl.classList.remove('hidden');
+            activeExtraChipEl.classList.add('inline-flex');
+          } else {
+            activeExtraChipEl.textContent = '';
+            activeExtraChipEl.classList.add('hidden');
+            activeExtraChipEl.classList.remove('inline-flex');
+          }
+        }
+        if (isExtraSelected && moreDetailsEl && !moreDetailsEl.open) {
+          moreDetailsEl.open = true;
+        }
 
         if (bannerEl) {
           if (result.workingHoliday.eligible === true) {
@@ -472,10 +559,21 @@ function getWhIconClass(whEligible: boolean | null): string {
         if (guideTextEl) {
           guideTextEl.textContent = result.isOtherFallback
             ? 'Compare Core Passports'
-            : `Open ${result.name} Guide`;
+            : `Open ${result.name} 2027 Guide`;
         }
         if (calcLinkEl) calcLinkEl.href = result.calculatorUrl;
-        if (calcTextEl) calcTextEl.textContent = `Customize in ${result.currency}`;
+        if (calcTextEl) calcTextEl.textContent = `Simulate budget (${result.currency})`;
+
+        if (broadcast) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, result.slug);
+          } catch (_) {}
+          window.dispatchEvent(
+            new CustomEvent('mn:passport-change', {
+              detail: { slug: result.slug, source: 'selector' },
+            }),
+          );
+        }
 
         if (emitEvent && typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
           (window as unknown as { gtag: Function }).gtag('event', 'passport_selected', {
@@ -489,8 +587,26 @@ function getWhIconClass(whEligible: boolean | null): string {
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const slug = btn.dataset.passportBtn;
-          if (slug) render(slug, true);
+          if (slug) render(slug, true, true);
         });
+      });
+
+      // Hydrate from localStorage if valid (zero auto-redirect)
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved && validSlugs.has(saved)) {
+          render(saved, false, false);
+        }
+      } catch (_) {}
+
+      // Sync with header passport switcher pill
+      window.addEventListener('mn:passport-change', (ev: Event) => {
+        const custom = ev as CustomEvent<{ slug?: string; source?: string }>;
+        if (custom.detail?.source === 'selector') return;
+        const nextSlug = custom.detail?.slug;
+        if (nextSlug && validSlugs.has(nextSlug)) {
+          render(nextSlug, false, false);
+        }
       });
     });
   }

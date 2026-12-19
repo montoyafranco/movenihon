@@ -13,10 +13,12 @@ import type { PassportRecord, TokyoCostsData } from '../lib/calculators';
 const passports = passportsData as PassportRecord[];
 const costs = costsData as TokyoCostsData;
 
-const featuredSlugs = ['usa', 'australia', 'uk', 'canada', 'singapore', 'germany'];
-const featuredPassports = featuredSlugs
+const TIER1_SLUGS = ['usa', 'australia', 'uk', 'canada', 'new-zealand', 'ireland'] as const;
+const tier1Set = new Set<string>(TIER1_SLUGS);
+const featuredPassports = TIER1_SLUGS
   .map((slug) => passports.find((p) => p.slug === slug))
   .filter((p): p is PassportRecord => Boolean(p));
+const otherPassports = passports.filter((p) => !tier1Set.has(p.slug));
 
 const currencyCount = Object.keys(costs.fx_reference_meta.rates_per_unit).length;
 const heroFlagCodes = ['us', 'au', 'gb', 'ca', 'nz', 'ie'] as const;
@@ -52,15 +54,15 @@ const heroFlagCodes = ['us', 'au', 'gb', 'ca', 'nz', 'ie'] as const;
       style="background: radial-gradient(62% 72% at 22% 24%, rgba(250, 250, 249, 0.86) 0%, rgba(250, 250, 249, 0.42) 55%, rgba(250, 250, 249, 0) 85%);"
     ></div>
 
-    <div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <div class="relative z-10 mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-9 lg:py-12">
       <div class="max-w-3xl">
-        <div class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-3 py-1 text-[11px] font-bold text-ink-muted shadow-2xs backdrop-blur-xs whitespace-nowrap sm:gap-2 sm:text-xs">
-          <span class="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+        <div class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-ink-muted shadow-2xs backdrop-blur-xs whitespace-nowrap sm:gap-2 sm:px-3 sm:py-1 sm:text-xs">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand sm:h-2 sm:w-2" aria-hidden="true"></span>
           <span>2027 Japan Guides · {passports.length} Markets Verified</span>
         </div>
 
         <!-- Compact SVG flag strip (-> JP) -->
-        <div class="mt-2.5 flex flex-nowrap items-center gap-1.5">
+        <div class="mt-2 flex flex-nowrap items-center gap-1.5 sm:mt-2.5">
           <span class="sr-only">English-speaking markets moving to Japan</span>
           {heroFlagCodes.map((code) => (
             <FlagIcon code={code} size="sm" class="bg-white ring-1 ring-black/10" />
@@ -77,15 +79,15 @@ const heroFlagCodes = ['us', 'au', 'gb', 'ca', 'nz', 'ie'] as const;
           </span>
         </div>
 
-        <h1 class="mt-3.5 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+        <h1 class="mt-2.5 text-[1.65rem] leading-[1.15] font-extrabold tracking-tight text-ink sm:mt-3.5 sm:text-5xl">
           Stop dreaming about Japan. <span class="text-brand">Make the move.</span>
         </h1>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
-          Real numbers for people actually making the move. Check your passport&apos;s legal paths into Japan, separate real landing expenses from embassy proof-of-funds, and calculate your 2027 Tokyo cash cushion in seconds.
+        <p class="mt-2 max-w-xl text-sm leading-snug text-ink-muted sm:mt-3 sm:text-base sm:leading-relaxed">
+          Your visa path, real Tokyo math, and Day-1 cushion—built for English-speaking movers.
         </p>
       </div>
 
-      <div class="mt-8">
+      <div class="mt-4 sm:mt-6">
         <PassportQuickSelector initialSlug={passports[0]?.slug ?? 'usa'} />
       </div>
     </div>
@@ -104,6 +106,9 @@ const heroFlagCodes = ['us', 'au', 'gb', 'ca', 'nz', 'ie'] as const;
         <p class="mt-1 text-sm text-ink-muted">
           Most-searched 2027 inbound playbooks. Every card shows real visa path, annual quota, and estimated Day-1 cash in local currency.
         </p>
+        <p class="mt-2 font-mono text-xs font-semibold text-slate-600">
+          Showing {featuredPassports.length} of {passports.length} verified markets
+        </p>
       </div>
       <a
         href="/countries"
@@ -113,30 +118,25 @@ const heroFlagCodes = ['us', 'au', 'gb', 'ca', 'nz', 'ie'] as const;
       </a>
     </div>
 
-    <div class="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {featuredPassports.map((country) => (
         <CountryCard country={country} costs={costs} />
       ))}
     </div>
 
-    <details class="mt-6 rounded-xl border border-slate-200 bg-white p-4">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-ink">
-        <span>Browse all {passports.length} passport playbooks directly</span>
-        <span class="font-mono text-xs text-slate-500">+</span>
+    <details class="group mt-5 rounded-xl border border-slate-200 bg-white">
+      <summary class="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 text-sm font-bold text-ink hover:bg-slate-50/70 rounded-xl [&::-webkit-details-marker]:hidden">
+        <span>
+          See all {passports.length} passport playbooks
+          <span class="ml-1.5 font-mono text-xs font-semibold text-slate-500">(+{otherPassports.length} more)</span>
+        </span>
+        <span class="inline-block text-xs text-slate-500 transition-transform duration-150 group-open:rotate-180" aria-hidden="true">&#9662;</span>
       </summary>
-      <ul class="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 lg:grid-cols-4">
-        {passports.map((country) => (
-          <li>
-            <a
-              href={`/move-from/${country.slug}`}
-              class="flex items-center gap-2 rounded-lg border border-slate-200 bg-surface px-3 py-2 text-xs font-bold text-ink no-underline transition-colors hover:border-ink hover:bg-white"
-            >
-              <FlagIcon code={country.slug} size="sm" />
-              <span class="min-w-0 truncate">{country.shortName}</span>
-            </a>
-          </li>
+      <div class="grid grid-cols-1 gap-5 border-t border-slate-100 p-4 md:grid-cols-2 lg:grid-cols-3">
+        {otherPassports.map((country) => (
+          <CountryCard country={country} costs={costs} />
         ))}
-      </ul>
+      </div>
     </details>
   </section>
 

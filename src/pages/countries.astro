@@ -9,6 +9,24 @@ import type { PassportRecord, TokyoCostsData } from '../lib/calculators';
 const passports = passportsData as PassportRecord[];
 const costs = costsData as TokyoCostsData;
 
+const TIER1_SLUGS = ['usa', 'australia', 'uk', 'canada', 'new-zealand', 'ireland'] as const;
+const tier1Set = new Set<string>(TIER1_SLUGS);
+const tier1Passports = TIER1_SLUGS
+  .map((slug) => passports.find((p) => p.slug === slug))
+  .filter((p): p is PassportRecord => Boolean(p));
+const otherPassports = passports.filter((p) => !tier1Set.has(p.slug));
+const OTHER_CODES: Record<string, string> = {
+  singapore: 'SG',
+  germany: 'DE',
+  netherlands: 'NL',
+  france: 'FR',
+  'hong-kong': 'HK',
+  malta: 'MT',
+};
+const otherCodesLabel = otherPassports
+  .map((p) => OTHER_CODES[p.slug] ?? p.shortName.slice(0, 2).toUpperCase())
+  .join(', ');
+
 const whEligibleCount = passports.filter((p) => p.working_holiday.eligible).length;
 const repeatCount = passports.filter((p) => p.wh_highlights.repeat_possible).length;
 const noCapCount = passports.filter((p) => p.wh_highlights.no_annual_cap).length;
@@ -106,7 +124,7 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
 
           <div class="mt-3 flex items-center justify-between text-xs text-slate-600">
             <span data-country-count class="font-semibold">
-              Showing {passports.length} of {passports.length} passport playbooks
+              Showing {passports.length} of {passports.length} verified markets
             </span>
             <a href="/visa-checker" class="font-bold text-brand hover:text-brand-dark">
               Open side-by-side matrix &rarr;
@@ -120,12 +138,30 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
     <div
       class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-      data-countries-grid
+      data-countries-primary-grid
     >
-      {passports.map((country) => (
+      {tier1Passports.map((country) => (
         <CountryCard country={country} costs={costs} />
       ))}
     </div>
+
+    <details class="group mt-6" data-countries-more-details>
+      <summary
+        data-countries-more-summary
+        class="flex min-h-[42px] cursor-pointer list-none items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-ink shadow-2xs md:hidden [&::-webkit-details-marker]:hidden"
+      >
+        <span>Show {otherPassports.length} more markets: {otherCodesLabel}</span>
+        <span class="inline-block shrink-0 text-xs text-slate-500 transition-transform duration-150 group-open:rotate-180" aria-hidden="true">&#9662;</span>
+      </summary>
+      <div
+        class="mt-6 grid grid-cols-1 gap-6 md:mt-0 md:grid-cols-2 lg:grid-cols-3"
+        data-countries-secondary-grid
+      >
+        {otherPassports.map((country) => (
+          <CountryCard country={country} costs={costs} />
+        ))}
+      </div>
+    </details>
 
     <div
       class="hidden rounded-2xl border border-slate-200 bg-white p-10 text-center"
@@ -150,6 +186,10 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
   function initCountriesDirectory() {
     const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-country-filter]');
     const searchInput = document.querySelector<HTMLInputElement>('[data-country-search]');
+    const primaryGrid = document.querySelector<HTMLElement>('[data-countries-primary-grid]');
+    const secondaryGrid = document.querySelector<HTMLElement>('[data-countries-secondary-grid]');
+    const moreDetails = document.querySelector<HTMLDetailsElement>('[data-countries-more-details]');
+    const moreSummary = document.querySelector<HTMLElement>('[data-countries-more-summary]');
     const cards = document.querySelectorAll<HTMLElement>('[data-country-card]');
     const countEl = document.querySelector<HTMLElement>('[data-country-count]');
     const emptyEl = document.querySelector<HTMLElement>('[data-countries-empty]');
@@ -157,12 +197,23 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
 
     if (!cards.length) return;
 
+    const desktopMq = window.matchMedia('(min-width: 768px)');
     let activeFilter = 'all';
     let searchQuery = '';
 
+    const syncDisclosureForViewport = () => {
+      if (!moreDetails) return;
+      if (desktopMq.matches || activeFilter !== 'all' || searchQuery.trim() !== '') {
+        moreDetails.open = true;
+      }
+    };
+
     const applyFilters = () => {
       let visibleCount = 0;
+      let primaryVisible = 0;
+      let secondaryVisible = 0;
       const q = searchQuery.trim().toLowerCase();
+      const isFiltering = activeFilter !== 'all' || q !== '';
 
       cards.forEach((card) => {
         const isWh = card.dataset.whEligible === 'true';
@@ -185,11 +236,33 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
 
         const visible = matchesFilter && matchesSearch;
         card.classList.toggle('hidden', !visible);
-        if (visible) visibleCount += 1;
+        if (visible) {
+          visibleCount += 1;
+          if (primaryGrid?.contains(card)) primaryVisible += 1;
+          if (secondaryGrid?.contains(card)) secondaryVisible += 1;
+        }
       });
 
+      if (primaryGrid) {
+        primaryGrid.classList.toggle('hidden', primaryVisible === 0);
+      }
+      if (moreDetails) {
+        if (isFiltering || desktopMq.matches) {
+          moreDetails.open = true;
+        }
+        moreDetails.classList.toggle('hidden', secondaryVisible === 0);
+      }
+      if (moreSummary) {
+        moreSummary.classList.toggle('hidden', isFiltering);
+      }
+
+      const shownInView =
+        !isFiltering && !desktopMq.matches && moreDetails && !moreDetails.open
+          ? primaryVisible
+          : visibleCount;
+
       if (countEl) {
-        countEl.textContent = `Showing ${visibleCount} of ${cards.length} passport playbooks`;
+        countEl.textContent = `Showing ${shownInView} of ${cards.length} verified markets`;
       }
       if (emptyEl) {
         emptyEl.classList.toggle('hidden', visibleCount > 0);
@@ -215,6 +288,20 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
       });
     };
 
+    syncDisclosureForViewport();
+    applyFilters();
+
+    moreDetails?.addEventListener('toggle', () => {
+      applyFilters();
+    });
+
+    if (typeof desktopMq.addEventListener === 'function') {
+      desktopMq.addEventListener('change', () => {
+        syncDisclosureForViewport();
+        applyFilters();
+      });
+    }
+
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.countryFilter ?? 'all';
@@ -231,6 +318,7 @@ const studentRouteCount = passports.filter((p) => !p.working_holiday.eligible).l
       activeFilter = 'all';
       searchQuery = '';
       if (searchInput) searchInput.value = '';
+      if (moreDetails && !desktopMq.matches) moreDetails.open = false;
       applyFilters();
     });
   }

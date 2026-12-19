@@ -2,25 +2,25 @@
   data-cookie-banner
   role="region"
   aria-label="Cookie preferences"
-  class="fixed bottom-3 left-3 right-3 z-40 mx-auto hidden max-w-2xl rounded-xl border border-slate-200 bg-white/95 p-3.5 shadow-lg backdrop-blur-md"
+  class="fixed bottom-2 left-2 right-2 z-40 mx-auto hidden max-w-2xl rounded-xl border border-slate-200 bg-white/95 p-2.5 shadow-lg backdrop-blur-md sm:bottom-3 sm:left-3 sm:right-3 sm:p-3.5"
 >
-  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-xs leading-relaxed text-slate-700">
-      MoveNihon uses cookieless Vercel Web Analytics for aggregate traffic metrics. Optional Google Analytics (GA4) runs <strong class="font-semibold text-ink">only if you accept</strong>.
-      <a href="/privacy-policy" class="font-semibold text-brand underline underline-offset-2 hover:text-brand-dark">Privacy policy</a>
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+    <p class="text-[11px] leading-snug text-slate-700 sm:text-xs sm:leading-relaxed">
+      Cookieless Vercel Analytics is active. Optional GA4 runs <strong class="font-semibold text-ink">only if you accept</strong>.
+      <a href="/privacy-policy" class="font-semibold text-brand underline underline-offset-2 hover:text-brand-dark">Privacy</a>
     </p>
     <div class="flex shrink-0 items-center gap-2">
       <button
         type="button"
         data-cookie-reject
-        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-slate-50 cursor-pointer"
+        class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-ink transition-colors hover:bg-slate-50 cursor-pointer sm:flex-none sm:px-3 sm:text-xs"
       >
         Essential only
       </button>
       <button
         type="button"
         data-cookie-accept
-        class="rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-slate-800 cursor-pointer"
+        class="flex-1 rounded-lg bg-ink px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-slate-800 cursor-pointer sm:flex-none sm:px-3 sm:text-xs"
       >
         Accept analytics
       </button>
