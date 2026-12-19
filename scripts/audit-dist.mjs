@@ -20,6 +20,15 @@ const passports = JSON.parse(
 const { GUIDES } = await import('../src/data/guides.ts');
 
 // 1. Verify expected files exist dynamically
+const requiredBrandAssets = [
+  'favicon.svg',
+  'favicon.ico',
+  'icon-48.png',
+  'icon-96.png',
+  'apple-touch-icon.png',
+  'og-default.png',
+];
+
 const expectedFiles = [
   'index.html',
   'countries.html',
@@ -31,7 +40,7 @@ const expectedFiles = [
   '404.html',
   'robots.txt',
   'sitemap-index.xml',
-  'favicon.svg',
+  ...requiredBrandAssets,
   ...passports.map((p) => `move-from/${p.slug}.html`),
   ...GUIDES.map((g) => `guides/${g.slug}.html`),
 ];
@@ -40,6 +49,12 @@ for (const rel of expectedFiles) {
   const full = path.join(distDir, rel);
   assert(fs.existsSync(full), `Missing expected build artifact: dist/${rel}`);
 }
+
+const ogDefaultStat = fs.statSync(path.join(distDir, 'og-default.png'));
+assert(
+  ogDefaultStat.size > 0 && ogDefaultStat.size < 180 * 1024,
+  `dist/og-default.png must be > 0 and < 180 KB (got ${ogDefaultStat.size} bytes)`,
+);
 
 const guidesIndexExists =
   fs.existsSync(path.join(distDir, 'guides.html')) ||
@@ -105,16 +120,69 @@ const bannedCliches = [
 ];
 
 const guideRelPaths = new Set(GUIDES.map((g) => `guides/${g.slug}.html`));
+let internalDotHtmlCount = 0;
+let affiliateLinksChecked = 0;
+
+// Check JS bundles for zero IntersectionObserver usage
+const astroAssetsDir = path.join(distDir, '_astro');
+if (fs.existsSync(astroAssetsDir)) {
+  for (const file of fs.readdirSync(astroAssetsDir)) {
+    if (file.endsWith('.js')) {
+      const js = fs.readFileSync(path.join(astroAssetsDir, file), 'utf8');
+      assert(
+        !/IntersectionObserver/.test(js),
+        `_astro/${file}: forbidden IntersectionObserver usage found (use passive scroll + rAF)`,
+      );
+    }
+  }
+}
 
 for (const relHtml of htmlFiles) {
   const html = fs.readFileSync(path.join(distDir, relHtml), 'utf8');
   const is404 = relHtml === '404.html';
+
+  // Safari iOS regression guard: zero IntersectionObserver in compiled HTML/scripts
+  assert(
+    !/IntersectionObserver/.test(html),
+    `${relHtml}: forbidden IntersectionObserver reference found`,
+  );
 
   // Mandatory personal name purge check (full HTML, including JSON-LD & meta)
   assert(
     !/\b(franco|miho|agus)\b/i.test(html),
     `${relHtml}: forbidden personal name reference (Franco/Miho/Agus) found in compiled HTML`,
   );
+
+  // Handoff Check 1: Consent Mode v2 gate + conditional GA4 snippet
+  assert(
+    html.includes("gtag('consent', 'default'") &&
+      html.includes("analytics_storage: 'denied'") &&
+      html.includes("ad_storage: 'denied'") &&
+      html.includes("ad_user_data: 'denied'") &&
+      html.includes("ad_personalization: 'denied'"),
+    `${relHtml}: missing Google Consent Mode v2 default-denied gate`,
+  );
+  assert(
+    html.includes('mnApplyAnalyticsConsent') &&
+      html.includes("gtag('config', gaId"),
+    `${relHtml}: missing conditional GA4 config gated behind consent`,
+  );
+
+  // Handoff Check 3: Valid canonical & absolute og:image on all content pages
+  if (!is404) {
+    const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+    assert(
+      canonicalMatch &&
+        canonicalMatch[1].startsWith('https://movenihon.com') &&
+        !canonicalMatch[1].toLowerCase().endsWith('.html'),
+      `${relHtml}: missing or invalid canonical URL (${canonicalMatch?.[1] ?? 'none'})`,
+    );
+    const ogImgMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
+    assert(
+      ogImgMatch && ogImgMatch[1].startsWith('https://movenihon.com/'),
+      `${relHtml}: missing or non-absolute og:image (${ogImgMatch?.[1] ?? 'none'})`,
+    );
+  }
 
   // Title & meta description
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
@@ -154,11 +222,45 @@ for (const relHtml of htmlFiles) {
     );
   }
 
-  // Internal link check
-  const hrefMatches = [...html.matchAll(/href="(\/[^"]*)"/gi)];
-  for (const m of hrefMatches) {
+  // Internal link check + Handoff Check 2: zero internal href="...html"
+  const allHrefMatches = [...html.matchAll(/href="([^"]*)"/gi)];
+  for (const m of allHrefMatches) {
     const href = m[1];
-    assert(resolveInternalHref(href), `${relHtml}: broken internal link "${href}"`);
+    if (
+      href.startsWith('http://') ||
+      href.startsWith('https://') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('#') ||
+      href.startsWith('javascript:')
+    ) {
+      continue;
+    }
+    const cleanTarget = href.split('#')[0].split('?')[0];
+    if (cleanTarget.toLowerCase().endsWith('.html')) {
+      internalDotHtmlCount += 1;
+      throw new Error(`${relHtml}: forbidden internal .html link "${href}"`);
+    }
+    if (href.startsWith('/')) {
+      assert(resolveInternalHref(href), `${relHtml}: broken internal link "${href}"`);
+    }
+  }
+
+  // Handoff Check 5: zero broken or placeholder [data-affiliate] links
+  const anchorMatches = [...html.matchAll(/<a\b[^>]*\bdata-affiliate="[^"]*"[^>]*>/gi)];
+  for (const m of anchorMatches) {
+    const tag = m[0];
+    const hrefAttr = tag.match(/\bhref="([^"]*)"/i);
+    const hrefVal = hrefAttr ? hrefAttr[1].trim() : '';
+    assert(
+      hrefVal !== '' && hrefVal !== '#' && hrefVal.startsWith('https://'),
+      `${relHtml}: broken [data-affiliate] anchor href="${hrefVal}"`,
+    );
+    assert(
+      !/example\.com|placeholder|todo/i.test(hrefVal),
+      `${relHtml}: placeholder URL in [data-affiliate] anchor href="${hrefVal}"`,
+    );
+    affiliateLinksChecked += 1;
   }
 
   // Strip scripts & styles before checking visible text
@@ -177,5 +279,5 @@ for (const relHtml of htmlFiles) {
 }
 
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${GUIDES.length} guides w/ FAQPage JSON-LD, 0 broken links, 0 personal names)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} country routes, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
 );

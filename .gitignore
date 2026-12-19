@@ -11,6 +11,12 @@ dist/
 .env.*
 !.env.example
 
+# Temporary audits & archives
+mobile_audit.mjs
+audit_out.json
+output.txt
+*.zip
+
 # Logs & OS files
 npm-debug.log*
 .DS_Store
