@@ -208,8 +208,8 @@ assert(
   affiliatesMod.AFFILIATE_REL === 'sponsored noopener noreferrer',
   'affiliates.ts must export AFFILIATE_REL = "sponsored noopener noreferrer"',
 );
-const validAffiliateCategories = new Set(['insurance', 'esim', 'housing', 'money', 'schools']);
-const requiredPartnerIds = ['wise', 'mobal', 'sakura-mobile', 'oakhouse', 'sakura-house', 'gg-house', 'safetywing'];
+const validAffiliateCategories = new Set(['insurance', 'esim', 'housing', 'money', 'schools', 'work']);
+const requiredPartnerIds = ['wise', 'mobal', 'sakura-mobile', 'oakhouse', 'sakura-house', 'gg-house', 'safetywing', 'uber-eats-jp'];
 const partnerIds = new Set(affiliates.map((a) => a.id));
 for (const reqId of requiredPartnerIds) {
   assert(partnerIds.has(reqId), `affiliates.ts missing required partner "${reqId}"`);
@@ -227,10 +227,10 @@ for (const partner of affiliates) {
   }
 }
 
-// 4. Validate guides.ts (9 flagship guides)
+// 4. Validate guides.ts (13 flagship guides)
 const guidesMod = await import('../src/data/guides.ts');
 const guides = guidesMod.GUIDES;
-assert(Array.isArray(guides) && guides.length === 9, `guides.ts must export exactly 9 guides (got ${guides?.length})`);
+assert(Array.isArray(guides) && guides.length === 13, `guides.ts must export exactly 13 guides (got ${guides?.length})`);
 const guideSlugSet = new Set();
 for (const g of guides) {
   assert(!guideSlugSet.has(g.slug), `Duplicate guide slug "${g.slug}"`);
@@ -242,7 +242,7 @@ for (const g of guides) {
   }
 }
 
-// 5. Validate journey.ts (5 stages, 1-to-1 bijection with all 9 guides, 0 orphans)
+// 5. Validate journey.ts (5 stages, 1-to-1 bijection with all 13 guides, 0 orphans)
 const journeyMod = await import('../src/data/journey.ts');
 const stages = journeyMod.JOURNEY_STAGES;
 const order = journeyMod.JOURNEY_GUIDE_ORDER;
@@ -251,14 +251,23 @@ for (let i = 0; i < stages.length; i += 1) {
   assert(stages[i].stage === i + 1, `journey.ts stage index mismatch at position ${i}`);
   assert(Array.isArray(stages[i].guideSlugs) && stages[i].guideSlugs.length >= 1, `journey.ts stage ${i + 1} must contain >= 1 guide`);
 }
-assert(Array.isArray(order) && order.length === 9, `JOURNEY_GUIDE_ORDER must contain 9 guides (got ${order?.length})`);
-assert(new Set(order).size === 9, 'JOURNEY_GUIDE_ORDER must not contain duplicate slugs');
+assert(Array.isArray(order) && order.length === 13, `JOURNEY_GUIDE_ORDER must contain 13 guides (got ${order?.length})`);
+assert(new Set(order).size === 13, 'JOURNEY_GUIDE_ORDER must not contain duplicate slugs');
 for (const slug of guideSlugSet) {
   assert(order.includes(slug), `Orphan guide "${slug}" missing from journey.ts`);
 }
 for (const slug of order) {
   assert(guideSlugSet.has(slug), `journey.ts references unknown guide "${slug}"`);
 }
+
+// 6. Verify Hong Kong 22,000 HKD guideline reference alongside free HK$0 consular fee
+const hkEntry = passports.find((p) => p.slug === 'hong-kong');
+assert(
+  hkEntry &&
+    hkEntry.working_holiday.official_fee_local === 0 &&
+    hkEntry.working_holiday.note.includes('22,000'),
+  'Hong Kong entry must preserve official_fee_local === 0 and 22,000 HKD guideline reference',
+);
 
 console.log(
   `validate-data: OK (${passports.length} Bible passports, ${stages.length} journey stages, ${guides.length} guides, ${requiredCurrencies.length} FX currencies, ${affiliates.length} affiliates verified)`,

@@ -91,8 +91,8 @@ function walkHtml(dir, base = '') {
 
 const htmlFiles = walkHtml(distDir);
 assert(
-  htmlFiles.length === 30,
-  `Expected exactly 30 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
+  htmlFiles.length === 34,
+  `Expected exactly 34 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
 );
 
 function resolveInternalHref(rawHref) {
@@ -123,6 +123,7 @@ const guideRelPaths = new Set(GUIDES.map((g) => `guides/${g.slug}.html`));
 const countryRelPaths = new Set(passports.map((p) => `move-from/${p.slug}.html`));
 let internalDotHtmlCount = 0;
 let affiliateLinksChecked = 0;
+let waLinksChecked = 0;
 
 // Check JS bundles for zero IntersectionObserver usage
 const astroAssetsDir = path.join(distDir, '_astro');
@@ -294,7 +295,45 @@ for (const relHtml of htmlFiles) {
 
   assert(!visible.includes('**'), `${relHtml}: leaked raw markdown "**" found in rendered text`);
   assert(!/teayudojapon/i.test(html), `${relHtml}: forbidden teayudojapon reference found`);
-  assert(!/wa\.me|whatsapp\.com/i.test(html), `${relHtml}: forbidden WhatsApp link found`);
+  assert(
+    !/BX8QFfb9deIJMsNnsZp1XC/i.test(html),
+    `${relHtml}: forbidden Spanish taj-web WhatsApp group link leak found`,
+  );
+
+  // V3 WhatsApp guards: every wa.me link must carry digits-only number and non-empty ?text=
+  const waAnchorMatches = [...html.matchAll(/<a\b[^>]*\bhref="(https:\/\/wa\.me\/[^"]*)"[^>]*>/gi)];
+  for (const m of waAnchorMatches) {
+    const waUrlStr = m[1];
+    let parsedWa;
+    try {
+      parsedWa = new URL(waUrlStr);
+    } catch {
+      throw new Error(`${relHtml}: invalid WhatsApp URL "${waUrlStr}"`);
+    }
+    const phoneDigits = parsedWa.pathname.replace(/^\//, '');
+    assert(
+      /^\d{8,15}$/.test(phoneDigits),
+      `${relHtml}: invalid wa.me phone number "${phoneDigits}" in "${waUrlStr}"`,
+    );
+    const msgParam = parsedWa.searchParams.get('text') || '';
+    assert(
+      msgParam.trim().length > 5,
+      `${relHtml}: wa.me link must include non-empty prefilled English ?text= message ("${waUrlStr}")`,
+    );
+    waLinksChecked += 1;
+  }
+
+  const dataWaMatches = [...html.matchAll(/<a\b[^>]*\bdata-wa-cta="[^"]*"[^>]*>/gi)];
+  for (const m of dataWaMatches) {
+    const tag = m[0];
+    const hrefAttr = tag.match(/\bhref="([^"]*)"/i);
+    const hrefVal = hrefAttr ? hrefAttr[1].trim() : '';
+    assert(
+      hrefVal !== '' && hrefVal !== '#',
+      `${relHtml}: empty or placeholder [data-wa-cta] href="${hrefVal}"`,
+    );
+  }
+
   assert(!/coming soon/i.test(visible), `${relHtml}: forbidden "coming soon" placeholder found`);
   for (const rx of bannedCliches) {
     assert(!rx.test(visible), `${relHtml}: banned AI cliché matched (${rx})`);
@@ -317,5 +356,5 @@ assert(
 );
 
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, ${GUIDES.length} guides w/ FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 broken links, 0 personal names, 0 IntersectionObserver)`,
 );

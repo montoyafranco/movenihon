@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  calculateJapanIncomeAndTax,
   calculateLandingBudget,
   calculateMonthlyCashflowGap,
   calculateStudentWork28h,
@@ -357,19 +358,19 @@ test('Turn 6 Bible Edition enforces 12-country embassy playbooks and strict null
   }
 });
 
-test('journey.ts connects all 5 stages and 9 guides sequentially with zero orphans', () => {
+test('journey.ts connects all 5 stages and 13 guides sequentially with zero orphans', () => {
   assert.equal(JOURNEY_STAGES.length, 5);
-  assert.equal(GUIDES.length, 9);
-  assert.equal(JOURNEY_GUIDE_ORDER.length, 9);
-  assert.equal(new Set(JOURNEY_GUIDE_ORDER).size, 9);
+  assert.equal(GUIDES.length, 13);
+  assert.equal(JOURNEY_GUIDE_ORDER.length, 13);
+  assert.equal(new Set(JOURNEY_GUIDE_ORDER).size, 13);
 
   const first = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[0]);
   assert.equal(first.prevGuide, null);
   assert.equal(first.nextGuide?.slug, JOURNEY_GUIDE_ORDER[1]);
 
-  const last = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[8]);
+  const last = getAdjacentJourneyGuides(JOURNEY_GUIDE_ORDER[12]);
   assert.equal(last.nextGuide, null);
-  assert.equal(last.prevGuide?.slug, JOURNEY_GUIDE_ORDER[7]);
+  assert.equal(last.prevGuide?.slug, JOURNEY_GUIDE_ORDER[11]);
 
   for (let i = 0; i < JOURNEY_GUIDE_ORDER.length; i += 1) {
     const slug = JOURNEY_GUIDE_ORDER[i];
@@ -377,6 +378,124 @@ test('journey.ts connects all 5 stages and 9 guides sequentially with zero orpha
     const adj = getAdjacentJourneyGuides(slug);
     assert.ok(adj.currentStage && adj.currentStage.stage >= 1 && adj.currentStage.stage <= 5);
   }
+});
+
+test('calculateJapanIncomeAndTax handles 0h/¥0, WH Uber Quests, Student blocking, and Juminzei rules', () => {
+  const zeroRun = calculateJapanIncomeAndTax(
+    {
+      visaProfile: 'working-holiday',
+      workMode: 'uber-eats',
+      weeklyHours: 0,
+      hourlyRateJpy: 0,
+      monthsWorked: 12,
+      taxResidency: 'non-resident',
+      registeredOnJan1: true,
+      currency: 'USD',
+    },
+    costs,
+  );
+  assert.equal(zeroRun.monthlyGrossJpy, 0);
+  assert.equal(zeroRun.estimatedNetMonthlyJpy, 0);
+  assert.equal(zeroRun.year2JuminzeiAnnualJpy, 0);
+  assert.equal(zeroRun.withheldAtSource, false);
+
+  const whUber38 = calculateJapanIncomeAndTax(
+    {
+      visaProfile: 'working-holiday',
+      workMode: 'uber-eats',
+      weeklyHours: 38,
+      hourlyRateJpy: 1500,
+      monthsWorked: 12,
+      taxResidency: 'non-resident',
+      registeredOnJan1: true,
+      currency: 'AUD',
+    },
+    costs,
+  );
+  assert.equal(whUber38.uberBlockedForStudent, false);
+  assert.equal(whUber38.effectiveWorkMode, 'uber-eats');
+  assert.ok(whUber38.questBonusRate >= 0.14);
+  assert.ok(whUber38.monthlyQuestBonusJpy > 0);
+  assert.equal(whUber38.monthlyIncomeTaxJpy, 0);
+  assert.ok(whUber38.year2JuminzeiAnnualJpy > 0);
+
+  const whUber52 = calculateJapanIncomeAndTax(
+    {
+      visaProfile: 'working-holiday',
+      workMode: 'uber-eats',
+      weeklyHours: 52,
+      hourlyRateJpy: 1500,
+      monthsWorked: 6,
+      taxResidency: 'non-resident',
+      registeredOnJan1: false,
+      currency: 'JPY',
+    },
+    costs,
+  );
+  assert.ok(whUber52.questBonusRate > whUber38.questBonusRate);
+  assert.equal(whUber52.year2JuminzeiAnnualJpy, 0);
+
+  const studentUberBlocked = calculateJapanIncomeAndTax(
+    {
+      visaProfile: 'student',
+      workMode: 'uber-eats',
+      weeklyHours: 35,
+      hourlyRateJpy: 1400,
+      monthsWorked: 12,
+      taxResidency: 'resident',
+      registeredOnJan1: true,
+      currency: 'USD',
+    },
+    costs,
+  );
+  assert.equal(studentUberBlocked.uberBlockedForStudent, true);
+  assert.equal(studentUberBlocked.effectiveWorkMode, 'baito');
+  assert.equal(studentUberBlocked.questBonusRate, 0);
+  assert.equal(studentUberBlocked.overStudentCap, true);
+
+  const nonResidentBaito = calculateJapanIncomeAndTax(
+    {
+      visaProfile: 'working-holiday',
+      workMode: 'baito',
+      weeklyHours: 30,
+      hourlyRateJpy: 1350,
+      monthsWorked: 12,
+      taxResidency: 'non-resident',
+      registeredOnJan1: true,
+      currency: 'USD',
+    },
+    costs,
+  );
+  assert.equal(
+    nonResidentBaito.monthlyIncomeTaxJpy,
+    Math.round(nonResidentBaito.monthlyGrossJpy * 0.2042),
+  );
+  assert.equal(nonResidentBaito.withheldAtSource, true);
+
+  const underFloor = calculateJapanIncomeAndTax(
+    {
+      visaProfile: 'student',
+      workMode: 'baito',
+      weeklyHours: 12,
+      hourlyRateJpy: 1280,
+      monthsWorked: 12,
+      taxResidency: 'resident',
+      registeredOnJan1: true,
+      currency: 'USD',
+    },
+    costs,
+  );
+  assert.equal(underFloor.exceedsJuminzeiFloor, false);
+  assert.equal(underFloor.year2JuminzeiAnnualJpy, 0);
+  assert.equal(underFloor.monthlyIncomeTaxJpy, 0);
+});
+
+test('uber-eats-jp affiliate stays inactive until referral URL approved; HK keeps 22,000 HKD note', () => {
+  assert.equal(getAffiliateHref('uber-eats-jp'), null);
+  const hk = passports.find((p) => p.slug === 'hong-kong');
+  assert.ok(hk);
+  assert.equal(hk.working_holiday.official_fee_local, 0);
+  assert.ok(hk.working_holiday.note.includes('22,000'));
 });
 
 test('inferPassportFromTimezone maps all 12 markets cleanly and returns null for unknown', () => {
