@@ -83,6 +83,9 @@ for (const entry of passports) {
     const src = entry.field_sources[key];
     assert(src && typeof src === 'object', `${entry.slug}: missing field_sources.${key}`);
     assert(isValidHttpsUrl(src.url), `${entry.slug}: invalid HTTPS URL in field_sources.${key}`);
+    if (src.secondary_url !== undefined) {
+      assert(isValidHttpsUrl(src.secondary_url), `${entry.slug}: invalid HTTPS secondary_url in field_sources.${key}`);
+    }
     assert(typeof src.authority === 'string' && src.authority.length > 0, `${entry.slug}: missing authority in field_sources.${key}`);
     assert(src.direction === 'country->JP', `${entry.slug}: field_sources.${key}.direction must be "country->JP"`);
     assert(/^\d{4}-\d{2}-\d{2}$/.test(src.checked_at), `${entry.slug}: invalid checked_at in field_sources.${key}`);

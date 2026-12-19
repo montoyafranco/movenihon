@@ -89,7 +89,7 @@ const recommendedGuides = recommendedGuideSlugs
   description={`Official 2027 Japan visa rules, primary embassy sources, and Tokyo landing budget in ${passport.currency} for ${passport.name} citizens.`}
   isGuide={true}
   publishedAt="2026-12-15"
-  modifiedAt="2026-12-15"
+  modifiedAt={passport.last_verified}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Countries', path: '/countries' },
@@ -278,6 +278,16 @@ const recommendedGuides = recommendedGuideSlugs
                 >
                   Official page &rarr;
                 </a>
+                {passport.field_sources.working_holiday.secondary_url && (
+                  <a
+                    href={passport.field_sources.working_holiday.secondary_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1 block text-xs font-semibold text-ink-muted underline hover:text-brand"
+                  >
+                    {passport.field_sources.working_holiday.secondary_label ?? 'Supplemental official source'} &rarr;
+                  </a>
+                )}
               </td>
             </tr>
             <tr>

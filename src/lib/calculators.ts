@@ -14,6 +14,8 @@ export type TuitionMode = 'none' | 'six-months' | 'one-year';
 
 export interface FieldSource {
   url: string;
+  secondary_url?: string;
+  secondary_label?: string;
   authority: string;
   checked_at: string;
   direction: string;

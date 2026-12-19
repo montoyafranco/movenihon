@@ -150,7 +150,7 @@
     "page_status": "published",
     "visa_data_status": "partially_verified",
     "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
@@ -160,7 +160,7 @@
       "official_fee_currency": "GBP",
       "proof_of_funds_local": null,
       "proof_of_funds_currency": "GBP",
-      "note": "UK citizens aged 18–30 can join Japan's Working Holiday scheme up to twice in a lifetime (1 year per stay, up to 2 years total; 6,000 annual quota). Current GBP consular fee and exact minimum bank statement threshold must be confirmed on the Embassy of Japan in the UK's current checklist before booking."
+      "note": "UK citizens aged 18–30 can join Japan's Working Holiday scheme up to twice in a lifetime (1 year per stay, up to 2 years total; 6,000 annual quota). The issued visa grants 12 months validity to enter Japan. Official rules require 'reasonable funds' without a fixed statutory GBP figure. Confirm whether British citizens are fee-exempt or charged under the Embassy's Visa Fees schedule as of 1st July 2026 (index_000075.html) before applying."
     },
     "student_visa": {
       "eligible": true,
@@ -174,13 +174,15 @@
       "min_annual_income_jpy": 10000000,
       "note": "UK citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Confirm the current fiscal-year consular fee and bank statement checklist on the Embassy of Japan in the UK portal, then line up your 1-year itinerary and letter of reason.",
-    "street_note": "With the UK now eligible for two Working Holiday stays, many Brits land on a WH visa first to test Tokyo life and work flexibly without the 28-hour student cap before deciding whether to enroll in a language school or pursue a work visa.",
+    "recommended_first_step": "Confirm London vs. Edinburgh consular jurisdiction and the Visa Fees table as of 1st July 2026 on the Embassy of Japan in the UK portal, then line up your 1-year itinerary, letter of reason, and bank statements showing reasonable funds.",
+    "street_note": "The UK Working Holiday visa carries 12 months of validity to enter Japan from issuance and allows up to 2 years total (consecutively or across 2 separate stays). Residents of Scotland and Northern England apply through the Consulate-General of Japan in Edinburgh rather than London. Many Brits use WH first to test Tokyo life without the 28-hour student cap.",
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.uk.emb-japan.go.jp/itpr_en/working_holiday.html",
+        "url": "https://www.uk.emb-japan.go.jp/itpr_en/index_000072.html",
+        "secondary_url": "https://www.uk.emb-japan.go.jp/itpr_en/index_000075.html",
+        "secondary_label": "Visa Fees (as of 1 Jul 2026)",
         "authority": "Embassy of Japan in the UK",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
@@ -668,7 +670,7 @@
     "currency": "HKD",
     "currencySymbol": "HK$",
     "tier_badge": "1,500/Yr Cap",
-    "card_hook": "1,500 annual WH places with HK$22,000+ bank proof—budget separately for mandatory JVAC handling fees.",
+    "card_hook": "1,500 annual WH places across 4 fixed 2027 windows—submit in person via JVAC and confirm bank proof.",
     "wh_highlights": {
       "quota_display": "1,500/yr",
       "stay_display": "WH · 1 Yr",
@@ -678,7 +680,7 @@
     "page_status": "published",
     "visa_data_status": "partially_verified",
     "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
@@ -686,9 +688,9 @@
       "repeat_rule": "Once in a lifetime (1,500 annual quota)",
       "official_fee_local": null,
       "official_fee_currency": "HKD",
-      "proof_of_funds_local": 22000,
+      "proof_of_funds_local": null,
       "proof_of_funds_currency": "HKD",
-      "note": "Open to Hong Kong residents aged 18–30 holding an HKSAR or BNO passport (1,500 annual quota). Proof of funds is ~HK$22,000+ (plus return ticket capacity). Visa issuance itself is free, but applications lodged through the Japan Visa Application Centre (JVAC) carry a third-party handling fee—confirm the current HKD service fee before booking."
+      "note": "Open to Hong Kong residents aged 18–30 holding an HKSAR or BN(O) passport (1 participation; 1,500 annual quota). 2027 official application windows (PDF 100442135.pdf, 7 Dec 2026): 11–22 Jan (results 19 Feb, issue 22 Feb–5 Mar), 12–23 Apr (results 21 May, issue 24 May–4 Jun), 5–16 Jul (results 13 Aug, issue 16–27 Aug), and 13–28 Sep 2027 (results 22 Oct, issue 25 Oct–5 Nov). Issued visas are valid for 3 months to enter Japan. Submit in person at the Japan Visa Application Centre (JVAC); confirm the current JVAC handling fee and exact savings proof requirement directly in the official 2027 PDF before lodging."
     },
     "student_visa": {
       "eligible": true,
@@ -702,13 +704,15 @@
       "min_annual_income_jpy": 10000000,
       "note": "Hong Kong HKSAR passport holders qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies."
     },
-    "recommended_first_step": "Check the Consulate-General of Japan in Hong Kong quota intake dates and JVAC current service fee, and prepare bank statements showing HK$22,000+ in your own name.",
-    "street_note": "HK$22,000 (~¥457,000) satisfies the consular check, not a full Tokyo launch with flights and 2 months of sharehouse cushion. Keep extra buffer for move-in fees and your first month before payroll starts.",
+    "recommended_first_step": "Target one of the four 2027 application windows (11–22 Jan, 12–23 Apr, 5–16 Jul, or 13–28 Sep 2027), read the Consulate-General's official 2027 PDF (100442135.pdf), and book your in-person JVAC submission.",
+    "street_note": "Hong Kong WH visas grant a tight 3-month entry window from issue and require in-person submission at JVAC (budget separately for third-party handling fees). Consular savings benchmarks (~HK$22,000 referenced in guideline summaries) sit well below real Tokyo launch costs once flights and 2 months of sharehouse cushion are counted.",
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.hk.emb-japan.go.jp",
+        "url": "https://www.hk.emb-japan.go.jp/itpr_en/working_holiday.html",
+        "secondary_url": "https://www.hk.emb-japan.go.jp/files/100442135.pdf",
+        "secondary_label": "2027 Application Guidelines PDF (7 Dec 2026)",
         "authority": "Consulate-General of Japan in Hong Kong",
-        "checked_at": "2026-12-15",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
@@ -734,7 +738,7 @@
     "currency": "EUR",
     "currencySymbol": "€",
     "tier_badge": "New 2026 WH",
-    "card_hook": "New 2026 Working Holiday agreement (100 annual quota)—confirm exact EUR fee & funds on the Embassy portal.",
+    "card_hook": "New Jan 1, 2026 WH scheme (100/yr cap, €0 fee)—pre-check by email, then apply in person in Rome.",
     "wh_highlights": {
       "quota_display": "100/yr",
       "stay_display": "WH · 1 Yr",
@@ -744,17 +748,17 @@
     "page_status": "published",
     "visa_data_status": "partially_verified",
     "editorial_depth": "developed_guide",
-    "last_verified": "2026-12-15",
+    "last_verified": "2026-12-19",
     "working_holiday": {
       "eligible": true,
       "age_range": "18–30 (inclusive at application)",
       "max_stay": "1 year",
       "repeat_rule": "Once in a lifetime (100 annual quota, effective Jan 1, 2026)",
-      "official_fee_local": null,
+      "official_fee_local": 0,
       "official_fee_currency": "EUR",
       "proof_of_funds_local": null,
       "proof_of_funds_currency": "EUR",
-      "note": "The Japan–Malta Working Holiday Programme commenced on January 1, 2026, with a strict cap of 100 visas per calendar year for Maltese nationals aged 18–30 residing in Malta. Confirm the current consular fee and exact EUR bank statement threshold directly with the Embassy of Japan in Malta / Italy before submitting."
+      "note": "The Japan–Malta Working Holiday Programme entered into force on 1 January 2026 (confirmed on mt.emb-japan.go.jp/itpr_en/consular_service.html) with a cap of 100 visas per calendar year for Maltese nationals aged 18–30 (application received before turning 31). The visa is free of charge (€0). No fixed statutory EUR minimum is published—applicants submit bank balance certificates or bank statements demonstrating sufficient initial funds. Issued visas are valid for 3 months to enter Japan (1-year stay)."
     },
     "student_visa": {
       "eligible": true,
@@ -768,13 +772,15 @@
       "min_annual_income_jpy": 10000000,
       "note": "Maltese citizens qualify via Japan's visa-exemption and tax-treaty list. Requires JPY 10,000,000+ annual income and private medical insurance with at least JPY 10,000,000 coverage. Non-extendable; 6-month cooling-off period applies; no Residence Card is issued."
     },
-    "recommended_first_step": "Check remaining slots under the 100-visa annual cap and confirm exact EUR proof-of-funds and submission mission instructions on the Embassy of Japan in Malta website.",
-    "street_note": "Because Malta's bilateral agreement only started in January 2026, almost every forum thread is outdated—check jurisdiction (Malta/Rome mission handling) directly before booking flights.",
+    "recommended_first_step": "Email digital copies of your documents for mandatory pre-check, secure your appointment at the Embassy of Japan in Rome, and submit before turning 31 under the 100/year quota.",
+    "street_note": "Real Malta workflow: digital pre-check by email → appointment → in-person submission and passport collection at the Embassy of Japan in Rome, Italy (budget separately for Rome travel). The visa is valid 3 months to enter Japan (application must be received before turning 31), and enrolling in Japan's National Health Insurance (NHI) at your local ward office after landing is mandatory.",
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.mt.emb-japan.go.jp",
-        "authority": "Embassy of Japan in Malta & MOFA Japan",
-        "checked_at": "2026-12-15",
+        "url": "https://www.mt.emb-japan.go.jp/itpr_en/WorkingHolidayVisa.html",
+        "secondary_url": "https://www.mt.emb-japan.go.jp/itpr_en/consular_service.html",
+        "secondary_label": "Consular Service (1 Jan 2026 Start)",
+        "authority": "Embassy of Japan in Malta (processed in Rome)",
+        "checked_at": "2026-12-19",
         "direction": "country->JP"
       },
       "student_visa": {
