@@ -7,6 +7,10 @@ interface HeadingEntry {
 let initialized = false;
 let ticking = false;
 let lastActiveId = '';
+let lastManualTocInput = 0;
+let pendingOptions: { isInitial?: boolean; forceTocCheck?: boolean } = {};
+
+const MANUAL_TOC_COOLDOWN_MS = 1800;
 
 const ACTIVE_SIDEBAR_CLASSES = ['border-brand', 'text-brand', 'font-bold', 'bg-rose-50/50'];
 const INACTIVE_SIDEBAR_CLASSES = ['border-transparent', 'text-ink-muted', 'font-medium'];
@@ -14,25 +18,46 @@ const INACTIVE_SIDEBAR_CLASSES = ['border-transparent', 'text-ink-muted', 'font-
 const ACTIVE_MOBILE_CLASSES = ['bg-rose-50', 'text-brand', 'font-bold'];
 const INACTIVE_MOBILE_CLASSES = ['text-ink-muted', 'font-medium'];
 
-function keepLinkVisibleInAside(aside: HTMLElement | null, activeLink: HTMLAnchorElement | null): void {
+function keepLinkVisibleInAside(
+  aside: HTMLElement | null,
+  activeLink: HTMLAnchorElement | null,
+  isInitial = false,
+): void {
   if (!aside || !activeLink || aside.scrollHeight <= aside.clientHeight) {
     return;
   }
 
-  const asideRect = aside.getBoundingClientRect();
-  const linkRect = activeLink.getBoundingClientRect();
-  const padding = 20;
+  const cRect = aside.getBoundingClientRect();
+  const aRect = activeLink.getBoundingClientRect();
+  if (cRect.height === 0 || aRect.height === 0) {
+    return;
+  }
 
-  if (linkRect.top < asideRect.top + padding) {
-    const delta = linkRect.top - asideRect.top - padding;
+  const padding = 28;
+  const isAbove = aRect.top < cRect.top + padding;
+  const isBelow = aRect.bottom > cRect.bottom - padding;
+  if (!isAbove && !isBelow) {
+    return;
+  }
+
+  const itemTopInScroll = aRect.top - cRect.top + aside.scrollTop;
+  const fitsWithPadding = aRect.height <= aside.clientHeight - padding * 2;
+  const rawTarget = fitsWithPadding
+    ? itemTopInScroll - aside.clientHeight / 2 + aRect.height / 2
+    : itemTopInScroll - padding;
+
+  const maxScroll = Math.max(0, aside.scrollHeight - aside.clientHeight);
+  const targetTop = Math.max(0, Math.min(maxScroll, rawTarget));
+  const bigJump = Math.abs(targetTop - aside.scrollTop) > aside.clientHeight * 0.8;
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (isInitial || bigJump || prefersReducedMotion || typeof aside.scrollTo !== 'function') {
+    aside.scrollTop = targetTop;
+  } else {
     aside.scrollTo({
-      top: Math.max(0, aside.scrollTop + delta),
-      behavior: 'smooth',
-    });
-  } else if (linkRect.bottom > asideRect.bottom - padding) {
-    const delta = linkRect.bottom - asideRect.bottom + padding;
-    aside.scrollTo({
-      top: aside.scrollTop + delta,
+      top: targetTop,
       behavior: 'smooth',
     });
   }
@@ -77,8 +102,19 @@ export function initGuideWayfinding(): void {
     });
   });
 
-  const render = (): void => {
+  if (sidebarAside) {
+    const markManualTocInput = (): void => {
+      lastManualTocInput = Date.now();
+    };
+    sidebarAside.addEventListener('wheel', markManualTocInput, { passive: true });
+    sidebarAside.addEventListener('touchstart', markManualTocInput, { passive: true });
+    sidebarAside.addEventListener('pointerdown', markManualTocInput, { passive: true });
+  }
+
+  const render = (options: { isInitial?: boolean; forceTocCheck?: boolean } = {}): void => {
     ticking = false;
+    const isInitial = Boolean(options.isInitial);
+    const forceTocCheck = Boolean(options.forceTocCheck);
 
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -124,9 +160,11 @@ export function initGuideWayfinding(): void {
       mobileCurrent.textContent = activeEntry.label;
     }
 
-    if (activeEntry.id !== lastActiveId) {
+    const changed = activeEntry.id !== lastActiveId;
+    let activeSidebarLink: HTMLAnchorElement | null = null;
+
+    if (changed) {
       lastActiveId = activeEntry.id;
-      let activeSidebarLink: HTMLAnchorElement | null = null;
 
       for (const link of sidebarLinks) {
         const isActive = link.dataset.sidebarTocLink === activeEntry.id;
@@ -154,20 +192,33 @@ export function initGuideWayfinding(): void {
           link.classList.add(...INACTIVE_MOBILE_CLASSES);
         }
       }
+    } else {
+      activeSidebarLink =
+        sidebarLinks.find((link) => link.dataset.sidebarTocLink === activeEntry.id) ?? null;
+    }
 
-      if (isDesktop) {
-        keepLinkVisibleInAside(sidebarAside, activeSidebarLink);
+    if (isDesktop && (changed || forceTocCheck || isInitial)) {
+      const manualRecent = !isInitial && Date.now() - lastManualTocInput < MANUAL_TOC_COOLDOWN_MS;
+      if (!manualRecent) {
+        keepLinkVisibleInAside(sidebarAside, activeSidebarLink, isInitial);
       }
     }
   };
 
-  const scheduleUpdate = (): void => {
+  const scheduleUpdate = (options: { isInitial?: boolean; forceTocCheck?: boolean } = {}): void => {
+    if (options.isInitial) pendingOptions.isInitial = true;
+    if (options.forceTocCheck) pendingOptions.forceTocCheck = true;
     if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(render);
+    window.requestAnimationFrame(() => {
+      const opts = pendingOptions;
+      pendingOptions = {};
+      render(opts);
+    });
   };
 
-  window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  window.addEventListener('resize', scheduleUpdate, { passive: true });
-  render();
+  window.addEventListener('scroll', () => scheduleUpdate(), { passive: true });
+  window.addEventListener('resize', () => scheduleUpdate({ forceTocCheck: true }), { passive: true });
+  window.addEventListener('hashchange', () => scheduleUpdate({ forceTocCheck: true }), { passive: true });
+  window.requestAnimationFrame(() => render({ isInitial: true }));
 }
