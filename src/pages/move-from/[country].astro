@@ -12,6 +12,8 @@ import GuideHero from '../../components/guide/GuideHero.astro';
 import KpiBentoStrip, { type KpiBentoItem } from '../../components/guide/KpiBentoStrip.astro';
 import ProcessTimeline, { type TimelineStep } from '../../components/guide/ProcessTimeline.astro';
 import FinancialBreakdown, { type FinancialRow } from '../../components/guide/FinancialBreakdown.astro';
+import PhaseSection from '../../components/guide/PhaseSection.astro';
+import DocumentStepCard from '../../components/guide/DocumentStepCard.astro';
 import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import EmbassyInfoCard from '../../components/guide/EmbassyInfoCard.astro';
 import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
@@ -128,14 +130,31 @@ const primarySource = isWh
   ? passport.field_sources.working_holiday
   : passport.field_sources.student_visa;
 
+// Honest, regionally tailored Field Notes based on recurring applicant counter reports (0 invented personas)
+const counterFieldNote =
+  passport.slug === 'uk'
+    ? 'What UK applicants consistently report: consular counters in London and Edinburgh routinely reject digital neo-bank exports (Monzo/Revolut/Wise) that omit your full legal name, account number, or 3 months of transaction history—print official PDF statements stamped or showing full account headers, never staple pages, and sign forms strictly in wet ink.'
+    : passport.slug === 'malta'
+      ? 'What Malta applicants consistently report: because physical submission/collection routes through Rome or designated consular channels, double-check appointment windows and passport return courier lead times before booking flights, and avoid stapling or submitting pasted digital signatures.'
+      : passport.slug === 'hong-kong' || passport.slug === 'singapore'
+        ? 'What applicants filing via JVAC consistently report: JVAC counters enforce strict document formatting—un-stapled A4 sheets, exact photo sizing, wet-ink signatures, and bank statements displaying your full passport name. Booking the earliest morning JVAC slot avoids midday queue spillovers.'
+        : passport.slug === 'canada'
+          ? 'What Canadian applicants consistently report: married couples applying together must verify the higher combined balance threshold (C$3,500+ vs. C$2,500 solo) and submit two separate, complete dossiers. Counters also push back on pasted digital signatures and vague one-line itineraries.'
+          : 'What applicants consistently report at embassy counters: printed statements from digital-only banks (Wise/Revolut/neo-banks) without your full legal name or 3-month balance history are frequently questioned; stapled packets and pasted digital signatures trigger re-submission requests—bring clean, un-stapled A4 copies signed in wet ink.';
+
+const couplesNote =
+  passport.slug === 'canada'
+    ? 'Couples & friends applying together: Each person must qualify individually and submit a separate application packet. For Canada specifically, the Embassy notes a higher combined liquidity baseline (C$3,500+ for married couples applying together vs. C$2,500 solo); friends or unmarried partners must each prove individual solo funds.'
+    : 'Couples & friends applying together: Standard MOFA rules do not allow dependants under a single Working Holiday visa. Partners or friends must each meet the age/passport criteria, submit separate packets, and demonstrate individual solo proof of funds (never share one single-person bank threshold across two applicants).';
+
 const kpiItems: KpiBentoItem[] = [
   {
     icon: isWh ? 'passport' : 'graduation-cap',
     label: 'Primary 2027 Route',
     value: isWh ? `Working Holiday (${passport.working_holiday.age_range ?? '18–30'})` : 'Student Visa (18+)',
     sublabel: isWh
-      ? `Alternatives: Student Visa (28h/wk) or Digital Nomad`
-      : `No WH treaty · Alternative: 6-month Digital Nomad`,
+      ? 'Alternatives: Student Visa (28h/wk) or Digital Nomad'
+      : 'No WH treaty · Alternative: 6-month Digital Nomad',
     tone: isWh ? 'mint' : 'rose',
     badge: isWh ? 'WH Active' : 'No WH Treaty',
   },
@@ -163,7 +182,7 @@ const kpiItems: KpiBentoItem[] = [
     icon: 'wallet',
     label: 'Proof of Funds',
     value: fundsKpiValue,
-    sublabel: 'Required bank liquidity — NOT an expense and never added to launch spend',
+    sublabel: 'Required bank liquidity (1 person) — NOT an expense and never summed into launch spend',
     tone: 'slate',
     badge: 'Liquidity Only',
     dashed: true,
@@ -201,12 +220,17 @@ const financialRows: FinancialRow[] = [
 ];
 
 const doItems: string[] = [
-  `Confirm jurisdiction with ${passport.application_channel.authority_name} before printing forms.`,
+  `Confirm territorial jurisdiction with ${passport.application_channel.authority_name} before printing forms.`,
   isWh
-    ? 'Prepare a clear, realistic Travel & Activity Plan (80% travel/cultural exploration, 20% incidental work) matching your bank statement dates.'
-    : 'Apply to an accredited Japanese language school 6–7 months ahead of Jan/Apr/Jul/Oct intakes so your COE files on time.',
-  'Use original wet-ink signatures and fresh bank balance statements matching your passport name exactly.',
-  'Lock a Juminhyo-registerable sharehouse and an active 070/080/090 voice SIM before walking into City Hall and Japan Post Bank.',
+    ? 'Write a specific, holiday-first Travel & Activity Plan (80% travel/cultural exploration, 20% incidental work) naming real cities and seasons—never write "sightseeing" or "as above".'
+    : 'Apply directly to an accredited Japanese language school 6–7 months ahead of Jan/Apr/Jul/Oct intakes so your COE files on time.',
+  'Submit clean un-stapled A4 printouts with wet-ink signatures and recent bank statements showing your full legal name matching your passport.',
+  'If leaving Japan temporarily after arrival, always tick the Special Re-entry Permit (みなし再入国許可) box on the airport ED card.',
+];
+
+const dontItems: string[] = [
+  ...passport.country_street_traps,
+  'Never work in fuzoku adult-entertainment venues (bars, host/hostess clubs, cabarets, pachinko, or gambling)—strictly prohibited under Japanese immigration law.',
 ];
 
 const faqItems: FaqItem[] = passport.country_faqs.map((item) => ({
@@ -216,8 +240,11 @@ const faqItems: FaqItem[] = passport.country_faqs.map((item) => ({
 
 const tocItems = [
   { id: 'visa-paths', label: 'Legal Visa Paths (2027)' },
-  { id: 'how-to-apply', label: 'Embassy & Document Checklist' },
-  { id: 'timeline', label: 'Step-by-Step Timeline' },
+  { id: 'phase-a', label: 'Phase A: Eligibility & Quota' },
+  { id: 'phase-b', label: 'Phase B: Documents & Proof' },
+  { id: 'phase-c', label: 'Phase C: Embassy Submission' },
+  { id: 'phase-d', label: 'Phase D: Entry & First 14d' },
+  { id: 'timeline', label: '6-Step Timeline' },
   { id: 'landing-budget', label: `4-Bucket Budget (${passport.currency})` },
   { id: 'street-traps', label: 'Do / Avoid & Street Traps' },
   { id: 'faq', label: `${passport.shortName} FAQ` },
@@ -226,7 +253,7 @@ const tocItems = [
 
 <BaseLayout
   title={`Move to Japan from ${passport.name} (2027 Bible Guide) | MoveNihon`}
-  description={`Complete 2027 Japan relocation playbook for ${passport.name} citizens: official visa rules, ${passport.application_channel.authority_name}, required documents, 6-step timeline, real ${passport.currency} budget, and ${faqItems.length} FAQs.`}
+  description={`Complete 2027 Japan relocation playbook for ${passport.name} citizens: official visa rules, 4-phase How to Apply guide, ${passport.application_channel.authority_name}, required documents, real ${passport.currency} budget, and ${faqItems.length} FAQs.`}
   isGuide={true}
   publishedAt="2026-12-15"
   modifiedAt={passport.last_verified}
@@ -254,14 +281,14 @@ const tocItems = [
       { label: 'Countries', href: '/countries' },
       { label: `Move from ${passport.shortName}` },
     ]}
-    readTime="7 min playbook"
+    readTime="8 min playbook"
     sourceName={primarySource.authority}
     sourceUrl={primarySource.url}
     verifiedDate={passport.last_verified}
     primaryCtaHref={`/tokyo-budget-calculator?country=${passport.slug}&currency=${passport.currency}`}
     primaryCtaLabel={`Simulate Budget in ${passport.currency}`}
-    secondaryLinkHref="/countries"
-    secondaryLinkLabel="All 20 Passports"
+    secondaryLinkHref="/visa-checker"
+    secondaryLinkLabel="5-Question Visa Check"
   >
     <div slot="extra" class="rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-xs sm:text-sm leading-relaxed text-ink max-w-3xl">
       <strong class="eyebrow-label text-brand-dark mr-2">Recommended First Step:</strong>
@@ -317,7 +344,7 @@ const tocItems = [
               {isWh && (
                 <dl class="mt-4 grid gap-x-6 gap-y-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-2">
                   <div>
-                    <dt class="font-semibold uppercase tracking-wide text-slate-500">Age Limit</dt>
+                    <dt class="font-semibold uppercase tracking-wide text-slate-500">Age Limit (at receipt)</dt>
                     <dd class="mt-0.5 font-semibold text-ink tabular-nums">{passport.working_holiday.age_range}</dd>
                   </div>
                   <div>
@@ -417,7 +444,7 @@ const tocItems = [
                       href={passport.field_sources.working_holiday.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 font-semibold text-brand underline"
+                      class="inline-flex items-center gap-1 font-semibold text-brand-dark underline"
                     >
                       <span>Official page</span>
                       <Icon name="external-link" size={12} />
@@ -427,7 +454,7 @@ const tocItems = [
                         href={passport.field_sources.working_holiday.secondary_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ink-muted underline hover:text-brand"
+                        class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ink-muted underline hover:text-brand-dark"
                       >
                         <span>{passport.field_sources.working_holiday.secondary_label ?? 'Supplemental source'}</span>
                         <Icon name="external-link" size={11} />
@@ -445,7 +472,7 @@ const tocItems = [
                       href={passport.field_sources.student_visa.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 font-semibold text-brand underline"
+                      class="inline-flex items-center gap-1 font-semibold text-brand-dark underline"
                     >
                       <span>Official page</span>
                       <Icon name="external-link" size={12} />
@@ -455,7 +482,7 @@ const tocItems = [
                         href={passport.field_sources.student_visa.secondary_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ink-muted underline hover:text-brand"
+                        class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ink-muted underline hover:text-brand-dark"
                       >
                         <span>{passport.field_sources.student_visa.secondary_label ?? 'Supplemental source'}</span>
                         <Icon name="external-link" size={11} />
@@ -473,7 +500,7 @@ const tocItems = [
                       href={passport.field_sources.digital_nomad.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 font-semibold text-brand underline"
+                      class="inline-flex items-center gap-1 font-semibold text-brand-dark underline"
                     >
                       <span>Official page</span>
                       <Icon name="external-link" size={12} />
@@ -485,13 +512,123 @@ const tocItems = [
           </div>
         </section>
 
-        <!-- Section 2: Where & How to Apply + Interactive Document Checklist -->
-        <section id="how-to-apply" data-guide-section class="py-9 sm:py-11 border-t border-slate-200/80 min-w-0">
-          <span class="eyebrow-label text-brand-dark block mb-1.5">Consular Channel &amp; Paperwork</span>
-          <h2 class="font-display text-[clamp(1.45rem,2.3vw,1.9rem)] font-extrabold tracking-[-0.025em] text-ink m-0">
-            2. Where &amp; How to Apply from {passport.name}
-          </h2>
+        <!-- 4-PHASE HARDENED "HOW TO APPLY" FRAMEWORK -->
 
+        <!-- Phase A: Eligibility & Quota Timing -->
+        <PhaseSection
+          id="phase-a"
+          phase="A"
+          title={`Eligibility, Residency & Quota Timing (${passport.shortName})`}
+          summary={`Verify your age cutoff, current physical residence, and ${isWh ? 'annual Working Holiday quota window' : 'school COE intake calendar'} before printing any paperwork.`}
+        >
+          <DocumentStepCard
+            number={1}
+            title={isWh ? 'Confirm Age, Home-Country Residency & Repeat Eligibility' : 'Lock Your School Intake (Jan / Apr / Jul / Oct) or ¥10M Nomad Income'}
+            tag={isWh ? passport.wh_highlights.quota_display : '4–6 mo COE lead time'}
+            tagTone={isWh && !passport.wh_highlights.no_annual_cap ? 'amber' : 'emerald'}
+            description={
+              isWh
+                ? `Embassy counters check your age (${passport.working_holiday.age_range ?? '18–30'}) on the exact date they receive your dossier—not your departure date. You must ordinarily reside in ${passport.name} when lodging your application.`
+                : `Because ${passport.name} has no Working Holiday treaty, your realistic 1–2 year route is a Student Visa COE filed by an accredited language school 4–6 months before your target term, or a 6-month Digital Nomad Visa.`
+            }
+            bullets={[
+              isWh
+                ? `Quota status: ${passport.wh_highlights.quota_display} (${passport.wh_highlights.no_annual_cap ? 'open year-round with no annual cap' : 'capped annually—check intake status before buying flights'}).`
+                : 'No upper age cap on Student Visas (18+), and zero agency fee required when applying directly to accredited schools.',
+              isWh
+                ? `Repeat rule: ${passport.working_holiday.repeat_rule ?? 'Verify repeat eligibility directly on the embassy site.'}`
+                : 'Digital Nomad requires ¥10,000,000+ annual income and ¥10,000,000+ private medical cover (no Residence Card issued).',
+            ]}
+            antiRejectTip="Run our 5-Question Eligibility Checker on /visa-checker if you hold dual citizenship, live abroad, or have previously held a Japan Working Holiday visa."
+          />
+
+          <Callout variant="info" label="Couples & Friends Applying Together">
+            <p>{couplesNote}</p>
+          </Callout>
+        </PhaseSection>
+
+        <!-- Phase B: Document Prep & Financial Proof -->
+        <PhaseSection
+          id="phase-b"
+          phase="B"
+          title="Document Prep, Travel Plan & Financial Proof"
+          summary="Build an un-stapled, wet-ink signed dossier that passes consular review on the first visit."
+          badgeTone="ink"
+        >
+          <DocumentStepCard
+            number={2}
+            title="Travel & Activity Plan + Motivation Letter (80/20 Holiday-First Rule)"
+            tag="Top Rejection Trigger"
+            tagTone="vermilion"
+            description="Embassies screen Working Holiday packets specifically for holiday intent. Your primary purpose must read as cultural exploration and travel, with incidental work only to supplement travel funds."
+            bullets={[
+              'Follow the 80/20 rule: frame roughly 80% around travel, seasonal culture, and regions, and at most 20% around casual work to support expenses.',
+              'Be concrete: name actual cities, seasons, and activities (e.g. spring cherry blossoms in Kansai, summer hiking in Nagano, autumn festivals in Kyushu).',
+              'Never write generic filler like "sightseeing", "as above", "moving permanently", or "full-time job in Tokyo".',
+            ]}
+            antiRejectTip="Applications that read like permanent labor migration or copy-paste 'sightseeing' across every month are routinely refused or bounced back for rewriting."
+          />
+
+          <DocumentStepCard
+            number={3}
+            title="Bank Statement & Proof of Funds (Required Liquidity)"
+            tag={fundsKpiValue}
+            tagTone="slate"
+            description={`Prepare official bank balance documentation showing at least ${fundsDisplay} for 1 individual applicant (plus onward/return ticket proof where required). This liquidity stays in your account—it is not an embassy fee.`}
+            bullets={[
+              'Ensure the statement shows your full legal name matching your passport, account identifier, currency, and recent issue date.',
+              'Avoid last-minute unexplained lump-sum transfers if your embassy requests 3 months of transaction history.',
+            ]}
+            antiRejectTip="Neo-bank PDFs (Wise, Monzo, Revolut) missing full account holder details or 3-month history are frequently questioned at counters—carry a traditional bank statement or stamped export where possible."
+          />
+
+          <!-- Interactive Saved Document Checklist -->
+          <div
+            class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+            data-doc-checklist-root
+            data-checklist-key={`mn_docs_${passport.slug}`}
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/80">
+              <div class="min-w-0">
+                <span class="eyebrow-label text-money-dark block mb-1">Interactive Packet Checklist</span>
+                <h3 data-toc-ignore class="!m-0 font-display text-lg font-bold text-ink">
+                  Required Documents ({isWh ? 'Working Holiday Packet' : 'Student / Digital Nomad Packet'})
+                </h3>
+              </div>
+              <span
+                data-doc-checklist-progress
+                class="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-bold text-ink tabular-nums whitespace-nowrap shrink-0"
+              >
+                0/{passport.required_documents.length} ready
+              </span>
+            </div>
+            <p class="!mt-3 !mb-4 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed max-w-none">
+              Tick off items as you prepare your packet (saved automatically on this device). Always confirm exact photo dimensions and regional form templates on your assigned mission&apos;s page before printing.
+            </p>
+            <ul class="space-y-2.5 list-none !p-0 !m-0 !max-w-none">
+              {passport.required_documents.map((doc, idx) => (
+                <li class="!m-0">
+                  <label class="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 px-3.5 py-3 text-sm text-ink cursor-pointer hover:bg-slate-50 transition-colors">
+                    <input
+                      type="checkbox"
+                      data-doc-check-item={String(idx)}
+                      class="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#065F46] shrink-0 cursor-pointer"
+                    />
+                    <span class="leading-relaxed min-w-0">{doc}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </PhaseSection>
+
+        <!-- Phase C: Embassy / JVAC Submission & Pickup -->
+        <PhaseSection
+          id="phase-c"
+          phase="C"
+          title="Embassy / JVAC Submission & Passport Pickup"
+          summary={`Lodge your completed packet strictly through your assigned jurisdiction under ${passport.application_channel.authority_name}.`}
+        >
           <EmbassyInfoCard
             embassyName={passport.application_channel.authority_name}
             submissionMode={passport.application_channel.submission_mode}
@@ -506,51 +643,60 @@ const tocItems = [
             lastVerified={passport.last_verified}
           />
 
-          <!-- Interactive Document Checklist (saved locally in browser, zero React) -->
-          <div
-            class="mt-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
-            data-doc-checklist-root
-            data-checklist-key={`mn_docs_${passport.slug}`}
-          >
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/80">
-              <div class="min-w-0">
-                <span class="eyebrow-label text-money-dark block mb-1">Interactive Document Checklist</span>
-                <h3 data-toc-ignore class="font-display text-lg font-bold text-ink m-0">
-                  Required Documents ({isWh ? 'Working Holiday Packet' : 'Student / Digital Nomad Packet'})
-                </h3>
-              </div>
-              <span
-                data-doc-checklist-progress
-                class="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-bold text-ink tabular-nums whitespace-nowrap shrink-0"
-              >
-                0/{passport.required_documents.length} ready
-              </span>
-            </div>
-            <p class="mt-3 mb-4 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed">
-              Tick off items as you prepare your packet (saved automatically on this device). Always confirm exact photo dimensions and regional form templates on your assigned mission&apos;s page before printing.
-            </p>
-            <ul class="space-y-2.5 list-none p-0 m-0">
-              {passport.required_documents.map((doc, idx) => (
-                <li>
-                  <label class="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 px-3.5 py-3 text-sm text-ink cursor-pointer hover:bg-slate-50 transition-colors">
-                    <input
-                      type="checkbox"
-                      data-doc-check-item={String(idx)}
-                      class="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#065F46] shrink-0 cursor-pointer"
-                    />
-                    <span class="leading-relaxed min-w-0">{doc}</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
+          <Callout variant="field-note" label="Field Notes · Reported by Movers">
+            <p>{counterFieldNote}</p>
+          </Callout>
+        </PhaseSection>
+
+        <!-- Phase D: Entry Validity, Special Re-entry & First 14 Days -->
+        <PhaseSection
+          id="phase-d"
+          phase="D"
+          title="Entry Validity, Special Re-entry & Legal Work Limits"
+          summary="Protect your residence status from Day 1—two avoidable airport and employment mistakes cancel visas immediately."
+          badgeTone="ink"
+        >
+          <DocumentStepCard
+            number={4}
+            title="Single-Entry Visa & Special Re-entry Permit (みなし再入国許可)"
+            tag="Critical Airport Rule"
+            tagTone="vermilion"
+            description={`Your issued visa is single-entry${isWh && passport.working_holiday.entry_validity ? ` (${passport.working_holiday.entry_validity})` : ''}. Once you land and receive your Zairyu Card, leaving Japan temporarily (even a weekend trip to South Korea or Taiwan) requires ticking the Special Re-entry Permit box on the departure ED card at airport immigration.`}
+            bullets={[
+              'Always tick "I intend to depart Japan temporarily and return" (みなし再入国許可) and show your Zairyu Card to the officer before boarding.',
+              'If you depart without marking Special Re-entry, immigration cancels your Working Holiday / Student residence status permanently on the spot.',
+            ]}
+          />
+
+          <DocumentStepCard
+            number={5}
+            title="Fuzoku Sector Prohibition & First 14 Days Admin Chain"
+            tag="Zero Exceptions"
+            tagTone="amber"
+            description="Both Working Holiday and Student Visa holders are legally barred from working in adult-entertainment and gambling establishments (風俗営業 / fuzoku)—including host/hostess clubs, bars serving adult entertainment, cabarets, and pachinko parlors."
+            bullets={[
+              'Working in restricted fuzoku venues is grounds for immediate visa cancellation and deportation.',
+              'Within 14 days of moving into your Japanese address, complete the locked Day 1–14 chain: Zairyu Card → 070/080/090 voice SIM → City Hall address registration + NHI → Japan Post Bank (Yucho).',
+            ]}
+          />
+
+          <div class="mt-4">
+            <a
+              href="/guides/first-14-days-in-japan"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2.5 text-sm font-semibold text-ink no-underline transition-colors"
+            >
+              <Icon name="clipboard-check" size={16} class="text-brand-dark" />
+              <span>Open the First 14 Days in Japan Admin Guide</span>
+              <Icon name="arrow-right" size={14} class="text-slate-400" />
+            </a>
           </div>
-        </section>
+        </PhaseSection>
 
         <!-- Section 3: Step-by-Step Timeline -->
         <ProcessTimeline
           id="timeline"
           eyebrow={`6-Step Sequence · ${passport.shortName} → Tokyo`}
-          heading={`3. Step-by-Step 2027 Timeline (${passport.shortName} → Tokyo)`}
+          heading={`Step-by-Step 2027 Timeline (${passport.shortName} → Tokyo)`}
           subtitle="Follow this sequence to align consular lead times, bank statement freshness, housing registration, and your Day-1 Tokyo admin stack."
           steps={timelineItems}
         />
@@ -559,7 +705,7 @@ const tocItems = [
         <FinancialBreakdown
           id="landing-budget"
           eyebrow={`Real 4-Bucket Launch Math · ${costs.fx_reference_meta.as_of}`}
-          heading={`4. Real 4-Bucket Tokyo Landing Budget (${passport.currency} + JPY)`}
+          heading={`Real 4-Bucket Tokyo Landing Budget (${passport.currency} + JPY)`}
           headlineLabel="Total Out-of-Pocket Launch Spend (Buckets 1 + 2 + 3)"
           headlineAmount={formatCurrency(budget2Mo.outOfPocketTotalLocal, passport.currency, symbols)}
           headlineSubtext={`${formatCurrency(budget2Mo.outOfPocketTotalJpy, 'JPY', symbols)} baseline: standard private-room sharehouse + flight + 2 months living cushion (${isWh ? 'Working Holiday' : 'Student Visa — toggle tuition in calculator'}).`}
@@ -567,7 +713,7 @@ const tocItems = [
           visaFeeValue={feeKpiValue}
           rows={financialRows}
           proofOfFunds={{
-            label: 'Bucket 4 · Embassy Proof of Funds',
+            label: 'Bucket 4 · Embassy Proof of Funds (1 Person)',
             amount: fundsDisplay,
             badge: 'Required Liquidity · NOT an Expense',
             note: 'Demonstrated on your bank statement to satisfy embassy or COE rules. This remains your money and is strictly excluded from the out-of-pocket spend above.',
@@ -584,7 +730,7 @@ const tocItems = [
         <section id="street-traps" data-guide-section class="py-9 sm:py-11 border-t border-slate-200/80 min-w-0">
           <span class="eyebrow-label text-brand-dark block mb-1.5">Street Reality &amp; Anti-Rejection</span>
           <h2 class="font-display text-[clamp(1.45rem,2.3vw,1.9rem)] font-extrabold tracking-[-0.025em] text-ink m-0">
-            5. {passport.shortName}-Specific Street Traps &amp; What to Avoid
+            {passport.shortName}-Specific Street Traps &amp; What to Avoid
           </h2>
 
           <Callout variant="info" label={`Tokyo Street Note · ${passport.shortName}`}>
@@ -595,15 +741,15 @@ const tocItems = [
             doTitle={`What to Prepare (${passport.shortName} → Japan)`}
             dontTitle="Common Traps & Rejection Risks"
             doItems={doItems}
-            dontItems={passport.country_street_traps}
+            dontItems={dontItems}
           />
         </section>
 
         <!-- Cross-Link Tool Banner (strictly vertical layout) -->
         <CrossLinkBanner
           eyebrow="Interactive Planning Tools"
-          title={`Model your exact ${passport.currency} launch budget or compare dual passports`}
-          description="Adjust housing tiers, flight estimates, cushion months, and 28h/week Student vs. Working Holiday cashflow with zero signup."
+          title={`Model your exact ${passport.currency} launch budget or run the 5-question check`}
+          description="Verify residency, repeat-stay rules, and dual citizenship options, then calculate your 4-bucket Tokyo landing cashflow with zero signup."
           icon="calculator"
           variant="dark"
           actions={[
@@ -613,17 +759,21 @@ const tocItems = [
               primary: true,
             },
             {
+              href: '/visa-checker',
+              label: 'Run 5-Question Visa Checker',
+            },
+            {
               href: '/visa-checker#compare-passports',
               label: 'Compare 2–3 Passports',
             },
           ]}
         />
 
-        <!-- CLOSING FUNNEL LADDER: FAQ -> Community -> Contextual CTA -> Disclosure/Legal -> Next/Roadmap -->
+        <!-- CLOSING FUNNEL LADDER: FAQ -> Community -> Contextual CTA -> Disclosure/Legal -> Partners/Roadmap -->
         <FaqAccordion
           items={faqItems}
           eyebrow={`${passport.shortName} FAQ`}
-          heading={`6. Frequently Asked Questions (${passport.name} → Japan)`}
+          heading={`Frequently Asked Questions (${passport.name} → Japan)`}
         />
 
         <CommunityBanner countryName={passport.name} />
@@ -660,7 +810,7 @@ const tocItems = [
             <h2 class="font-display text-xl font-extrabold tracking-[-0.02em] text-ink sm:text-2xl m-0">
               Continue Through the 5-Stage Japan Roadmap ({GUIDES.length} Guides)
             </h2>
-            <a href="/guides" class="inline-flex items-center gap-1 text-xs font-bold text-brand hover:text-brand-dark">
+            <a href="/guides" class="inline-flex items-center gap-1 text-xs font-bold text-brand-dark hover:text-ink">
               <span>Full library</span>
               <Icon name="arrow-right" size={13} />
             </a>
@@ -670,7 +820,7 @@ const tocItems = [
               const stageGuides = getGuidesForStage(stage);
               return (
                 <div class="rounded-xl border border-slate-200/90 bg-white p-4 min-w-0">
-                  <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-brand">
+                  <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-brand-dark">
                     Stage {stage.stage} of {JOURNEY_STAGES.length}
                   </span>
                   <h3 class="mt-0.5 font-display text-sm font-bold text-ink">{stage.title}</h3>
@@ -679,7 +829,7 @@ const tocItems = [
                       <li>
                         <a
                           href={`/guides/${g.slug}`}
-                          class="inline-flex items-center gap-1 font-semibold text-ink-muted hover:text-brand hover:underline"
+                          class="inline-flex items-center gap-1 font-semibold text-ink-muted hover:text-brand-dark hover:underline"
                         >
                           <span>{g.shortTitle}</span>
                           <Icon name="arrow-right" size={12} class="text-slate-400 shrink-0" />

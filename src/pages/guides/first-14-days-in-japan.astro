@@ -13,6 +13,7 @@ import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import CounterModeCard from '../../components/CounterModeCard.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
+import Callout from '../../components/guide/Callout.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
 import { GUIDES } from '../../data/guides';
@@ -212,6 +213,15 @@ const faqs: FaqItem[] = [
               cards={kuyakushoCards}
             />
           </div>
+
+          <Callout variant="field-note" label="Field Notes · Reported by Movers" title="Same-Visit Kuyakusho Savings & the Middle-Name Katakana Trap">
+            <p>
+              What newcomers consistently report at Tokyo ward offices (<em>Kuyakusho</em>): ask in the very same trip for both the <strong>prior-year zero-income NHI reduction (<em>Keigen</em> / 軽減)</strong> at the Health Insurance desk and the <strong>National Pension exemption (<em>Kokumin Nenkin Menjo</em> / 国民年金免除)</strong> at the Pension desk—waiting for the first mailed bills creates weeks of back-and-forth.
+            </p>
+            <p>
+              Separately, applicants with middle names repeatedly get blocked at Japan Post Bank (Yucho) and Uber Eats onboarding when their <strong>Katakana middle name</strong> appears on one form (e.g. phone contract) but is omitted or spaced differently on the bank passbook. Keep one identical Romaji and Katakana spelling sheet in your notes and hand it to every clerk.
+            </p>
+          </Callout>
 
           <h2 id="yucho-bank">4. Opening Japan Post Bank (Yucho) Without Getting Bounced</h2>
           <p>

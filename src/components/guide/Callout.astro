@@ -1,7 +1,7 @@
 ---
 import Icon, { type IconName } from '../ui/Icon.astro';
 
-export type CalloutVariant = 'info' | 'warning' | 'danger' | 'tip';
+export type CalloutVariant = 'info' | 'warning' | 'danger' | 'tip' | 'field-note';
 
 export interface Props {
   variant?: CalloutVariant;
@@ -43,6 +43,13 @@ const STYLES: Record<
     iconColor: 'text-money',
     labelColor: 'text-money-dark',
     defaultLabel: 'Practical Tip',
+  },
+  'field-note': {
+    wrap: 'bg-[#F8FAFC] border border-slate-200/90 border-l-[3px] border-l-[#0F766E]',
+    icon: 'message-circle',
+    iconColor: 'text-[#0F766E]',
+    labelColor: 'text-[#0F766E]',
+    defaultLabel: 'Field Notes · Reported by Movers',
   },
 };
 
