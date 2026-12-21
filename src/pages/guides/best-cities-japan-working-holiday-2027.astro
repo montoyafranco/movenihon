@@ -12,6 +12,8 @@ import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
+import CommunityBanner from '../../components/guide/CommunityBanner.astro';
+import ContextualCta from '../../components/guide/ContextualCta.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -68,7 +70,7 @@ const faqs: FaqItem[] = [
   extraJsonLd={[buildFaqJsonLd(faqs)]}
 >
   <ReadingProgress />
-  <GuideMobileToc items={tocItems} />
+  <GuideMobileToc items={tocItems} tocDepth="h2" />
 
   <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <div class="grid gap-10 lg:grid-cols-12">
@@ -342,11 +344,19 @@ const faqs: FaqItem[] = [
         </div>
 
         <FaqAccordion items={faqs} />
+        <CommunityBanner />
+        <ContextualCta topic={guide.shortTitle} />
+        <div class="my-6 space-y-2">
+          <AffiliateDisclosure />
+          <p class="text-xs text-slate-500 leading-relaxed m-0">
+            <strong class="text-ink font-semibold">Editorial &amp; Legal Notice:</strong> Published by the <strong class="text-ink font-semibold">MoveNihon Editorial Team</strong> for informational planning only (not licensed 行政書士 immigration or 税理士 tax representation). Always verify current rules directly with MOFA Japan, ISA Japan, or your municipal ward office.
+          </p>
+        </div>
         <GuideNextPrev currentSlug={guide.slug} />
       </article>
 
-      <div class="lg:col-span-4">
-        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} />
+      <div class="min-w-0">
+        <GuideSidebarAside items={tocItems} currentSlug={guide.slug} tocDepth="h2" />
       </div>
     </div>
   </div>
