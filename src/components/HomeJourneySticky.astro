@@ -421,6 +421,14 @@ const stage1PassportLabels: Record<string, string> = Object.fromEntries(
           if (tz === 'Europe/Paris') return 'france';
           if (tz === 'Asia/Hong_Kong') return 'hong-kong';
           if (tz === 'Europe/Malta') return 'malta';
+          if (tz === 'Europe/Stockholm') return 'sweden';
+          if (tz === 'Europe/Oslo') return 'norway';
+          if (tz === 'Europe/Copenhagen') return 'denmark';
+          if (tz === 'Europe/Helsinki') return 'finland';
+          if (tz === 'Europe/Vienna') return 'austria';
+          if (tz === 'Atlantic/Reykjavik') return 'iceland';
+          if (tz === 'Europe/Rome') return 'italy';
+          if (tz === 'Europe/Lisbon') return 'portugal';
           if (tz.startsWith('America/New_York') || tz.startsWith('America/Los_Angeles') || tz.startsWith('America/Chicago') || tz.startsWith('America/Denver')) return 'usa';
         } catch (_) {}
         return 'australia';

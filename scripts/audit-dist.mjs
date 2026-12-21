@@ -156,6 +156,7 @@ const forbiddenUiEmojiRx = /[✅⚠️📌]/u;
 const residualSpanishRx =
   /\b(Preguntas Frecuentes|En esta guía|Comunidad gratuita|Sede consular|Asesoría 1 a 1|Dudas frecuentes|Qué hacer y llevar|Etapa \d\/5)\b/i;
 const removedKanjiClassRx = /\b(stage-kanji|hj-kanji)\b/i;
+const removedCounterModeRx = /\b(data-counter-mode-group|data-counter-expand|script-card)\b|Show-at-the-Counter/i;
 const astroAssetsDir = path.join(distDir, '_astro');
 if (fs.existsSync(astroAssetsDir)) {
   for (const file of fs.readdirSync(astroAssetsDir)) {
@@ -285,6 +286,10 @@ for (const relHtml of htmlFiles) {
   assert(
     !removedKanjiClassRx.test(html),
     `${relHtml}: forbidden removed decorative kanji class found in compiled HTML`,
+  );
+  assert(
+    !removedCounterModeRx.test(html),
+    `${relHtml}: forbidden removed CounterModeCard / dark Japanese phrase block found in compiled HTML`,
   );
   if (soberNoMarkerPages.has(relHtml)) {
     assert(

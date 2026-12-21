@@ -67,8 +67,15 @@ test('Source hygiene: zero forbidden UI emojis, zero taj-* classes, zero Spanish
   const files = walkFiles(path.join(ROOT, 'src'), ['.astro', '.ts', '.css']);
   const forbiddenEmojiRx = /[✅⚠️📌]/u;
   const tajClassRx = /\btaj-(marker|ink|accordion)\b/i;
+  const counterModeRx = /\b(CounterModeCard|data-counter-mode-group|data-counter-expand|script-card)\b|Show-at-the-Counter/i;
   const spanishCopyRx =
     /\b(Preguntas Frecuentes|En esta guía|Comunidad gratuita|Sede consular|Asesoría 1 a 1|Dudas frecuentes|Qué hacer y llevar|Etapa \d\/5|Verificado:)\b/i;
+
+  assert.equal(
+    fs.existsSync(path.join(ROOT, 'src', 'components', 'CounterModeCard.astro')),
+    false,
+    'src/components/CounterModeCard.astro must remain deleted',
+  );
 
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
@@ -76,6 +83,7 @@ test('Source hygiene: zero forbidden UI emojis, zero taj-* classes, zero Spanish
 
     assert.equal(forbiddenEmojiRx.test(content), false, `Forbidden UI emoji found in ${rel}`);
     assert.equal(tajClassRx.test(content), false, `Forbidden taj-* class found in ${rel}`);
+    assert.equal(counterModeRx.test(content), false, `Forbidden CounterModeCard / dark counter block reference found in ${rel}`);
     assert.equal(spanishCopyRx.test(content), false, `Residual Spanish copy found in ${rel}`);
     assert.equal(
       /IntersectionObserver/.test(content),
