@@ -1,5 +1,6 @@
 ---
 import { getAdjacentJourneyGuides, JOURNEY_STAGES } from '../data/journey';
+import Icon from './ui/Icon.astro';
 
 export interface Props {
   currentSlug: string;
@@ -12,10 +13,11 @@ const { prevGuide, prevStage, nextGuide, nextStage, totalGuides, orderIndex } =
 
 <nav
   aria-label="Adjacent journey guides"
-  class="mt-10 border-t border-slate-200 pt-8"
+  data-toc-ignore
+  class="mt-10 border-t border-slate-200/80 pt-8"
 >
   {orderIndex >= 0 && (
-    <p class="mb-4 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+    <p class="mb-4 eyebrow-label text-slate-500 tabular-nums">
       MoveNihon 5-Stage Roadmap · Guide {orderIndex + 1} of {totalGuides}
     </p>
   )}
@@ -24,12 +26,13 @@ const { prevGuide, prevStage, nextGuide, nextStage, totalGuides, orderIndex } =
     {prevGuide ? (
       <a
         href={`/guides/${prevGuide.slug}`}
-        class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 no-underline shadow-xs transition-all hover:border-ink hover:shadow-md"
+        class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 no-underline transition-colors hover:border-ink min-w-0"
       >
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          &larr; Previous{prevStage ? ` · Stage ${prevStage.stage} of ${JOURNEY_STAGES.length}` : ''}
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <Icon name="arrow-left" size={14} class="text-slate-400 group-hover:text-brand transition-colors" />
+          <span>Previous{prevStage ? ` · Stage ${prevStage.stage}/${JOURNEY_STAGES.length}` : ''}</span>
         </span>
-        <span class="mt-2 text-base font-extrabold leading-snug text-ink transition-colors group-hover:text-brand">
+        <span class="mt-2 font-display text-base font-bold leading-snug text-ink transition-colors group-hover:text-brand">
           {prevGuide.shortTitle}
         </span>
         <span class="mt-1.5 font-mono text-[11px] text-slate-500">
@@ -39,12 +42,13 @@ const { prevGuide, prevStage, nextGuide, nextStage, totalGuides, orderIndex } =
     ) : (
       <a
         href="/guides"
-        class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-surface p-5 no-underline transition-all hover:border-ink hover:bg-white"
+        class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 no-underline transition-colors hover:border-ink hover:bg-white min-w-0"
       >
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          &larr; Roadmap Hub
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <Icon name="arrow-left" size={14} class="text-slate-400" />
+          <span>Roadmap Hub</span>
         </span>
-        <span class="mt-2 text-base font-extrabold text-ink transition-colors group-hover:text-brand">
+        <span class="mt-2 font-display text-base font-bold text-ink transition-colors group-hover:text-brand">
           All {totalGuides} Japan Guides (5 Stages)
         </span>
         <span class="mt-1.5 text-xs text-slate-500">Start from Stage 1</span>
@@ -54,12 +58,13 @@ const { prevGuide, prevStage, nextGuide, nextStage, totalGuides, orderIndex } =
     {nextGuide ? (
       <a
         href={`/guides/${nextGuide.slug}`}
-        class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left no-underline shadow-xs transition-all hover:border-ink hover:shadow-md sm:text-right"
+        class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 text-left no-underline transition-colors hover:border-ink sm:items-end sm:text-right min-w-0"
       >
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Next{nextStage ? ` · Stage ${nextStage.stage} of ${JOURNEY_STAGES.length}` : ''} &rarr;
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <span>Next{nextStage ? ` · Stage ${nextStage.stage}/${JOURNEY_STAGES.length}` : ''}</span>
+          <Icon name="arrow-right" size={14} class="text-slate-400 group-hover:text-brand transition-colors" />
         </span>
-        <span class="mt-2 text-base font-extrabold leading-snug text-ink transition-colors group-hover:text-brand">
+        <span class="mt-2 font-display text-base font-bold leading-snug text-ink transition-colors group-hover:text-brand">
           {nextGuide.shortTitle}
         </span>
         <span class="mt-1.5 font-mono text-[11px] text-slate-500">
@@ -69,12 +74,13 @@ const { prevGuide, prevStage, nextGuide, nextStage, totalGuides, orderIndex } =
     ) : (
       <a
         href="/guides"
-        class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-surface p-5 text-left no-underline transition-all hover:border-ink hover:bg-white sm:text-right"
+        class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 text-left no-underline transition-colors hover:border-ink hover:bg-white sm:items-end sm:text-right min-w-0"
       >
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Complete Roadmap &rarr;
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <span>Complete Roadmap</span>
+          <Icon name="arrow-right" size={14} class="text-slate-400" />
         </span>
-        <span class="mt-2 text-base font-extrabold text-ink transition-colors group-hover:text-brand">
+        <span class="mt-2 font-display text-base font-bold text-ink transition-colors group-hover:text-brand">
           All {totalGuides} Japan Guides (5 Stages)
         </span>
         <span class="mt-1.5 text-xs text-slate-500">Review every stage</span>

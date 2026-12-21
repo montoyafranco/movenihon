@@ -619,7 +619,7 @@ export function evaluatePassportPaths(
     return {
       slug: 'other',
       name: 'Other Passport',
-      flag: '🌍',
+      flag: '',
       currency: 'USD',
       isOtherFallback: true,
       visaDataStatus: 'pending_official',

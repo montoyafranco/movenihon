@@ -1,0 +1,19 @@
+---
+export interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id, class: className = '' } = Astro.props;
+---
+
+<section
+  id={id}
+  data-guide-section={id ? '' : undefined}
+  class:list={[
+    'py-9 sm:py-11 border-t border-slate-200/80 first-of-type:border-t-0 first-of-type:pt-4 guide-prose min-w-0',
+    className,
+  ]}
+>
+  <slot />
+</section>

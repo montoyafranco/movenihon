@@ -1,6 +1,7 @@
 ---
 import BrandMark from './BrandMark.astro';
 import FlagIcon from './FlagIcon.astro';
+import Icon from './ui/Icon.astro';
 import passportsData from '../data/passports.json';
 import { getFlagSvg, resolveFlagCode } from '../lib/flags';
 import type { PassportRecord } from '../lib/calculators';
@@ -36,24 +37,24 @@ const passportMeta = passports.map((p) => ({
 }));
 ---
 
-<header data-site-header class="sticky top-0 z-40 border-b border-slate-200/90 bg-surface/95 backdrop-blur-md">
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:gap-4 sm:px-6">
+<header data-site-header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16 sm:gap-3 lg:gap-4 sm:px-6">
     <a href="/" class="flex shrink-0 items-center gap-2 text-ink no-underline group sm:gap-2.5">
-      <BrandMark size={32} class="h-8 w-8 shrink-0 shadow-xs" />
-      <span class="text-lg font-extrabold tracking-tight text-ink">
+      <BrandMark size={32} class="h-8 w-8 shrink-0" />
+      <span class="font-display text-lg font-extrabold tracking-tight text-ink whitespace-nowrap">
         Move<span class="text-brand">Nihon</span>
       </span>
     </a>
 
-    <div class="flex items-center gap-2 md:gap-5">
-      <nav aria-label="Primary navigation" class="hidden items-center gap-5 md:flex">
+    <div class="flex min-w-0 items-center gap-2 md:gap-3 lg:gap-3 xl:gap-5">
+      <nav aria-label="Primary navigation" class="hidden items-center gap-3.5 lg:gap-4 xl:gap-5 md:flex">
         {navLinks.map((item) => {
           const active = isLinkActive(item.matchPrefixes);
           return (
             <a
               href={item.href}
               aria-current={active ? 'page' : undefined}
-              class={`text-sm font-semibold transition-colors ${
+              class={`whitespace-nowrap text-[13.5px] xl:text-sm font-semibold transition-colors ${
                 active ? 'text-brand underline underline-offset-4' : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -64,14 +65,14 @@ const passportMeta = passports.map((p) => ({
       </nav>
 
       <!-- Compact Passport Switcher Pill (no auto-redirect) -->
-      <div class="relative" data-nav-passport-wrap data-route-slug={routePassport?.slug ?? ''}>
+      <div class="relative shrink-0" data-nav-passport-wrap data-route-slug={routePassport?.slug ?? ''}>
         <button
           id="nav-passport-trigger"
           type="button"
           aria-expanded="false"
           aria-controls="nav-passport-panel"
           aria-label="Select passport market"
-          class="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-2.5 text-xs font-bold text-ink shadow-2xs transition-colors hover:border-ink hover:bg-slate-50 cursor-pointer"
+          class="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-2.5 text-xs font-bold text-ink whitespace-nowrap transition-colors hover:border-ink hover:bg-slate-50 cursor-pointer"
         >
           <span
             data-nav-passport-icon
@@ -80,20 +81,17 @@ const passportMeta = passports.map((p) => ({
           >
             {routePassport ? (
               <span
-                class="block h-3.5 aspect-[4/3] overflow-hidden rounded-[3px] ring-1 ring-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                class="block h-3.5 aspect-[4/3] overflow-hidden rounded-[3px] ring-1 ring-black/10"
                 set:html={getFlagSvg(routePassport.slug)}
               />
             ) : (
-              <svg class="h-4 w-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-              </svg>
+              <Icon name="globe" size={15} class="text-slate-600" />
             )}
           </span>
           <span data-nav-passport-label class={routePassport ? 'font-mono' : ''}>
             {routePassport ? initialCode : 'Passport'}
           </span>
-          <span class="text-[10px] text-slate-500" aria-hidden="true">&#9662;</span>
+          <Icon name="chevron-down" size={13} class="text-slate-500" />
         </button>
 
         <div
@@ -174,9 +172,9 @@ const passportMeta = passports.map((p) => ({
 
       <a
         href="/tokyo-budget-calculator"
-        class="hidden items-center justify-center rounded-full bg-[#BE2B1E] px-4 py-2 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#9F2217] lg:inline-flex"
+        class="hidden shrink-0 whitespace-nowrap items-center justify-center rounded-full bg-[#BE2B1E] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#9F2217] lg:inline-flex xl:px-4 xl:text-sm"
       >
-        Calculate 2027 Move
+        2027 Budget
       </a>
 
       <button
@@ -185,11 +183,9 @@ const passportMeta = passports.map((p) => ({
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
         aria-label="Toggle navigation menu"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-ink hover:bg-slate-50 md:hidden"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-ink hover:bg-slate-50 md:hidden cursor-pointer"
       >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+        <Icon name="menu" size={19} />
       </button>
     </div>
   </div>

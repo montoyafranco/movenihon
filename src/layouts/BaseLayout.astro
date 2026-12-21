@@ -166,7 +166,7 @@ for (const customBlock of extraJsonLd) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -224,7 +224,7 @@ for (const customBlock of extraJsonLd) {
       } catch (_) {}
     </script>
   </head>
-  <body class="bg-surface text-ink antialiased selection:bg-brand/15 selection:text-brand-dark">
+  <body class:list={[isGuide ? 'bg-white' : 'bg-surface', 'text-ink antialiased selection:bg-brand/15 selection:text-brand-dark']}>
     <Navbar currentPath={cleanPath} />
     <main class="flex-1">
       <slot />
