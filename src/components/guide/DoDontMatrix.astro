@@ -1,0 +1,57 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  doTitle?: string;
+  dontTitle?: string;
+  doItems: string[];
+  dontItems: string[];
+  class?: string;
+}
+
+const {
+  doTitle = 'What to Bring & Do',
+  dontTitle = 'Common Rejection Mistakes (Avoid)',
+  doItems,
+  dontItems,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['grid grid-cols-1 md:grid-cols-2 gap-5 my-6', className]} data-toc-ignore>
+  <!-- Do column -->
+  <div class="rounded-2xl bg-[#F0FDF9]/75 border border-emerald-200/80 border-t-[3px] border-t-money p-5 sm:p-6 min-w-0">
+    <div class="flex items-center gap-2 mb-4">
+      <Icon name="check-circle" size={18} class="text-money shrink-0" />
+      <h3 class="!m-0 font-display text-[16px] font-bold text-emerald-950">
+        {doTitle}
+      </h3>
+    </div>
+    <ul class="space-y-2.5 list-none p-0 m-0">
+      {doItems.map((item) => (
+        <li class="flex items-start gap-2.5 text-[14px] sm:text-[14.5px] text-slate-700 leading-relaxed">
+          <Icon name="check" size={15} class="text-money mt-1 shrink-0" />
+          <span class="min-w-0">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Don't column -->
+  <div class="rounded-2xl bg-[#FEF2F2]/75 border border-rose-200/80 border-t-[3px] border-t-brand p-5 sm:p-6 min-w-0">
+    <div class="flex items-center gap-2 mb-4">
+      <Icon name="x-circle" size={18} class="text-brand shrink-0" />
+      <h3 class="!m-0 font-display text-[16px] font-bold text-rose-950">
+        {dontTitle}
+      </h3>
+    </div>
+    <ul class="space-y-2.5 list-none p-0 m-0">
+      {dontItems.map((item) => (
+        <li class="flex items-start gap-2.5 text-[14px] sm:text-[14.5px] text-slate-700 leading-relaxed">
+          <Icon name="x" size={15} class="text-brand mt-1 shrink-0" />
+          <span class="min-w-0">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

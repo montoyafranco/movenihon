@@ -1,0 +1,85 @@
+---
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+export interface BenefitItem {
+  icon: IconName;
+  eyebrow: string;
+  titleBefore?: string;
+  titleHighlight: string;
+  titleAfter?: string;
+  description: string;
+  accent?: 'vermilion' | 'teal' | 'slate';
+}
+
+export interface Props {
+  heading?: string;
+  eyebrow?: string;
+  items: BenefitItem[];
+  class?: string;
+}
+
+const {
+  heading = 'What this route allows',
+  eyebrow = 'Key Scope',
+  items,
+  class: className = '',
+} = Astro.props;
+
+const accentMap = {
+  vermilion: {
+    border: 'border-t-brand',
+    iconWrap: 'bg-rose-50 text-brand-dark',
+    highlight: 'bg-rose-100/80 text-ink px-1.5 py-0.5 rounded-md',
+  },
+  teal: {
+    border: 'border-t-[#0F766E]',
+    iconWrap: 'bg-teal-50 text-[#0F766E]',
+    highlight: 'bg-teal-100/80 text-ink px-1.5 py-0.5 rounded-md',
+  },
+  slate: {
+    border: 'border-t-ink',
+    iconWrap: 'bg-slate-100 text-ink',
+    highlight: 'bg-slate-200/75 text-ink px-1.5 py-0.5 rounded-md',
+  },
+};
+---
+
+<section class:list={['py-8 sm:py-10', className]} data-toc-ignore>
+  <div class="mb-5">
+    <span class="eyebrow-label text-brand-dark block mb-1.5">{eyebrow}</span>
+    <h2 class="font-display text-[clamp(1.35rem,2vw,1.7rem)] font-bold text-ink tracking-[-0.02em] m-0">
+      {heading}
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    {items.map((item) => {
+      const style = accentMap[item.accent ?? 'vermilion'];
+      return (
+        <article
+          class:list={[
+            'rounded-2xl bg-white border border-slate-200/90 border-t-[3px] p-5 flex flex-col justify-between min-w-0',
+            style.border,
+          ]}
+        >
+          <div class="min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="eyebrow-label text-slate-500 truncate">{item.eyebrow}</span>
+              <span class:list={['w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0', style.iconWrap]}>
+                <Icon name={item.icon} size={17} />
+              </span>
+            </div>
+            <h3 class="font-display text-[17px] font-bold text-ink leading-snug mb-2">
+              {item.titleBefore && <span>{item.titleBefore}</span>}
+              <span class={style.highlight}>{item.titleHighlight}</span>
+              {item.titleAfter && <span>{item.titleAfter}</span>}
+            </h3>
+            <p class="text-[14px] text-ink-muted leading-relaxed m-0">
+              {item.description}
+            </p>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>

@@ -1,0 +1,160 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface FinancialRow {
+  label: string;
+  amount: string;
+  secondaryAmount?: string;
+  detail: string;
+  highlight?: boolean;
+}
+
+export interface ProofOfFundsBlock {
+  label: string;
+  amount: string;
+  note: string;
+  badge?: string;
+}
+
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading?: string;
+  headlineAmount: string;
+  headlineLabel: string;
+  headlineSubtext: string;
+  rows: FinancialRow[];
+  visaFeeLabel?: string;
+  visaFeeValue?: string;
+  proofOfFunds?: ProofOfFundsBlock;
+  ctaHref?: string;
+  ctaLabel?: string;
+  class?: string;
+}
+
+const {
+  id = 'landing-budget',
+  eyebrow = 'Real Launch Math',
+  heading = 'Budget Breakdown & Proof of Funds',
+  headlineAmount,
+  headlineLabel,
+  headlineSubtext,
+  rows,
+  visaFeeLabel = 'Consular Visa Fee',
+  visaFeeValue,
+  proofOfFunds,
+  ctaHref,
+  ctaLabel,
+  class: className = '',
+} = Astro.props;
+---
+
+<section id={id} data-guide-section class:list={['py-9 sm:py-11 border-t border-slate-200/80', className]}>
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div class="min-w-0">
+      <span class="eyebrow-label text-brand-dark block mb-1.5">{eyebrow}</span>
+      <h2 class="font-display text-[clamp(1.45rem,2.3vw,1.9rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.18] m-0">
+        {heading}
+      </h2>
+    </div>
+    {ctaHref && ctaLabel && (
+      <a
+        href={ctaHref}
+        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#065F46] hover:bg-[#047857] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white no-underline whitespace-nowrap shrink-0 transition-colors"
+      >
+        <span>{ctaLabel}</span>
+        <Icon name="arrow-right" size={14} />
+      </a>
+    )}
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
+    <!-- Dark ink header (#0F172A, pure white text, 0 .mn-marker inside) -->
+    <div class="bg-[#0F172A] text-white px-5 py-6 sm:px-7 sm:py-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="min-w-0">
+        <span class="eyebrow-label text-rose-300 block mb-1.5">{headlineLabel}</span>
+        <p class="font-display text-[clamp(1.75rem,3vw,2.35rem)] font-extrabold text-white leading-none tracking-[-0.03em] tabular-nums m-0">
+          {headlineAmount}
+        </p>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed mt-2 mb-0 max-w-xl">
+          {headlineSubtext}
+        </p>
+      </div>
+
+      {visaFeeValue && (
+        <div class="sm:text-right shrink-0 rounded-xl bg-white/10 border border-white/15 px-4 py-3">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+            {visaFeeLabel}
+          </span>
+          <span class="block font-display text-base sm:text-lg font-bold text-white tabular-nums whitespace-nowrap mt-0.5">
+            {visaFeeValue}
+          </span>
+        </div>
+      )}
+    </div>
+
+    <!-- Clean key-value rows -->
+    <div class="divide-y divide-slate-200/80">
+      {rows.map((row) => (
+        <div
+          class:list={[
+            'px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6',
+            row.highlight ? 'bg-emerald-50/45' : 'bg-white',
+          ]}
+        >
+          <div class="min-w-0 flex-1">
+            <p class="text-[15px] font-semibold text-ink leading-snug mb-0.5">
+              {row.label}
+            </p>
+            <p class="text-[13.5px] text-ink-muted leading-relaxed m-0">
+              {row.detail}
+            </p>
+          </div>
+          <div class="shrink-0 sm:text-right">
+            <span class="inline-flex items-center gap-1.5 font-display text-base sm:text-[17px] font-bold text-ink tabular-nums whitespace-nowrap">
+              <Icon name="banknote" size={16} class="text-slate-400" />
+              <span>{row.amount}</span>
+            </span>
+            {row.secondaryAmount && (
+              <span class="block font-mono text-xs text-slate-500 tabular-nums whitespace-nowrap mt-0.5">
+                {row.secondaryAmount}
+              </span>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Visually separated Bucket 4: Proof of Funds (border-dashed, Required Liquidity — NOT an expense) -->
+  {proofOfFunds && (
+    <div class="row-proof-funds mt-4 rounded-2xl border-2 border-dashed border-slate-700 bg-slate-50/90 px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="inline-flex items-center gap-1.5 text-[15px] font-bold text-ink">
+            <Icon name="wallet" size={16} class="text-slate-600" />
+            <span>{proofOfFunds.label}</span>
+          </span>
+          <span class="rounded-full bg-slate-200 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-ink whitespace-nowrap shrink-0">
+            {proofOfFunds.badge ?? 'Required Liquidity · NOT an Expense'}
+          </span>
+        </div>
+        <p class="text-[13.5px] text-ink-muted leading-relaxed m-0">
+          {proofOfFunds.note}
+        </p>
+      </div>
+      <div class="shrink-0 sm:text-right">
+        <span class="font-display text-base sm:text-lg font-extrabold text-ink tabular-nums whitespace-nowrap">
+          {proofOfFunds.amount}
+        </span>
+        <span class="block font-mono text-[11px] text-slate-600">Never summed above</span>
+      </div>
+    </div>
+  )}
+
+  {Astro.slots.has('default') && (
+    <div class="mt-4">
+      <slot />
+    </div>
+  )}
+</section>

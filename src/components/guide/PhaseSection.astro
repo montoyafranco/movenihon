@@ -1,0 +1,54 @@
+---
+export interface Props {
+  id: string;
+  phase: 'A' | 'B' | 'C' | 'D' | string;
+  title: string;
+  summary?: string;
+  badgeTone?: 'vermilion' | 'ink';
+  class?: string;
+}
+
+const {
+  id,
+  phase,
+  title,
+  summary,
+  badgeTone = 'vermilion',
+  class: className = '',
+} = Astro.props;
+---
+
+<section
+  id={id}
+  data-guide-section
+  class:list={['py-10 sm:py-12 border-t border-slate-200/80 guide-prose min-w-0', className]}
+>
+  <div class="flex items-start gap-3.5 mb-6">
+    <span
+      class:list={[
+        'inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-display text-base sm:text-lg font-extrabold shrink-0 mt-0.5',
+        badgeTone === 'vermilion'
+          ? 'bg-brand text-white'
+          : 'bg-ink text-white',
+      ]}
+      aria-hidden="true"
+    >
+      {phase}
+    </span>
+    <div class="min-w-0">
+      <span class="eyebrow-label text-slate-500 block mb-1">Phase {phase}</span>
+      <h2 class="!m-0 !pt-0 !border-t-0 !mb-1.5 font-display text-[clamp(1.45rem,2.3vw,1.9rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.18]">
+        {title}
+      </h2>
+      {summary && (
+        <p class="!m-0 text-[15px] sm:text-[15.5px] text-ink-muted leading-relaxed max-w-[66ch]">
+          {summary}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <div class="min-w-0">
+    <slot />
+  </div>
+</section>

@@ -1,4 +1,6 @@
 ---
+import Icon from './ui/Icon.astro';
+
 export interface SidebarTocItem {
   id: string;
   label: string;
@@ -10,9 +12,19 @@ export interface Props {
   currentSlug?: string;
   countrySlug?: string;
   countryCurrency?: string;
+  tocDepth?: 'h2' | 'all';
 }
 
-const { items, countrySlug, countryCurrency } = Astro.props;
+const {
+  items,
+  countrySlug,
+  countryCurrency,
+  tocDepth = 'h2',
+} = Astro.props;
+
+const visibleItems =
+  tocDepth === 'h2' ? items.filter((item) => item.level !== 3) : items;
+
 const calcHref =
   countrySlug && countryCurrency
     ? `/tokyo-budget-calculator?country=${countrySlug}&currency=${countryCurrency}`
@@ -24,52 +36,53 @@ const calcLabel = countryCurrency
 
 <aside
   data-sidebar-toc-aside
-  class="hidden lg:block lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scrollbar-none space-y-4 pr-0.5"
+  data-toc-depth={tocDepth}
+  aria-label="Guide table of contents and tools"
+  class="hidden lg:block lg:sticky lg:top-[88px] lg:self-start max-h-[calc(100vh-110px)] overflow-y-auto pr-1 min-w-0 space-y-6 pb-6"
 >
-  <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-    <div class="flex items-center justify-between gap-2">
-      <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-        On This Page
-      </h2>
-      <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold tabular-nums">
+  <div class="min-w-0">
+    <div class="flex items-center justify-between gap-2 mb-2.5">
+      <span class="eyebrow-label text-slate-500">On This Page</span>
+      <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold tabular-nums shrink-0">
         <span
           data-sidebar-toc-counter
-          class="rounded bg-slate-100 px-1.5 py-0.5 text-ink"
+          class="rounded-full bg-slate-100 px-2 py-0.5 text-ink"
         >
-          1/{items.length}
+          1/{visibleItems.length}
         </span>
         <span data-sidebar-toc-pct class="text-money-dark">0%</span>
       </div>
     </div>
 
-    <div class="mt-2.5 h-[2px] w-full overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+    <div class="h-[3px] w-full overflow-hidden rounded-full bg-slate-100 mb-4" aria-hidden="true">
       <div
         data-sidebar-toc-progress
         class="guide-desktop-progress-fill h-full w-full"
       ></div>
     </div>
 
-    <nav aria-label="Desktop table of contents" class="mt-3">
-      <ol class="space-y-1 text-xs">
-        {items.map((item, idx) => (
-          <li>
+    <nav aria-label="Desktop table of contents">
+      <ol class="relative list-none p-0 m-0 border-l-2 border-slate-200 space-y-0.5 text-[13px]">
+        {visibleItems.map((item, idx) => (
+          <li class="-ml-[2px]">
             <a
               href={`#${item.id}`}
               data-toc-link={item.id}
               data-sidebar-toc-link={item.id}
               data-toc-label={item.label}
-              class={`flex items-baseline gap-2 rounded-r-lg border-l-2 py-1.5 pr-2 transition-colors hover:text-brand ${
-                item.level === 3 ? 'pl-5' : 'pl-2.5'
+              aria-current={idx === 0 ? 'location' : undefined}
+              class={`flex items-baseline gap-2 border-l-2 py-1.5 pr-2 transition-colors hover:text-ink hover:border-slate-300 leading-snug ${
+                item.level === 3 ? 'pl-5 text-[12px]' : 'pl-3.5'
               } ${
                 idx === 0
-                  ? 'border-brand bg-rose-50/50 font-bold text-brand'
-                  : 'border-transparent font-medium text-ink-muted'
+                  ? 'border-brand font-semibold text-ink'
+                  : 'border-transparent font-medium text-slate-600'
               }`}
             >
-              <span class="shrink-0 font-mono text-[11px] opacity-65">
+              <span class="shrink-0 font-mono text-[10.5px] text-slate-400 tabular-nums">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span class="min-w-0 leading-snug">{item.label}</span>
+              <span class="min-w-0">{item.label}</span>
             </a>
           </li>
         ))}
@@ -77,39 +90,38 @@ const calcLabel = countryCurrency
     </nav>
   </div>
 
-  <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-      Relocation Tools
-    </h2>
-    <ul class="mt-3 space-y-2 text-xs">
-      <li>
-        <a
-          href="/visa-checker"
-          class="flex items-center justify-between rounded-lg border border-slate-200 bg-surface px-3 py-2 font-bold text-ink no-underline transition-colors hover:border-ink hover:bg-white"
-        >
-          <span>Passport Visa Checker</span>
-          <span aria-hidden="true" class="text-slate-400">&rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a
-          href={calcHref}
-          class="flex items-center justify-between rounded-lg bg-[#BE2B1E] px-3 py-2 font-bold text-white no-underline transition-colors hover:bg-[#9F2217]"
-        >
-          <span>{calcLabel}</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a
-          href="/countries"
-          class="flex items-center justify-between rounded-lg border border-slate-200 bg-surface px-3 py-2 font-bold text-ink no-underline transition-colors hover:border-ink hover:bg-white"
-        >
-          <span>All Country Playbooks</span>
-          <span aria-hidden="true" class="text-slate-400">&rarr;</span>
-        </a>
-      </li>
-    </ul>
+  <!-- Compact dark ink tool module (0 .mn-marker inside) -->
+  <div class="rounded-2xl bg-[#0F172A] text-white p-5 border border-slate-800 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="eyebrow-label text-rose-300">Relocation Tools</span>
+      <Icon name="calculator" size={16} class="text-rose-300" />
+    </div>
+    <p class="font-display text-[15px] font-bold text-white leading-snug m-0">
+      Run real 2027 Tokyo numbers before flying
+    </p>
+    <div class="flex flex-col gap-2 pt-1 text-xs">
+      <a
+        href={calcHref}
+        class="inline-flex items-center justify-between gap-2 rounded-xl bg-[#BE2B1E] px-3.5 py-2.5 font-semibold text-white no-underline transition-colors hover:bg-[#9F2217]"
+      >
+        <span class="truncate">{calcLabel}</span>
+        <Icon name="arrow-right" size={14} class="shrink-0" />
+      </a>
+      <a
+        href="/visa-checker"
+        class="inline-flex items-center justify-between gap-2 rounded-xl bg-white/10 border border-white/15 px-3.5 py-2 font-semibold text-white no-underline transition-colors hover:bg-white/15"
+      >
+        <span class="truncate">Passport Visa Checker</span>
+        <Icon name="arrow-right" size={14} class="shrink-0 text-slate-300" />
+      </a>
+      <a
+        href="/countries"
+        class="inline-flex items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3.5 py-2 font-semibold text-slate-200 no-underline transition-colors hover:bg-white/10 hover:text-white"
+      >
+        <span class="truncate">All 20 Country Playbooks</span>
+        <Icon name="arrow-right" size={14} class="shrink-0 text-slate-400" />
+      </a>
+    </div>
   </div>
 </aside>
 

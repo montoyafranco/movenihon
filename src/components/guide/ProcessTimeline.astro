@@ -1,0 +1,104 @@
+---
+export interface TimelineStep {
+  number: number;
+  title: string;
+  pill: string;
+  pillTone?: 'vermilion' | 'emerald' | 'amber' | 'slate';
+  description: string;
+}
+
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
+  steps: TimelineStep[];
+  class?: string;
+}
+
+const {
+  id = 'timeline',
+  eyebrow = 'Roadmap Overview',
+  heading = 'Step-by-Step Timeline',
+  subtitle,
+  steps,
+  class: className = '',
+} = Astro.props;
+
+const pillClasses = {
+  vermilion: 'bg-rose-50 text-brand-dark border-rose-200/80',
+  emerald: 'bg-emerald-50 text-emerald-900 border-emerald-200/80',
+  amber: 'bg-amber-50 text-amber-900 border-amber-200/80',
+  slate: 'bg-slate-100 text-slate-700 border-slate-200',
+};
+---
+
+<section id={id} data-guide-section class:list={['py-9 sm:py-11 border-t border-slate-200/80', className]}>
+  <div class="mb-6">
+    <span class="eyebrow-label text-brand-dark block mb-1.5">{eyebrow}</span>
+    <h2 class="font-display text-[clamp(1.45rem,2.3vw,1.9rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.18] mb-2">
+      {heading}
+    </h2>
+    {subtitle && (
+      <p class="text-[15px] sm:text-[15.5px] text-ink-muted max-w-[66ch] leading-relaxed m-0">
+        {subtitle}
+      </p>
+    )}
+  </div>
+
+  <!-- Desktop & Tablet: Clean 2x3 / 3x2 grid -->
+  <ol class="hidden sm:grid sm:grid-cols-2 gap-4 list-none p-0 m-0" data-toc-ignore>
+    {steps.map((step) => (
+      <li class="rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-ink text-white font-mono text-xs font-bold tabular-nums shrink-0">
+              {step.number}
+            </span>
+            <span
+              class:list={[
+                'inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold whitespace-nowrap tabular-nums shrink-0',
+                pillClasses[step.pillTone ?? 'slate'],
+              ]}
+            >
+              {step.pill}
+            </span>
+          </div>
+          <h3 class="font-display text-[16px] font-bold text-ink leading-snug mb-1.5">
+            {step.title}
+          </h3>
+          <p class="text-[13.5px] text-ink-muted leading-relaxed m-0">
+            {step.description}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <!-- Mobile (< 640px): Connected vertical timeline -->
+  <ol class="sm:hidden relative border-l-2 border-slate-200 ml-3.5 pl-6 space-y-5 list-none m-0" data-toc-ignore>
+    {steps.map((step) => (
+      <li class="relative min-w-0">
+        <span class="absolute -left-[37px] top-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-ink text-white font-mono text-[11px] font-bold tabular-nums ring-4 ring-white">
+          {step.number}
+        </span>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <h3 class="font-display text-[15.5px] font-bold text-ink leading-snug m-0">
+            {step.title}
+          </h3>
+          <span
+            class:list={[
+              'inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-semibold tabular-nums whitespace-nowrap',
+              pillClasses[step.pillTone ?? 'slate'],
+            ]}
+          >
+            {step.pill}
+          </span>
+        </div>
+        <p class="text-[13.5px] text-ink-muted leading-relaxed m-0">
+          {step.description}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>

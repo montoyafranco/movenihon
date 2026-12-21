@@ -1,0 +1,56 @@
+---
+import Icon from '../ui/Icon.astro';
+import { getCommunityWhatsAppHref } from '../../lib/whatsapp';
+
+export interface Props {
+  countryName?: string;
+  class?: string;
+}
+
+const { countryName, class: className = '' } = Astro.props;
+const communityHref = getCommunityWhatsAppHref();
+---
+
+<section
+  aria-label="Free English WhatsApp Community"
+  data-toc-ignore
+  class:list={['py-8 sm:py-9 border-t border-slate-200/80', className]}
+>
+  <div class="rounded-2xl bg-emerald-50/65 border border-emerald-200/80 p-6 sm:p-7 flex flex-col items-start gap-4">
+    <div class="flex items-start gap-3.5 min-w-0 w-full">
+      <span
+        class="w-10 h-10 rounded-xl bg-white border border-emerald-200/80 text-money-dark inline-flex items-center justify-center shrink-0 mt-0.5"
+        aria-hidden="true"
+      >
+        <Icon name="users" size={19} />
+      </span>
+      <div class="min-w-0 flex-1">
+        <span class="eyebrow-label text-emerald-900 block mb-1">
+          Free Community · Zero Spam · Zero Agencies
+        </span>
+        <h3 class="font-display text-lg sm:text-xl font-bold text-ink leading-snug mb-1.5">
+          {countryName
+            ? `Compare embassy dates & real Tokyo setups with other ${countryName} movers`
+            : 'Ask questions free with other Working Holiday & Student movers in Japan'}
+        </h3>
+        <p class="text-[14.5px] sm:text-[15px] text-ink-muted leading-relaxed max-w-[62ch] m-0">
+          Join the English-speaking WhatsApp community moderated by the <strong class="text-ink font-semibold">MoveNihon Team</strong> for live embassy appointment reports, sayonara furniture giveaways, guarantor-free sharehouses, and Day-1 banking updates.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 w-full pt-1">
+      <a
+        href={communityHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-cta="guide-community"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-sm font-semibold no-underline transition-colors"
+      >
+        <Icon name="message-circle" size={16} />
+        <span>Join Free English WhatsApp Community</span>
+        <Icon name="external-link" size={13} />
+      </a>
+    </div>
+  </div>
+</section>

@@ -12,10 +12,10 @@ let pendingOptions: { isInitial?: boolean; forceTocCheck?: boolean } = {};
 
 const MANUAL_TOC_COOLDOWN_MS = 1800;
 
-const ACTIVE_SIDEBAR_CLASSES = ['border-brand', 'text-brand', 'font-bold', 'bg-rose-50/50'];
-const INACTIVE_SIDEBAR_CLASSES = ['border-transparent', 'text-ink-muted', 'font-medium'];
+const ACTIVE_SIDEBAR_CLASSES = ['border-brand', 'text-ink', 'font-semibold'];
+const INACTIVE_SIDEBAR_CLASSES = ['border-transparent', 'text-slate-600', 'font-medium'];
 
-const ACTIVE_MOBILE_CLASSES = ['bg-rose-50', 'text-brand', 'font-bold'];
+const ACTIVE_MOBILE_CLASSES = ['bg-rose-50/80', 'text-brand', 'font-bold'];
 const INACTIVE_MOBILE_CLASSES = ['text-ink-muted', 'font-medium'];
 
 function keepLinkVisibleInAside(
@@ -93,7 +93,7 @@ export function initGuideWayfinding(): void {
     const id = link.dataset.tocLink;
     if (!id || seenIds.has(id)) return;
     const el = document.getElementById(id);
-    if (!el) return;
+    if (!el || el.closest('[data-toc-ignore]')) return;
     seenIds.add(id);
     headings.push({
       id,

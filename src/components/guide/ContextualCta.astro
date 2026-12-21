@@ -1,0 +1,120 @@
+---
+import Icon from '../ui/Icon.astro';
+import { buildWhatsAppHref } from '../../lib/whatsapp';
+
+export interface Props {
+  topic: string;
+  title?: string;
+  description?: string;
+  whatsappMessage?: string;
+  whatsappLabel?: string;
+  emailSubject?: string;
+  emailLabel?: string;
+  badge?: string;
+  class?: string;
+}
+
+const {
+  topic,
+  title = `Need a second pair of eyes on ${topic}?`,
+  description = 'Direct, agency-free 1-on-1 reviews from the MoveNihon Team for Working Holiday, Student Visa (28h/wk), and first-time Tokyo arrivals.',
+  whatsappMessage = `Hi MoveNihon Team! I was reading your guide on ${topic} and wanted to ask about a 1-on-1 review or setup walkthrough.`,
+  whatsappLabel = 'Message MoveNihon Team on WhatsApp',
+  emailSubject = `Question about ${topic} · MoveNihon`,
+  emailLabel = 'Email MoveNihon Team',
+  badge = 'Direct 1-on-1 Support · MoveNihon Team',
+  class: className = '',
+} = Astro.props;
+
+const whatsappHref = buildWhatsAppHref(whatsappMessage);
+const emailHref = `mailto:hello@movenihon.com?subject=${encodeURIComponent(emailSubject)}`;
+const waCtaSlug = topic
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '');
+---
+
+<aside
+  aria-label={title}
+  data-toc-ignore
+  class:list={[
+    'bg-slate-50/90 border border-slate-200/90 rounded-2xl p-6 sm:p-8 my-8',
+    className,
+  ]}
+>
+  <div class="max-w-3xl">
+    <span class="inline-flex items-center gap-1.5 bg-white text-brand-dark border border-rose-200/80 px-3 py-1 rounded-full text-[12px] font-semibold mb-3">
+      <Icon name="message-circle" size={14} class="text-brand" />
+      <span>{badge}</span>
+    </span>
+
+    <h3 class="font-display text-xl sm:text-2xl font-bold text-ink mb-2 leading-snug tracking-[-0.02em]">
+      {title}
+    </h3>
+    <p class="text-[15px] text-ink-muted leading-relaxed max-w-[64ch] mb-6">{description}</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+      <div class="bg-white border border-slate-200/90 rounded-xl p-4 min-w-0">
+        <div class="flex items-baseline justify-between gap-3 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 min-w-0 text-xs font-semibold uppercase tracking-wider text-ink">
+            <Icon name="bike" size={14} class="text-money-dark shrink-0" />
+            <span class="truncate">Uber Eats Setup (WH Only)</span>
+          </span>
+          <span class="text-sm font-bold text-money-dark tabular-nums whitespace-nowrap shrink-0">$0 Free</span>
+        </div>
+        <p class="text-xs text-ink-muted leading-relaxed m-0">
+          Zairyu back-address check, Yucho Katakana <em>Furikomi</em> verification, and Partner Center prep via referral invite. <em>Working Holiday &amp; unrestricted visas only (Student 28h applies to traditional payroll baito).</em>
+        </p>
+      </div>
+
+      <div class="bg-white border border-slate-200/90 rounded-xl p-4 min-w-0">
+        <div class="flex items-baseline justify-between gap-3 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 min-w-0 text-xs font-semibold uppercase tracking-wider text-ink">
+            <Icon name="compass" size={14} class="text-brand shrink-0" />
+            <span class="truncate">1-on-1 Pre-Departure Review</span>
+          </span>
+          <span class="text-sm font-bold text-brand-dark tabular-nums whitespace-nowrap shrink-0">Custom · 1:1</span>
+        </div>
+        <p class="text-xs text-ink-muted leading-relaxed m-0">
+          Audit your embassy packet, Travel &amp; Activity Plan, 4-bucket Tokyo launch budget, and Day 1–14 registration sequence before booking flights.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-cta={`contextual-${waCtaSlug || 'inquiry'}`}
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] bg-[#065F46] hover:bg-[#047857] text-white font-semibold px-5 py-2.5 rounded-xl text-sm no-underline transition-colors"
+      >
+        <Icon name="message-circle" size={17} />
+        <span>{whatsappLabel}</span>
+      </a>
+
+      <a
+        href="/guides/uber-eats-japan-2027#qualifier"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold px-4 py-2.5 rounded-xl text-sm no-underline transition-colors"
+      >
+        <Icon name="bike" size={16} class="text-money-dark" />
+        <span>Uber Eats Visa Check</span>
+      </a>
+
+      <a
+        href={emailHref}
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold px-4 py-2.5 rounded-xl text-sm no-underline transition-colors"
+      >
+        <Icon name="mail" size={16} class="text-slate-500" />
+        <span>{emailLabel}</span>
+      </a>
+    </div>
+
+    <p class="text-xs text-slate-500 mt-4 mb-0 leading-relaxed">
+      Independent editorial desk by <strong class="text-ink font-semibold">MoveNihon Editorial Team</strong> · Informational guidance only (not licensed 行政書士 legal representation) ·{' '}
+      <a href="/about" class="text-brand font-semibold hover:underline">Methodology</a>
+      {' · '}
+      <a href="/disclaimer" class="text-slate-600 hover:text-brand underline">Legal &amp; Affiliate Disclaimer</a>
+    </p>
+  </div>
+</aside>

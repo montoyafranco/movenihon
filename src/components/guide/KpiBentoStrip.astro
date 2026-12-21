@@ -1,0 +1,129 @@
+---
+import Icon, { type IconName } from '../ui/Icon.astro';
+
+export type BentoTone = 'mint' | 'rose' | 'slate' | 'sky' | 'amber';
+
+export interface KpiBentoItem {
+  icon: IconName;
+  label: string;
+  value: string;
+  sublabel: string;
+  tone?: BentoTone;
+  badge?: string;
+  dashed?: boolean;
+}
+
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading?: string;
+  columns?: 2 | 3 | 4;
+  fullWidth?: boolean;
+  items: KpiBentoItem[];
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow = 'At a Glance',
+  heading,
+  columns = 2,
+  fullWidth = false,
+  items,
+  class: className = '',
+} = Astro.props;
+
+const TONE_STYLES: Record<BentoTone, { card: string; icon: string; badge: string }> = {
+  mint: {
+    card: 'bg-[#F0FDF9]/85 border-emerald-200/80',
+    icon: 'text-[#047857]',
+    badge: 'bg-emerald-100/90 text-emerald-950',
+  },
+  rose: {
+    card: 'bg-[#FFF7F7]/90 border-rose-200/80',
+    icon: 'text-brand-dark',
+    badge: 'bg-rose-100/90 text-brand-dark',
+  },
+  slate: {
+    card: 'bg-[#F8FAFC] border-slate-200/90',
+    icon: 'text-ink',
+    badge: 'bg-slate-200/80 text-slate-800',
+  },
+  sky: {
+    card: 'bg-[#F0F9FF]/85 border-sky-200/80',
+    icon: 'text-[#0369A1]',
+    badge: 'bg-sky-100/90 text-sky-950',
+  },
+  amber: {
+    card: 'bg-[#FFFBEB]/85 border-amber-200/80',
+    icon: 'text-[#B45309]',
+    badge: 'bg-amber-100/90 text-amber-950',
+  },
+};
+
+// Default to 2x2 inside sidebar layouts; allow 3/4 columns only with fullWidth={true}
+const gridClass =
+  fullWidth && columns === 4
+    ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'
+    : fullWidth && columns === 3
+      ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
+      : 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+---
+
+<section
+  id={id}
+  class:list={['py-7 sm:py-9 border-t border-slate-200/80 first:border-t-0 first:pt-2', className]}
+>
+  {(eyebrow || heading) && (
+    <div class="mb-5">
+      {eyebrow && <span class="eyebrow-label text-brand-dark block mb-1.5">{eyebrow}</span>}
+      {heading && (
+        <h2 class="font-display text-[clamp(1.45rem,2.3vw,1.9rem)] font-bold text-ink tracking-[-0.025em] leading-[1.2] m-0">
+          {heading}
+        </h2>
+      )}
+    </div>
+  )}
+
+  <div class={gridClass}>
+    {items.map((item) => {
+      const t = TONE_STYLES[item.tone ?? 'slate'];
+      return (
+        <article
+          class:list={[
+            'rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-w-0 overflow-hidden',
+            item.dashed
+              ? 'border-2 border-dashed border-slate-700 bg-slate-50/90'
+              : `border ${t.card}`,
+          ]}
+        >
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 min-w-0 eyebrow-label text-slate-600">
+                <Icon name={item.icon} size={16} class={t.icon} />
+                <span class="truncate">{item.label}</span>
+              </span>
+              {item.badge && (
+                <span
+                  class:list={[
+                    'px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0',
+                    t.badge,
+                  ]}
+                >
+                  {item.badge}
+                </span>
+              )}
+            </div>
+
+            <p class="font-display text-[1.22rem] sm:text-[1.32rem] font-bold text-ink tracking-[-0.02em] leading-tight tabular-nums mb-1.5 break-words">
+              {item.value}
+            </p>
+            <p class="text-[13.5px] text-ink-muted leading-snug m-0">
+              {item.sublabel}
+            </p>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
