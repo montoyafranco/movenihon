@@ -13,7 +13,7 @@ export type RegionId =
 
 export type SeasonKey = 'spring' | 'summer' | 'autumn' | 'winter';
 
-export type PresetId = 'classic-4-season' | 'winter-ski-spring' | 'city-budget-base';
+export type PresetId = 'classic-4-season' | 'tokyo-kansai-kyushu' | 'city-budget-base';
 
 export interface RegionDefinition {
   id: RegionId;
@@ -320,8 +320,8 @@ export const REGION_MAP: ReadonlyMap<RegionId, RegionDefinition> = new Map(
 export const ITINERARY_PRESETS: readonly ItineraryPreset[] = [
   {
     id: 'classic-4-season',
-    label: 'Classic 4-Season Loop',
-    summary: 'Tokyo (3m) → Osaka & Kyoto (3m) → Hokkaido Summer (3m) → Niseko Winter (3m)',
+    label: '4-Season Japan Loop',
+    summary: 'Tokyo (3m) → Osaka & Kyoto (3m) → Sapporo Summer (3m) → Fukuoka & Kyushu (3m)',
     recommendedStartMonthIndex: 4, // April
     stops: [
       {
@@ -330,7 +330,7 @@ export const ITINERARY_PRESETS: readonly ItineraryPreset[] = [
         months: 3,
         activities:
           'Complete ward registration and settle in East Tokyo; explore Yanaka, Shimokitazawa, Meiji Shrine, and Ueno Park blossoms; take weekend day trips to Kamakura, Kawagoe, and Mount Takao; join community Japanese conversation exchanges.',
-        accommodation: 'Guarantor-free sharehouse in Tokyo (Oakhouse / Sakura House)',
+        accommodation: 'Guarantor-free sharehouse in East or West Tokyo (Adachi / Nakano)',
         workPlan: 'None during first 6 weeks; optional light cafe shifts (15h/wk) in Month 3 to support rail trips',
         estimatedCostJpy: '165,000/mo',
         expectedPayJpy: '70,000/mo',
@@ -359,62 +359,62 @@ export const ITINERARY_PRESETS: readonly ItineraryPreset[] = [
       },
       {
         id: 'classic-4',
-        regionId: 'niseko-hokkaido',
+        regionId: 'fukuoka-kyushu',
         months: 3,
         activities:
-          'Experience Hokkaido winter powder skiing and snowboarding around Mount Annupuri, visit Goshiki Onsen outdoor hot springs, attend the Sapporo Snow Festival, and wrap up the year before departing from New Chitose or Tokyo.',
-        accommodation: 'Seasonal shared lodge or staff dormitory in Kutchan / Niseko',
-        workPlan: 'Seasonal ski rental shop or lodge reception shifts to supplement winter living costs',
-        estimatedCostJpy: '135,000/mo',
-        expectedPayJpy: '130,000/mo',
+          'Explore mild-winter Kyushu by regional rail: Fukuoka yatai stalls and Dazaifu Shrine, Beppu and Kurokawa outdoor hot springs, Nagasaki historic harbor, Kumamoto Castle, and coastal cycling in Itoshima before departing Japan.',
+        accommodation: 'Monthly guesthouse or sharehouse near Hakata or Tenjin, Fukuoka',
+        workPlan: 'None planned (final coastal and hot-spring cultural wrap-up using savings)',
+        estimatedCostJpy: '125,000/mo',
+        expectedPayJpy: '0',
       },
     ],
   },
   {
-    id: 'winter-ski-spring',
-    label: 'Winter Ski + Spring Cities',
-    summary: 'Niseko / Hakuba (3m) → Tokyo (3m) → Kansai (3m) → Fukuoka (3m)',
-    recommendedStartMonthIndex: 12, // December
+    id: 'tokyo-kansai-kyushu',
+    label: 'Tokyo → Osaka/Kyoto → Fukuoka',
+    summary: 'Tokyo (4m) → Osaka & Kyoto (3m) → Hiroshima & Setouchi (2m) → Fukuoka (3m)',
+    recommendedStartMonthIndex: 4, // April
     stops: [
       {
-        id: 'ski-1',
-        regionId: 'hakuba-nagano',
-        months: 3,
-        activities:
-          'Arrive for Japan winter season in Nagano; ski and snowboard across Hakuba Valley trails, visit Jigokudani Snow Monkey Park and Matsumoto Castle, soak in Shibu Onsen, and experience Hatsumode New Year temple traditions.',
-        accommodation: 'Seasonal resort lodge or shared house in Hakuba Valley',
-        workPlan: 'Incidental winter lodge hospitality or rental counter support to supplement resort costs',
-        estimatedCostJpy: '130,000/mo',
-        expectedPayJpy: '120,000/mo',
-      },
-      {
-        id: 'ski-2',
+        id: 'urban-1',
         regionId: 'tokyo',
-        months: 3,
+        months: 4,
         activities:
-          'Move to Tokyo for spring sakura season in Yoyogi, Meguro River, and Shinjuku Gyoen; tour museums in Ueno and Roppongi; take weekend trips to Nikko, Hakone, and Enoshima coast; attend weekly language exchanges.',
-        accommodation: 'Private room sharehouse in Nakano or Suginami, Tokyo',
-        workPlan: 'Optional part-time hospitality or English conversation cafe shifts (15h/wk)',
-        estimatedCostJpy: '165,000/mo',
+          'Settle in an outer Tokyo ward for spring blossoms in Ueno and Meguro River; visit Meiji Shrine, Tokyo National Museum, and Kiyosumi-Shirakawa cafes; take day trips to Nikko, Hakone, Kamakura, and Mount Takao.',
+        accommodation: 'Private room sharehouse in Adachi, Nerima, or Nakano, Tokyo',
+        workPlan: 'Optional part-time cafe or hospitality shifts (15-20h/wk) to supplement living costs',
+        estimatedCostJpy: '155,000/mo',
         expectedPayJpy: '85,000/mo',
       },
       {
-        id: 'ski-3',
+        id: 'urban-2',
         regionId: 'osaka-kyoto',
         months: 3,
         activities:
-          'Explore Kyoto gardens, Kiyomizu-dera, and Kibune river dining; experience Osaka street markets and summer Tenjin Matsuri; take day trips to Kobe harbor, Nara temples, and Koyasan mountain monasteries.',
-        accommodation: 'Monthly sharehouse in central Osaka or Kyoto',
-        workPlan: 'None planned (extended cultural exploration period funded by savings)',
-        estimatedCostJpy: '145,000/mo',
+          'Explore Kyoto historic districts, Arashiyama, and Kibune river dining; experience Osaka street markets and summer Tenjin Matsuri; take commuter rail day trips to Kobe harbor, Nara temples, and Koyasan mountain monasteries.',
+        accommodation: 'Monthly sharehouse in Tennoji or central Osaka',
+        workPlan: 'Optional part-time restaurant or hostel shifts (12-16h/wk) to offset Kansai rent',
+        estimatedCostJpy: '140,000/mo',
+        expectedPayJpy: '70,000/mo',
+      },
+      {
+        id: 'urban-3',
+        regionId: 'hiroshima-setouchi',
+        months: 2,
+        activities:
+          'Visit Hiroshima Peace Memorial Park and Miyajima Itsukushima Shrine, cycle the Shimanami Kaido island bridges to Shikoku, explore Naoshima art islands, and walk Onomichi hillside temples.',
+        accommodation: 'Monthly guesthouse in central Hiroshima or Onomichi',
+        workPlan: 'None planned (dedicated Seto Inland Sea cycling and cultural period funded by savings)',
+        estimatedCostJpy: '125,000/mo',
         expectedPayJpy: '0',
       },
       {
-        id: 'ski-4',
+        id: 'urban-4',
         regionId: 'fukuoka-kyushu',
         months: 3,
         activities:
-          'Explore Kyushu by regional train: Fukuoka yatai stalls and Dazaifu Shrine, Itoshima beaches, Mount Aso volcanic plateau, Beppu and Kurokawa hot spring towns, Nagasaki harbor history, and autumn foliage at Takachiho Gorge.',
+          'Explore Kyushu by regional train: Fukuoka Ohori Park and Dazaifu Shrine, Itoshima beaches, Mount Aso volcanic plateau, Beppu and Yufuin hot spring towns, Nagasaki harbor, and autumn foliage at Takachiho Gorge.',
         accommodation: 'Monthly guesthouse near Hakata or Tenjin, Fukuoka',
         workPlan: 'None planned (final coastal and hot-spring holiday loop before departure)',
         estimatedCostJpy: '125,000/mo',
@@ -424,18 +424,18 @@ export const ITINERARY_PRESETS: readonly ItineraryPreset[] = [
   },
   {
     id: 'city-budget-base',
-    label: 'City & Budget Base',
-    summary: 'Tokyo (4m) → Nikko & Kamakura Trips (2m) → Osaka (3m) → Kyushu (3m)',
+    label: 'Tokyo Base + Regional Trips',
+    summary: 'Tokyo Outer Ward (5m) → Kanto & Chubu Trips (2m) → Osaka (3m) → Kyushu (2m)',
     recommendedStartMonthIndex: 3, // March
     stops: [
       {
         id: 'city-1',
         regionId: 'tokyo',
-        months: 4,
+        months: 5,
         activities:
           'Establish a low-cost East Tokyo base; visit Asakusa Senso-ji, Yanaka Ginza, Tokyo National Museum, and neighborhood shotengai markets; attend municipal ward Japanese classes and explore Tokyo Bay parks.',
         accommodation: 'Budget-friendly sharehouse in Adachi or Katsushika ward, Tokyo',
-        workPlan: 'Part-time bakery, cafe, or warehouse shifts (15-20h/wk) to supplement monthly living costs',
+        workPlan: 'Part-time bakery, cafe, or logistics shifts (15-20h/wk) to supplement monthly living costs',
         estimatedCostJpy: '145,000/mo',
         expectedPayJpy: '95,000/mo',
       },
@@ -465,7 +465,7 @@ export const ITINERARY_PRESETS: readonly ItineraryPreset[] = [
       {
         id: 'city-4',
         regionId: 'fukuoka-kyushu',
-        months: 3,
+        months: 2,
         activities:
           'Finish the year in lower-cost Kyushu: explore Fukuoka Ohori Park and Dazaifu, cycle Itoshima coast, soak in Beppu and Yufuin onsen, visit Kumamoto Castle and Nagasaki historic quarters, and enjoy local Kyushu food markets.',
         accommodation: 'Monthly guesthouse or sharehouse in Fukuoka',

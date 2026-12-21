@@ -809,7 +809,7 @@ test('V6.2 Itinerary Builder presets sum to 12 months, use valid regions, and pa
   assert.equal(REGION_CATALOG.length, 9);
   const validRegions = new Set(REGION_CATALOG.map((r) => r.id));
 
-  for (const presetId of ['classic-4-season', 'winter-ski-spring', 'city-budget-base']) {
+  for (const presetId of ['classic-4-season', 'tokyo-kansai-kyushu', 'city-budget-base']) {
     const preset = getPresetById(presetId);
     assert.equal(preset.id, presetId);
     assert.ok(preset.stops.length >= 4, `${presetId} should have at least 4 stops`);
