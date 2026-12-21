@@ -1,0 +1,497 @@
+---
+import Icon from './ui/Icon.astro';
+import FlagIcon from './FlagIcon.astro';
+import passportsData from '../data/passports.json';
+import costsData from '../data/tokyo-costs-2027.json';
+import {
+  evaluateWorkingHolidayEligibility,
+  type PassportRecord,
+  type TokyoCostsData,
+} from '../lib/calculators';
+
+export interface Props {
+  initialSlug?: string;
+}
+
+const { initialSlug = 'australia' } = Astro.props;
+const passports = passportsData as PassportRecord[];
+const costs = costsData as TokyoCostsData;
+const initialPassport = passports.find((p) => p.slug === initialSlug) ?? passports[0];
+
+const initialResult = evaluateWorkingHolidayEligibility(
+  {
+    passport: initialPassport,
+    ageBand: '18-30',
+    residingInPassportCountry: true,
+    previousWhCount: 0,
+    hasDependants: false,
+  },
+  costs,
+);
+---
+
+<section
+  id="eligibility-checker"
+  data-wh-5q-root
+  aria-label="5-Question Japan Working Holiday Eligibility Checker"
+  class="rounded-2xl border border-slate-200 bg-white overflow-hidden"
+>
+  <div class="bg-[#0F172A] text-white px-5 py-5 sm:px-7 sm:py-6 flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0">
+      <span class="eyebrow-label text-rose-300 block mb-1">5 Embassy Pre-Screen Filters · ~45 Seconds</span>
+      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white tracking-[-0.02em] m-0">
+        Japan Working Holiday Eligibility Checker (2027)
+      </h2>
+    </div>
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 font-mono text-xs font-semibold text-slate-200 whitespace-nowrap shrink-0">
+      <Icon name="shield-check" size={14} class="text-emerald-300" />
+      <span>{passports.length} Verified Markets</span>
+    </span>
+  </div>
+
+  <div class="p-5 sm:p-7 grid gap-8 lg:grid-cols-12 items-start">
+    <!-- Left Column: 5 Fast Questions -->
+    <div class="lg:col-span-7 space-y-6 min-w-0">
+      <!-- Q1: Passport -->
+      <div class="space-y-2">
+        <label for="wh5q-passport" class="flex items-center gap-2 text-sm font-bold text-ink">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white">1</span>
+          <span>Which passport will you apply with?</span>
+        </label>
+        <div class="relative">
+          <select
+            id="wh5q-passport"
+            data-wh5q-passport
+            class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-ink focus:border-ink focus:outline-none cursor-pointer"
+          >
+            {passports.map((p) => (
+              <option value={p.slug} selected={p.slug === initialPassport.slug}>
+                {p.name} ({p.working_holiday.eligible ? `WH Active · ${p.wh_highlights.quota_display}` : 'No WH Treaty · Student / Nomad'})
+              </option>
+            ))}
+            <option value="other">Other / Not listed (Check 34 MOFA partners)</option>
+          </select>
+        </div>
+        <p class="m-0 text-xs text-ink-muted leading-relaxed flex items-start gap-1.5">
+          <Icon name="info" size={14} class="text-slate-400 mt-0.5 shrink-0" />
+          <span>Hold two passports? Run the check for each one—dual citizens can apply using whichever eligible passport they reside under.</span>
+        </p>
+      </div>
+
+      <!-- Q2: Age when embassy receives application -->
+      <fieldset class="m-0 border-0 p-0 space-y-2">
+        <legend class="flex items-center gap-2 text-sm font-bold text-ink">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white">2</span>
+          <span>Your age when the embassy receives your application?</span>
+        </legend>
+        <div class="grid grid-cols-3 gap-2">
+          {[
+            { value: 'under-18', label: 'Under 18' },
+            { value: '18-30', label: '18–30' },
+            { value: '31-plus', label: '31 or older' },
+          ].map((opt) => (
+            <button
+              type="button"
+              data-wh5q-group="ageBand"
+              data-wh5q-value={opt.value}
+              aria-pressed={opt.value === '18-30' ? 'true' : 'false'}
+              class:list={[
+                'wh5q-btn min-h-[42px] cursor-pointer rounded-xl border px-3 py-2 text-xs sm:text-sm font-bold transition-colors',
+                opt.value === '18-30'
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-slate-300 bg-white text-ink hover:border-ink hover:bg-slate-50',
+              ]}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <p class="m-0 text-xs text-slate-600 leading-relaxed">
+          Embassy receipt date is what counts—not your flight date. Turning 31 after your visa is issued is permitted.
+        </p>
+      </fieldset>
+
+      <!-- Q3: Residency at application time -->
+      <fieldset class="m-0 border-0 p-0 space-y-2">
+        <legend class="flex items-center gap-2 text-sm font-bold text-ink">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white">3</span>
+          <span>Are you living in that passport country when you apply?</span>
+        </legend>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {[
+            { value: 'true', label: 'Yes, living in that passport country' },
+            { value: 'false', label: 'No, currently living abroad' },
+          ].map((opt) => (
+            <button
+              type="button"
+              data-wh5q-group="residing"
+              data-wh5q-value={opt.value}
+              aria-pressed={opt.value === 'true' ? 'true' : 'false'}
+              class:list={[
+                'wh5q-btn min-h-[42px] cursor-pointer rounded-xl border px-3.5 py-2 text-left text-xs sm:text-sm font-bold transition-colors',
+                opt.value === 'true'
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-slate-300 bg-white text-ink hover:border-ink hover:bg-slate-50',
+              ]}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <!-- Q4: Previous Japan Working Holiday visas -->
+      <fieldset class="m-0 border-0 p-0 space-y-2">
+        <legend class="flex items-center gap-2 text-sm font-bold text-ink">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white">4</span>
+          <span>How many Japan Working Holiday visas have you held before?</span>
+        </legend>
+        <div class="grid grid-cols-3 gap-2">
+          {[
+            { value: '0', label: 'None (0)' },
+            { value: '1', label: 'One (1)' },
+            { value: '2', label: 'Two+ (2+)' },
+          ].map((opt) => (
+            <button
+              type="button"
+              data-wh5q-group="previousWhCount"
+              data-wh5q-value={opt.value}
+              aria-pressed={opt.value === '0' ? 'true' : 'false'}
+              class:list={[
+                'wh5q-btn min-h-[42px] cursor-pointer rounded-xl border px-3 py-2 text-xs sm:text-sm font-bold transition-colors',
+                opt.value === '0'
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-slate-300 bg-white text-ink hover:border-ink hover:bg-slate-50',
+              ]}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <p class="m-0 text-xs text-slate-600 leading-relaxed">
+          Automatically checks repeat-eligible treaties (UK, Canada, NZ, Ireland, Germany, Denmark, Austria) vs. once-in-a-lifetime treaties.
+        </p>
+      </fieldset>
+
+      <!-- Q5: Dependants / children -->
+      <fieldset class="m-0 border-0 p-0 space-y-2">
+        <legend class="flex items-center gap-2 text-sm font-bold text-ink">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white">5</span>
+          <span>Are children or dependants travelling under your visa?</span>
+        </legend>
+        <div class="grid grid-cols-2 gap-2">
+          {[
+            { value: 'false', label: 'No dependants' },
+            { value: 'true', label: 'Yes, travelling with dependants' },
+          ].map((opt) => (
+            <button
+              type="button"
+              data-wh5q-group="hasDependants"
+              data-wh5q-value={opt.value}
+              aria-pressed={opt.value === 'false' ? 'true' : 'false'}
+              class:list={[
+                'wh5q-btn min-h-[42px] cursor-pointer rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors',
+                opt.value === 'false'
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-slate-300 bg-white text-ink hover:border-ink hover:bg-slate-50',
+              ]}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Right Column: Live Actionable Verdict Panel -->
+    <div
+      class="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-50/75 p-5 sm:p-6 space-y-5 min-w-0"
+      aria-live="polite"
+      data-wh5q-result
+    >
+      <div class="flex items-start gap-3">
+        <span data-wh5q-flag class="mt-0.5 shrink-0">
+          <FlagIcon code={initialPassport.slug} size="md" />
+        </span>
+        <div class="min-w-0">
+          <span
+            data-wh5q-verdict-pill
+            class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-950"
+          >
+            Eligible
+          </span>
+          <h3 data-wh5q-verdict-title class="mt-2 font-display text-lg font-extrabold text-ink leading-snug m-0">
+            {initialResult.verdictLabel}
+          </h3>
+        </div>
+      </div>
+
+      <p data-wh5q-summary class="text-sm text-ink-muted leading-relaxed m-0">
+        {initialResult.summary}
+      </p>
+
+      <!-- Blockers / Warnings / Positives -->
+      <div data-wh5q-blockers-wrap class="hidden rounded-xl border border-rose-200 bg-rose-50/85 p-3.5 space-y-2">
+        <span class="eyebrow-label text-brand-dark block">Embassy Blockers</span>
+        <ul data-wh5q-blockers class="space-y-1.5 text-xs sm:text-[13px] text-rose-950 list-disc pl-4 m-0"></ul>
+      </div>
+
+      <div data-wh5q-warnings-wrap class="hidden rounded-xl border border-amber-200 bg-amber-50/85 p-3.5 space-y-2">
+        <span class="eyebrow-label text-amber-900 block">Critical Checks Before Applying</span>
+        <ul data-wh5q-warnings class="space-y-1.5 text-xs sm:text-[13px] text-amber-950 list-disc pl-4 m-0"></ul>
+      </div>
+
+      <div data-wh5q-positives-wrap class="rounded-xl border border-emerald-200/80 bg-white p-3.5 space-y-1.5">
+        <span class="eyebrow-label text-money-dark block">Passed Filters</span>
+        <ul data-wh5q-positives class="space-y-1 text-xs text-ink-muted list-disc pl-4 m-0">
+          {initialResult.positives.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Dashed Proof of Funds Liquidity Box + Consular Fee -->
+      <div class="grid grid-cols-1 gap-3">
+        <div class="rounded-xl border-2 border-dashed border-slate-700 bg-white p-3.5">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Proof of Funds (1 Person)</span>
+            <span data-wh5q-funds class="font-mono text-sm font-extrabold text-ink tabular-nums whitespace-nowrap shrink-0">
+              {initialResult.proofOfFundsDisplay}
+            </span>
+          </div>
+          <p data-wh5q-funds-note class="mt-1 mb-0 text-[11.5px] leading-snug text-slate-600">
+            {initialResult.proofOfFundsNote}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-xl border border-slate-200 bg-white p-3">
+            <span class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Consular Fee</span>
+            <span data-wh5q-fee class="mt-0.5 block font-mono text-sm font-extrabold text-ink tabular-nums">
+              {initialResult.officialFeeDisplay}
+            </span>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-3">
+            <span class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Quota / Stay</span>
+            <span data-wh5q-quota class="mt-0.5 block font-mono text-xs font-extrabold text-ink tabular-nums">
+              {initialResult.quotaDisplay} · {initialResult.stayDisplay}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Action CTAs -->
+      <div class="flex flex-col gap-2.5 pt-1">
+        <a
+          data-wh5q-guide-cta
+          href={initialResult.guideUrl}
+          class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#BE2B1E] hover:bg-[#9F2217] px-4 py-2.5 text-sm font-bold text-white no-underline transition-colors"
+        >
+          <span data-wh5q-guide-label>Open {initialPassport.shortName} Playbook</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a
+          data-wh5q-calc-cta
+          href={initialResult.calculatorUrl}
+          class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#065F46] hover:bg-[#047857] px-4 py-2.5 text-sm font-bold text-white no-underline transition-colors"
+        >
+          <Icon name="calculator" size={15} />
+          <span data-wh5q-calc-label>Simulate 2027 Budget ({initialPassport.currency})</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-wh5q-passports set:html={JSON.stringify(passports)} />
+  <script type="application/json" data-wh5q-costs set:html={JSON.stringify(costs)} />
+</section>
+
+<script>
+  import {
+    evaluateWorkingHolidayEligibility,
+    type PassportRecord,
+    type TokyoCostsData,
+    type WhAgeBand,
+    type WhPreviousCount,
+  } from '../lib/calculators';
+  import { getFlagSvg, resolveFlagCode } from '../lib/flags';
+
+  function initWh5QChecker() {
+    const root = document.querySelector<HTMLElement>('[data-wh-5q-root]');
+    if (!root) return;
+
+    const passportsEl = root.querySelector<HTMLScriptElement>('script[data-wh5q-passports]');
+    const costsEl = root.querySelector<HTMLScriptElement>('script[data-wh5q-costs]');
+    if (!passportsEl?.textContent || !costsEl?.textContent) return;
+
+    const passports: PassportRecord[] = JSON.parse(passportsEl.textContent);
+    const costs: TokyoCostsData = JSON.parse(costsEl.textContent);
+    const passportMap = new Map(passports.map((p) => [p.slug, p]));
+
+    const selectEl = root.querySelector<HTMLSelectElement>('[data-wh5q-passport]');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.wh5q-btn'));
+
+    const flagEl = root.querySelector<HTMLElement>('[data-wh5q-flag]');
+    const verdictPill = root.querySelector<HTMLElement>('[data-wh5q-verdict-pill]');
+    const verdictTitle = root.querySelector<HTMLElement>('[data-wh5q-verdict-title]');
+    const summaryEl = root.querySelector<HTMLElement>('[data-wh5q-summary]');
+    const blockersWrap = root.querySelector<HTMLElement>('[data-wh5q-blockers-wrap]');
+    const blockersList = root.querySelector<HTMLUListElement>('[data-wh5q-blockers]');
+    const warningsWrap = root.querySelector<HTMLElement>('[data-wh5q-warnings-wrap]');
+    const warningsList = root.querySelector<HTMLUListElement>('[data-wh5q-warnings]');
+    const positivesWrap = root.querySelector<HTMLElement>('[data-wh5q-positives-wrap]');
+    const positivesList = root.querySelector<HTMLUListElement>('[data-wh5q-positives]');
+    const fundsEl = root.querySelector<HTMLElement>('[data-wh5q-funds]');
+    const fundsNoteEl = root.querySelector<HTMLElement>('[data-wh5q-funds-note]');
+    const feeEl = root.querySelector<HTMLElement>('[data-wh5q-fee]');
+    const quotaEl = root.querySelector<HTMLElement>('[data-wh5q-quota]');
+    const guideCta = root.querySelector<HTMLAnchorElement>('[data-wh5q-guide-cta]');
+    const guideLabel = root.querySelector<HTMLElement>('[data-wh5q-guide-label]');
+    const calcCta = root.querySelector<HTMLAnchorElement>('[data-wh5q-calc-cta]');
+    const calcLabel = root.querySelector<HTMLElement>('[data-wh5q-calc-label]');
+
+    const state: {
+      slug: string;
+      ageBand: WhAgeBand;
+      residing: boolean;
+      previousWhCount: WhPreviousCount;
+      hasDependants: boolean;
+    } = {
+      slug: selectEl?.value || 'australia',
+      ageBand: '18-30',
+      residing: true,
+      previousWhCount: 0,
+      hasDependants: false,
+    };
+
+    const renderList = (
+      wrap: HTMLElement | null,
+      list: HTMLUListElement | null,
+      items: string[],
+    ) => {
+      if (!wrap || !list) return;
+      list.innerHTML = '';
+      if (!items.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        list.appendChild(li);
+      }
+    };
+
+    const render = () => {
+      const passport = state.slug === 'other' ? null : passportMap.get(state.slug) ?? null;
+      const result = evaluateWorkingHolidayEligibility(
+        {
+          passport,
+          ageBand: state.ageBand,
+          residingInPassportCountry: state.residing,
+          previousWhCount: state.previousWhCount,
+          hasDependants: state.hasDependants,
+        },
+        costs,
+      );
+
+      if (flagEl) {
+        if (passport) {
+          flagEl.innerHTML = `<span class="block h-5 aspect-[4/3] overflow-hidden rounded-[3px] ring-1 ring-black/10">${getFlagSvg(resolveFlagCode(passport.slug))}</span>`;
+        } else {
+          flagEl.innerHTML = `<span class="inline-flex h-6 w-8 items-center justify-center rounded bg-slate-200 font-mono text-[10px] font-bold text-ink">GLB</span>`;
+        }
+      }
+
+      if (verdictPill) {
+        if (result.verdict === 'eligible') {
+          verdictPill.textContent = 'Eligible';
+          verdictPill.className =
+            'inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-950';
+        } else if (result.verdict === 'conditional') {
+          verdictPill.textContent = 'Conditional — Check Requirements';
+          verdictPill.className =
+            'inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-950';
+        } else {
+          verdictPill.textContent = 'Not Eligible for WH';
+          verdictPill.className =
+            'inline-flex items-center rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold text-rose-950';
+        }
+      }
+
+      if (verdictTitle) verdictTitle.textContent = result.verdictLabel;
+      if (summaryEl) summaryEl.textContent = result.summary;
+
+      renderList(blockersWrap, blockersList, result.blockers);
+      renderList(warningsWrap, warningsList, result.warnings);
+      renderList(positivesWrap, positivesList, result.positives);
+
+      if (fundsEl) fundsEl.textContent = result.proofOfFundsDisplay;
+      if (fundsNoteEl) fundsNoteEl.textContent = result.proofOfFundsNote;
+      if (feeEl) feeEl.textContent = result.officialFeeDisplay;
+      if (quotaEl) quotaEl.textContent = `${result.quotaDisplay} · ${result.stayDisplay}`;
+
+      if (guideCta) guideCta.href = result.guideUrl;
+      if (guideLabel) {
+        guideLabel.textContent = passport
+          ? `Open ${passport.shortName} Playbook`
+          : 'Browse All 20 Country Playbooks';
+      }
+      if (calcCta) calcCta.href = result.calculatorUrl;
+      if (calcLabel) {
+        calcLabel.textContent = passport
+          ? `Simulate 2027 Budget (${passport.currency})`
+          : 'Simulate 2027 Tokyo Budget (USD)';
+      }
+
+      buttons.forEach((btn) => {
+        const group = btn.dataset.wh5qGroup;
+        const val = btn.dataset.wh5qValue;
+        const active =
+          (group === 'ageBand' && val === state.ageBand) ||
+          (group === 'residing' && val === String(state.residing)) ||
+          (group === 'previousWhCount' && val === String(state.previousWhCount)) ||
+          (group === 'hasDependants' && val === String(state.hasDependants));
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('border-ink', active);
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+    };
+
+    selectEl?.addEventListener('change', () => {
+      state.slug = selectEl.value;
+      render();
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.wh5qGroup;
+        const val = btn.dataset.wh5qValue;
+        if (!group || !val) return;
+        if (group === 'ageBand') state.ageBand = val as WhAgeBand;
+        else if (group === 'residing') state.residing = val === 'true';
+        else if (group === 'previousWhCount') state.previousWhCount = Number(val) as WhPreviousCount;
+        else if (group === 'hasDependants') state.hasDependants = val === 'true';
+        render();
+      });
+    });
+
+    // Hydrate from saved passport if user selected one in Navbar
+    try {
+      const saved = window.localStorage.getItem('mn_passport');
+      if (saved && passportMap.has(saved) && selectEl) {
+        state.slug = saved;
+        selectEl.value = saved;
+      }
+    } catch (_) {}
+
+    render();
+  }
+
+  initWh5QChecker();
+</script>

@@ -910,3 +910,204 @@ export function calculateJapanIncomeAndTax(
       'Informational estimate only — not licensed Japanese tax advice (税理士). Confirm your exact filing obligations with the NTA or your local tax office (Zeimusho).',
   };
 }
+
+export type WhAgeBand = 'under-18' | '18-30' | '31-plus';
+export type WhPreviousCount = 0 | 1 | 2;
+export type WhEligibilityVerdict = 'eligible' | 'conditional' | 'not-eligible';
+
+export interface WorkingHolidayEligibilityInput {
+  passport: PassportRecord | null;
+  ageBand: WhAgeBand;
+  residingInPassportCountry: boolean;
+  previousWhCount: WhPreviousCount;
+  hasDependants: boolean;
+}
+
+export interface WorkingHolidayEligibilityResult {
+  verdict: WhEligibilityVerdict;
+  verdictLabel: string;
+  summary: string;
+  blockers: string[];
+  warnings: string[];
+  positives: string[];
+  repeatAllowed: boolean;
+  proofOfFundsDisplay: string;
+  proofOfFundsNote: string;
+  officialFeeDisplay: string;
+  quotaDisplay: string;
+  stayDisplay: string;
+  guideUrl: string;
+  calculatorUrl: string;
+  passportName: string;
+  passportSlug: string;
+}
+
+export function evaluateWorkingHolidayEligibility(
+  input: WorkingHolidayEligibilityInput,
+  costsData: TokyoCostsData,
+): WorkingHolidayEligibilityResult {
+  const symbols = costsData.fx_reference_meta.symbols;
+  const { passport, ageBand, residingInPassportCountry, previousWhCount, hasDependants } = input;
+
+  const blockers: string[] = [];
+  const warnings: string[] = [];
+  const positives: string[] = [];
+
+  if (!passport) {
+    if (ageBand === 'under-18') {
+      blockers.push('Applicants must be at least 18 years old on the date the Japanese embassy receives the application.');
+    } else if (ageBand === '31-plus') {
+      blockers.push('Japan Working Holiday visas require applying at age 18–30 (inclusive) on the date the embassy receives your application—not your flight date.');
+    }
+    if (previousWhCount >= 2) {
+      blockers.push('No Japan Working Holiday agreement permits a 3rd participation.');
+    }
+    if (hasDependants) {
+      blockers.push('Standard MOFA Working Holiday rules prohibit accompanying children or dependants under the same visa. Partners must qualify and apply separately.');
+    }
+    if (!residingInPassportCountry) {
+      warnings.push('Most Japanese embassies require physical residence inside your passport country when submitting a Working Holiday application.');
+    }
+    warnings.push('Verify directly on MOFA Japan whether your nationality holds one of Japan’s 34 bilateral Working Holiday agreements.');
+
+    const verdict: WhEligibilityVerdict = blockers.length > 0 ? 'not-eligible' : 'conditional';
+    return {
+      verdict,
+      verdictLabel:
+        verdict === 'not-eligible'
+          ? 'Not Eligible for Working Holiday — See Student 28h / Work Routes'
+          : 'Conditional — Check MOFA Bilateral Treaty & Residency',
+      summary:
+        verdict === 'not-eligible'
+          ? 'One or more standard MOFA requirements block a Working Holiday application. Review the Student Visa (up to 2 years, 28h/week work cap) or employer-sponsored routes instead.'
+          : 'Your age, history, and family status pass standard MOFA filters, but you must confirm that your passport has an active Working Holiday treaty with Japan and verify home-country residency rules.',
+      blockers,
+      warnings,
+      positives,
+      repeatAllowed: false,
+      proofOfFundsDisplay: PENDING_EMBASSY_LABEL,
+      proofOfFundsNote:
+        'Individual applicant liquidity (NOT an expense). Couples or friends travelling together must apply separately with individual proof of funds.',
+      officialFeeDisplay: PENDING_EMBASSY_LABEL,
+      quotaDisplay: 'Check MOFA List',
+      stayDisplay: 'Up to 1 year (varies by treaty)',
+      guideUrl: '/countries',
+      calculatorUrl: '/tokyo-budget-calculator?currency=USD',
+      passportName: 'Other / Unlisted Passport',
+      passportSlug: 'other',
+    };
+  }
+
+  const wh = passport.working_holiday;
+  const repeatAllowed = Boolean(passport.wh_highlights.repeat_possible);
+  const feeCurrency = (wh.official_fee_currency as CurrencyCode | null) ?? passport.currency;
+  const fundsCurrency = (wh.proof_of_funds_currency as CurrencyCode | null) ?? passport.currency;
+
+  const officialFeeDisplay = !wh.eligible
+    ? 'N/A (No WH Treaty)'
+    : formatOfficialAmount(wh.official_fee_local, feeCurrency, symbols, {
+        zeroLabel: 'Free (0)',
+      });
+
+  const proofOfFundsDisplay = !wh.eligible
+    ? `${formatCurrency(costsData.proof_of_funds_reference.student_min_jpy, 'JPY', symbols)}–${formatCurrency(costsData.proof_of_funds_reference.student_max_jpy, 'JPY', symbols)}+ (Student COE)`
+    : formatOfficialAmount(wh.proof_of_funds_local, fundsCurrency, symbols);
+
+  if (!wh.eligible) {
+    blockers.push(
+      `${passport.name} does not have a bilateral Working Holiday agreement with Japan. Your primary legal long-stay paths are a Student Visa (up to 2 years, 28h/week payroll work cap) or the 6-month Digital Nomad Visa (¥10M+ annual income).`,
+    );
+  } else {
+    positives.push(`${passport.name} holds an active Japan Working Holiday treaty (${passport.wh_highlights.stay_display}).`);
+  }
+
+  if (ageBand === 'under-18') {
+    blockers.push('Minimum age is 18 on the date the Japanese Embassy or JVAC receives your application.');
+  } else if (ageBand === '31-plus') {
+    blockers.push(
+      'Age cutoff is 30 (inclusive) on the date the embassy receives your application. Turning 31 after visa issuance is fine, but applying at 31+ is not eligible for Working Holiday—consider a Student Visa (18+, no upper age cap) or work sponsorship.',
+    );
+  } else if (wh.eligible) {
+    positives.push('Age 18–30 meets the embassy receipt-date requirement.');
+  }
+
+  if (previousWhCount >= 2) {
+    blockers.push('You have already used 2+ Japan Working Holiday visas. No bilateral treaty allows a 3rd Working Holiday stay.');
+  } else if (previousWhCount === 1 && wh.eligible) {
+    if (repeatAllowed) {
+      positives.push(
+        `Second Working Holiday allowed for ${passport.name}: ${wh.repeat_rule ?? 'Up to 2 lifetime participations permitted under current bilateral rules'}.`,
+      );
+    } else {
+      blockers.push(
+        `${passport.name} Working Holiday is strictly once-in-a-lifetime under current bilateral rules (${wh.repeat_rule ?? 'no second participation'}).`,
+      );
+    }
+  }
+
+  if (hasDependants) {
+    blockers.push(
+      'Japan Working Holiday visas do not allow accompanying children or dependants under the same visa. Unmarried/married partners without children must each qualify and apply individually with separate bank balances.',
+    );
+  }
+
+  if (wh.eligible && !residingInPassportCountry) {
+    warnings.push(
+      `Residency risk: ${passport.application_channel.authority_name} generally requires you to be physically living in ${passport.name} at the time of application. Applying from a third country is typically refused unless a specific consular exception is confirmed in writing.`,
+    );
+  }
+
+  if (wh.eligible && !passport.wh_highlights.no_annual_cap) {
+    warnings.push(
+      `Annual quota applies (${passport.wh_highlights.quota_display}): check current intake availability or ballot dates before booking non-refundable flights.`,
+    );
+  }
+
+  if (wh.eligible && (wh.official_fee_local === null || wh.proof_of_funds_local === null)) {
+    warnings.push(
+      `Confirm latest consular fee / bank balance thresholds directly on ${passport.application_channel.authority_name} (${PENDING_EMBASSY_LABEL}).`,
+    );
+  }
+
+  let verdict: WhEligibilityVerdict = 'eligible';
+  let verdictLabel = `Eligible for ${passport.shortName} → Japan Working Holiday`;
+  let summary = `All 5 embassy pre-screen filters pass for ${passport.name}. Prepare your Travel & Activity Plan (80/20 holiday-first), bank balance proof, and follow the 4-phase application sequence.`;
+
+  if (blockers.length > 0) {
+    verdict = 'not-eligible';
+    verdictLabel = 'Not Eligible for Working Holiday — See Student 28h / Work Routes';
+    summary = !wh.eligible
+      ? `${passport.name} has no Working Holiday treaty with Japan, but you can still move legally via a Japanese Language School Student Visa (28h/week work cap) or the 6-month Digital Nomad Visa.`
+      : `At least one mandatory MOFA/embassy requirement blocks a Working Holiday visa right now. Review the blockers below and check Student Visa (18+, no upper age limit) or employer-sponsored options.`;
+  } else if (!residingInPassportCountry || !passport.wh_highlights.no_annual_cap) {
+    verdict = 'conditional';
+    verdictLabel = !residingInPassportCountry
+      ? 'Conditional — Verify Home-Country Residency Rule First'
+      : `Conditional — Eligible Subject to ${passport.wh_highlights.quota_display} Quota`;
+    summary = !residingInPassportCountry
+      ? `You meet the passport, age, history, and family filters, but living outside ${passport.name} triggers a strict consular residency rule. Confirm filing jurisdiction with the embassy before preparing documents.`
+      : `You meet all personal requirements for ${passport.name}, subject to annual quota availability (${passport.wh_highlights.quota_display}). Prepare documents ahead of the intake window.`;
+  }
+
+  return {
+    verdict,
+    verdictLabel,
+    summary,
+    blockers,
+    warnings,
+    positives,
+    repeatAllowed,
+    proofOfFundsDisplay,
+    proofOfFundsNote:
+      passport.slug === 'canada'
+        ? 'Single-applicant baseline (C$2,500 solo / C$3,500+ for married couples applying together per Embassy of Japan in Canada). Liquidity only — NOT an expense.'
+        : 'Listed figure is for 1 solo applicant (required liquidity — NOT an expense). Couples or friends must each qualify and show individual (or higher embassy-specified) funds.',
+    officialFeeDisplay,
+    quotaDisplay: passport.wh_highlights.quota_display,
+    stayDisplay: passport.wh_highlights.stay_display,
+    guideUrl: `/move-from/${passport.slug}`,
+    calculatorUrl: `/tokyo-budget-calculator?country=${passport.slug}&currency=${passport.currency}`,
+    passportName: passport.name,
+    passportSlug: passport.slug,
+  };
+}

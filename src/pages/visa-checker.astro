@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PassportQuickSelector from '../components/PassportQuickSelector.astro';
+import WorkingHolidayChecker5Q from '../components/WorkingHolidayChecker5Q.astro';
 import PassportComparator from '../components/PassportComparator.astro';
 import DepartureCountdownPlanner from '../components/DepartureCountdownPlanner.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import FlagIcon from '../components/FlagIcon.astro';
+import Icon from '../components/ui/Icon.astro';
 import passportsData from '../data/passports.json';
 import costsData from '../data/tokyo-costs-2027.json';
 import {
@@ -20,8 +21,8 @@ const symbols = costs.fx_reference_meta.symbols;
 ---
 
 <BaseLayout
-  title="Japan Passport Visa Checker (2027) | MoveNihon"
-  description={`Check Working Holiday, Student Visa (28h/week), and Digital Nomad eligibility for Japan across ${passports.length} verified inbound passports.`}
+  title="Japan Working Holiday & Visa Eligibility Checker (2027) | MoveNihon"
+  description={`Run the 5-question Japan Working Holiday eligibility check across ${passports.length} verified passports—plus residency, repeat-WH, dependants, Student 28h, and Digital Nomad comparisons.`}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Visa Checker', path: '/visa-checker' },
@@ -30,32 +31,76 @@ const symbols = costs.fx_reference_meta.symbols;
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
     <div class="max-w-3xl">
       <SourceBadge type="official" date={costs.fx_reference_meta.as_of} />
-      <h1 class="mt-3 text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-ink sm:text-4xl">
+      <h1 class="mt-3 font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-4xl">
         Japan Passport <span class="mn-marker mn-marker--stage1"><span class="mn-ink-gradient mn-ink--stage1">Visa Checker</span></span>
       </h1>
-      <p class="mt-3 text-base leading-relaxed text-ink-muted">
-        Select your passport below to check official inbound pathways into Japan (<strong class="font-semibold text-ink">Country &rarr; Japan</strong>), verified against MOFA Japan, ISA Japan, and home-country Japanese Embassies.
+      <p class="mt-3 text-base leading-relaxed text-ink-muted max-w-[66ch]">
+        Answer 5 quick embassy pre-screen questions (<strong class="font-semibold text-ink">Country &rarr; Japan</strong>) to verify Working Holiday eligibility, repeat-stay treaties, residency traps, and legal Student 28h or Digital Nomad alternatives.
       </p>
     </div>
 
     <div class="mt-8">
-      <PassportQuickSelector
-        initialSlug={passports[0]?.slug ?? 'usa'}
-        heading="Interactive Visa Path Matcher"
-      />
+      <WorkingHolidayChecker5Q initialSlug="australia" />
     </div>
   </section>
 
   <!-- Dual-Citizenship Passport Comparator (2 or 3 passports, vanilla JS, 0 React) -->
-  <section id="compare-passports" class="mx-auto max-w-6xl scroll-mt-20 border-t border-slate-200/80 px-4 py-10 sm:px-6">
+  <section id="compare-passports" class="mx-auto max-w-6xl scroll-mt-24 border-t border-slate-200/80 px-4 py-10 sm:px-6">
     <PassportComparator />
   </section>
 
+  <!-- Universal MOFA Working Holiday Rules Summary Table -->
+  <section id="universal-mofa-rules" class="mx-auto max-w-6xl scroll-mt-24 border-t border-slate-200/80 px-4 py-10 sm:px-6">
+    <div class="max-w-3xl mb-5">
+      <span class="eyebrow-label text-brand-dark block mb-1.5">Applies Across All 34 Bilateral Treaties</span>
+      <h2 class="font-display text-2xl font-extrabold tracking-[-0.025em] text-ink m-0">
+        Universal MOFA Working Holiday Rules (Anti-Rejection Reference)
+      </h2>
+      <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+        Regardless of passport, every Japanese embassy enforces these four core statutory conditions. Violating them cancels your application or residence status.
+      </p>
+    </div>
+
+    <div class="guide-table-wrap guide-table-cards">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>MOFA Rule</th>
+            <th>Requirement</th>
+            <th>Common Mistake to Avoid</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-ink">Holiday-First (80/20 Rule)</td>
+            <td>Primary purpose must be extended holiday &amp; cultural exchange; work is incidental to supplement travel funds.</td>
+            <td>Submitting a motivation letter focused on career migration, permanent relocation, or full-time Tokyo employment.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-ink">Single-Entry + Special Re-entry</td>
+            <td>WH visas are single-entry. To leave Japan briefly (e.g. Korea/Taiwan) and return, tick the <em>Special Re-entry Permit</em> (<code>みなし再入国許可</code>) box on the airport ED card.</td>
+            <td>Leaving Japan without marking Special Re-entry permanently cancels your Working Holiday residence status at departure.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-ink">Fuzoku Sector Ban</td>
+            <td>Strictly prohibited from working in bars, host/hostess clubs, nightclubs, cabarets, pachinko parlors, or gambling venues (<code>風俗営業</code>).</td>
+            <td>Taking late-night bar or adult-entertainment shifts—grounds for immediate visa revocation and deportation.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-ink">No Dependants / Solo Funds</td>
+            <td>No accompanying children or dependants under one WH visa. Partners/friends must each qualify and apply individually.</td>
+            <td>Showing a single solo bank balance for two applicants or assuming a spouse can ride as a dependant.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- Full Comparison Matrix -->
-  <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+  <section class="mx-auto max-w-6xl border-t border-slate-200/80 px-4 py-10 sm:px-6">
     <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 class="text-2xl font-extrabold tracking-tight text-ink">
+        <h2 class="font-display text-2xl font-extrabold tracking-[-0.025em] text-ink">
           Side-by-Side Comparison Matrix ({passports.length} Core Passports)
         </h2>
         <p class="mt-1 text-sm text-ink-muted">
@@ -91,11 +136,11 @@ const symbols = costs.fx_reference_meta.symbols;
                 </td>
                 <td class="whitespace-nowrap">
                   {country.visa_data_status === 'verified_official' ? (
-                    <span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
+                    <span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-950">
                       Verified · {country.last_verified}
                     </span>
                   ) : (
-                    <span class="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-900">
+                    <span class="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-950">
                       Partially verified
                     </span>
                   )}
@@ -104,12 +149,12 @@ const symbols = costs.fx_reference_meta.symbols;
                   {country.working_holiday.eligible ? (
                     <div>
                       <span class="font-bold text-money-dark">Yes ({country.working_holiday.age_range})</span>
-                      <div class="text-xs text-slate-500 mt-0.5">{country.working_holiday.max_stay}</div>
+                      <div class="text-xs text-slate-600 mt-0.5">{country.working_holiday.max_stay}</div>
                     </div>
                   ) : (
                     <div>
-                      <span class="font-bold text-brand">No Agreement</span>
-                      <div class="text-xs text-slate-500 mt-0.5">Use Student or Digital Nomad</div>
+                      <span class="font-bold text-brand-dark">No Agreement</span>
+                      <div class="text-xs text-slate-600 mt-0.5">Use Student or Digital Nomad</div>
                     </div>
                   )}
                 </td>
@@ -119,24 +164,25 @@ const symbols = costs.fx_reference_meta.symbols;
                 </td>
                 <td>
                   <span class="font-semibold text-ink">Yes</span>
-                  <div class="text-xs text-slate-500">Up to 2 yrs · 28h/wk cap</div>
+                  <div class="text-xs text-slate-600">Up to 2 yrs · 28h/wk cap</div>
                 </td>
                 <td>
                   <span class="font-semibold text-ink">Yes (6 mo)</span>
-                  <div class="text-xs text-slate-500 font-mono">¥10M+ income</div>
+                  <div class="text-xs text-slate-600 font-mono">¥10M+ income</div>
                 </td>
                 <td class="font-mono font-bold text-ink tabular-nums whitespace-nowrap">
                   {formatCurrency(evalData.estimatedLandingLocal, country.currency, symbols)}
-                  <div class="text-[11px] font-normal text-slate-500">
+                  <div class="text-[11px] font-normal text-slate-600">
                     ({formatCurrency(evalData.estimatedLandingJpy, 'JPY', symbols)})
                   </div>
                 </td>
                 <td class="whitespace-nowrap">
                   <a
                     href={`/move-from/${country.slug}`}
-                    class="font-bold text-brand underline hover:text-brand-dark"
+                    class="inline-flex items-center gap-1 font-bold text-brand-dark underline hover:text-ink"
                   >
-                    Open guide &rarr;
+                    <span>Open guide</span>
+                    <Icon name="arrow-right" size={13} />
                   </a>
                 </td>
               </tr>
@@ -146,12 +192,12 @@ const symbols = costs.fx_reference_meta.symbols;
       </table>
     </div>
 
-    <details class="mt-5 rounded-xl border border-slate-200 bg-white p-4">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-ink">
+    <details class="mn-accordion mt-5 rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
         <span>Quick directory: jump to any of the {passports.length} country playbooks</span>
-        <span class="font-mono text-xs text-slate-500">+</span>
+        <Icon name="chevron-down" size={16} class="text-slate-500 shrink-0" />
       </summary>
-      <ul class="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 lg:grid-cols-4">
+      <ul class="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 lg:grid-cols-4 list-none p-0">
         {passports.map((country) => (
           <li>
             <a
@@ -168,7 +214,7 @@ const symbols = costs.fx_reference_meta.symbols;
   </section>
 
   <!-- Reverse Departure Countdown Planner (vanilla JS, 0 React) -->
-  <section id="departure-planner" class="mx-auto max-w-6xl scroll-mt-20 border-t border-slate-200/80 px-4 py-10 sm:px-6">
+  <section id="departure-planner" class="mx-auto max-w-6xl scroll-mt-24 border-t border-slate-200/80 px-4 py-10 sm:px-6">
     <DepartureCountdownPlanner />
   </section>
 </BaseLayout>
