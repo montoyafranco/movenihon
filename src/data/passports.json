@@ -152,7 +152,7 @@
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
-        "secondary_url": "https://www.us.emb-japan.go.jp/itpr_en/visa.html",
+        "secondary_url": "https://www.us.emb-japan.go.jp/itpr_en/travel_and_visa.html",
         "secondary_label": "Embassy of Japan in the US — Visa Portal",
         "authority": "Immigration Services Agency of Japan (ISA) & Embassy of Japan in the US",
         "checked_at": "2026-12-19",
@@ -301,7 +301,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.au.emb-japan.go.jp/itpr_en/visa_working_holiday_en.html",
+        "url": "https://www.au.emb-japan.go.jp/itpr_en/visa_workingholiday_en.html",
         "authority": "Embassy of Japan in Australia",
         "checked_at": "2026-12-19",
         "direction": "country->JP"
@@ -759,7 +759,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.nz.emb-japan.go.jp/itpr_en/vis_working_holiday.html",
+        "url": "https://www.nz.emb-japan.go.jp/itpr_en/working_hoiday_visa.html",
         "authority": "Embassy of Japan in New Zealand",
         "checked_at": "2026-12-19",
         "direction": "country->JP"
@@ -1064,7 +1064,7 @@
       },
       "student_visa": {
         "url": "https://www.moj.go.jp/isa/applications/procedures/16-8.html",
-        "secondary_url": "https://www.sg.emb-japan.go.jp/itpr_en/visa.html",
+        "secondary_url": "https://www.sg.emb-japan.go.jp/itpr_en/visit.html",
         "secondary_label": "Embassy of Japan in Singapore — Visa & JVAC",
         "authority": "Immigration Services Agency of Japan (ISA) & Embassy of Japan in Singapore",
         "checked_at": "2026-12-19",
@@ -1967,7 +1967,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.se.emb-japan.go.jp/itpr_en/working_holiday_en.html",
+        "url": "https://www.se.emb-japan.go.jp/itpr_sv/visa_working_holiday.html",
         "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "secondary_label": "MOFA Japan — Working Holiday Programmes",
         "authority": "Embassy of Japan in Sweden & MOFA Japan",
@@ -2119,7 +2119,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.no.emb-japan.go.jp/itpr_en/working_holiday.html",
+        "url": "https://www.no.emb-japan.go.jp/itpr_nb/working_holiday.html",
         "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "secondary_label": "MOFA Japan — Working Holiday Programmes",
         "authority": "Embassy of Japan in Norway & MOFA Japan",
@@ -2271,7 +2271,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.dk.emb-japan.go.jp/itpr_en/ic_000001.html",
+        "url": "https://www.dk.emb-japan.go.jp/itpr_en/visaworking1.html",
         "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "secondary_label": "MOFA Japan — Working Holiday Programmes",
         "authority": "Embassy of Japan in Denmark & MOFA Japan",
@@ -2422,7 +2422,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.fi.emb-japan.go.jp/itpr_en/sub_021.html",
+        "url": "https://www.fi.emb-japan.go.jp/itpr_ja/11_000001_00544.html",
         "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "secondary_label": "MOFA Japan — Working Holiday Programmes",
         "authority": "Embassy of Japan in Finland & MOFA Japan",
@@ -2574,7 +2574,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.at.emb-japan.go.jp/itpr_de/working_holiday.html",
+        "url": "https://www.at.emb-japan.go.jp/itpr_de/WorkingHoliday.html",
         "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "secondary_label": "MOFA Japan — Working Holiday Programmes",
         "authority": "Embassy of Japan in Austria & MOFA Japan",
@@ -2725,7 +2725,7 @@
     ],
     "field_sources": {
       "working_holiday": {
-        "url": "https://www.is.emb-japan.go.jp/itpr_en/working_holiday.html",
+        "url": "https://www.is.emb-japan.go.jp/itpr_en/working_h.html",
         "secondary_url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
         "secondary_label": "MOFA Japan — Working Holiday Programmes",
         "authority": "Embassy of Japan in Iceland & MOFA Japan",

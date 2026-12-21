@@ -150,7 +150,10 @@ let affiliateLinksChecked = 0;
 let waLinksChecked = 0;
 
 // Check JS & CSS bundles for zero IntersectionObserver, orphan classes, TAJ leaks, or decorative kanji classes
-const leakedTajClassRx = /\btaj-(marker|ink)\b/i;
+const leakedTajClassRx = /\btaj-(marker|ink|accordion)\b/i;
+const forbiddenUiEmojiRx = /[✅⚠️📌]/u;
+const residualSpanishRx =
+  /\b(Preguntas Frecuentes|En esta guía|Comunidad gratuita|Sede consular|Asesoría 1 a 1|Dudas frecuentes|Qué hacer y llevar|Etapa \d\/5)\b/i;
 const removedKanjiClassRx = /\b(stage-kanji|hj-kanji)\b/i;
 const astroAssetsDir = path.join(distDir, '_astro');
 if (fs.existsSync(astroAssetsDir)) {
@@ -268,7 +271,15 @@ for (const relHtml of htmlFiles) {
   );
   assert(
     !leakedTajClassRx.test(html),
-    `${relHtml}: forbidden leaked TAJ marker class found in compiled HTML`,
+    `${relHtml}: forbidden leaked TAJ class found in compiled HTML`,
+  );
+  assert(
+    !forbiddenUiEmojiRx.test(html),
+    `${relHtml}: forbidden structural UI emoji (✅/⚠️/📌) found in compiled HTML`,
+  );
+  assert(
+    !residualSpanishRx.test(html),
+    `${relHtml}: residual Spanish UI text found in compiled HTML`,
   );
   assert(
     !removedKanjiClassRx.test(html),
@@ -371,12 +382,16 @@ for (const relHtml of htmlFiles) {
       `${relHtml}: missing PassportContextBar ([data-passport-context-bar])`,
     );
     assert(
-      html.includes('data-sidebar-toc-aside'),
-      `${relHtml}: missing GuideSidebarAside ([data-sidebar-toc-aside])`,
+      html.includes('data-sidebar-toc-aside') && html.includes('data-toc-depth="h2"'),
+      `${relHtml}: missing GuideSidebarAside ([data-sidebar-toc-aside] with data-toc-depth="h2")`,
     );
     assert(
       html.includes('data-mobile-toc-root'),
       `${relHtml}: missing GuideMobileToc ([data-mobile-toc-root])`,
+    );
+    assert(
+      html.includes('data-wa-cta="guide-community"'),
+      `${relHtml}: missing CommunityBanner ([data-wa-cta="guide-community"])`,
     );
   }
 
@@ -395,6 +410,14 @@ for (const relHtml of htmlFiles) {
     assert(
       html.includes('row-proof-funds'),
       `${relHtml}: missing .row-proof-funds liquidity separation row`,
+    );
+    assert(
+      html.includes('data-toc-depth="h2"'),
+      `${relHtml}: missing H2-only TOC marker (data-toc-depth="h2")`,
+    );
+    assert(
+      html.includes('data-wa-cta="guide-community"'),
+      `${relHtml}: missing CommunityBanner ([data-wa-cta="guide-community"])`,
     );
   }
 
@@ -495,6 +518,16 @@ for (const relHtml of htmlFiles) {
 // Sprint D Check 1: All /move-from/* routes exist as real <a href> links in static / and /countries HTML
 const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 const countriesHtml = fs.readFileSync(path.join(distDir, 'countries.html'), 'utf8');
+
+// Enterprise typography & sitemap-0 verification
+assert(
+  indexHtml.includes('Plus+Jakarta+Sans') && indexHtml.includes('Inter:wght@'),
+  'index.html: missing Plus Jakarta Sans + Inter enterprise font loading',
+);
+assert(
+  fs.existsSync(path.join(distDir, 'sitemap-0.xml')),
+  'Missing expected build artifact: dist/sitemap-0.xml',
+);
 for (const p of passports) {
   const linkRx = new RegExp(`<a\\b[^>]*\\bhref="/move-from/${p.slug}"`, 'i');
   assert(linkRx.test(indexHtml), `index.html: missing static <a href="/move-from/${p.slug}"> link`);
