@@ -11,7 +11,6 @@ import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
-import CounterModeCard from '../../components/CounterModeCard.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
@@ -25,34 +24,9 @@ const tocItems = [
   { id: 'year1-vs-year2', label: 'What NHI Costs in Year 1 vs. Year 2' },
   { id: 'what-nhi-misses', label: 'What NHI Does NOT Cover (Flights, Repatriation & Gap Weeks)' },
   { id: 'bringing-medications', label: 'Bringing Medications into Japan (Yunyu Kakunin-sho)' },
-  { id: 'clinic-counter-cards', label: 'Show-at-the-Counter: Clinic & Pharmacy' },
+  { id: 'clinic-terms', label: 'Key Japanese Terms at Clinics & Pharmacies' },
   { id: 'travel-insurance-fit', label: 'Where Travel Medical Cover Fits (And Digital Nomad Rules)' },
   { id: 'faq', label: 'Frequently Asked Questions' },
-];
-
-const healthCounterCards = [
-  {
-    id: 'clinic-nhi',
-    tag: 'Local Clinic · Reception',
-    title: 'First Visit With National Health Insurance (初診)',
-    japaneseMain: '初めてです。国民健康保険証を持っています。',
-    romaji: 'Hajimete desu. Kokumin Kenkō Hokenshō o motte imasu.',
-    japaneseExtra: '英語が話せる先生はいらっしゃいますか？',
-    englishMeaning:
-      '"It is my first visit. I have my National Health Insurance card. Is there a doctor who speaks English?"',
-    copyText: '初めてです。国民健康保険証を持っています。',
-  },
-  {
-    id: 'pharmacy-okusuri',
-    tag: 'Pharmacy · Chozai Yakkyoku',
-    title: 'Prescription Pickup & Okusuri Techo (処方箋)',
-    japaneseMain: '処方箋をお願いします。お薬手帳はありません。',
-    romaji: 'Shohōsen o onegaishimasu. Okusuri techō wa arimasen.',
-    japaneseExtra: 'アレルギーはありません。ジェネリック医薬品でも大丈夫です。',
-    englishMeaning:
-      '"Here is my prescription, please. I do not have a medicine notebook yet. I have no allergies and generic medicine is fine."',
-    copyText: '処方箋をお願いします。お薬手帳はありません。ジェネリック医薬品でも大丈夫です。',
-  },
 ];
 
 const faqs: FaqItem[] = [
@@ -217,15 +191,50 @@ const faqs: FaqItem[] = [
             <strong>Practical clinic &amp; emergency numbers in Tokyo:</strong> Start at a local neighborhood clinic (<em>Kuriniiku</em>) rather than walking straight into a large hospital without a referral letter (<em>Shokaijo</em>), or you face a non-insured <strong>Sentei Ryo</strong> surcharge of <strong><span data-jpy="7700">¥7,700</span>–<span data-jpy="11000">¥11,000</span></strong>. Save <strong>Himawari</strong> (<code>03-5285-8181</code>, daily 09:00–20:00 multilingual Tokyo doctor finder), <strong>#7119</strong> (24/7 nurse triage line), and <strong>119</strong> (free state ambulance for true emergencies).
           </p>
 
-          <div id="clinic-counter-cards" class="scroll-mt-24">
-            <CounterModeCard
-              heading="Show-at-the-Counter: Clinic & Pharmacy"
-              intro="Keep these cards ready for your first doctor visit in Japan—tap Full Screen to show reception."
-              cards={healthCounterCards}
-            />
+          <h2 id="clinic-terms">5. Key Japanese Terms at Clinics &amp; Pharmacies</h2>
+          <p>
+            Clinic reception forms and prescription counters use a short set of recurring Japanese terms. Having them written down makes check-in straightforward even without fluent Japanese:
+          </p>
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Key Japanese clinic and pharmacy terms">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Japanese Term</th>
+                  <th>Romaji</th>
+                  <th>Practical Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">初診 / 問診票</td>
+                  <td data-label="Romaji">Shoshin / Monshinhyo</td>
+                  <td data-label="Practical Meaning">First-time clinic visit and the intake symptom questionnaire you fill out at reception.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">マイナ保険証 / 資格確認書</td>
+                  <td data-label="Romaji">Maina Hokensho / Shikaku Kakuninsho</td>
+                  <td data-label="Practical Meaning">Linked My Number health credential or free municipal eligibility certificate (replacing legacy paper NHI cards from Aug 2026).</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">紹介状 / 選定療養費</td>
+                  <td data-label="Romaji">Shokaijo / Sentei Ryoyohi</td>
+                  <td data-label="Practical Meaning">Doctor referral letter; going straight to a major hospital without one triggers a ¥7,700–¥11,000 surcharge.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">処方箋 / 調剤薬局</td>
+                  <td data-label="Romaji">Shohosen / Chozai Yakkyoku</td>
+                  <td data-label="Practical Meaning">Paper prescription slip (valid 4 days) filled at an external dispensing pharmacy rather than a regular drugstore counter.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">お薬手帳 / ジェネリック</td>
+                  <td data-label="Romaji">Okusuri Techo / Generikku</td>
+                  <td data-label="Practical Meaning">Free medication logbook (brings small fee discounts and tracks prescriptions) and lower-cost generic equivalent drugs.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <h2 id="travel-insurance-fit">5. Where Travel Medical Cover Fits (And Digital Nomad Rules)</h2>
+          <h2 id="travel-insurance-fit">6. Where Travel Medical Cover Fits (And Digital Nomad Rules)</h2>
           <p>
             For <strong>Working Holiday and Student Visa movers</strong>, flexible subscription cover like SafetyWing makes sense specifically for your flight over, emergency repatriation protection, and the initial weeks before you finish ward registration and receive your NHI card/MyNumber link. Once you are settled and enrolled in NHI, cancel ongoing travel subscriptions if you no longer need evacuation or side-trip coverage—never pay for two overlapping policies by accident.
           </p>

@@ -11,7 +11,6 @@ import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
-import CounterModeCard from '../../components/CounterModeCard.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
@@ -24,23 +23,9 @@ const tocItems = [
   { id: 'exact-sequence', label: 'The Exact Day-1 to Week-2 Admin Sequence' },
   { id: 'six-month-rule', label: 'Why Megabanks Reject Newcomers (The 6-Month Rule)' },
   { id: 'best-first-accounts', label: 'Japan Post Bank (Yucho) vs. Sony Bank vs. Wise' },
-  { id: 'yucho-counter-card', label: 'Show-at-the-Counter: Yucho Bank Card' },
+  { id: 'banking-terms', label: 'Key Japanese Terms on Bank Forms' },
   { id: 'moving-cash-cheaply', label: 'Moving Tuition & Savings Without Bank FX Spreads' },
   { id: 'faq', label: 'Frequently Asked Questions' },
-];
-
-const yuchoCounterCards = [
-  {
-    id: 'yucho-new-account',
-    tag: 'Japan Post Bank · Yucho Branch',
-    title: 'Opening a New Bank Account (新規口座開設)',
-    japaneseMain: '新規口座開設をお願いします。',
-    romaji: 'Shinki kōza kaisetsu o onegaishimasu.',
-    japaneseExtra: 'ワーキングホリデー（または留学）で、給料受取用です。住民票を持参しました。',
-    englishMeaning:
-      '"I would like to open a new bank account. I am on a Working Holiday (or Student) Visa to receive wages, and I brought my printed Juminhyo."',
-    copyText: '新規口座開設をお願いします。ワーキングホリデーで、給料受取用です。住民票を持参しました。',
-  },
 ];
 
 const faqs: FaqItem[] = [
@@ -183,12 +168,47 @@ const faqs: FaqItem[] = [
             </table>
           </div>
 
-          <div id="yucho-counter-card" class="scroll-mt-24">
-            <CounterModeCard
-              heading="Show-at-the-Counter: Japan Post Bank (Yucho)"
-              intro="Visit the branch closest to your registered address with your Zairyu Card, passport, active 070/080/090 number, and printed Juminhyo."
-              cards={yuchoCounterCards}
-            />
+          <h2 id="banking-terms">4. Key Japanese Terms You Will See on Bank Forms</h2>
+          <p>
+            Whether you pre-fill your application in the official <strong>Yucho Tetsuzuki</strong> app or visit a local Japan Post Bank branch (<em>Yubinkyoku</em>, typically 9:00–16:00 weekdays), these are the exact terms printed on slips and passbooks:
+          </p>
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Key Japanese banking terms">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Japanese Term</th>
+                  <th>Romaji</th>
+                  <th>Practical Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">ゆうちょ銀行</td>
+                  <td data-label="Romaji">Yucho Ginko</td>
+                  <td data-label="Practical Meaning">Japan Post Bank—most reliable starter account for under-6-month residents.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">新規口座開設</td>
+                  <td data-label="Romaji">Shinki Koza Kaisetsu</td>
+                  <td data-label="Practical Meaning">Opening a new bank account (the ticket button to press at the branch reception).</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">通帳 / キャッシュカード</td>
+                  <td data-label="Romaji">Tsucho / Cash Card</td>
+                  <td data-label="Practical Meaning">Paper passbook (optional if using Yucho Direct) and ATM card mailed in 10–14 days.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">記号・番号 / 振込</td>
+                  <td data-label="Romaji">Kigo-Bango / Furikomi</td>
+                  <td data-label="Practical Meaning">Yucho passbook numbers vs. the converted 3-digit branch + 7-digit interbank format required for payroll and Uber Eats.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">口座振替</td>
+                  <td data-label="Romaji">Koza Furikae</td>
+                  <td data-label="Practical Meaning">Automatic domestic bank debit—useful for paying monthly NHI or utility bills automatically.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <CalloutBox type="tip" title="Katakana & Furikomi Tip — Save Yourself Future Payroll Bounces">
@@ -197,7 +217,7 @@ const faqs: FaqItem[] = [
             </p>
           </CalloutBox>
 
-          <h2 id="moving-cash-cheaply">4. Moving Tuition &amp; Savings Without Bank FX Spreads</h2>
+          <h2 id="moving-cash-cheaply">5. Moving Tuition &amp; Savings Without Bank FX Spreads</h2>
           <p>
             Traditional home-country banks often advertise &quot;$0 wire fee&quot; while hiding a 3% to 4.5% markup inside the JPY exchange rate. On a <span data-jpy="850000">¥850,000</span> language school tuition transfer plus <span data-jpy="400000">¥400,000</span> in initial Tokyo rent cushion, a 3.5% FX spread quietly costs <strong><span data-jpy="43750">¥43,750</span> (~$270 USD)</strong>.
           </p>

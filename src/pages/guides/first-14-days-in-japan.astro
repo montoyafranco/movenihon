@@ -11,7 +11,6 @@ import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import QuickSummaryCard from '../../components/QuickSummaryCard.astro';
 import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
-import CounterModeCard from '../../components/CounterModeCard.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import Callout from '../../components/guide/Callout.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
@@ -25,46 +24,10 @@ const tocItems = [
   { id: 'airport-zairyu', label: 'Airport Arrival, Visit Japan Web & Zairyu Card' },
   { id: 'dependency-order', label: 'The Strict Day 1–14 Sequence' },
   { id: 'ward-office', label: 'Ward Office, My Number & NHI' },
-  { id: 'counter-mode', label: 'Show-at-the-Counter: Kuyakusho Cards' },
+  { id: 'japanese-terms', label: 'Key Japanese Terms on Forms' },
   { id: 'yucho-bank', label: 'Opening Japan Post Bank (Yucho)' },
   { id: 'admin-matrix', label: 'Admin Dependency Matrix' },
   { id: 'faq', label: 'Frequently Asked Questions' },
-];
-
-const kuyakushoCards = [
-  {
-    id: 'kuyakusho-move-in',
-    tag: 'Kuyakusho · Desk 1',
-    title: 'Address Registration & 3 Juminhyo Copies (転入届)',
-    japaneseMain: '住民登録（転入届）をお願いします。',
-    romaji: 'Jūmin tōroku (Tennyū todoke) o onegaishimasu.',
-    japaneseExtra: 'マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
-    englishMeaning:
-      '"Please register my address (Tennyu-todoke). I would like 2 copies of my Juminhyo with My Number printed and 1 copy without."',
-    copyText: '住民登録（転入届）をお願いします。マイナンバー記載ありの住民票を2通、記載なしを1通ください。',
-  },
-  {
-    id: 'kuyakusho-nhi',
-    tag: 'Kuyakusho · Health Desk',
-    title: 'National Health Insurance Enrollment (国民健康保険)',
-    japaneseMain: '国民健康保険に加入したいです。',
-    romaji: 'Kokumin Kenkō Hoken ni kanyū shitai desu.',
-    japaneseExtra: '去年は日本に住んでいなかったので、日本での収入はありません。',
-    englishMeaning:
-      '"I would like to enroll in National Health Insurance (NHI). I did not live in Japan last year, so I had zero Japanese income."',
-    copyText: '国民健康保険に加入したいです。去年は日本に住んでいなかったので、日本での収入はありません。',
-  },
-  {
-    id: 'kuyakusho-menjo',
-    tag: 'Kuyakusho · Pension Desk',
-    title: 'National Pension Low-Income Exemption (国民年金免除申請)',
-    japaneseMain: '国民年金の免除申請をお願いします。',
-    romaji: 'Kokumin Nenkin no Menjo shinsei o onegaishimasu.',
-    japaneseExtra: '来日したばかりで、昨年の日本での所得がありません。',
-    englishMeaning:
-      '"I would like to apply for the National Pension exemption (Menjo). I just arrived and had no income in Japan last year."',
-    copyText: '国民年金の免除申請をお願いします。来日したばかりで、昨年の日本での所得がありません。',
-  },
 ];
 
 const faqs: FaqItem[] = [
@@ -206,12 +169,52 @@ const faqs: FaqItem[] = [
             </p>
           </CalloutBox>
 
-          <div id="counter-mode" class="scroll-mt-24">
-            <CounterModeCard
-              heading="Show-at-the-Counter: 3 Essential Kuyakusho Cards"
-              intro="Tap Full Screen at City Hall to hand the clerk the exact Japanese phrase for registration, NHI, and pension exemption."
-              cards={kuyakushoCards}
-            />
+          <h2 id="japanese-terms">Key Japanese Terms You Will See on Forms</h2>
+          <p>
+            You do not need fluent Japanese at City Hall—clerks handle foreign arrivals daily. Save these exact kanji terms in your notes so you recognize the right forms and counter signs immediately:
+          </p>
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Key Japanese terms at City Hall and banks">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Japanese Term</th>
+                  <th>Romaji</th>
+                  <th>Practical Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">転入届</td>
+                  <td data-label="Romaji">Tennyu-todoke</td>
+                  <td data-label="Practical Meaning">Move-in notification filed at your ward office within 14 days of settling into fixed housing.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">住民票</td>
+                  <td data-label="Romaji">Juminhyo</td>
+                  <td data-label="Practical Meaning">Official Residence Certificate (~¥300). Request 1 standard copy (without My Number) for banks and employers.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">国民健康保険</td>
+                  <td data-label="Romaji">Kokumin Kenko Hoken (NHI)</td>
+                  <td data-label="Practical Meaning">Mandatory National Health Insurance covering 70% of standard medical and dental costs.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">軽減 / 所得申告</td>
+                  <td data-label="Romaji">Keigen / Shotoku Shinkoku</td>
+                  <td data-label="Practical Meaning">Statutory NHI low-income reduction (up to 70% off base fee) triggered by declaring ¥0 prior-year Japan income.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">国民年金免除</td>
+                  <td data-label="Romaji">Kokumin Nenkin Menjo</td>
+                  <td data-label="Practical Meaning">National Pension exemption (Zengaku Menjo = ¥0/month) for newcomers with zero prior-year Japan income.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">ゆうちょ銀行</td>
+                  <td data-label="Romaji">Yucho Ginko</td>
+                  <td data-label="Practical Meaning">Japan Post Bank—the primary domestic starter bank accepting new residents under 6 months.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <Callout variant="field-note" label="Field Notes · Reported by Movers" title="Same-Visit Kuyakusho Savings & the Middle-Name Katakana Trap">
