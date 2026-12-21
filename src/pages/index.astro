@@ -127,7 +127,7 @@ const passportSyncPayload = Object.fromEntries(
           <span class="truncate">
             Viewing for <strong data-home-badge-name class="text-ink">{defaultPassport.shortName}</strong>
           </span>
-          <span class="shrink-0 font-extrabold text-brand">· Change</span>
+          <span class="shrink-0 font-extrabold text-brand-dark">· Change</span>
         </button>
       </div>
 
@@ -232,7 +232,7 @@ const passportSyncPayload = Object.fromEntries(
                   </a>
                   <a
                     href="/visa-checker"
-                    class="text-xs font-bold text-brand underline underline-offset-4 hover:text-brand-dark"
+                    class="text-xs font-bold text-brand-dark underline underline-offset-4 hover:text-ink"
                   >
                     Compare all {passports.length}
                   </a>
@@ -253,7 +253,7 @@ const passportSyncPayload = Object.fromEntries(
   >
     <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
       <div>
-        <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand">
+        <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand-dark">
           The Two Decisions That Shape Your Year
         </span>
         <h2 class="mt-1 text-2xl font-extrabold leading-[1.16] tracking-[-0.025em] text-ink sm:text-3xl">
@@ -343,7 +343,7 @@ const passportSyncPayload = Object.fromEntries(
               <div class="mt-0.5 text-[10px] text-ink-muted sm:text-[11px]">Tokyo room</div>
             </div>
             <div class="rounded-xl border border-slate-200 bg-surface p-2.5 min-w-0">
-              <div class="font-mono text-xs font-extrabold text-brand sm:text-sm tabular-nums whitespace-nowrap">¥0 Key Money</div>
+              <div class="font-mono text-xs font-extrabold text-brand-dark sm:text-sm tabular-nums whitespace-nowrap">¥0 Key Money</div>
               <div class="mt-0.5 text-[10px] text-ink-muted sm:text-[11px]">No guarantor</div>
             </div>
             <div class="rounded-xl border border-slate-200 bg-surface p-2.5 min-w-0">
@@ -472,7 +472,7 @@ const passportSyncPayload = Object.fromEntries(
             <div
               id={`stage-${stage.stage}`}
               data-stage-section={String(stage.stage)}
-              class={`scroll-mt-[132px] border-l-2 pl-3.5 sm:pl-5 ${theme.railClass}`}
+              class={`scroll-mt-[140px] border-l-2 pl-3.5 sm:pl-5 ${theme.railClass}`}
             >
               <StageHeader
                 stage={stage}
@@ -603,7 +603,7 @@ const passportSyncPayload = Object.fromEntries(
           data-partner-category="esim"
           class="group rounded-xl border border-slate-200 bg-surface p-4 no-underline transition-colors hover:border-brand/50"
         >
-          <div class="mb-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand">
+          <div class="mb-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand-dark">
             Phone · 070/080/090
           </div>
           <p class="m-0 text-sm font-extrabold text-ink group-hover:text-brand">
@@ -622,7 +622,7 @@ const passportSyncPayload = Object.fromEntries(
           data-partner-category="housing"
           class="group rounded-xl border border-slate-200 bg-surface p-4 no-underline transition-colors hover:border-brand/50"
         >
-          <div class="mb-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand">
+          <div class="mb-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand-dark">
             Housing · No Guarantor
           </div>
           <p class="m-0 text-sm font-extrabold text-ink group-hover:text-brand">
@@ -641,7 +641,7 @@ const passportSyncPayload = Object.fromEntries(
           data-partner-category="money"
           class="group rounded-xl border border-slate-200 bg-surface p-4 no-underline transition-colors hover:border-brand/50"
         >
-          <div class="mb-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand">
+          <div class="mb-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-brand-dark">
             Banking &amp; FX · Day 1
           </div>
           <p class="m-0 text-sm font-extrabold text-ink group-hover:text-brand">
@@ -813,7 +813,7 @@ const passportSyncPayload = Object.fromEntries(
             </p>
           </div>
           <div class="flex shrink-0 items-center gap-4 text-xs font-bold">
-            <a href="/about" class="text-brand hover:text-brand-dark">Methodology →</a>
+            <a href="/about" class="text-brand-dark hover:text-ink">Methodology →</a>
             <a href="/disclaimer" class="text-ink-muted hover:text-ink">Disclosures</a>
           </div>
         </div>

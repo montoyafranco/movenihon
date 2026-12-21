@@ -64,6 +64,25 @@
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
+
+  /* Responsive scroll-margin-top in @layer base so Tailwind scroll-mt-* utilities always override cleanly */
+  .guide-prose h2,
+  .guide-prose h3,
+  [data-guide-section],
+  main [id],
+  #faq {
+    scroll-margin-top: 112px;
+  }
+
+  @media (min-width: 1024px) {
+    .guide-prose h2,
+    .guide-prose h3,
+    [data-guide-section],
+    main [id],
+    #faq {
+      scroll-margin-top: 92px;
+    }
+  }
 }
 
 .font-display {
@@ -141,25 +160,6 @@
   overflow-wrap: break-word;
 }
 
-/* Responsive scroll-margin-top aligned with sticky header + compact 44px mobile TOC */
-.guide-prose h2,
-.guide-prose h3,
-[data-guide-section],
-main [id],
-#faq {
-  scroll-margin-top: 112px;
-}
-
-@media (min-width: 1024px) {
-  .guide-prose h2,
-  .guide-prose h3,
-  [data-guide-section],
-  main [id],
-  #faq {
-    scroll-margin-top: 92px;
-  }
-}
-
 .guide-prose h2 {
   font-family: var(--font-display);
   color: var(--color-ink);
@@ -235,17 +235,17 @@ main [id],
 }
 
 .guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]) {
-  color: var(--color-brand);
+  color: var(--color-brand-dark);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1.5px;
-  text-decoration-color: rgba(217, 56, 41, 0.35);
+  text-decoration-color: rgba(181, 43, 30, 0.38);
 }
 
 .guide-prose a:not([class*="bg-"]):not([class*="rounded-full"]):not([class*="inline-flex"]):hover {
-  color: var(--color-brand-dark);
-  text-decoration-color: var(--color-brand);
+  color: #991B1B;
+  text-decoration-color: var(--color-brand-dark);
 }
 
 /* Smooth progressive-enhancement disclosure animation (MoveNihon .mn-accordion) */
@@ -332,6 +332,7 @@ details.mn-accordion:not([open])::details-content {
   border-collapse: collapse;
   text-align: left;
   font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .guide-table thead th {
