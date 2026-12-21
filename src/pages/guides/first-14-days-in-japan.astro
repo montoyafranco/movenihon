@@ -13,6 +13,7 @@ import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import Callout from '../../components/guide/Callout.astro';
+import ProcessTimeline, { type TimelineStep } from '../../components/guide/ProcessTimeline.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
 import { GUIDES } from '../../data/guides';
@@ -21,40 +22,89 @@ import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 const guide = GUIDES.find((g) => g.slug === 'first-14-days-in-japan')!;
 
 const tocItems = [
-  { id: 'airport-zairyu', label: 'Airport Arrival, Visit Japan Web & Zairyu Card' },
-  { id: 'dependency-order', label: 'The Strict Day 1–14 Sequence' },
-  { id: 'ward-office', label: 'Ward Office, My Number & NHI' },
-  { id: 'japanese-terms', label: 'Key Japanese Terms on Forms' },
+  { id: 'calm-start', label: 'Take a Breath: 5 Things to Know First' },
+  { id: 'dependency-order', label: 'The Strict Day 0–14 Domino Sequence' },
+  { id: 'where-and-what-to-bring', label: 'Where to Go, Real Hours & Folder Checklist' },
+  { id: 'ward-office-combo', label: 'City Hall Combo: Address, NHI 70% & Pension' },
   { id: 'yucho-bank', label: 'Opening Japan Post Bank (Yucho)' },
-  { id: 'admin-matrix', label: 'Admin Dependency Matrix' },
+  { id: 'japanese-terms', label: 'Key Japanese Terms on Forms' },
+  { id: 'bills-and-mailbox', label: 'Konbini Bills, Delays & Address Updates' },
   { id: 'faq', label: 'Frequently Asked Questions' },
+];
+
+const dominoSteps: TimelineStep[] = [
+  {
+    number: 1,
+    title: 'Airport: Visit Japan Web & Zairyu Card',
+    pill: 'Day 0 · Airport',
+    pillTone: 'vermilion',
+    description:
+      'Generate your free .go.jp QR before flying. Use the long-term resident lane to receive your physical Zairyu Card (back blank). Student Visa holders: request the 28h work stamp (資格外活動許可) at the booth.',
+  },
+  {
+    number: 2,
+    title: 'Fixed Housing & 070/080/090 Phone',
+    pill: 'Days 1–3',
+    pillTone: 'slate',
+    description:
+      'Move into a registerable sharehouse or apartment (not a short-stay hotel). Either grab an arrival voice SIM immediately (Path A) or use a data eSIM first, stamp your address, then sign up for a local MVNO (Path B).',
+  },
+  {
+    number: 3,
+    title: 'City Hall Combo (3 Desks, 1 Morning)',
+    pill: 'Days 2–14 · Legal Max',
+    pillTone: 'vermilion',
+    description:
+      'File Tennyu-todoke (address on Zairyu Card + 1–2 Juminhyo copies), enroll in NHI with 70% Keigen reduction (¥0 prior-year declaration), and request National Pension Zengaku Menjo exemption in one visit.',
+  },
+  {
+    number: 4,
+    title: 'Japan Post Bank (Yucho Bank)',
+    pill: 'Days 4–14',
+    pillTone: 'emerald',
+    description:
+      'Walk in with your stamped Zairyu Card, passport, Juminhyo, and active 070/080/090 number—or pre-fill in the Yucho Tetsuzuki app. Copy your exact Katakana spelling on Day 1 for employers and apps.',
+  },
+  {
+    number: 5,
+    title: 'Mailbox Routine & Konbini Bills',
+    pill: 'Month 1+',
+    pillTone: 'amber',
+    description:
+      'Check your mailbox daily for your My Number notice, bank Cash Card, and NHI slips. Pay municipal Nofusho in cash at 7-Eleven/Lawson/FamilyMart—and do NOT pay pension slips while Menjo is pending.',
+  },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: 'Do I get my Zairyu Card at every Japanese airport?',
+    question: 'Can I open a Japanese bank account with a tourist data-only eSIM?',
     answer:
-      'Long-term Residence Cards (Zairyu Cards) are issued immediately at immigration in Narita, Haneda, Kansai, Chubu, New Chitose, Hiroshima, and Fukuoka airports. If you enter through a smaller regional port, you receive a stamp and your card is mailed after you register your address at City Hall.',
+      'No. Japan Post Bank (Yucho) and nearly all domestic retail banks require an active Japanese 070, 080, or 090 voice and SMS phone number to complete verification. A tourist data-only eSIM (such as Ubigi, Airalo, or Holafly) works only for maps and messaging during your first days before activating a domestic number.',
   },
   {
-    question: 'Can Student Visa holders get the 28-hour work stamp right at the airport?',
+    question: 'Do I get my Zairyu Card and Student 28-hour work stamp right at the airport?',
     answer:
-      'Yes—and you should. Submit the completed Permission to Engage in Activity Other Than That Permitted (資格外活動許可) form directly to the airport immigration officer when collecting your Zairyu Card. Getting it at arrival saves a separate trip and 2–4 week wait at a regional Immigration Bureau.',
+      'Yes at major international airports: Narita, Haneda, Kansai, Chubu, New Chitose, Hiroshima, and Fukuoka issue your physical Residence Card (Zairyu Card) on the spot. Student Visa holders should hand the completed 1-page Permission to Engage in Activity Other Than That Permitted (資格外活動許可) form to the immigration officer immediately—getting the 28h/week stamp at the airport avoids a separate 2–4 week wait at Immigration later. Working Holiday holders do not need this stamp.',
   },
   {
-    question: 'What happens if I register my address after the 14-day legal deadline?',
+    question: 'I already bought private travel insurance at home—do I still have to pay National Health Insurance (NHI)?',
     answer:
-      'Japan’s Immigration Control Act requires registering your fixed residential address (転入届 / Tenshutsu-todoke inbound move-in) within 14 days of settling into your housing. Late filing without a valid reason can trigger administrative fines and complicate future visa renewals.',
+      'Yes. Every resident staying longer than 3 months (Working Holiday, Student, or Work Visa) without employer-sponsored Shakai Hoken is legally required to enroll in municipal National Health Insurance (Kokumin Kenko Hoken / NHI). Private travel insurance does not waive NHI. There is no ¥0 exemption for NHI, but declaring ¥0 prior-year Japan income (Shotoku Shinkoku) triggers the statutory 70% Keigen reduction on the fixed base fee.',
   },
   {
-    question: 'Why do banks reject newcomers during Week 1?',
+    question: 'I applied for the National Pension exemption (Menjo), but ¥17,920 bills still arrived in my mailbox—should I pay them?',
     answer:
-      'Two missing prerequisites cause most Day-1 rejections: no registered ward address printed on the back of your Zairyu Card, and no active Japanese 070/080/090 voice phone number for SMS verification. Complete both before walking into Japan Post Bank (Yucho).',
+      'No. Do not pay Nofusho bills covering months already included in your Zengaku Menjo exemption application while waiting for approval, which normally takes 2 to 3 months. Payments made for requested months are not refunded. Keep a photo of your stamped application receipt until the official approval letter arrives, and set a reminder for July to review the next July–June cycle.',
   },
   {
-    question: 'Do I need a hanko (personal seal) to open Japan Post Bank in 2027?',
+    question: 'I attend a Japanese language school—should I apply for Gakusei Nofu Tokurei or Zengaku Menjo?',
     answer:
-      'For many foreign applicants, Japan Post Bank now accepts a handwritten signature matching your passport instead of a carved hanko—though bringing a simple ¥500–¥1,000 katakana stamp still speeds up older branch forms and part-time job paperwork.',
+      'Before selecting Gakusei Nofu Tokurei (Student Payment Special Exception), verify whether your exact school appears on the Japan Pension Service authorized institution list. Many Japanese language schools are NOT included; in that case you should file Zengaku Menjo (full low-income exemption) or Nofu Yuyo (payment deferral, if under age 50) based on ¥0 prior-year income in Japan.',
+  },
+  {
+    question: 'Do I need a carved hanko (personal seal) to register at City Hall or open Japan Post Bank?',
+    answer:
+      'In almost all municipal ward offices and Japan Post Bank (Yucho) branches, a handwritten signature matching your passport is accepted—especially when pre-filling your bank form via the official Yucho Tetsuzuki app. A simple ¥500–¥1,000 katakana stamp is optional, though handy if you encounter a more traditional local branch or employer.',
   },
 ];
 ---
@@ -89,91 +139,250 @@ const faqs: FaqItem[] = [
           readTime={guide.readTime}
           verifiedDate={guide.dateModified}
           badgeType="official"
-          badgeLabel="Official Admin Sequence · 2027"
+          badgeLabel="Priority Admin Sequence · 2027"
           hideBreadcrumb={true}
         />
 
         <QuickSummaryCard
-          metricLabel="Legal Window"
+          metricLabel="Legal Deadline"
           metricValue="14 Days"
           bullets={[
-            'Step order is locked by dependency: Zairyu Card → 070/080/090 phone → Ward Office (address + My Number + NHI) → Yucho bank.',
-            'Student Visa arrivals: ask for the 28h/week work-permission stamp (資格外活動許可) at the airport counter on Day 1.',
-            'Do not book non-registerable tourist hostels as your move-in address—City Hall needs a fixed address supporting Juminhyo.',
-            'Carry ¥30,000–¥50,000 in cash for your first week; many municipal fees and transit top-ups run cash-first.',
+            'The 4 dominoes in strict order: Zairyu Card → 070/080/090 Phone → Kuyakusho (Address + NHI 70% Keigen + Pension Menjo) → Yucho Bank.',
+            'Municipal cost: ¥0 to register and apply for exemptions; ~¥300 per Juminhyo copy. FY2026 National Pension is ¥17,920/mo (¥0 with Zengaku Menjo).',
+            'Student Visa arrivals: submit the 28h/week work permit form (資格外活動許可) at the airport booth on Day 0.',
+            'Carry ¥5,000–¥10,000 cash to City Hall (and ¥35,000–¥50,000 for Week 1); municipal certificates and konbini bill slips run cash-first.',
           ]}
         />
 
         <div class="guide-prose mt-6">
+          <h2 id="calm-start">Take a Breath: 5 Things to Know Before You Start</h2>
           <p>
-            Your first two weeks in Japan are a strict admin chain: almost every counter asks for the document issued by the step before it. Show up at a bank before visiting City Hall, or visit City Hall with a tourist eSIM and no Japanese phone number, and you get sent home to start over.
-          </p>
-          <p>
-            Follow the exact sequence below to walk into Week 3 with a stamped Residence Card, active voice number, registered address, National Health Insurance card, and working domestic bank account.
+            If you just landed in Tokyo—or are about to board your flight—it is completely normal to feel overwhelmed by unfamiliar Japanese forms and office names. The honest truth is reassuring: <strong>Japan&apos;s administrative system is rigid about sequence, but remarkably orderly and predictable once you go in the right order.</strong>
           </p>
 
-          <h2 id="airport-zairyu">1. Airport Arrival &amp; Your Zairyu Card</h2>
-          <p>
-            When entering Japan on a Working Holiday or Student Visa through <strong>Narita, Haneda, Kansai, Chubu, New Chitose, Hiroshima, or Fukuoka</strong>, proceed to the long-term resident lane—never the automated tourist gates. The immigration officer scans your visa and prints your <strong>Zairyu Card (Residence Card)</strong> on the spot with the address field left blank.
-          </p>
-
-          <CalloutBox variant="warning" title="Student Visa Arrivals — Get the 28h Stamp Immediately">
+          <Callout variant="tip" label="Calm Arrival Reality" title="Five rules that take the stress out of Weeks 1–2">
             <p>
-              Print the 1-page ISA form for <em>Permission to Engage in Activity Other Than That Permitted</em> (資格外活動許可) before boarding your flight and hand it to the officer with your passport. Skipping this at the airport means a second visit to the crowded Tokyo Regional Immigration Bureau later, where processing commonly takes 2–4 weeks. Working Holiday holders do not need this stamp.
+              <strong>1. You do not need fluent Japanese:</strong> Ward offices (<em>Kuyakusho</em>) process foreign newcomers daily. Show your Zairyu Card, point to the Japanese term on your phone, or use Google Translate—staff route you desk-to-desk with colored folders and ticket numbers.
+            </p>
+            <p>
+              <strong>2. Nobody cancels your visa over a missing photocopy:</strong> If a paper is incomplete, clerks write down exactly what to bring back and you return the next morning.
+            </p>
+            <p>
+              <strong>3. You do not have to finish everything on Day 1:</strong> The legal 14-day clock starts only when you move into a <strong>fixed residential address</strong> (a sharehouse or apartment with a contract—never a 5-night hotel or tourist Airbnb).
+            </p>
+            <p>
+              <strong>4. Remember the savings split at City Hall:</strong> For National Health Insurance (NHI) there is <strong>no ¥0 waiver</strong>—you request the <strong>70% Keigen reduction</strong> by declaring ¥0 prior-year Japan income. For National Pension (<em>Kokumin Nenkin</em>), there <strong>is a ¥0 full exemption</strong> (<em>Zengaku Menjo</em>).
+            </p>
+            <p>
+              <strong>5. Do not panic if ¥17,920 pension slips still show up by mail:</strong> Exemption approval takes <strong>2 to 3 months</strong>, and the central system keeps mailing automated slips in the meantime. Do not pay months you already requested as exempt—paid slips are not refunded.
+            </p>
+          </Callout>
+
+          <ProcessTimeline
+            id="dependency-order"
+            eyebrow="Strict Dependency Chain"
+            heading="1. The Day 0–14 Domino Sequence (And the Phone Dilemma)"
+            subtitle="Every counter in Japan expects the stamp or certificate from the previous step. Doing these four steps in sequence prevents bank rejections and wasted mornings."
+            steps={dominoSteps}
+          />
+
+          <h3>Step 0 · Pre-Arrival &amp; Airport Immigration (Day 0)</h3>
+          <p>
+            Before boarding, complete your Immigration and Customs QR code on <strong>Visit Japan Web</strong> exclusively at the official government portal <a href="https://services.digital.go.jp/en/visit-japan-web/" target="_blank" rel="noopener noreferrer">services.digital.go.jp</a> (<strong>100% free</strong>—ignore paid search ads charging $30–$60). If you are carrying more than 1 month of prescription medication or multiple inhalers, check the <a href="/guides/japan-health-travel-insurance#bringing-medications">Yunyu Kakunin-sho customs rules</a> before packing.
+          </p>
+          <p>
+            At <strong>Narita, Haneda, Kansai, Chubu, New Chitose, Hiroshima, or Fukuoka</strong>, join the long-term resident / <em>New Landing</em> lane—never the short-term tourist e-gates. Immigration scans your visa, takes fingerprints and photo, and hands you your physical <strong>Zairyu Card (Residence Card)</strong> with the address space on the back left blank. Verify your name, date of birth, and expiration date immediately, and remember that by Japanese law you must carry your Zairyu Card at all times.
+          </p>
+
+          <CalloutBox variant="warning" title="Student Visa Arrivals — Request the 28h Work Stamp at the Booth">
+            <p>
+              Print the 1-page ISA form for <em>Permission to Engage in Activity Other Than That Permitted</em> (資格外活動許可) before flying and hand it to the airport officer with your passport. Skipping it on arrival forces a separate trip to the crowded Regional Immigration Bureau later, where processing commonly takes 2–4 weeks. Working Holiday holders do not need this stamp.
             </p>
           </CalloutBox>
 
           <p>
-            Before leaving the terminal, withdraw roughly <strong><span data-jpy="35000">¥35,000</span>–<span data-jpy="50000">¥50,000</span></strong> from a Seven Bank ATM inside arrivals. Even with Apple Wallet Suica ready, small ward-office certificates, coin lockers, and older ramen shops still rely on cash.
+            Before leaving arrivals, withdraw roughly <strong><span data-jpy="35000">¥35,000</span>–<span data-jpy="50000">¥50,000</span></strong> in yen cash at a Seven Bank ATM inside the terminal. Even with Mobile Suica active, municipal certificates, coin laundromats, and konbini bill slips still require cash.
           </p>
 
-          <CalloutBox variant="tip" title="Pre-Flight: Visit Japan Web QR Is 100% Free (.go.jp Only)">
-            <p>
-              Generate your Immigration and Customs QR code before boarding exclusively at <a href="https://services.digital.go.jp/en/visit-japan-web/" target="_blank" rel="noopener noreferrer">services.digital.go.jp</a> (¥0). Ignore paid search ads charging $30–$60—the official portal never asks for a credit card. Need prescription meds over 1 month? Review our <a href="/guides/japan-health-travel-insurance#bringing-medications">Yunyu Kakunin-sho medication guide</a> first.
-            </p>
-          </CalloutBox>
+          <h3>Step 1 · Fixed Address &amp; Solving the Phone Number Dilemma (Days 1–3)</h3>
+          <p>
+            To register at City Hall you need a fixed residential contract (<a href="/guides/tokyo-sharehouses-vs-apartments">sharehouse or apartment</a>)—short-term hotels and tourist Airbnbs do not qualify. Next comes the classic Day-2 loop: <strong>banks demand a real Japanese <code>070/080/090</code> voice + SMS number</strong>, while cheaper local mobile carriers often demand your address already printed on the back of your Zairyu Card. Choose one of two clean paths:
+          </p>
+          <div class="not-prose my-5 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <span class="eyebrow-label text-brand-dark block mb-1">Path A · Fastest (Finish in 48h)</span>
+              <p class="m-0 text-sm text-ink-muted leading-relaxed">
+                Activate a newcomer voice + SMS SIM (<strong>Mobal</strong>, <strong>Sakura Mobile</strong>, or <strong>GTN Mobile</strong>) using your foreign card—no stamped address or local bank required. Ideal if you want your phone, ward office, and bank finished in Week 1 to start working fast.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <span class="eyebrow-label text-money-dark block mb-1">Path B · Lowest Monthly Cost</span>
+              <p class="m-0 text-sm text-ink-muted leading-relaxed">
+                Land on a cheap data-only eSIM for maps. Visit the <em>Kuyakusho</em> first to get your address stamped on your Zairyu Card. Once stamped, sign up for a local carrier (<strong>Rakuten Mobile</strong>, <strong>povo2.0</strong>, or <strong>LINEMO</strong>), then open your bank account.
+              </p>
+            </div>
+          </div>
+          <p>
+            Compare exact monthly tiers and foreign-card acceptance in our <a href="/guides/japan-sim-esim-phone-number">Japanese Phone Number (070/080/090) vs. eSIM Guide</a>.
+          </p>
 
-          <h2 id="dependency-order">2. The Strict Day 1–14 Dependency Sequence</h2>
+          <h2 id="where-and-what-to-bring">2. Where to Go, Real Office Hours &amp; What to Pack in Your Folder</h2>
+          <p>
+            You must register strictly at the municipal office covering your residential address—you cannot pick a branch closer to your workplace:
+          </p>
+          <ul>
+            <li><strong>Kuyakusho (Ward Office):</strong> Used across Tokyo&apos;s 23 special wards (Adachi-ku, Shinjuku-ku, Nerima-ku, etc.) and major designated cities like Osaka, Yokohama, Kyoto, Sapporo, and Fukuoka.</li>
+            <li><strong>Shiyakusho (City Hall):</strong> Used in municipalities outside Tokyo&apos;s 23 wards (e.g., Kawasaki-shi, Chiba-shi, Musashino-shi).</li>
+            <li><strong>Choson Yakuba (Town/Village Office):</strong> Smaller rural municipalities.</li>
+          </ul>
+          <p>
+            <strong>Google Maps shortcut:</strong> Take the ward or city name from your lease (e.g., <code>Adachi-ku</code> or <code>Itabashi-ku</code>) and search <code>[ward] kuyakusho</code> or <code>[city] shiyakusho</code>. Confirm you are heading to the main office (<em>honchosha</em>) or a branch authorized for inbound move-in filings.
+          </p>
+          <ul>
+            <li><strong>City Hall hours:</strong> Monday–Friday, roughly <strong>8:30 to 17:00</strong> (closed national holidays; select wards open one extra evening or one Sunday morning per month—check your ward website).</li>
+            <li><strong>Japan Post Bank (Yucho) counter hours:</strong> Visit a full post office branch (<em>Yubinkyoku</em>) with a banking counter open Monday–Friday, <strong>9:00 to 16:00</strong>.</li>
+          </ul>
+
+          <h3>Backpack &amp; Folder Checklist</h3>
+          <ul class="check-list">
+            <li><strong>Original Passport &amp; original Zairyu Card:</strong> Photos on your phone are never accepted at counters.</li>
+            <li><strong>A4 clear plastic folder:</strong> Essential for keeping forms, stamped receipts, and envelopes crisp and organized.</li>
+            <li><strong>Exact kanji address &amp; postal code saved in phone Notes:</strong> Include building name, ward, <em>chome</em>, block, and room number copied character-for-character from your sharehouse contract.</li>
+            <li><strong>Your full name in Katakana (fixed spelling):</strong> Keep one exact Katakana transcription (including middle names and hyphens) and reuse it identically everywhere.</li>
+            <li><strong>Japanese phone number (<code>070/080/090</code>):</strong> If already activated under Path A.</li>
+            <li><strong>Cash (<span data-jpy="5000">¥5,000</span>–<span data-jpy="10000">¥10,000</span>):</strong> Covers <em>Juminhyo</em> copies (~¥300 each) and municipal fees.</li>
+            <li><strong>Black ballpoint pen &amp; charged phone:</strong> Pre-download Japanese offline packs in Google Translate and Google Lens.</li>
+            <li><strong>Student ID / enrollment letter or job contract:</strong> Only if applicable.</li>
+          </ul>
+
+          <h2 id="ward-office-combo">3. City Hall Combo: Address, NHI 70% Reduction &amp; Pension in One Morning</h2>
+          <p>
+            Plan to knock out all three municipal desks in a single morning visit—walking out after Desk 1 only forces a second trip a week later.
+          </p>
+
+          <h3>Desk 1 · Move-In Registration (転入届), Juminhyo &amp; My Number</h3>
           <ol class="step-list">
             <li>
-              <strong>Activate your Japanese 070/080/090 voice SIM (Day 1–2):</strong> Pick up your pre-ordered arrival voice SIM at the airport counter or insert it right after checking into your sharehouse. Tourist data-only eSIMs fail bank SMS verification and job applications.
+              <strong>General Reception (<em>Sogo Annai</em>):</strong> Show your Zairyu Card and point to <em>Tennyu-todoke</em> (転入届) on your phone. Staff hand you the move-in slip in a numbered folder.
             </li>
             <li>
-              <strong>Confirm exact kanji address formatting (Day 2–3):</strong> Copy your building name, ward (<em>-ku</em>), <em>chome</em>, block, and room number directly from your lease or sharehouse welcome sheet. Japanese ward counters match building labels character-for-character.
+              <strong>Fill out &amp; pull a queue ticket (<em>Seiri-ken</em>):</strong> Copy your move-in date, address, and name from your Notes, take a numbered ticket, and wait for your number on the overhead display.
             </li>
             <li>
-              <strong>File your Move-In Notification (転入届) at City Hall (Day 3–10, legal max 14 days):</strong> Bring your passport, Zairyu Card, and tenancy proof to the local municipal office (<em>Kuyakusho</em>). They print your registered address on the back of your Zairyu Card and trigger your <strong>My Number</strong> mail notice.
-            </li>
-            <li>
-              <strong>Enroll in National Health Insurance (NHI) at the same visit (Day 3–10):</strong> Walk to the next counter in the same building to join <em>Kokumin Kenko Hoken</em> (NHI). It covers 70% of standard medical and dental costs immediately. First-year premiums average roughly <strong><span data-jpy="10000">¥10,000</span>/month</strong> in Tokyo, billed by mail/convenience-store slip.
-            </li>
-            <li>
-              <strong>Receive your My Number notification letter (Week 2–3):</strong> The municipality mails your 12-digit My Number notice directly to your registered mailbox. Keep this paper safe—employers and banks ask for it.
-            </li>
-            <li>
-              <strong>Apply for Japan Post Bank (Yucho) (Day 7–14):</strong> Bring your updated Zairyu Card (with printed address), passport, active 070/080/090 number, and student ID (if applicable). Yucho is the primary domestic bank welcoming arrivals under the 6-month residency threshold.
+              <strong>Resident Affairs Counter (<em>Jumin-ka</em>):</strong> Hand over your passport, Zairyu Card, and form within <strong>14 days</strong> of settling in. Clerks print your official address onto the back of your Zairyu Card—snap clear photos of both sides immediately.
             </li>
           </ol>
-
-          <h2 id="ward-office">3. What Actually Happens at City Hall (Kuyakusho)</h2>
           <p>
-            Budget <strong>2 to 3 hours</strong> for your municipal registration—especially in high-arrival wards like Shinjuku-ku, Shibuya-ku, or Setagaya-ku during late March and early April. Take a numbered ticket at the resident-affairs desk (<em>Jumin-ka</em>) first, then move to the health-insurance desk (<em>Kokumin Kenko Hoken-ka</em>).
+            Before leaving Desk 1, buy <strong>1 to 2 printed copies of your Juminhyo (Residence Certificate, ~<span data-jpy="300">¥300</span> each)</strong>:
           </p>
+          <ul>
+            <li><strong>Standard copy (My Number omitted):</strong> Leave the My Number checkbox unchecked for Japan Post Bank, employers, and housing agencies—most counterparties prefer or require it omitted.</li>
+            <li><strong>Copy with My Number printed:</strong> Request one extra copy only if you immediately need it for Wise verification or a specific employer HR request.</li>
+          </ul>
           <p>
-            Buy one printed copy of your <strong>Juminhyo (Residence Certificate)</strong>—typically <strong><span data-jpy="300">¥300</span></strong>—showing your My Number omitted (unless a bank specifically requests it). Employers, mobile carriers, and bike shops sometimes ask for a recent certificate issued within 3 months.
+            Your 12-digit <strong>My Number (<em>Kojin Bango</em>)</strong> is generated automatically for free—the official notification letter (<em>Kojin Bango Tsuchisho</em>) arrives by registered mail in <strong>2 to 4 weeks</strong>. Applying for the optional plastic <strong>My Number Card</strong> is free and worth doing if you stay 6+ months: it doubles as your linked health credential (<em>Maina Hokensho</em>) and lets you print future Juminhyo copies at any konbini.
           </p>
 
-          <CalloutBox variant="street" title="Tokyo Street Note — The National Pension (Nenkin) Slip & Hanko Reality">
+          <h3>Desk 2 · National Health Insurance (NHI) &amp; the 70% Reduction (Keigen)</h3>
+          <p>
+            Walk directly to the <strong>Kokumin Kenko Hoken (NHI)</strong> counter in the same building. Enrollment is legally mandatory for every resident staying over 3 months without employer-sponsored <em>Shakai Hoken</em>—private travel insurance does <strong>not</strong> waive NHI. Once enrolled, Japan covers <strong>70%</strong> of covered medical, prescription, and basic dental costs while you pay <strong>30%</strong>. Note that legacy paper NHI cards completed their transition on <strong>July 31, 2026</strong>: from August 1, 2026 onward, clinics accept either a linked <strong>Maina Hokensho</strong> or the free <strong>Shikaku Kakuninsho</strong> eligibility certificate issued by your ward.
+          </p>
+
+          <CalloutBox variant="warning" title="Crucial NHI Rule — No ¥0 Waiver, Ask for 70% Keigen + Shotoku Shinkoku">
             <p>
-              Residents aged 20–59 on long-term visas are legally registered for National Pension (<em>Kokumin Nenkin</em>), around <span data-jpy="17500">¥17,500</span>/month at standard full rates. If you are a full-time language-school student with low Japanese income, ask the pension desk immediately about the <strong>Student Payment Special Exception</strong> (<em>Gakusei Nofu Tokurei</em>). Working Holiday holders with low initial earnings can apply for <strong>Menjo</strong> exemption—never silently ignore sealed envelopes. Also note that in 2027 a carved <strong>hanko</strong> seal is <em>optional</em> at almost all ward offices and Yucho Bank branches; a handwritten passport-matching signature works fine.
+              Unlike National Pension, NHI has <strong>no ¥0 exemption</strong>. Instead, newcomers qualify for <strong>Keigen (a 70% statutory reduction on the fixed base fee; FY2026 reference threshold ¥430,000 prior-year Japan income)</strong>. Because the discount does not always apply automatically, ask the counter on the same day to file a <strong>Shotoku Shinkoku / Juminzei Shinkoku</strong> declaring <strong>¥0 prior-year income in Japan</strong>. Without filing it, monthly slips often arrive at ~¥4,500–¥5,000+; with the 70% reduction applied, Year-1 bills typically drop to roughly <strong><span data-jpy="1800">¥1,800</span>–<span data-jpy="2500">¥2,500</span>/month</strong> depending on ward. (If an unreduced booklet arrives anyway, take it back to City Hall, file the ¥0 declaration, and they reissue the lower slips.)
             </p>
           </CalloutBox>
 
-          <h2 id="japanese-terms">Key Japanese Terms You Will See on Forms</h2>
+          <h3>Desk 3 · National Pension (Kokumin Nenkin) &amp; Full Exemption (Zengaku Menjo)</h3>
           <p>
-            You do not need fluent Japanese at City Hall—clerks handle foreign arrivals daily. Save these exact kanji terms in your notes so you recognize the right forms and counter signs immediately:
+            Finish at the <strong>Kokumin Nenkin</strong> counter. National Pension is mandatory for residents aged 20–59 not enrolled in company pension (<em>Kosei Nenkin</em>). The official <strong>FY2026 contribution rate is <span data-jpy="17920">¥17,920</span>/month</strong> (~¥215,040/year)—but newcomers with zero prior-year Japanese income can legally reduce it to <strong>¥0/month</strong> through three official mechanisms:
           </p>
-          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Key Japanese terms at City Hall and banks">
+
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="National Pension legal exemption and deferral options FY2026">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Legal Option</th>
+                  <th>Who Qualifies</th>
+                  <th>FY2026 Monthly Cost</th>
+                  <th>Operational Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-recommended">
+                  <td data-label="Legal Option" class="font-bold text-ink">Zengaku Menjo (Full Exemption) &amp; Partials</td>
+                  <td data-label="Who Qualifies">Residents with ¥0 or low prior-year Japan income (partials: 3/4, 1/2, 1/4)</td>
+                  <td data-label="FY2026 Monthly Cost" class="font-mono">Full: <strong>¥0/mo</strong><br />3/4 ¥4,480 · 1/2 ¥8,960 · 1/4 ¥13,440</td>
+                  <td data-label="Operational Note">If granted a partial exemption, failing to pay the remaining slice creates delinquency (<em>Mino</em>).</td>
+                </tr>
+                <tr>
+                  <td data-label="Legal Option" class="font-bold text-ink">Nofu Yuyo (Payment Deferral)</td>
+                  <td data-label="Who Qualifies">Non-students under age 50 with low prior-year income</td>
+                  <td data-label="FY2026 Monthly Cost" class="font-mono"><strong>¥0/mo</strong> (deferred)</td>
+                  <td data-label="Operational Note">Evaluates only your (and spouse&apos;s) income, ignoring head-of-household earnings.</td>
+                </tr>
+                <tr>
+                  <td data-label="Legal Option" class="font-bold text-ink">Gakusei Nofu Tokurei (Student Special Exception)</td>
+                  <td data-label="Who Qualifies">Students at universities or JPS-approved institutions only</td>
+                  <td data-label="FY2026 Monthly Cost" class="font-mono"><strong>¥0/mo</strong> (deferred)</td>
+                  <td data-label="Operational Note"><strong>Many Japanese language schools are NOT on the JPS list</strong>—confirm first, or file <em>Zengaku Menjo</em> / <em>Nofu Yuyo</em> instead.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul class="check-list">
+            <li><strong>Ask about <em>Keizoku Shinsa</em> (auto-renewal):</strong> Available for <em>Zengaku Menjo</em> and <em>Nofu Yuyo</em> so the system automatically reviews your eligibility for the next fiscal cycle.</li>
+            <li><strong>Watch the July–June calendar:</strong> Standard exemptions run <strong>July to June</strong> (student deferral runs April to March). If you arrive in January 2027, your first approval covers through June 2027—set a phone alarm for <strong>July 2027</strong> to verify renewal.</li>
+            <li><strong>Wait 2–3 months without paying requested months:</strong> Automated pension envelopes will still land in your mailbox while your application processes. <strong>Do not pay months included in your exemption filing</strong> (payments are not refunded; exemptions apply retroactively up to 2 years and 1 month on unpaid months). Note that ¥0 exempt months keep your visa record spotless, though they do not earn a <a href="/guides/japan-taxes-juminzei-pension#pension-menjo">Lump-sum Withdrawal refund</a> when you leave.</li>
+          </ul>
+
+          <h3>Quick Side-by-Side: NHI vs. National Pension (Year 1)</h3>
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Comparison of NHI health insurance and National Pension in Year 1">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>System</th>
+                  <th>Who Must Join</th>
+                  <th>Year-1 Savings (¥0 Prior Income)</th>
+                  <th>Key Action &amp; Cycle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="System" class="font-bold text-ink">National Health Insurance (NHI)</td>
+                  <td data-label="Who Must Join">All &gt;3-month residents without <em>Shakai Hoken</em></td>
+                  <td data-label="Year-1 Savings"><strong>70% Keigen reduction</strong> on fixed base fee (no ¥0 waiver; FY2026 cap ¥430,000)</td>
+                  <td data-label="Key Action &amp; Cycle">File <em>Shotoku Shinkoku</em> (¥0) on Day 1; use <em>Maina Hokensho</em> or <em>Shikaku Kakuninsho</em>.</td>
+                </tr>
+                <tr>
+                  <td data-label="System" class="font-bold text-ink">National Pension (Nenkin)</td>
+                  <td data-label="Who Must Join">All residents aged 20–59 without <em>Kosei Nenkin</em> (FY2026: ¥17,920/mo)</td>
+                  <td data-label="Year-1 Savings"><strong>Zengaku Menjo (¥0/mo)</strong>, <em>Nofu Yuyo</em>, or partial reduction</td>
+                  <td data-label="Key Action &amp; Cycle"><strong>July–June</strong> cycle (mark <em>Keizoku Shinsa</em>); Student exception runs April–March.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="yucho-bank">4. Opening Japan Post Bank (Yucho) Without Getting Bounced</h2>
+          <p>
+            Banking sits strictly at the end of your Day 1–14 chain. Major megabanks (MUFG, SMBC, Mizuho) routinely decline new residents under the 6-month residency threshold unless an employer sponsors the application. <strong>Japan Post Bank (<em>Yucho Ginko</em>)</strong> is the reliable starter account for both Working Holiday and Student Visa arrivals—and works cleanly for <em>baito</em> payroll, <a href="/guides/uber-eats-japan-2027">Uber Eats Japan</a> (Working Holiday), and automatic NHI debit.
+          </p>
+          <ul class="check-list">
+            <li><strong>Two clean ways to apply:</strong> Pre-fill your personal details inside the official <strong>Yucho Tetsuzuki</strong> app to avoid handwriting errors, or visit a full post office branch (<em>Yubinkyoku</em>, weekdays 9:00–16:00) closest to your registered home or school address.</li>
+            <li><strong>What to carry in hand:</strong> Zairyu Card with your address printed on the back, original passport, active Japanese <code>070/080/090</code> phone number, and a printed standard <em>Juminhyo</em>. Handwritten passport-matching signatures are accepted at most branches (a carved <em>hanko</em> is optional).</li>
+            <li><strong>Passbook vs. digital &amp; Cash Card mail:</strong> Choose either a paper passbook (<em>Tsucho</em>) or app-managed <strong>Yucho Direct</strong>. Your ATM <strong>Cash Card</strong> arrives by registered mail in <strong>10 to 14 days</strong>—make sure your full Romaji name is clearly labeled on your sharehouse mailbox.</li>
+            <li><strong>Exact Katakana match rule (critical for middle names):</strong> Japanese domestic transfers validate Katakana character-for-character. Photograph your Yucho passbook or app profile on Day 1 and copy that <strong>exact Katakana spacing and dash notation</strong> into every job contract, Uber Eats profile, and Wise setup—one missing space or middle name bounces payroll weeks later.</li>
+            <li><strong>First-6-month international wire limit:</strong> Yucho restricts outbound/inbound overseas wires during your first 6 months. Use <a href="/guides/banking-wise-money-japan">Wise</a> to bring home savings into JPY and reserve Yucho for domestic yen payroll.</li>
+          </ul>
+
+          <h2 id="japanese-terms">5. Key Japanese Terms You Will See on Forms</h2>
+          <p>
+            Save this open reference table on your phone before walking into City Hall or Japan Post Bank—recognizing these nine kanji terms makes every reception counter and mailed envelope straightforward:
+          </p>
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Key Japanese kanji terms for City Hall, banking, and mail">
             <table class="guide-table">
               <thead>
                 <tr>
@@ -186,99 +395,85 @@ const faqs: FaqItem[] = [
                 <tr>
                   <td data-label="Japanese Term" class="font-bold text-ink">転入届</td>
                   <td data-label="Romaji">Tennyu-todoke</td>
-                  <td data-label="Practical Meaning">Move-in notification filed at your ward office within 14 days of settling into fixed housing.</td>
+                  <td data-label="Practical Meaning">Move-in address registration filed at your ward office within 14 days of moving into fixed housing.</td>
                 </tr>
                 <tr>
                   <td data-label="Japanese Term" class="font-bold text-ink">住民票</td>
                   <td data-label="Romaji">Juminhyo</td>
-                  <td data-label="Practical Meaning">Official Residence Certificate (~¥300). Request 1 standard copy (without My Number) for banks and employers.</td>
+                  <td data-label="Practical Meaning">Official Residence Certificate (~¥300/copy). Ask for a standard copy without My Number for banks and employers.</td>
                 </tr>
                 <tr>
                   <td data-label="Japanese Term" class="font-bold text-ink">国民健康保険</td>
                   <td data-label="Romaji">Kokumin Kenko Hoken (NHI)</td>
-                  <td data-label="Practical Meaning">Mandatory National Health Insurance covering 70% of standard medical and dental costs.</td>
+                  <td data-label="Practical Meaning">Mandatory National Health Insurance covering 70% of covered clinic, hospital, and dental costs.</td>
                 </tr>
                 <tr>
                   <td data-label="Japanese Term" class="font-bold text-ink">軽減 / 所得申告</td>
                   <td data-label="Romaji">Keigen / Shotoku Shinkoku</td>
-                  <td data-label="Practical Meaning">Statutory NHI low-income reduction (up to 70% off base fee) triggered by declaring ¥0 prior-year Japan income.</td>
+                  <td data-label="Practical Meaning">70% NHI base-fee reduction activated by declaring ¥0 prior-year Japanese income at City Hall.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">資格確認書 / マイナ保険証</td>
+                  <td data-label="Romaji">Shikaku Kakuninsho / Maina Hokensho</td>
+                  <td data-label="Practical Meaning">Active 2026/2027 NHI clinic credentials (free municipal certificate or linked My Number Card).</td>
                 </tr>
                 <tr>
                   <td data-label="Japanese Term" class="font-bold text-ink">国民年金免除</td>
                   <td data-label="Romaji">Kokumin Nenkin Menjo</td>
-                  <td data-label="Practical Meaning">National Pension exemption (Zengaku Menjo = ¥0/month) for newcomers with zero prior-year Japan income.</td>
+                  <td data-label="Practical Meaning">National Pension exemption form (<em>Zengaku Menjo</em> = ¥0/month for ¥0 prior-year income).</td>
                 </tr>
                 <tr>
                   <td data-label="Japanese Term" class="font-bold text-ink">ゆうちょ銀行</td>
                   <td data-label="Romaji">Yucho Ginko</td>
-                  <td data-label="Practical Meaning">Japan Post Bank—the primary domestic starter bank accepting new residents under 6 months.</td>
+                  <td data-label="Practical Meaning">Japan Post Bank—primary domestic starter bank for under-6-month residents.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">納付書</td>
+                  <td data-label="Romaji">Nofusho</td>
+                  <td data-label="Practical Meaning">Barcoded municipal payment slip paid in cash at 7-Eleven, Lawson, or FamilyMart.</td>
+                </tr>
+                <tr>
+                  <td data-label="Japanese Term" class="font-bold text-ink">不在連絡票</td>
+                  <td data-label="Romaji">Fuzai Renrakuhyo</td>
+                  <td data-label="Practical Meaning">Missed-delivery slip left in your mailbox for your Cash Card or My Number letter—reschedule via QR within ~7 days.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <Callout variant="field-note" label="Field Notes · Reported by Movers" title="Same-Visit Kuyakusho Savings & the Middle-Name Katakana Trap">
+          <h2 id="bills-and-mailbox">6. Konbini Bill Payments, Real Delays &amp; Post-Move Updates</h2>
+          <p>
+            Almost every official municipal and tax notice in Japan arrives on paper with a barcode called a <strong>Nofusho (payment slip)</strong>. Check your mailbox daily and scan unfamiliar envelopes with Google Lens—never toss official letters unopened.
+          </p>
+          <ol class="step-list">
+            <li>
+              <strong>Pay barcoded slips in cash at any konbini:</strong> Hand the <em>Nofusho</em> to the clerk at 7-Eleven, Lawson, or FamilyMart. Municipal slips reject foreign Visa/Mastercard cards at the register (cash only; select wards also support PayPay barcode scans, or you can link NHI to <em>Koza Furikae</em> auto-debit once Yucho is active).
+            </li>
+            <li>
+              <strong>Keep every stamped stub in your A4 folder:</strong> The cashier stamps the small receipt tear-off—photograph it and file it as legal proof of payment.
+            </li>
+            <li>
+              <strong>Handle missed mail &amp; overdue notices fast:</strong> If the postman misses you with your Yucho Cash Card or My Number letter, scan the QR on the <strong>Fuzai Renrakuhyo</strong> slip to reschedule or pick it up at the local post office with your passport and Zairyu Card within ~7 days. If a payment barcode expires or a late notice (<em>Tokusokujo</em>) arrives, bring the envelope to City Hall for a reissued slip—never let unpaid debt (<em>Mino</em>) sit on your record.
+            </li>
+          </ol>
+
+          <CalloutBox variant="warning" title="Moving Sharehouses Later? City Hall Does Not Notify Your Bank">
             <p>
-              What newcomers consistently report at Tokyo ward offices (<em>Kuyakusho</em>): ask in the very same trip for both the <strong>prior-year zero-income NHI reduction (<em>Keigen</em> / 軽減)</strong> at the Health Insurance desk and the <strong>National Pension exemption (<em>Kokumin Nenkin Menjo</em> / 国民年金免除)</strong> at the Pension desk—waiting for the first mailed bills creates weeks of back-and-forth.
+              When you change addresses inside Japan, file your move-out/move-in notice within 14 days—and then manually update your new address with <strong>Japan Post Bank (Yucho Tetsuzuki app or branch)</strong>, <strong>Wise / Sony Bank</strong>, your <strong>mobile carrier</strong>, and <strong>employers / Uber Eats</strong>. Returned bank mail can trigger an automatic account freeze.
+            </p>
+          </CalloutBox>
+
+          <Callout variant="field-note" label="Field Notes · Reported by Movers" title="8:35 AM Timing, the Day-3 Bank Bounce & the Katakana Space Trap">
+            <p>
+              <strong>Peak-season City Hall timing:</strong> During late March–April and September–October, entering your Tokyo <em>Kuyakusho</em> right at <strong>8:35 AM</strong> often gets all three desks done in ~60 minutes—arriving at 11:30 AM routinely turns into a 2.5-hour wait.
             </p>
             <p>
-              Separately, applicants with middle names repeatedly get blocked at Japan Post Bank (Yucho) and Uber Eats onboarding when their <strong>Katakana middle name</strong> appears on one form (e.g. phone contract) but is omitted or spaced differently on the bank passbook. Keep one identical Romaji and Katakana spelling sheet in your notes and hand it to every clerk.
+              <strong>The Day-3 Yucho rejection &amp; middle-name trap:</strong> Newcomers who walk into Japan Post Bank with a blank Zairyu Card back or a data-only eSIM are politely sent home every week. Even after opening the account, applicants with middle names get payroll and Uber Eats deposits bounced whenever their Katakana spelling differs by a single space or vowel dash—copy your passbook Katakana verbatim from Day 1.
+            </p>
+            <p>
+              <strong>The ¥17,920 pension envelope scare:</strong> Three weeks after filing <em>Zengaku Menjo</em>, a thick envelope of ¥17,920 slips frequently hits your mailbox. It does not mean you were rejected—the central billing system prints slips before your exemption clears (2–3 months). Keep your stamped receipt photo, leave those slips unpaid, and check your approval letter when it arrives.
             </p>
           </Callout>
-
-          <h2 id="yucho-bank">4. Opening Japan Post Bank (Yucho) Without Getting Bounced</h2>
-          <p>
-            Major Japanese megabanks (MUFG, SMBC, Mizuho) generally refuse new non-working residents until you have lived in Japan for <strong>6 full months</strong>. Japan Post Bank (<em>Yucho Ginko</em>) is the realistic Day-10 starter account—though note that Yucho enforces a strict transfer limit and restricted overseas remittance features during your first 6 months.
-          </p>
-          <p>
-            Walk into a branch located <strong>near your registered home address or school</strong>—distant branches frequently decline applicants outside their local service zone. Once your account opens, cash cards and passbooks arrive by registered mail within 1–2 weeks, so verify your full romaji name is taped inside/on your sharehouse mailbox.
-          </p>
-
-          <h2 id="admin-matrix">5. Day 1–14 Admin Dependency Matrix</h2>
-          <div class="guide-table-wrap guide-table-cards my-5">
-            <table class="guide-table">
-              <thead>
-                <tr>
-                  <th>Task</th>
-                  <th>Deadline</th>
-                  <th>Requires First</th>
-                  <th>Typical Cost</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="font-bold text-ink">Zairyu Card + 28h Stamp</td>
-                  <td>Day 1 (Airport)</td>
-                  <td>Valid visa / COE</td>
-                  <td class="font-mono"><span data-jpy="0">¥0</span> (Free)</td>
-                </tr>
-                <tr>
-                  <td class="font-bold text-ink">070/080/090 Voice SIM</td>
-                  <td>Days 1–2</td>
-                  <td>Passport + Visa</td>
-                  <td class="font-mono">~<span data-jpy="6500">¥6,500</span> setup + mo plan</td>
-                </tr>
-                <tr>
-                  <td class="font-bold text-ink">Ward Registration (転入届)</td>
-                  <td>Within 14 days</td>
-                  <td>Zairyu Card + fixed address</td>
-                  <td class="font-mono"><span data-jpy="300">¥300</span> per Juminhyo copy</td>
-                </tr>
-                <tr>
-                  <td class="font-bold text-ink">NHI Health Insurance</td>
-                  <td>Same day as ward</td>
-                  <td>Completed move-in form</td>
-                  <td class="font-mono">~<span data-jpy="10000">¥10,000</span>/mo (Yr-1)</td>
-                </tr>
-                <tr>
-                  <td class="font-bold text-ink">Japan Post Bank (Yucho)</td>
-                  <td>Days 7–14</td>
-                  <td>Address on Zairyu + JP phone</td>
-                  <td class="font-mono"><span data-jpy="0">¥0</span> account open</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
 
           <AffiliateDisclosure class="mt-6" />
           <div class="mt-4 grid gap-4 sm:grid-cols-2">

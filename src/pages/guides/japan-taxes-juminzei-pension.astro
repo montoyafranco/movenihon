@@ -50,12 +50,12 @@ const faqs: FaqItem[] = [
   {
     question: 'Do Uber Eats riders have to file Kakutei Shinkoku?',
     answer:
-      'Usually yes if net profit (gross payouts minus deductible expenses like e-bike, thermal bag, phone mount, and work-share mobile plan) exceeds ¥480,000/year as your sole income, or ¥200,000/year alongside a primary payroll job. Filing runs February 16 to March 15.',
+      'Yes if net profit (gross payouts minus deductible gear receipts, without the salaried employment deduction) exceeds the applicable 2026/2027 basic deduction threshold—up to ¥1,040,000/year for residents with total income ≤¥4.89M (or ¥620,000 cap for non-residents) as your sole income, or ¥200,000/year alongside a primary payroll job. National filing runs February 16 to March 15; even if exempt nationally, a municipal Juminzei Shinkoku declaration may still apply at your Kuyakusho.',
   },
   {
     question: 'What happens if I ignore Kokumin Nenkin pension bills instead of applying for Menjo?',
     answer:
-      'Do not ignore them. Unpaid pension slips (~¥17,000/month) accumulate delinquency records that can block future visa renewals or permanent residency and trigger collection letters. Apply at City Hall for the low-income exemption (Menjo) right after moving in.',
+      'Do not ignore them. Unpaid pension slips (¥17,920/month in FY2026) accumulate delinquency records (Mino) that can block future visa renewals or permanent residency and trigger collection letters. Apply at City Hall for full low-income exemption (Zengaku Menjo) or payment deferral (Nofu Yuyo) right after moving in.',
   },
 ];
 ---
@@ -98,10 +98,10 @@ const faqs: FaqItem[] = [
           metricLabel="Non-Resident Rate"
           metricValue="20.42% Flat"
           bullets={[
-            'Year 1 Working Holiday workers staying ≤1 year are often withheld 20.42%; long-term residents (>1 year) follow progressive brackets from 5.105%.',
+            'Year 1 Working Holiday workers staying <1 year face flat 20.42% final withholding (NTA No. 12020); fiscal residents (>1 year) benefit from the 2026/2027 NTA reform (¥740k min salary deduction + up to ¥1,040k basic deduction).',
             'Juminzei (~10% of prior taxable income) is ¥0 in Year 1 and only bills in June if registered on January 1 and above the ~¥930k–¥1M floor.',
-            'Independent riders (Uber Eats) file Kakutei Shinkoku (Feb 16–Mar 15) and deduct real gear receipts (Keihi).',
-            'Never ignore Kokumin Nenkin pension slips (~¥17,000/mo)—request the Menjo exemption at your ward office.',
+            'Independent riders (Uber Eats) file Kakutei Shinkoku (Feb 16–Mar 15) and deduct real gear receipts (Keihi)—separate from municipal Juminzei Shinkoku.',
+            'FY2026 Kokumin Nenkin is ¥17,920/mo—never ignore slips; request Zengaku Menjo (¥0) or Nofu Yuyo at City Hall.',
           ]}
         />
 
@@ -146,22 +146,26 @@ const faqs: FaqItem[] = [
           </div>
 
           <p>
-            <strong>Street reality on payroll Column Kō (甲欄):</strong> Some part-time employers enroll newcomers under the standard resident payroll table after collecting the <em>Fuyo Kojo-to Shinkokusho</em> form. Under Column Kō, monthly taxable wages below <strong><span data-jpy="88000">¥88,000</span></strong> see <strong>¥0</strong> monthly income tax withheld. Conversely, if you switch from Working Holiday to a multi-year Work Visa and HR forgets to stop deducting 20.42%, hand them your updated Zairyu Card and ask to shift to Column Kō immediately.
+            <strong>NTA 2026/2027 Tax Reform (Reiwa 8 &amp; 9, effective Dec 1, 2026):</strong> Japan&apos;s tax reform replaced legacy deduction limits (such as the old ¥480,000 basic deduction). For fiscal residents (&gt;1 year), the minimum salaried employment deduction (<em>NTA No. 1410</em>) rose to <strong><span data-jpy="740000">¥740,000</span></strong> (for gross pay ≤¥2.2M; 30% + ¥80,000 for ¥2.2M–¥3.6M), and the basic deduction (<em>NTA No. 1199</em>) rose to <strong><span data-jpy="1040000">¥1,040,000</span></strong> for total net income ≤¥4.89M (¥670,000 up to ¥6.55M; ¥620,000 cap for non-residents). Under <em>NTA No. 12020</em>, however, a &lt;1-year Working Holiday holder remains a tax non-resident with final <strong>20.42%</strong> salary withholding and no year-end salary refund.
+          </p>
+          <p>
+            <strong>Payroll Column Kō (甲欄) warning:</strong> Never treat an employer&apos;s payroll mistake as a loophole. If a small shop accidentally withholds under resident Column Kō instead of 20.42% for a &lt;1-year WH non-resident—or keeps deducting 20.42% after you become a &gt;1-year fiscal resident—correct it directly with payroll, your local tax office (<em>Zeimusho</em>), or a licensed <em>Zeirishi</em>.
           </p>
 
-          <h2 id="kakutei-shinkoku">2. Uber Eats &amp; Freelancers: Kakutei Shinkoku (Feb 16 – Mar 15)</h2>
+          <h2 id="kakutei-shinkoku">2. Uber Eats &amp; Freelancers: Kakutei Shinkoku vs. Municipal Filing</h2>
           <p>
-            Platform delivery riders (<a href="/guides/uber-eats-japan-2027">Uber Eats Japan</a>, Wolt, Rocket Now) and freelancers are classified as sole proprietors (<em>Kojin Jigyonushi</em>). Platforms withhold <strong>¥0</strong> per payout, so you must self-file between <strong>February 16 and March 15</strong> if your <strong>net profit</strong> (gross income minus business expenses) exceeds:
+            Platform delivery riders (<a href="/guides/uber-eats-japan-2027">Uber Eats Japan</a>, Wolt, Rocket Now) and freelancers are classified as sole proprietors (<em>Kojin Jigyonushi</em>) and do <strong>not</strong> receive the salaried employment deduction. Platforms withhold <strong>¥0</strong> per payout, so you self-file nationally (<em>Kakutei Shinkoku</em>) between <strong>February 16 and March 15</strong> if your <strong>net profit</strong> (gross income minus business expenses) exceeds:
           </p>
           <ul>
-            <li><strong><span data-jpy="480000">¥480,000</span>/year</strong> if delivery/freelancing is your only Japanese income.</li>
+            <li><strong>The applicable 2026/2027 basic deduction</strong> (up to <strong><span data-jpy="1040000">¥1,040,000</span></strong> for residents with total income ≤¥4.89M, or <strong><span data-jpy="620000">¥620,000</span></strong> cap for non-residents) if delivery/freelancing is your only Japanese income.</li>
             <li><strong><span data-jpy="200000">¥200,000</span>/year</strong> if you also hold a primary salaried job or regular <em>baito</em>.</li>
+            <li><strong>Do not confuse national and municipal filing:</strong> Even when exempt from national <em>Kakutei Shinkoku</em> (or earning ≤¥200,000 extra), you may still need a municipal <strong>Juminzei Shinkoku</strong> declaration at your <em>Kuyakusho</em>—which is also what triggers your 70% Year-1 NHI reduction (<em>Keigen</em>).</li>
           </ul>
           <p>
-            <strong>White (<em>Shiroiro</em>) vs. Blue (<em>Aoiro</em>) filing:</strong> Most 1-year Working Holiday movers use simple White Filing—just track income and receipts (<em>ryoshusho</em>) in a spreadsheet. If staying long term, applying in advance for Blue Filing with double-entry bookkeeping (e.g., Freee or Money Forward) unlocks up to an extra <strong><span data-jpy="650000">¥650,000</span></strong> deduction via e-Tax, cutting income tax, Year-2 Juminzei, and NHI premiums simultaneously.
+            <strong>White (<em>Shiroiro</em>) vs. Blue (<em>Aoiro</em>) filing:</strong> Most 1-year Working Holiday movers use simple White Filing—just track income and receipts (<em>ryoshusho</em>) in a spreadsheet. If staying long term, filing <em>Kaigyo Todoke</em> + Blue Filing approval within 2 months of starting (or by March 15) with double-entry bookkeeping (e.g., Freee or Money Forward) unlocks up to an extra <strong><span data-jpy="650000">¥650,000</span></strong> deduction via e-Tax, cutting income tax, Year-2 Juminzei, and NHI premiums simultaneously.
           </p>
           <p>
-            <strong>Deductible expenses (<em>Keihi</em>) to keep receipts for:</strong> bicycle/e-bike purchase or rental, spare battery, repairs, thermal bag, phone mount, powerbank, rain gear, helmet, and the work-use share of your mobile plan.
+            <strong>Deductible expenses (<em>Keihi</em>) to keep receipts for:</strong> bicycle/e-bike purchase or rental, spare battery, repairs, thermal bag, phone mount, powerbank, rain gear, helmet, work-use share of your mobile plan, and proportional home-office rent/electricity (<em>Kaji Anbun</em>) for remote freelancers. Every documented yen of <em>Keihi</em> cuts income tax, Year-2 Juminzei, and next year&apos;s NHI simultaneously.
           </p>
 
           <h2 id="juminzei-year2">3. Year-2 Juminzei Without the Panic (The January 1 Rule)</h2>
@@ -191,10 +195,10 @@ const faqs: FaqItem[] = [
 
           <h2 id="pension-menjo">5. National Pension (Kokumin Nenkin), Menjo &amp; Lump-Sum Refunds</h2>
           <p>
-            Residents aged 20–59 are automatically enrolled in <strong>Kokumin Nenkin</strong> (~<strong><span data-jpy="17000">¥17,000</span>–<span data-jpy="17510">¥17,510</span>/month</strong>) unless covered by company pension (<em>Kosei Nenkin</em>). If you just landed with zero prior-year Japanese income, go to your ward office pension desk with your Zairyu Card and request the <strong>Full Low-Income Exemption (<em>Zengaku Menjo</em>)</strong>. Renew it every July if staying on—never throw sealed blue envelopes in the trash.
+            Residents aged 20–59 are automatically enrolled in <strong>Kokumin Nenkin</strong> (official <strong>FY2026 rate: <span data-jpy="17920">¥17,920</span>/month</strong>, ~¥215,040/year) unless covered by company pension (<em>Kosei Nenkin</em>). If you just landed with zero prior-year Japanese income, apply at your ward office pension desk for <strong>Full Exemption (<em>Zengaku Menjo</em> = ¥0/mo)</strong>—or partial reductions (3/4 = ¥4,480, 1/2 = ¥8,960, 1/4 = ¥13,440)—or <strong>Payment Deferral (<em>Nofu Yuyo</em>)</strong> if under age 50 and not a student. Language-school students: check whether your school is on the Japan Pension Service approved list before choosing <em>Gakusei Nofu Tokurei</em>; many language schools are excluded and should file <em>Zengaku Menjo</em> or <em>Nofu Yuyo</em> instead. Standard exemptions run <strong>July to June</strong> (ask for <em>Keizoku Shinsa</em> auto-renewal, allow 2–3 months for approval without paying requested months, and note retroactive eligibility covers up to 2 years and 1 month on unpaid months).
           </p>
           <p>
-            If you actually <strong>paid</strong> into Kokumin Nenkin or Kosei Nenkin for <strong>6+ months</strong> (exempt <em>Menjo</em> months do not count), you can claim a <strong>Lump-sum Withdrawal (<em>Dattai Ichijikin</em>)</strong> within 2 years after leaving Japan and deregistering your address. Note that Kosei Nenkin refunds withhold 20.42%—appoint a trusted Japanese-resident Tax Representative (<em>Nozei Kanrinin</em>) before leaving to reclaim that withheld slice via Wise or a local bank account.
+            <strong>Menjo vs. Lump-Sum Withdrawal (<em>Dattai Ichijikin</em>):</strong> For a 1-year Working Holiday, requesting <em>Zengaku Menjo</em> from Day 1 is usually the cleanest move because lump-sum refunds on Kokumin Nenkin under 1 year rarely return 100% and take months after leaving. If you actually <strong>paid</strong> into Kokumin Nenkin or company <em>Kosei Nenkin</em> for <strong>6+ months</strong> (exempt <em>Menjo</em> months do not count), you can claim <em>Dattai Ichijikin</em> within 2 years after filing <em>Tenshutsu-todoke</em> and leaving Japan. Because <em>Kosei Nenkin</em> refunds withhold 20.42%, appoint a trusted Japanese-resident Tax Representative (<em>Nozei Kanrinin</em>) before leaving to reclaim that withheld slice.
           </p>
         </div>
 

@@ -23,9 +23,10 @@ const guide = GUIDES.find((g) => g.slug === 'working-in-japan-2027-wh-vs-student
 const tocItems = [
   { id: 'wh-vs-student', label: 'WH vs. Student vs. Digital Nomad' },
   { id: 'student-28h-rule', label: 'Strict 28h Student Work Cap' },
-  { id: 'delivery-and-baito', label: 'Baito, Ski Work & Delivery Apps' },
-  { id: 'jobs-without-n2', label: 'Real Jobs Without JLPT N2' },
-  { id: 'tokyo-wages', label: 'Real 2027 Tokyo Hourly Pay' },
+  { id: 'jobs-without-n2', label: 'Everyday Jobs & Sectors Without JLPT N2' },
+  { id: 'tokyo-wages', label: 'Real 2027 Hourly Pay (Tokyo vs. Regional)' },
+  { id: 'rirekisho-portals', label: 'Rirekisho (Japanese CV) & Job Portals' },
+  { id: 'labor-rights', label: 'Basic Labor Rights & Shift Vocabulary' },
   { id: 'taxes-juminzei', label: 'Income Tax & Year-2 Juminzei' },
   { id: 'faq', label: 'Frequently Asked Questions' },
 ];
@@ -100,7 +101,7 @@ const faqs: FaqItem[] = [
             'Working Holiday has NO 28h statutory weekly limit—it supports full-time seasonal, cafe, retail, and teaching shifts.',
             'Student Visa requires 資格外活動許可 and enforces a strict 28h/week rolling ceiling across all jobs (40h on official school breaks).',
             'Digital Nomad holders cannot earn wages from Japanese employers inside Japan—only overseas income qualifies.',
-            'Typical 2027 Tokyo entry-level hourly pay runs ¥1,250–¥1,550; Year-2 Juminzei (~10% of prior taxable income) is manageable if planned ahead.',
+            'Tokyo legal minimum wage rose to ¥1,280/h (national avg ¥1,177/h); everyday Tokyo baito runs ¥1,280–¥1,550/h, and night-shift Yakin (+25%) hits ¥1,600–¥1,950/h.',
           ]}
         />
 
@@ -157,46 +158,77 @@ const faqs: FaqItem[] = [
             </p>
           </CalloutBox>
 
-          <h2 id="delivery-and-baito">3. Baito, Seasonal Work &amp; Delivery Apps</h2>
+          <h2 id="jobs-without-n2">3. Everyday Jobs &amp; Sectors Without JLPT N2 (Where Foreigners Actually Get Hired)</h2>
           <p>
-            Most newcomers pick one of three work tracks in Tokyo:
+            You do not need business-level Japanese (JLPT N2) to earn legally in Tokyo or Japan&apos;s major cities. Most newcomers start in one of five real-world urban tracks—and many Working Holiday holders combine a fixed <em>baito</em> (which pays on the 15th or 25th of the <em>following</em> month) with weekly delivery payouts during Month 1:
           </p>
           <ul>
-            <li><strong>Hospitality, konbini &amp; cafes (<em>baito</em>):</strong> Accessible even at JLPT N4–N3 in tourist-heavy wards (Shinjuku, Shibuya, Asakusa). Reliable payslips, clear shift records, and safe for Student Visa renewals.</li>
-            <li><strong>English teaching &amp; tourism/ski seasons:</strong> Higher hourly rates (often <span data-jpy="1600">¥1,600</span>–<span data-jpy="2800">¥2,800</span>/hr for conversational tutoring or winter resort roles in Nagano/Hokkaido). Popular with Working Holiday holders who have full schedule flexibility.</li>
-            <li><strong>Independent-contractor delivery apps (<em>gyomu itaku</em>):</strong> Available to eligible Working Holiday holders under platform verification rules, because WH holders lack the 28h cap. Student Visa holders should generally stick to payroll-documented jobs rather than app delivery platforms unless granted individual ISA permission.</li>
-          </ul>
-
-          <h2 id="jobs-without-n2">4. Real Jobs Without JLPT N2 (Where Foreigners Actually Get Hired)</h2>
-          <p>
-            You do not need business-level Japanese (N2) to start earning legally in Japan. Four sectors hire newcomers continuously:
-          </p>
-          <ul>
-            <li><strong>Resort Baito (Niseko, Hakuba, Okinawa &amp; Onsen towns):</strong> Seasonal hotel, lift, rental, and kitchen roles paying roughly <strong><span data-jpy="1150">¥1,150</span>–<span data-jpy="1450">¥1,450</span>/h</strong> with <strong>¥0 room and 2–3 free meals daily</strong>—ideal for saving ¥150k–¥220k net/month. Major portals: <em>Resort Baito Dive</em>, <em>Humanic (Rizoba)</em>, and <em>Alpha Resort</em>.</li>
-            <li><strong>Factories &amp; Night-Shift Logistics (<em>Yakin</em> +25%):</strong> Bento packing, sorting centers, and assembly lines via dispatch (<em>Haken</em>) agencies like <em>World Intec</em> or <em>Fullcast</em>. Japanese law adds a mandatory <strong>+25% surcharge between 22:00 and 05:00</strong>, lifting Tokyo night shifts to <strong><span data-jpy="1600">¥1,600</span>–<span data-jpy="1950">¥1,950</span>/h</strong>.</li>
-            <li><strong>Hotel Bed-Making &amp; Restaurant Kitchens:</strong> Back-of-house roles need minimal spoken Japanese and frequently include free/¥200 shift meals (<em>makanai</em>) plus commuter rail reimbursement.</li>
-            <li><strong>English / Language Teaching (<em>Eikaiwa</em> &amp; Tutoring):</strong> Conversation schools or private cafes via <em>Hello Sensei</em>, <em>Flamingo</em>, or <em>CafeTalk</em> (~<span data-jpy="2500">¥2,500</span>–<span data-jpy="4000">¥4,000</span>/h private).</li>
-            <li><strong>Japanese Resume (<em>Rirekisho</em>) Tip:</strong> Use a clean standard JIS template with a white-background headshot, exact romaji/katakana name matching your Zairyu Card, active 070/080/090 number, and clear commute line—keep handwritten versions neat if requested by older shops.</li>
+            <li><strong>Hospitality, Izakayas, Cafes &amp; Konbini (<em>Baito</em>):</strong> Chains like 7-Eleven, Lawson, FamilyMart, Matsuya, Saizeriya, Coco Ichibanya, and neighborhood izakayas hire continuously in Tokyo wards. Front-of-house cashiers (<em>Reji</em> / <em>Hall</em>) typically ask for JLPT N4–N3, while <strong>back-of-house kitchens, dishwashing, and hotel housekeeping (<em>Bed Making</em>)</strong> routinely hire with minimal or zero Japanese—and frequently include free or ¥200 staff meals (<em>makanai</em>) plus commuter rail reimbursement (<em>kotsuhi</em>).</li>
+            <li><strong>Factories &amp; Night-Shift Logistics (<em>Yakin</em> +25%):</strong> Bento packing, sorting centers (Yamato, Sagawa, Amazon), and light assembly via temporary dispatch (<em>Haken</em>) agencies like <em>World Intec</em>, <em>Fullcast</em>, or <em>Lancet</em>. Japanese labor law enforces a mandatory <strong>+25% surcharge between 22:00 and 05:00</strong>, lifting Tokyo night shifts to <strong><span data-jpy="1600">¥1,600</span>–<span data-jpy="1950">¥1,950</span>/h</strong> (and +50% for night overtime).</li>
+            <li><strong>English / Language Teaching (<em>Eikaiwa</em> &amp; Private Tutoring):</strong> Conversation schools, kids&apos; academies, or cafe lessons through <em>Hello Sensei</em>, <em>Flamingo</em>, or <em>CafeTalk</em> (~<span data-jpy="2000">¥2,000</span>–<span data-jpy="4000">¥4,000</span>/h private, though building a full client schedule takes time).</li>
+            <li><strong>Independent-Contractor Delivery Apps (Working Holiday Only):</strong> Platforms like <a href="/guides/uber-eats-japan-2027">Uber Eats Japan</a>, Wolt, and Rocket Now pay <strong>weekly</strong> and require no Japanese interview—permitted for eligible Working Holiday holders (<em>gyomu itaku</em>). Student Visa blanket 28h permission generally covers regular payroll <em>baito</em> only, not independent delivery apps.</li>
+            <li><strong>Optional Seasonal Resort Baito:</strong> Short 1–3 month contracts at hot-spring <em>ryokans</em>, hotels, or seasonal mountain resorts paying ~<span data-jpy="1150">¥1,150</span>–<span data-jpy="1450">¥1,450</span>/h with bundled staff housing and meals (e.g., via <em>Resort Baito Dive</em>, <em>Humanic / Rizoba</em>, or <em>Alpha Resort</em>).</li>
           </ul>
           <p>
             Need Week-1 weekly payouts on Working Holiday? Read our dedicated <a href="/guides/uber-eats-japan-2027">Uber Eats Japan 2027 onboarding guide</a>. Want exact net take-home after 20.42% withholding and Year-2 Juminzei? Run the simulator in our <a href="/guides/japan-taxes-juminzei-pension">Japan Taxes, Juminzei &amp; Pension Guide</a>.
           </p>
 
-          <Callout variant="field-note" label="Field Notes · Reported by Movers" title="Ski Hiring Windows (Aug–Sep), Staff Housing & Free Hello Work Centres">
-            <p>
-              What seasonal Working Holiday workers consistently report about <strong>Niseko, Hakuba, and Furano</strong>: winter contracts (December–March) open <strong>3 to 4 months ahead (August–September)</strong>. Never accept a ski-town job offer that excludes bundled <em>staff housing</em>—private winter room rents in resort towns surge past central Tokyo prices and erase seasonal savings.
-            </p>
-            <p>
-              For city roles with zero agency fees, job seekers repeatedly recommend visiting the government-run <strong>Hello Work / Employment Service Centres for Foreigners</strong> in Tokyo (Shinjuku), Osaka (Umeda), Nagoya, and Fukuoka—they provide free multilingual job boards, interview coordination, and <em>Rirekisho</em> resume checks.
-            </p>
-          </Callout>
-
-          <h2 id="tokyo-wages">5. Real 2027 Tokyo Hourly Pay (Gross vs. Net)</h2>
+          <h2 id="tokyo-wages">4. Real 2027 Hourly Pay: Tokyo vs. Regional Cities</h2>
           <p>
-            Tokyo&apos;s statutory minimum wage floor pushes entry-level city hospitality and retail shifts reliably into the <strong><span data-jpy="1250">¥1,250</span>–<span data-jpy="1550">¥1,550</span>/hour</strong> band, with late-night shifts (22:00–05:00) legally adding a <strong>+25% surcharge</strong>.
+            Effective <strong>October 2026</strong>, Tokyo&apos;s statutory minimum wage rose to <strong><span data-jpy="1280">¥1,280</span>/hour</strong> (Kanagawa ¥1,279/h; Japan national weighted average <strong>¥1,177/h</strong>). Employers cannot legally pay below your prefecture&apos;s minimum—even during initial training shifts (<em>Kenshu</em>).
           </p>
+          <div class="guide-table-wrap guide-table-scroll-hint my-5" tabindex="0" role="region" aria-label="2027 Japan hourly pay ranges by sector and region">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Sector</th>
+                  <th>Tokyo / Kanagawa</th>
+                  <th>Osaka / Fukuoka / Sapporo</th>
+                  <th>Typical Japanese</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-ink">Konbini / Supermarket / Cafe</td>
+                  <td class="font-mono tabular-nums">¥1,280–¥1,500/h</td>
+                  <td class="font-mono tabular-nums">¥1,150–¥1,350/h</td>
+                  <td>N4 – N3</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Kitchen / Hotel Housekeeping</td>
+                  <td class="font-mono tabular-nums">¥1,300–¥1,600/h</td>
+                  <td class="font-mono tabular-nums">¥1,200–¥1,400/h</td>
+                  <td>N5 / Minimal</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Factory / Logistics (Day Shift)</td>
+                  <td class="font-mono tabular-nums">¥1,300–¥1,550/h</td>
+                  <td class="font-mono tabular-nums">¥1,200–¥1,420/h</td>
+                  <td>N5 / None (<em>Haken</em>)</td>
+                </tr>
+                <tr class="row-recommended">
+                  <td class="font-bold text-ink">Factory / Logistics Night Shift (<em>Yakin</em> +25%)</td>
+                  <td class="font-mono font-bold tabular-nums">¥1,600–¥1,950/h</td>
+                  <td class="font-mono font-bold tabular-nums">¥1,480–¥1,780/h</td>
+                  <td>N5 / None</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-ink">Language Teaching / Eikaiwa</td>
+                  <td class="font-mono tabular-nums">¥2,000–¥4,000/h</td>
+                  <td class="font-mono tabular-nums">¥1,800–¥3,500/h</td>
+                  <td>Fluent English</td>
+                </tr>
+                <tr class="row-total">
+                  <td class="font-bold text-ink">Uber Eats Delivery (WH Only · Weekly Pay)</td>
+                  <td class="font-mono font-bold text-money-dark tabular-nums">¥1,280–¥2,200+/h</td>
+                  <td class="font-mono font-bold text-money-dark tabular-nums">¥1,150–¥1,850/h</td>
+                  <td>None (App GPS)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p>
-            Model that against monthly living costs using our <a href="/tokyo-budget-calculator">2027 Tokyo Budget Calculator</a>:
+            Model monthly gross pay against rent and groceries using our <a href="/tokyo-budget-calculator">2027 Tokyo Budget Calculator</a>:
           </p>
           <ul>
             <li><strong>Student at 20 h/week × ¥1,300:</strong> ~<span data-jpy="112580">¥112,580</span>/mo gross — leaves a real gap against a balanced <span data-jpy="156000">¥156,000</span> sharehouse budget.</li>
@@ -204,7 +236,84 @@ const faqs: FaqItem[] = [
             <li><strong>Working Holiday at 38 h/week × ¥1,350:</strong> ~<span data-jpy="222129">¥222,129</span>/mo gross — comfortably covers balanced Tokyo living plus savings if withholding stays managed.</li>
           </ul>
 
-          <h2 id="taxes-juminzei">6. Income Tax Withholding &amp; Year-2 Juminzei (Without the Drama)</h2>
+          <h2 id="rirekisho-portals">5. How to Build a Japanese Resume (Rirekisho) &amp; Where to Apply</h2>
+          <p>
+            Western-style designed CVs work against you for Japanese <em>baito</em> and traditional shops. Employers expect the standardized <strong>JIS Rirekisho</strong> format with a formal <strong>3 × 4 cm ID photo</strong> (plain light background, clean shirt—taken at station <em>Ki-Re-i</em> booths or printed at a konbini):
+          </p>
+          <ul class="check-list">
+            <li><strong>Header &amp; Furigana:</strong> Your Romaji name plus Katakana reading matching your Zairyu Card and bank passbook, exact ward address, and active <code>070/080/090</code> phone number.</li>
+            <li><strong>Chronological history (<em>Gakureki</em> / <em>Shokureki</em>):</strong> Education and past work ordered oldest-to-newest by entry/exit month and year (<em>Nyusha</em> / <em>Taisha</em>).</li>
+            <li><strong>Certifications &amp; availability (<em>Shibo Doki</em> / <em>Kibo-ran</em>):</strong> List JLPT level (if any), English fluency, exact days/hours you can work, your nearest rail line, and remaining visa validity.</li>
+          </ul>
+          <CalloutBox variant="tip" title="Free 10-Minute Rirekisho Hack">
+            <p>
+              Use free browser generators like <strong>Yagish</strong> or <strong>TownWork Rirekisho</strong> to fill fields cleanly in JIS format and export a print-ready PDF. You can also print blank sheets for a few yen at 7-Eleven or Lawson copiers under <em>Print Services → Rirekisho</em>.
+            </p>
+          </CalloutBox>
+
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Best job portals and free public centers in Japan">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Portal / Center</th>
+                  <th>Japanese Needed</th>
+                  <th>Best Used For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Portal / Center" class="font-bold text-ink">TownWork &amp; Baitoru</td>
+                  <td data-label="Japanese Needed">N4 – N3</td>
+                  <td data-label="Best Used For">Japan&apos;s largest everyday <em>baito</em> boards—restaurants, cafes, konbini, logistics, and hotel shifts (Baitoru shows team age mix and workplace videos).</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal / Center" class="font-bold text-ink">Yolo Japan</td>
+                  <td data-label="Japanese Needed">None – N5</td>
+                  <td data-label="Best Used For">100% foreigner-targeted listings: factories, hotel housekeeping, kitchen prep, and paid surveys.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal / Center" class="font-bold text-ink">GaijinPot Jobs &amp; Craigslist Tokyo</td>
+                  <td data-label="Japanese Needed">English / None</td>
+                  <td data-label="Best Used For">Language teaching, hospitality, tour staff, and bilingual cafe/restaurant roles.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal / Center" class="font-bold text-ink">JapanDev / TokyoDev</td>
+                  <td data-label="Japanese Needed">English</td>
+                  <td data-label="Best Used For">Software engineering, product, design, and QA roles that do not require fluent Japanese.</td>
+                </tr>
+                <tr class="row-recommended">
+                  <td data-label="Portal / Center" class="font-bold text-ink">Hello Work (Foreigners&apos; Centers)</td>
+                  <td data-label="Japanese Needed">Any level</td>
+                  <td data-label="Best Used For">Free government employment offices (Shinjuku, Umeda, Nagoya, Fukuoka) with multilingual staff who check your <em>Rirekisho</em> and phone employers to book interviews.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <Callout variant="field-note" label="Field Notes · Reported by Movers" title="Payday Lag, Free Hello Work Centers & Interview Reality">
+            <p>
+              <strong>The 50-day first paycheck lag:</strong> Most Japanese <em>baito</em> and factory contracts close payroll at month-end and deposit wages on the 15th or 25th of the <em>following</em> month—starting on May 2 often means your first yen arrives June 25. Keep Month-1 cash reserves intact (or use weekly Uber Eats payouts on Working Holiday) so you are never forced into bad shifts.
+            </p>
+            <p>
+              <strong>Zero-fee public help:</strong> Job seekers without N2 consistently recommend walking into the government-run <strong>Employment Service Centres for Foreigners (Hello Work)</strong> in Shinjuku (Tokyo), Umeda (Osaka), Nagoya, or Fukuoka—staff review your <em>Rirekisho</em> for free and call managers directly on your behalf.
+            </p>
+          </Callout>
+
+          <h2 id="labor-rights">6. Basic Labor Rights (Rodo Kijunho) &amp; Shift Vocabulary</h2>
+          <p>
+            Japan&apos;s <strong>Labor Standards Act (<em>Rodo Kijunho</em>)</strong> protects foreign Working Holiday and Student workers identically to Japanese citizens:
+          </p>
+          <ul>
+            <li><strong>Legal minimum wage floor:</strong> Employers cannot pay below prefectural minimum wage, not even during training (<em>Kenshu</em>).</li>
+            <li><strong>Statutory surcharges:</strong> <strong>+25%</strong> for overtime beyond 8h/day or 40h/week (<em>Zangyo</em>), <strong>+25%</strong> for night hours (22:00–05:00, <em>Yakin</em>), and <strong>+35%</strong> on statutory weekly rest days.</li>
+            <li><strong>Mandatory breaks:</strong> At least <strong>45 minutes</strong> if your shift exceeds 6 hours, and <strong>60 minutes</strong> if it exceeds 8 hours.</li>
+            <li><strong>Paid leave &amp; injury cover:</strong> Part-time staff working continuously for 6 months with ≥80% shift attendance earn proportional paid leave (<em>Yukyu Kyuka</em>), and every employee is covered from Day 1 by Workers&apos; Accident Insurance (<em>Rosai Hoken</em>) on site and during commuting.</li>
+          </ul>
+          <p>
+            <strong>Eight everyday shift words to recognize:</strong> <strong>Baito</strong> (part-time job) · <strong>Shifuto</strong> (shift roster) · <strong>Mensetsu</strong> (interview) · <strong>Zangyo</strong> (overtime +25%) · <strong>Yakin</strong> (night shift +25%) · <strong>Kotsuhi</strong> (commuter rail allowance) · <strong>Makanai</strong> (free/discounted staff meal) · <strong>Kyuryobi</strong> (payday).
+          </p>
+
+          <h2 id="taxes-juminzei">7. Income Tax Withholding &amp; Year-2 Juminzei (Without the Drama)</h2>
           <p>
             Taxes in Japan feel confusing mostly because two different systems bill on different clocks:
           </p>

@@ -24,6 +24,7 @@ const tocItems = [
   { id: 'year1-vs-year2', label: 'What NHI Costs in Year 1 vs. Year 2' },
   { id: 'what-nhi-misses', label: 'What NHI Does NOT Cover (Flights, Repatriation & Gap Weeks)' },
   { id: 'bringing-medications', label: 'Bringing Medications into Japan (Yunyu Kakunin-sho)' },
+  { id: 'clinics-and-otc', label: 'Tokyo Clinics, OTC Equivalents, Dental & Mental Health' },
   { id: 'clinic-terms', label: 'Key Japanese Terms at Clinics & Pharmacies' },
   { id: 'travel-insurance-fit', label: 'Where Travel Medical Cover Fits (And Digital Nomad Rules)' },
   { id: 'faq', label: 'Frequently Asked Questions' },
@@ -120,15 +121,15 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <p>
-            Once enrolled, NHI pays <strong>70% of covered medical, prescription, and basic dental expenses</strong> directly at clinics across Japan; you pay 30% at the counter. Japan also caps monthly out-of-pocket inpatient/major procedure bills through the High-Cost Medical Expense Benefit (<em>Kogaku Ryoyohi Seido</em>).
+            Once enrolled, NHI pays <strong>70% of covered medical, prescription, and basic dental expenses</strong> directly at clinics across Japan; you pay 30% at the counter (a typical neighborhood clinic visit runs <span data-jpy="1500">¥1,500</span>–<span data-jpy="3500">¥3,500</span>). Note that legacy paper NHI cards finished their phase-out on <strong>July 31, 2026</strong>: from August 1, 2026 onward, clinics accept either a linked <strong>Maina Hokensho</strong> (My Number Card) or the free <strong>Shikaku Kakuninsho</strong> eligibility certificate issued by your ward. Japan also caps monthly out-of-pocket hospital/surgery bills through the High-Cost Medical Expense Benefit (<em>Kogaku Ryoyohi Seido</em>—roughly <strong><span data-jpy="35400">¥35,400</span>/month</strong> in the low-income tier when presenting a <em>Gendo-gaku Tekiyo Ninteisho</em> certificate or My Number Card).
           </p>
 
-          <h2 id="year1-vs-year2">2. What NHI Costs in Year 1 vs. Year 2</h2>
+          <h2 id="year1-vs-year2">2. What NHI Costs in Year 1 vs. Year 2 (70% Keigen Reduction)</h2>
           <p>
-            NHI premiums are calculated based on your previous calendar year&apos;s taxable income earned inside Japan, plus a flat per-capita household component set by your Tokyo ward.
+            NHI premiums are calculated based on your previous calendar year&apos;s taxable income earned inside Japan, plus a flat per-capita household component set by your Tokyo ward. Remember: <strong>NHI has no ¥0 exemption</strong>—the legal discount is <strong>Keigen (70% off the fixed base fee; FY2026 threshold ¥430,000)</strong>.
           </p>
           <ul>
-            <li><strong>Year 1 (Prior-year Japan income = ¥0):</strong> Newcomers automatically qualify for statutory low-income reductions (often 70% off the base fee), keeping Tokyo monthly premiums roughly <strong><span data-jpy="2000">¥2,000</span>–<span data-jpy="10000">¥10,000</span>/month</strong> (MoveNihon budgets ¥10,000/month conservatively).</li>
+            <li><strong>Year 1 (Prior-year Japan income = ¥0):</strong> File a <strong>Shotoku Shinkoku / Juminzei Shinkoku</strong> declaring ¥0 prior-year Japan income on the day you register at City Hall. With 70% <em>Keigen</em> applied, Year-1 bills typically drop to roughly <strong><span data-jpy="1800">¥1,800</span>–<span data-jpy="2500">¥2,500</span>/month</strong> (MoveNihon still budgets conservatively in Year-1 runway plans). If an unreduced ¥4,500–¥5,000+ booklet arrives, bring it back to City Hall to file the ¥0 declaration and request reissued slips.</li>
             <li><strong>Year 2 (Starting June after Year-1 earnings):</strong> Once you earn wages in Japan, your June assessment reflects that income. Working 20–28 hours/week typically nudges Year-2 NHI up alongside municipal residence tax (<em>Juminzei</em>).</li>
           </ul>
 
@@ -188,10 +189,62 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <p>
-            <strong>Practical clinic &amp; emergency numbers in Tokyo:</strong> Start at a local neighborhood clinic (<em>Kuriniiku</em>) rather than walking straight into a large hospital without a referral letter (<em>Shokaijo</em>), or you face a non-insured <strong>Sentei Ryo</strong> surcharge of <strong><span data-jpy="7700">¥7,700</span>–<span data-jpy="11000">¥11,000</span></strong>. Save <strong>Himawari</strong> (<code>03-5285-8181</code>, daily 09:00–20:00 multilingual Tokyo doctor finder), <strong>#7119</strong> (24/7 nurse triage line), and <strong>119</strong> (free state ambulance for true emergencies).
+            <strong>Practical clinic &amp; emergency numbers in Tokyo:</strong> Start at a local neighborhood clinic (<em>Kuriniiku</em>) rather than walking straight into a large hospital without a referral letter (<em>Shokaijo</em>), or you face a non-insured <strong>Sentei Ryo</strong> surcharge of <strong><span data-jpy="7700">¥7,700</span>–<span data-jpy="11000">¥11,000</span></strong>. Save <strong>Himawari</strong> (<code>03-5285-8181</code>, daily 09:00–20:00 multilingual Tokyo doctor finder), <strong>AMDA International Medical Information Center</strong> (<code>03-6233-9266</code>), <strong>#7119</strong> (24/7 nurse triage line), and <strong>119</strong> (free state ambulance for true emergencies; for bicycle traffic collisions, call <strong>110</strong> police first for the insurance report).
           </p>
 
-          <h2 id="clinic-terms">5. Key Japanese Terms at Clinics &amp; Pharmacies</h2>
+          <h2 id="clinics-and-otc">5. Tokyo Clinics, OTC Equivalents, Dental &amp; Mental Health</h2>
+          <p>
+            Well-known English-friendly medical centers in Tokyo include <strong>NCGM</strong> (Shinjuku, public reference hospital with medical interpreters), <strong>St. Luke&apos;s International Hospital</strong> (Tsukiji—bring a <em>Shokaijo</em> referral to avoid <em>Sentei Ryo</em>), and <strong>Tokyo Midtown Clinic</strong> (Roppongi—operates as a clinic without hospital surcharge). Common clinic signs to recognize: <strong>Naika</strong> (internal medicine/flu), <strong>Jibiinkoka</strong> (ENT), <strong>Hifuka</strong> (dermatology), <strong>Seikeigeka</strong> (orthopedics), <strong>Ganka</strong> (ophthalmology), <strong>Shika</strong> (dentist), <strong>Fujinka</strong> (gynecology), and <strong>Ichoka</strong> (gastroenterology).
+          </p>
+          <div class="guide-table-wrap guide-table-cards my-5" tabindex="0" role="region" aria-label="Common Japanese drugstore OTC medicine equivalents">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Symptom</th>
+                  <th>Japanese Drugstore Brand</th>
+                  <th>Active Ingredient / Western Equivalent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Symptom" class="font-bold text-ink">Fever / Strong Pain / Toothache</td>
+                  <td data-label="Japanese Drugstore Brand"><strong>Loxonin S</strong> / <strong>EVE Quick</strong></td>
+                  <td data-label="Active Ingredient">Loxoprofen (NSAID) / Ibuprofen with stomach-buffering magnesium oxide</td>
+                </tr>
+                <tr>
+                  <td data-label="Symptom" class="font-bold text-ink">Mild Pain / Gentle on Stomach</td>
+                  <td data-label="Japanese Drugstore Brand"><strong>Tylenol A</strong></td>
+                  <td data-label="Active Ingredient">Pure acetaminophen / paracetamol (300 mg per tablet)</td>
+                </tr>
+                <tr>
+                  <td data-label="Symptom" class="font-bold text-ink">Cold / Multi-Symptom Flu</td>
+                  <td data-label="Japanese Drugstore Brand"><strong>Pabron Gold A</strong></td>
+                  <td data-label="Active Ingredient">Combined cold relief (may cause drowsiness)</td>
+                </tr>
+                <tr>
+                  <td data-label="Symptom" class="font-bold text-ink">Heartburn / Acid Reflux</td>
+                  <td data-label="Japanese Drugstore Brand"><strong>Ohta Isan</strong> / <strong>Gaster 10</strong></td>
+                  <td data-label="Active Ingredient">Traditional herbal antacid / Famotidine (H2 blocker)</td>
+                </tr>
+                <tr>
+                  <td data-label="Symptom" class="font-bold text-ink">Pollen Allergies (<em>Kafunsho</em>)</td>
+                  <td data-label="Japanese Drugstore Brand"><strong>Allegra FX</strong> / <strong>Claritin EX</strong></td>
+                  <td data-label="Active Ingredient">Non-drowsy fexofenadine / loratadine</td>
+                </tr>
+                <tr>
+                  <td data-label="Symptom" class="font-bold text-ink">Sore Throat / Acute Diarrhea</td>
+                  <td data-label="Japanese Drugstore Brand"><strong>Nodonu-ru Spray</strong> / <strong>Stoppa</strong></td>
+                  <td data-label="Active Ingredient">Iodine antiseptic throat spray / Chewable loperamide (no water needed)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Dental under NHI:</strong> Routine checkups and cleanings (<em>Teiki Kenshin</em>, ~¥2,500–¥3,500), fillings, root canals, X-rays, and wisdom-tooth extractions are <strong>70% covered</strong>. Orthodontics, implants, and cosmetic whitening are 100% out of pocket.</li>
+            <li><strong>Mental Health under NHI:</strong> Psychiatry and psychosomatic clinics (<em>Seishinka</em> / <em>Shinryonaika</em>) and prescribed medication are <strong>70% covered</strong>; private English talk-therapy/counseling is usually self-pay (¥8,000–¥18,000/session). Free confidential English support lines: <strong>TELL Japan Lifeline</strong> (<code>03-5774-0992</code>) and <strong>Yorisoi Hotline</strong> (<code>0120-279-338</code>, 24h multilingual—press 2 for foreign languages).</li>
+          </ul>
+
+          <h2 id="clinic-terms">6. Key Japanese Terms at Clinics &amp; Pharmacies</h2>
           <p>
             Clinic reception forms and prescription counters use a short set of recurring Japanese terms. Having them written down makes check-in straightforward even without fluent Japanese:
           </p>
@@ -234,7 +287,7 @@ const faqs: FaqItem[] = [
             </table>
           </div>
 
-          <h2 id="travel-insurance-fit">6. Where Travel Medical Cover Fits (And Digital Nomad Rules)</h2>
+          <h2 id="travel-insurance-fit">7. Where Travel Medical Cover Fits (And Digital Nomad Rules)</h2>
           <p>
             For <strong>Working Holiday and Student Visa movers</strong>, flexible subscription cover like SafetyWing makes sense specifically for your flight over, emergency repatriation protection, and the initial weeks before you finish ward registration and receive your NHI card/MyNumber link. Once you are settled and enrolled in NHI, cancel ongoing travel subscriptions if you no longer need evacuation or side-trip coverage—never pay for two overlapping policies by accident.
           </p>
