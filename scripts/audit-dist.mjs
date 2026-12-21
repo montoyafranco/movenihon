@@ -419,6 +419,13 @@ for (const relHtml of htmlFiles) {
       html.includes('data-wa-cta="guide-community"'),
       `${relHtml}: missing CommunityBanner ([data-wa-cta="guide-community"])`,
     );
+    for (const phaseId of ['id="phase-a"', 'id="phase-b"', 'id="phase-c"', 'id="phase-d"']) {
+      assert(html.includes(phaseId), `${relHtml}: missing hardened How-to-Apply ${phaseId}`);
+    }
+    assert(
+      html.includes('Field Notes · Reported by Movers'),
+      `${relHtml}: missing E-E-A-T Field Notes callout`,
+    );
   }
 
   // Internal link check + Handoff Check 2: zero internal href="...html"
@@ -545,8 +552,10 @@ const visaCheckerHtml = fs.readFileSync(path.join(distDir, 'visa-checker.html'),
 assert(
   visaCheckerHtml.includes('id="compare-passports"') &&
     visaCheckerHtml.includes('data-passport-comparator') &&
+    visaCheckerHtml.includes('data-wh-5q-root') &&
+    visaCheckerHtml.includes('universal-mofa-rules') &&
     visaCheckerHtml.includes('row-proof-funds'),
-  'visa-checker.html: missing PassportComparator (#compare-passports, data-passport-comparator, row-proof-funds)',
+  'visa-checker.html: missing 5-question checker, universal MOFA rules, or PassportComparator markup',
 );
 
 const compareDeepLinkRx = /<a\b[^>]*\bhref="\/visa-checker#compare-passports"/i;

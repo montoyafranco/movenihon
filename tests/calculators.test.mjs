@@ -11,6 +11,7 @@ import {
   calculateYearOneProjection,
   convertFromJpy,
   evaluatePassportPaths,
+  evaluateWorkingHolidayEligibility,
   formatOfficialAmount,
   getPlanningCycle,
   parseFinite,
@@ -686,4 +687,109 @@ test('STAGE_THEMES enforces WCAG AA hexes and all 14 guides have icon + concise 
       `${g.slug}: cardSummary length out of range (${g.cardSummary?.length})`,
     );
   }
+});
+
+test('V6.1 evaluateWorkingHolidayEligibility covers all 5 embassy filters accurately', () => {
+  const au = passports.find((p) => p.slug === 'australia');
+  const ca = passports.find((p) => p.slug === 'canada');
+  const fr = passports.find((p) => p.slug === 'france');
+  const dk = passports.find((p) => p.slug === 'denmark');
+  const us = passports.find((p) => p.slug === 'usa');
+  const sg = passports.find((p) => p.slug === 'singapore');
+
+  // 1. Clean eligible pass (Australia, 18-30, residing, 0 prior, no dependants)
+  const auPass = evaluateWorkingHolidayEligibility(
+    { passport: au, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 0, hasDependants: false },
+    costs,
+  );
+  assert.equal(auPass.verdict, 'eligible');
+  assert.equal(auPass.blockers.length, 0);
+  assert.equal(auPass.officialFeeDisplay, 'Free (0)');
+
+  // 2. Age 31+ hard blocker (receipt date rule)
+  const age31 = evaluateWorkingHolidayEligibility(
+    { passport: au, ageBand: '31-plus', residingInPassportCountry: true, previousWhCount: 0, hasDependants: false },
+    costs,
+  );
+  assert.equal(age31.verdict, 'not-eligible');
+  assert.ok(age31.blockers.some((b) => /30.*receipt|31/i.test(b)));
+
+  // 3. Under 18 hard blocker
+  const under18 = evaluateWorkingHolidayEligibility(
+    { passport: au, ageBand: 'under-18', residingInPassportCountry: true, previousWhCount: 0, hasDependants: false },
+    costs,
+  );
+  assert.equal(under18.verdict, 'not-eligible');
+
+  // 4. Living abroad triggers conditional verdict + residency warning
+  const abroad = evaluateWorkingHolidayEligibility(
+    { passport: au, ageBand: '18-30', residingInPassportCountry: false, previousWhCount: 0, hasDependants: false },
+    costs,
+  );
+  assert.equal(abroad.verdict, 'conditional');
+  assert.ok(abroad.warnings.some((w) => /residing|living in Australia/i.test(w)));
+
+  // 5. Repeat WH: allowed on repeat-eligible treaty (Denmark/Canada) vs blocked on once-in-a-lifetime (France)
+  const dkRepeat = evaluateWorkingHolidayEligibility(
+    { passport: dk, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 1, hasDependants: false },
+    costs,
+  );
+  assert.equal(dkRepeat.verdict, 'eligible');
+  assert.equal(dkRepeat.repeatAllowed, true);
+  assert.ok(dkRepeat.positives.some((p) => /Second Working Holiday allowed/i.test(p)));
+
+  const caRepeat = evaluateWorkingHolidayEligibility(
+    { passport: ca, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 1, hasDependants: false },
+    costs,
+  );
+  assert.equal(caRepeat.repeatAllowed, true);
+  assert.equal(caRepeat.blockers.length, 0);
+  assert.match(caRepeat.proofOfFundsNote, /C\$3,500\+/);
+
+  const frRepeat = evaluateWorkingHolidayEligibility(
+    { passport: fr, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 1, hasDependants: false },
+    costs,
+  );
+  assert.equal(frRepeat.verdict, 'not-eligible');
+  assert.equal(frRepeat.repeatAllowed, false);
+  assert.ok(frRepeat.blockers.some((b) => /once-in-a-lifetime/i.test(b)));
+
+  // 6. 2+ previous WH always blocked
+  const dkTwoPlus = evaluateWorkingHolidayEligibility(
+    { passport: dk, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 2, hasDependants: false },
+    costs,
+  );
+  assert.equal(dkTwoPlus.verdict, 'not-eligible');
+
+  // 7. Dependants travelling under same visa blocked
+  const dependants = evaluateWorkingHolidayEligibility(
+    { passport: au, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 0, hasDependants: true },
+    costs,
+  );
+  assert.equal(dependants.verdict, 'not-eligible');
+  assert.ok(dependants.blockers.some((b) => /dependants/i.test(b)));
+
+  // 8. USA & Singapore non-WH passports return not-eligible with Student/Nomad paths
+  for (const nonWh of [us, sg]) {
+    const res = evaluateWorkingHolidayEligibility(
+      { passport: nonWh, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 0, hasDependants: false },
+      costs,
+    );
+    assert.equal(res.verdict, 'not-eligible');
+    assert.match(res.proofOfFundsDisplay, /Student COE/);
+  }
+
+  // 9. Other / Unlisted passport
+  const otherCond = evaluateWorkingHolidayEligibility(
+    { passport: null, ageBand: '18-30', residingInPassportCountry: true, previousWhCount: 0, hasDependants: false },
+    costs,
+  );
+  assert.equal(otherCond.verdict, 'conditional');
+  assert.equal(otherCond.officialFeeDisplay, PENDING_EMBASSY_LABEL);
+
+  const otherBlocked = evaluateWorkingHolidayEligibility(
+    { passport: null, ageBand: '31-plus', residingInPassportCountry: true, previousWhCount: 0, hasDependants: false },
+    costs,
+  );
+  assert.equal(otherBlocked.verdict, 'not-eligible');
 });

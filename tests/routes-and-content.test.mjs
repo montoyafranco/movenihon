@@ -159,4 +159,27 @@ test('Compiled dist/ verifies fonts, sitemap routes, H1 em-dash hygiene, and zer
       assert.equal(h1Text.includes('—'), false, `dist/${rel}: em-dash "—" found in H1 "${h1Text}"`);
     }
   }
+
+  // V6.1 assertions: 5-question checker, 4-phase How to Apply, and Field Notes E-E-A-T
+  const visaCheckerHtml = fs.readFileSync(path.join(DIST, 'visa-checker.html'), 'utf8');
+  assert.ok(visaCheckerHtml.includes('data-wh-5q-root'), 'dist/visa-checker.html missing 5-question eligibility checker');
+  assert.ok(visaCheckerHtml.includes('universal-mofa-rules'), 'dist/visa-checker.html missing Universal MOFA rules table');
+
+  const auHtml = fs.readFileSync(path.join(DIST, 'move-from', 'australia.html'), 'utf8');
+  for (const phaseId of ['id="phase-a"', 'id="phase-b"', 'id="phase-c"', 'id="phase-d"']) {
+    assert.ok(auHtml.includes(phaseId), `dist/move-from/australia.html missing ${phaseId}`);
+  }
+  assert.ok(auHtml.includes('Field Notes · Reported by Movers'), 'dist/move-from/australia.html missing Field Notes');
+
+  const fieldNoteGuides = [
+    'first-14-days-in-japan.html',
+    'tokyo-sharehouses-vs-apartments.html',
+    'working-in-japan-2027-wh-vs-student.html',
+    'best-cities-japan-working-holiday-2027.html',
+    'japan-taxes-juminzei-pension.html',
+  ];
+  for (const gf of fieldNoteGuides) {
+    const gHtml = fs.readFileSync(path.join(DIST, 'guides', gf), 'utf8');
+    assert.ok(gHtml.includes('Field Notes · Reported by Movers'), `dist/guides/${gf} missing Field Notes callout`);
+  }
 });
