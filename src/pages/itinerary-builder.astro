@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideHero from '../components/guide/GuideHero.astro';
+import ItineraryBuilder from '../components/ItineraryBuilder.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CommunityBanner from '../components/guide/CommunityBanner.astro';
+import ContextualCta from '../components/guide/ContextualCta.astro';
+import GuideNextPrev from '../components/GuideNextPrev.astro';
+import costsData from '../data/tokyo-costs-2027.json';
+import { buildFaqJsonLd, type FaqItem } from '../lib/seo';
+import type { TokyoCostsData } from '../lib/calculators';
+
+const costs = costsData as TokyoCostsData;
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'What must a Japan Working Holiday Outline of Intended Activities include?',
+    answer:
+      'Japanese embassies expect a realistic 12-month chronological breakdown showing approximate dates or months, the cities and prefectures you intend to visit, specific cultural or seasonal activities in each area, indicative accommodation types (such as sharehouses, guesthouses, or seasonal lodges), and any optional part-time work framed strictly as incidental to support travel costs.',
+  },
+  {
+    question: 'Why do Japanese embassies reject itineraries that say "sightseeing" or "as above"?',
+    answer:
+      'Consular officers review your activity plan to verify genuine holiday and cultural exchange intent rather than disguised full-time labor migration. Writing generic one-word entries like "sightseeing", "travel", or "as above" suggests minimal preparation. Naming concrete neighborhoods, seasonal events, hikes, museums, and regional day trips demonstrates a real travel plan.',
+  },
+  {
+    question: 'Do I have to stick strictly to my submitted itinerary after arriving in Japan?',
+    answer:
+      'No. Your Outline of Intended Activities is a genuine pre-departure plan, not a legally binding travel lock. Once you arrive on a Working Holiday visa and register your Japanese address, you are free to adjust cities, seasons, or dates as long as you keep your ward registration updated when moving and never work in prohibited fuzoku nightlife sectors.',
+  },
+  {
+    question: 'How does the 80/20 Holiday-First rule apply to listing work in my plan?',
+    answer:
+      'MOFA bilateral treaties define Working Holiday as an extended vacation where casual work is incidental to supplement travel funds. Roughly 80% of your plan should emphasize travel, cultural exchange, and seasonal exploration, with at most 20% mentioning optional part-time roles (such as cafe shifts, hospitality, or winter resort work). Never write "work full time" or "permanent move".',
+  },
+  {
+    question: 'Does the Embassy of Japan in France require extra budget columns on the itinerary?',
+    answer:
+      'Yes. Unlike several embassies that only ask for dates, places, and activities, the Embassy of Japan in France (Programme de séjour) asks applicants to include estimated expenses and expected part-time pay alongside their planned stops. Selecting France in Step 1 activates both columns automatically; always transcribe your final draft onto your local mission’s official form in your own words.',
+  },
+];
+---
+
+<BaseLayout
+  title="Free Japan Working Holiday Itinerary & Activity Plan Builder (2027) | MoveNihon"
+  description="Build an embassy-ready 12-month Japan Working Holiday Outline of Intended Activities 100% free in your browser with seasonal presets, live anti-rejection checks, France budget mode, and clean A4 PDF export."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Itinerary Builder', path: '/itinerary-builder' },
+  ]}
+  extraJsonLd={[buildFaqJsonLd(faqItems)]}
+>
+  <div class="no-print">
+    <GuideHero
+      title="Japan Working Holiday Itinerary Builder (2027)"
+      highlight="Itinerary Builder"
+      variant="stage1"
+      eyebrow="Free Tool · 100% In-Browser · Zero Signup"
+      statusLabel="Embassy-Ready A4 PDF & Plain-Text Export"
+      statusTone="open"
+      subtitle="Draft a concrete 12-month Outline of Intended Activities (Travel & Activity Plan) with seasonal presets, live anti-rejection warnings, and automatic France embassy budget columns — saved privately in your browser."
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Itinerary Builder' },
+      ]}
+      sourceName="MOFA Japan Working Holiday Guidelines"
+      sourceUrl="https://www.mofa.go.jp/j_info/visit/w_holiday/index.html"
+      verifiedDate={costs.fx_reference_meta.as_of}
+      secondaryLinkHref="/visa-checker"
+      secondaryLinkLabel="5-Question Visa Check"
+    />
+  </div>
+
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <ItineraryBuilder initialSlug="australia" />
+  </section>
+
+  <!-- Closing Editorial Ladder (Hidden when printing A4 PDF) -->
+  <div class="no-print mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+    <FaqAccordion
+      items={faqItems}
+      eyebrow="Embassy Activity Plan FAQ"
+      heading="What Japanese Embassies Look For in Your Itinerary"
+      subtitle="Verified against MOFA bilateral Working Holiday guidelines and consular document checklists."
+    />
+
+    <CommunityBanner />
+
+    <ContextualCta
+      topic="your Japan Working Holiday itinerary and embassy packet"
+      title="Want a second pair of eyes on your Travel Plan before booking your embassy slot?"
+      description="The MoveNihon Team reviews Working Holiday itineraries, 80/20 motivation letters, proof-of-funds statements, and 4-bucket Tokyo launch budgets with zero school agency bias."
+    />
+
+    <GuideNextPrev currentSlug="japan-language-schools-without-agency-bias" />
+  </div>
+</BaseLayout>

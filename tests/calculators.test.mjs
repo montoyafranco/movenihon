@@ -34,6 +34,16 @@ import {
   getQuotaTrafficLight,
   parseCompareSlugs,
 } from '../src/lib/comparator.ts';
+import {
+  buildChronologicalSchedule,
+  detectVagueItineraryText,
+  formatItineraryPlainText,
+  getDynamicStartMonths,
+  getEmbassyItineraryProfile,
+  getPresetById,
+  ITINERARY_PRESETS,
+  REGION_CATALOG,
+} from '../src/lib/itinerary.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -792,4 +802,101 @@ test('V6.1 evaluateWorkingHolidayEligibility covers all 5 embassy filters accura
     costs,
   );
   assert.equal(otherBlocked.verdict, 'not-eligible');
+});
+
+test('V6.2 Itinerary Builder presets sum to 12 months, use valid regions, and pass anti-rejection check', () => {
+  assert.equal(ITINERARY_PRESETS.length, 3);
+  assert.equal(REGION_CATALOG.length, 9);
+  const validRegions = new Set(REGION_CATALOG.map((r) => r.id));
+
+  for (const presetId of ['classic-4-season', 'winter-ski-spring', 'city-budget-base']) {
+    const preset = getPresetById(presetId);
+    assert.equal(preset.id, presetId);
+    assert.ok(preset.stops.length >= 4, `${presetId} should have at least 4 stops`);
+    for (const stop of preset.stops) {
+      assert.ok(validRegions.has(stop.regionId), `${presetId}: invalid region "${stop.regionId}"`);
+    }
+    const schedule = buildChronologicalSchedule(preset.stops, '2027-04');
+    assert.equal(schedule.totalMonths, 12, `${presetId} must total exactly 12 months`);
+    assert.equal(schedule.exceedsTwelveMonths, false);
+    assert.equal(
+      schedule.totalWarnings,
+      0,
+      `${presetId} preset copy must not trigger vague wording warnings`,
+    );
+  }
+});
+
+test('V6.2 Itinerary vague-term detector flags sightseeing, travel, as above, full-time work, and fuzoku', () => {
+  const sightseeing = detectVagueItineraryText('Do sightseeing in Tokyo for three months.');
+  assert.equal(sightseeing.hasWarnings, true);
+  assert.ok(sightseeing.matches.some((m) => m.ruleId === 'sightseeing'));
+
+  const bareTravel = detectVagueItineraryText('Travel around Japan.');
+  assert.equal(bareTravel.hasWarnings, true);
+  assert.ok(bareTravel.matches.some((m) => m.ruleId === 'vague-travel'));
+
+  const asAbove = detectVagueItineraryText('As above, staying in Osaka.');
+  assert.equal(asAbove.hasWarnings, true);
+  assert.ok(asAbove.matches.some((m) => m.ruleId === 'as-above'));
+
+  const fullTime = detectVagueItineraryText('Work full time in Shibuya to build a career.');
+  assert.equal(fullTime.hasWarnings, true);
+  assert.ok(fullTime.matches.some((m) => m.ruleId === 'full-time-work'));
+
+  const fuzoku = detectVagueItineraryText('Nightclub and bar work in Roppongi.');
+  assert.equal(fuzoku.hasWarnings, true);
+  assert.ok(fuzoku.matches.some((m) => m.ruleId === 'fuzoku-ban'));
+
+  const clean = detectVagueItineraryText(
+    'Visit Meiji Shrine, hike Mount Takao, explore Kyoto temples, and take occasional part-time cafe shifts.',
+  );
+  assert.equal(clean.hasWarnings, false);
+  assert.equal(clean.matches.length, 0);
+});
+
+test('V6.2 Itinerary embassy profile activates France budget columns and flags non-WH passports (USA, Singapore)', () => {
+  const fr = passports.find((p) => p.slug === 'france');
+  const us = passports.find((p) => p.slug === 'usa');
+  const sg = passports.find((p) => p.slug === 'singapore');
+  const au = passports.find((p) => p.slug === 'australia');
+
+  const frProfile = getEmbassyItineraryProfile(fr);
+  assert.equal(frProfile.whEligible, true);
+  assert.equal(frProfile.requiresBudgetColumns, true);
+  assert.equal(frProfile.noticeTone, 'france');
+  assert.match(frProfile.formTitle, /Programme de séjour/i);
+
+  for (const nonWh of [us, sg]) {
+    const prof = getEmbassyItineraryProfile(nonWh);
+    assert.equal(prof.whEligible, false);
+    assert.equal(prof.requiresBudgetColumns, false);
+    assert.equal(prof.noticeTone, 'non-wh');
+    assert.match(prof.noticeBody, /Certificate of Eligibility \(COE\)/i);
+  }
+
+  const auProfile = getEmbassyItineraryProfile(au);
+  assert.equal(auProfile.whEligible, true);
+  assert.equal(auProfile.requiresBudgetColumns, false);
+  assert.equal(auProfile.noticeTone, 'wh');
+
+  // Dynamic 18-month range + year rollover + plain-text export
+  const months18 = getDynamicStartMonths(new Date(2027, 0, 15), 18);
+  assert.equal(months18.length, 18);
+  assert.equal(months18[0].value, '2027-01');
+  assert.equal(months18[17].value, '2028-06');
+
+  const preset = getPresetById('classic-4-season');
+  const rollover = buildChronologicalSchedule(preset.stops, '2027-10');
+  assert.equal(rollover.rows[0].periodLabel, 'Oct 2027 – Dec 2027');
+  assert.equal(rollover.rows[1].periodLabel, 'Jan 2028 – Mar 2028');
+
+  const frPlain = formatItineraryPlainText(rollover, frProfile, true);
+  assert.match(frPlain, /Estimated Monthly Costs:/);
+  assert.match(frPlain, /Expected Monthly Pay:/);
+  assert.match(frPlain, /movenihon\.com/);
+
+  const auPlain = formatItineraryPlainText(rollover, auProfile, false);
+  assert.doesNotMatch(auPlain, /Estimated Monthly Costs:/);
+  assert.match(auPlain, /movenihon\.com/);
 });

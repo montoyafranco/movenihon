@@ -39,28 +39,41 @@ const communityHref = getCommunityWhatsAppHref();
 
 const bentoTools = [
   {
-    key: 'visa',
-    title: 'Passport Comparator (2–3)',
-    desc: `Compare 2–3 of ${passports.length} passports (dual citizenship)`,
-    href: '/visa-checker#compare-passports',
+    key: 'itinerary',
+    title: 'WH Itinerary & Activity Plan',
+    desc: 'Embassy-ready 12-month route + clean A4 PDF export',
+    href: '/itinerary-builder',
+    spanCls: 'col-span-2 lg:col-span-3',
     cardCls:
-      'border-rose-200/80 bg-gradient-to-br from-rose-50 via-white to-white hover:border-brand',
+      'border-rose-200/90 bg-gradient-to-br from-rose-50 via-white to-white hover:border-brand',
     iconCls: 'bg-rose-100 text-brand-dark',
   },
   {
     key: 'budget',
     title: '2027 Tokyo Budget & 28h Math',
-    desc: `4-bucket model in ${currencyCount} currencies`,
+    desc: `4-bucket model in ${currencyCount} currencies + Student 28h cap`,
     href: '/tokyo-budget-calculator',
+    spanCls: 'col-span-2 lg:col-span-3',
     cardCls:
       'border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-white hover:border-money',
     iconCls: 'bg-emerald-100 text-money-dark',
+  },
+  {
+    key: 'visa',
+    title: 'Passport Comparator (2–3)',
+    desc: `Compare 2–3 of ${passports.length} passports (dual citizenship)`,
+    href: '/visa-checker#compare-passports',
+    spanCls: 'col-span-1 lg:col-span-2',
+    cardCls:
+      'border-slate-200 bg-gradient-to-br from-slate-50 via-white to-white hover:border-ink',
+    iconCls: 'bg-slate-100 text-ink',
   },
   {
     key: 'income',
     title: 'Income & Tax Simulator',
     desc: '20.42%, Quests & Year-2 Juminzei',
     href: '/guides/japan-taxes-juminzei-pension#income-tax-simulator',
+    spanCls: 'col-span-1 lg:col-span-2',
     cardCls:
       'border-sky-200/80 bg-gradient-to-br from-sky-50 via-white to-white hover:border-sky-600',
     iconCls: 'bg-sky-100 text-sky-800',
@@ -70,6 +83,7 @@ const bentoTools = [
     title: 'Reverse Departure Planner',
     desc: 'Flight-date countdown checklist',
     href: '/visa-checker#departure-planner',
+    spanCls: 'col-span-2 lg:col-span-2',
     cardCls:
       'border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-white hover:border-amber-500',
     iconCls: 'bg-amber-100 text-amber-900',
@@ -386,15 +400,16 @@ const passportSyncPayload = Object.fromEntries(
         </h2>
       </div>
 
-      <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-6 lg:gap-4">
         {bentoTools.map((tool) => (
           <a
             href={tool.href}
-            class={`group flex flex-col justify-between rounded-2xl border p-4 no-underline shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${tool.cardCls}`}
+            class={`group flex flex-col justify-between rounded-2xl border p-4 no-underline shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${tool.spanCls} ${tool.cardCls}`}
           >
             <div>
               <div class="flex items-start justify-between gap-2">
                 <span class={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${tool.iconCls}`} aria-hidden="true">
+                  {tool.key === 'itinerary' && <Icon name="file-text" size={18} />}
                   {tool.key === 'visa' && <Icon name="clipboard-check" size={18} />}
                   {tool.key === 'budget' && <Icon name="calculator" size={18} />}
                   {tool.key === 'income' && <Icon name="trending-up" size={18} />}

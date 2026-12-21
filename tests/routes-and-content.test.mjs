@@ -53,6 +53,9 @@ test('Enterprise guide component kit exists in src/components/guide/ and Icon.as
     'src/components/guide/CrossLinkBanner.astro',
     'src/components/guide/CommunityBanner.astro',
     'src/components/guide/ContextualCta.astro',
+    'src/components/ItineraryBuilder.astro',
+    'src/pages/itinerary-builder.astro',
+    'src/lib/itinerary.ts',
   ];
 
   for (const rel of requiredFiles) {
@@ -85,6 +88,7 @@ test('Source hygiene: zero forbidden UI emojis, zero taj-* classes, zero Spanish
 test('All 14 guide pages and [country].astro include CommunityBanner + ContextualCta closing funnel', () => {
   const pagesToCheck = [
     path.join(ROOT, 'src', 'pages', 'move-from', '[country].astro'),
+    path.join(ROOT, 'src', 'pages', 'itinerary-builder.astro'),
     ...GUIDES.map((g) => path.join(ROOT, 'src', 'pages', 'guides', `${g.slug}.astro`)),
   ];
 
@@ -182,4 +186,24 @@ test('Compiled dist/ verifies fonts, sitemap routes, H1 em-dash hygiene, and zer
     const gHtml = fs.readFileSync(path.join(DIST, 'guides', gf), 'utf8');
     assert.ok(gHtml.includes('Field Notes · Reported by Movers'), `dist/guides/${gf} missing Field Notes callout`);
   }
+
+  // V6.2 assertions: Itinerary Builder route, print sheet, FAQPage JSON-LD, and ecosystem links
+  const itineraryPath = path.join(DIST, 'itinerary-builder.html');
+  assert.ok(fs.existsSync(itineraryPath), 'Missing dist/itinerary-builder.html');
+  assert.ok(
+    sitemap0.includes('https://movenihon.com/itinerary-builder'),
+    'Missing /itinerary-builder in dist/sitemap-0.xml',
+  );
+  const itineraryHtml = fs.readFileSync(itineraryPath, 'utf8');
+  assert.ok(itineraryHtml.includes('data-itinerary-builder-root'), 'dist/itinerary-builder.html missing builder root');
+  assert.ok(itineraryHtml.includes('data-itinerary-print-sheet'), 'dist/itinerary-builder.html missing print sheet');
+  assert.ok(itineraryHtml.includes('mn-marker--stage1'), 'dist/itinerary-builder.html missing stage1 hero marker');
+  assert.ok(itineraryHtml.includes('"@type":"FAQPage"'), 'dist/itinerary-builder.html missing FAQPage JSON-LD');
+
+  const globalCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'global.css'), 'utf8');
+  assert.ok(globalCss.includes('@media print'), 'src/styles/global.css missing dedicated @media print styles');
+
+  assert.ok(indexHtml.includes('href="/itinerary-builder"'), 'dist/index.html missing /itinerary-builder link');
+  assert.ok(visaCheckerHtml.includes('href="/itinerary-builder"'), 'dist/visa-checker.html missing /itinerary-builder link');
+  assert.ok(auHtml.includes('/itinerary-builder?country=australia'), 'dist/move-from/australia.html missing Phase B itinerary link');
 });

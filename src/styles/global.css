@@ -862,3 +862,86 @@ dialog::backdrop {
     background-image: linear-gradient(92deg, #C2410C 0%, #EA580C 100%);
   }
 }
+
+/* Dedicated A4 Print / PDF Export Stylesheet (Itinerary Builder & Clean Sheets) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #0F172A !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    overflow: visible !important;
+  }
+
+  [data-site-header],
+  footer,
+  [data-cookie-banner],
+  .no-print,
+  [data-itinerary-controls] {
+    display: none !important;
+  }
+
+  main,
+  main > section {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .itinerary-print-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    width: 100% !important;
+  }
+
+  .itinerary-table-wrap {
+    overflow: visible !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 0 !important;
+  }
+
+  .itinerary-preview-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 8.5pt !important;
+    table-layout: auto !important;
+  }
+
+  .itinerary-preview-table thead {
+    display: table-header-group !important;
+  }
+
+  .itinerary-preview-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .itinerary-preview-table thead th {
+    background-color: #f1f5f9 !important;
+    color: #0F172A !important;
+    border: 1px solid #94a3b8 !important;
+    padding: 6px 7px !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .itinerary-preview-table tbody th,
+  .itinerary-preview-table tbody td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 7px !important;
+    color: #0F172A !important;
+    vertical-align: top !important;
+    background-color: #ffffff !important;
+  }
+}

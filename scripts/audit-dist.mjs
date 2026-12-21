@@ -33,6 +33,7 @@ const expectedFiles = [
   'index.html',
   'countries.html',
   'visa-checker.html',
+  'itinerary-builder.html',
   'tokyo-budget-calculator.html',
   'about.html',
   'privacy-policy.html',
@@ -100,8 +101,8 @@ assert(
 
 const htmlFiles = walkHtml(distDir);
 assert(
-  htmlFiles.length === 43,
-  `Expected exactly 43 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
+  htmlFiles.length === 44,
+  `Expected exactly 44 HTML files in dist/ (got ${htmlFiles.length}: ${htmlFiles.join(', ')})`,
 );
 
 function resolveInternalHref(rawHref) {
@@ -428,6 +429,26 @@ for (const relHtml of htmlFiles) {
     );
   }
 
+  if (relHtml === 'itinerary-builder.html') {
+    const faqSchema = parsedSchemas.find((s) => s['@type'] === 'FAQPage');
+    assert(
+      faqSchema && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= 5,
+      'itinerary-builder.html: missing FAQPage JSON-LD with >= 5 questions',
+    );
+    assert(
+      html.includes('data-itinerary-builder-root') && html.includes('data-itinerary-print-sheet'),
+      'itinerary-builder.html: missing interactive builder or print sheet markup',
+    );
+    assert(
+      html.includes('mn-marker--stage1'),
+      'itinerary-builder.html: missing stage1 hero marker',
+    );
+    assert(
+      html.includes('data-wa-cta="guide-community"'),
+      'itinerary-builder.html: missing CommunityBanner closing funnel',
+    );
+  }
+
   // Internal link check + Handoff Check 2: zero internal href="...html"
   const allHrefMatches = [...html.matchAll(/href="([^"]*)"/gi)];
   for (const m of allHrefMatches) {
@@ -578,6 +599,21 @@ for (const marker of ['city-grid', 'city-card', 'guide-table-cards', 'community-
     `guides/best-cities-japan-working-holiday-2027.html: missing required "${marker}" markup`,
   );
 }
+
+// Sprint V6.2 Guards: Itinerary Builder cross-links across ecosystem
+const franceHtml = fs.readFileSync(path.join(distDir, 'move-from/france.html'), 'utf8');
+assert(
+  indexHtml.includes('href="/itinerary-builder"'),
+  'index.html: missing Bento link to /itinerary-builder',
+);
+assert(
+  visaCheckerHtml.includes('href="/itinerary-builder"'),
+  'visa-checker.html: missing link to /itinerary-builder',
+);
+assert(
+  franceHtml.includes('href="/itinerary-builder?country=france"'),
+  'move-from/france.html: missing Phase B link to /itinerary-builder?country=france',
+);
 
 console.log(
   `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, PassportComparator OK, ${GUIDES.length} guides w/ full wayfinding & FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 taj-marker/taj-ink leaks, 0 decorative kanji classes, 0 .mn-marker on dark/legal/404 surfaces, 0 broken links, 0 personal names, 0 IntersectionObserver, 0 orphan CSS classes, 0 low-contrast white-on-light-green elements)`,

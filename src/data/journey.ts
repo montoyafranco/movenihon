@@ -30,6 +30,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     accentColor: 'rose',
     tools: [
       { href: '/visa-checker', label: 'Visa Checker' },
+      { href: '/itinerary-builder', label: 'Itinerary Builder' },
       { href: '/countries', label: 'All Country Playbooks' },
     ],
     guideSlugs: ['japan-language-schools-without-agency-bias'],

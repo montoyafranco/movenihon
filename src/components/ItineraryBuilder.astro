@@ -1,0 +1,1584 @@
+---
+import Icon from './ui/Icon.astro';
+import passportsData from '../data/passports.json';
+import {
+  buildChronologicalSchedule,
+  getDynamicStartMonths,
+  getEmbassyItineraryProfile,
+  getPresetById,
+  ITINERARY_PRESETS,
+  MAX_ITINERARY_MONTHS,
+  MONTH_NAMES_SHORT,
+  REGION_CATALOG,
+  SEASON_LABELS,
+  VAGUE_PHRASE_RULES,
+} from '../lib/itinerary';
+import type { PassportRecord } from '../lib/calculators';
+
+export interface Props {
+  initialSlug?: string;
+}
+
+const { initialSlug = 'australia' } = Astro.props;
+const passports = passportsData as PassportRecord[];
+const initialPassport = passports.find((p) => p.slug === initialSlug) ?? passports[0];
+
+const startMonthOptions = getDynamicStartMonths(new Date(), 18);
+const defaultStartMonth =
+  startMonthOptions.find((m) => m.month === 4)?.value ?? startMonthOptions[0].value;
+const defaultPreset = getPresetById('classic-4-season');
+const initialProfile = getEmbassyItineraryProfile(initialPassport);
+const initialSchedule = buildChronologicalSchedule(defaultPreset.stops, defaultStartMonth);
+
+const serializedConfig = {
+  maxMonths: MAX_ITINERARY_MONTHS,
+  monthNamesShort: MONTH_NAMES_SHORT,
+  seasonLabels: SEASON_LABELS,
+  defaultStartMonth,
+  regions: REGION_CATALOG,
+  presets: ITINERARY_PRESETS,
+  vagueRules: VAGUE_PHRASE_RULES,
+  passports: passports.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    shortName: p.shortName,
+    whEligible: p.working_holiday.eligible,
+    authorityName: p.application_channel.authority_name,
+    guideUrl: `/move-from/${p.slug}`,
+  })),
+};
+---
+
+<div data-itinerary-builder-root class="space-y-8">
+  <!-- Interactive Controls (Hidden in @media print) -->
+  <form
+    data-itinerary-controls
+    aria-labelledby="itinerary-builder-form-heading"
+    novalidate
+    class="no-print space-y-6"
+  >
+    <h2 id="itinerary-builder-form-heading" class="sr-only">
+      Interactive Japan Working Holiday Itinerary Builder Controls
+    </h2>
+
+    <!-- Privacy & Progress Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 sm:px-5">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-ink-muted min-w-0">
+        <Icon name="shield-check" size={17} class="text-money-dark shrink-0" />
+        <span>
+          <strong class="font-semibold text-ink">100% browser-only privacy:</strong> auto-saved locally on this device, zero signup, zero server uploads.
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span
+          data-itinerary-month-pill
+          class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-mono text-xs font-extrabold text-emerald-950 tabular-nums"
+        >
+          {initialSchedule.totalMonths} / {MAX_ITINERARY_MONTHS} months planned
+        </span>
+        <span
+          data-itinerary-warning-pill
+          class="hidden items-center gap-1 rounded-full bg-amber-100 px-3 py-1 font-mono text-xs font-extrabold text-amber-950 tabular-nums"
+        >
+          0 alerts
+        </span>
+      </div>
+    </div>
+
+    <!-- STEP 1: Passport & Target Start Month -->
+    <section
+      aria-labelledby="step1-heading"
+      class="rounded-2xl border border-slate-200 bg-white overflow-hidden"
+    >
+      <div class="bg-[#0F172A] px-5 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 font-mono text-xs font-extrabold text-white">
+            1
+          </span>
+          <h3 id="step1-heading" class="font-display text-base sm:text-lg font-extrabold text-white m-0">
+            Passport, Embassy Format &amp; Arrival Month
+          </h3>
+        </div>
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+          Synced with {passports.length} Markets
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div>
+            <label for="ib-passport" class="block text-sm font-bold text-ink mb-1.5">
+              Applicant Passport
+            </label>
+            <select
+              id="ib-passport"
+              name="passport"
+              data-ib-passport
+              class="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-ink focus:border-ink cursor-pointer"
+            >
+              {passports.map((p) => (
+                <option value={p.slug} selected={p.slug === initialPassport.slug}>
+                  {p.name} ({p.working_holiday.eligible ? 'Working Holiday' : 'No WH Treaty · Personal/Study'})
+                </option>
+              ))}
+            </select>
+            <p class="mt-1.5 mb-0 text-xs text-ink-muted leading-relaxed">
+              Automatically adapts columns for France (<em>Programme de séjour</em>) and flags non-treaty passports (USA, Singapore).
+            </p>
+          </div>
+
+          <div>
+            <label for="ib-start-month" class="block text-sm font-bold text-ink mb-1.5">
+              Target Arrival Month (Next 18 Months)
+            </label>
+            <select
+              id="ib-start-month"
+              name="startMonth"
+              data-ib-start-month
+              class="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-ink focus:border-ink cursor-pointer"
+            >
+              {startMonthOptions.map((opt) => (
+                <option value={opt.value} selected={opt.value === defaultStartMonth}>
+                  {opt.label} ({SEASON_LABELS[opt.season]})
+                </option>
+              ))}
+            </select>
+            <p class="mt-1.5 mb-0 text-xs text-ink-muted leading-relaxed">
+              Calendar dates and seasonal suggestions recalculate automatically for every stop below.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dynamic Smart Embassy Notice -->
+        <div
+          data-ib-embassy-notice
+          role="status"
+          aria-live="polite"
+          class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-start gap-3"
+        >
+          <span data-ib-notice-icon class="mt-0.5 shrink-0 text-ink">
+            <Icon name="info" size={18} />
+          </span>
+          <div class="min-w-0 flex-1 space-y-1">
+            <p data-ib-notice-title class="m-0 text-sm font-bold text-ink">
+              {initialProfile.noticeTitle}
+            </p>
+            <p data-ib-notice-body class="m-0 text-xs sm:text-[13.5px] text-ink-muted leading-relaxed">
+              {initialProfile.noticeBody}
+            </p>
+          </div>
+        </div>
+
+        <!-- Optional Budget Columns Toggle (Auto-enabled for France) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
+          <div class="flex items-start gap-2.5">
+            <input
+              id="ib-budget-cols"
+              name="includeBudgetColumns"
+              type="checkbox"
+              data-ib-budget-toggle
+              class="mt-1 h-4 w-4 rounded border-slate-400 accent-[#065F46] cursor-pointer shrink-0"
+            />
+            <label for="ib-budget-cols" class="text-xs sm:text-sm font-semibold text-ink cursor-pointer leading-snug">
+              Include <strong>Estimated Costs &amp; Expected Pay</strong> columns (auto-enabled for France; optional for other embassies)
+            </label>
+          </div>
+
+          <a
+            data-ib-country-guide-link
+            href={`/move-from/${initialPassport.slug}`}
+            class="inline-flex items-center gap-1 text-xs font-bold text-brand-dark underline underline-offset-2 hover:text-ink whitespace-nowrap"
+          >
+            <span data-ib-country-guide-label>Open {initialPassport.shortName} Embassy Checklist</span>
+            <Icon name="arrow-right" size={13} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Month-by-Month Builder + Seasonal Presets -->
+    <section
+      aria-labelledby="step2-heading"
+      class="rounded-2xl border border-slate-200 bg-white overflow-hidden"
+    >
+      <div class="border-b border-slate-200 bg-slate-50/90 px-5 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-extrabold text-white">
+            2
+          </span>
+          <div>
+            <h3 id="step2-heading" class="font-display text-base sm:text-lg font-extrabold text-ink m-0">
+              Month-by-Month Route Builder (Up to 12 Months)
+            </h3>
+            <p class="m-0 text-xs text-ink-muted">
+              Load a realistic seasonal base in 1 click, then personalize cities, activities, housing, and optional work.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- Quick Presets -->
+        <fieldset class="m-0 border-0 p-0">
+          <legend class="eyebrow-label text-brand-dark mb-2.5 block">
+            1-Click Realistic Seasonal Presets (Editable)
+          </legend>
+          <div class="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+            {ITINERARY_PRESETS.map((preset, idx) => (
+              <button
+                type="button"
+                data-ib-preset={preset.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'ib-preset-btn text-left rounded-xl border p-3.5 transition-colors cursor-pointer min-h-[48px] flex flex-col justify-between gap-1',
+                  idx === 0
+                    ? 'border-ink bg-slate-50 text-ink'
+                    : 'border-slate-200 bg-white text-ink hover:border-ink hover:bg-slate-50/60',
+                ]}
+              >
+                <span class="flex items-center justify-between gap-2 w-full">
+                  <span class="font-display text-sm font-extrabold text-ink">{preset.label}</span>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-brand-dark shrink-0">
+                    Load 12m
+                  </span>
+                </span>
+                <span class="text-xs text-ink-muted leading-snug">{preset.summary}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- 12-Month Allocation Meter & 80/20 Balance Note -->
+        <div class="rounded-xl border border-slate-200 bg-surface p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-ink">
+              12-Month Timeline Progress
+            </span>
+            <span data-ib-balance-note class="font-mono text-ink-muted tabular-nums">
+              {initialSchedule.totalMonths} / 12 months · Keep framing 80% holiday / 20% incidental work
+            </span>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
+            <div
+              data-ib-progress-bar
+              class="h-full rounded-full bg-[#065F46] transition-all duration-200"
+              style="width: 100%;"
+            />
+          </div>
+          <p
+            data-ib-overlimit-warning
+            class="hidden m-0 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-950"
+          >
+            Your plan currently totals more than 12 months. Most Working Holiday embassies expect a 12-month outline—trim a stop or reduce months before printing.
+          </p>
+        </div>
+
+        <!-- Editable Stops Container (Hydrated & Rendered by vanilla JS) -->
+        <div data-ib-stops-list class="space-y-4">
+          {initialSchedule.rows.map((row) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center rounded-full bg-ink px-2.5 py-0.5 font-mono text-[11px] font-bold text-white tabular-nums">
+                    {row.monthRangeLabel}
+                  </span>
+                  <span class="font-mono text-xs font-bold text-ink tabular-nums">
+                    {row.periodLabel}
+                  </span>
+                  <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                    {SEASON_LABELS[row.season]}
+                  </span>
+                </div>
+                <span class="text-xs font-semibold text-ink-muted">{row.regionLabel}</span>
+              </div>
+              <p class="m-0 text-xs text-ink-muted">{row.stop.activities}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Add Stop Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            data-ib-add-stop
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-ink hover:border-ink hover:bg-slate-50 transition-colors cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Add Another Stop</span>
+          </button>
+
+          <p class="m-0 text-xs text-ink-muted">
+            Anti-rejection check runs automatically on every stop (flags vague terms like &ldquo;sightseeing&rdquo;, &ldquo;as above&rdquo;, or &ldquo;work full time&rdquo;).
+          </p>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <!-- STEP 3: Clean Embassy-Ready Preview & Print/PDF Export -->
+  <section
+    id="itinerary-preview"
+    aria-labelledby="step3-heading"
+    class="space-y-4"
+  >
+    <!-- Export Toolbar (Hidden in @media print) -->
+    <div class="no-print rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5 mb-1">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#065F46] font-mono text-xs font-extrabold text-white">
+            3
+          </span>
+          <h3 id="step3-heading" class="font-display text-base sm:text-lg font-extrabold text-ink m-0">
+            Clean Preview &amp; Export (A4 PDF or Plain Text)
+          </h3>
+        </div>
+        <p class="m-0 text-xs sm:text-sm text-ink-muted leading-relaxed">
+          Print or save as a clean A4 PDF directly from your browser, or copy plain text to paste into your local embassy&apos;s Word/PDF form.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          data-ib-print-btn
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#BE2B1E] hover:bg-[#9F2217] px-4 py-2.5 text-sm font-bold text-white transition-colors cursor-pointer"
+        >
+          <Icon name="download" size={16} />
+          <span>Save / Print as PDF</span>
+        </button>
+
+        <button
+          type="button"
+          data-ib-copy-btn
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#065F46] hover:bg-[#047857] px-4 py-2.5 text-sm font-bold text-white transition-colors cursor-pointer"
+        >
+          <Icon name="clipboard-check" size={16} />
+          <span data-ib-copy-label>Copy as plain text</span>
+        </button>
+
+        <button
+          type="button"
+          data-ib-reset-btn
+          class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:border-ink hover:bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-ink transition-colors cursor-pointer"
+        >
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Status Toast for Copy / Reset -->
+    <div
+      data-ib-action-status
+      role="status"
+      aria-live="polite"
+      class="no-print hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-semibold text-emerald-950"
+    />
+
+    <!-- Live Anti-Rejection Summary Banner (Non-blocking, hidden in print) -->
+    <div
+      data-ib-global-warning
+      role="status"
+      aria-live="polite"
+      class="no-print hidden rounded-xl border border-amber-300 bg-amber-50 p-4 flex items-start gap-3"
+    >
+      <Icon name="alert-triangle" size={18} class="text-amber-700 mt-0.5 shrink-0" />
+      <div class="min-w-0 text-xs sm:text-sm text-amber-950 leading-relaxed">
+        <strong class="font-bold">Embassy anti-rejection check flagged vague wording:</strong>{' '}
+        <span data-ib-global-warning-text />
+      </div>
+    </div>
+
+    <!-- PRINT-READY A4 EMBASSY DRAFT SHEET -->
+    <div
+      data-itinerary-print-sheet
+      class="itinerary-print-sheet rounded-2xl border border-slate-300 bg-white p-5 sm:p-8 shadow-xs"
+    >
+      <!-- Sheet Header -->
+      <div class="border-b-2 border-ink pb-4 mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow-label text-brand-dark m-0 mb-1">
+            Embassy Planning Sheet · MoveNihon
+          </p>
+          <h4
+            data-ib-sheet-title
+            class="font-display text-xl sm:text-2xl font-extrabold text-ink leading-tight m-0"
+          >
+            {initialProfile.formTitle}
+          </h4>
+          <p data-ib-sheet-subtitle class="mt-1 mb-0 text-xs sm:text-sm text-ink-muted">
+            {initialProfile.documentSubtitle}
+          </p>
+        </div>
+
+        <dl class="m-0 grid grid-cols-2 gap-x-5 gap-y-1 text-xs shrink-0">
+          <div>
+            <dt class="font-semibold text-slate-500">Passport</dt>
+            <dd data-ib-sheet-passport class="m-0 font-bold text-ink">{initialPassport.name}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-slate-500">Duration</dt>
+            <dd data-ib-sheet-duration class="m-0 font-mono font-bold text-ink tabular-nums">
+              {initialSchedule.totalMonths} months
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Chronological Table -->
+      <div
+        class="guide-table-wrap itinerary-table-wrap"
+        tabindex="0"
+        role="region"
+        aria-labelledby="itinerary-preview-caption"
+      >
+        <table class="guide-table itinerary-preview-table">
+          <caption id="itinerary-preview-caption" class="sr-only">
+            Chronological 12-month Japan Working Holiday outline of intended activities
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Period</th>
+              <th scope="col">Region / City</th>
+              <th scope="col">Intended Cultural &amp; Travel Activities</th>
+              <th scope="col">Indicative Accommodation</th>
+              <th scope="col">Optional Incidental Work</th>
+              <th scope="col" data-ib-col-budget class="hidden">Est. Monthly Costs</th>
+              <th scope="col" data-ib-col-budget class="hidden">Expected Monthly Pay</th>
+            </tr>
+          </thead>
+          <tbody data-ib-preview-tbody>
+            {initialSchedule.rows.map((row) => (
+              <tr>
+                <th scope="row" class="font-mono text-xs font-bold text-ink whitespace-nowrap align-top px-4 py-3.5 border-b border-slate-100">
+                  <div>{row.periodLabel}</div>
+                  <div class="mt-0.5 text-[11px] font-normal text-slate-500">
+                    {row.monthRangeLabel} · {SEASON_LABELS[row.season]}
+                  </div>
+                </th>
+                <td class="font-bold text-ink">{row.regionLabel}</td>
+                <td class="text-xs sm:text-[13.5px] leading-relaxed">{row.stop.activities}</td>
+                <td class="text-xs leading-relaxed">{row.stop.accommodation}</td>
+                <td class="text-xs leading-relaxed">{row.stop.workPlan || 'None (holiday only)'}</td>
+                <td data-ib-col-budget class="hidden font-mono text-xs tabular-nums whitespace-nowrap">
+                  {row.stop.estimatedCostJpy || '—'}
+                </td>
+                <td data-ib-col-budget class="hidden font-mono text-xs tabular-nums whitespace-nowrap">
+                  {row.stop.expectedPayJpy || '0'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Sheet Footer Note (Always visible in PDF/Print) -->
+      <div class="mt-5 pt-3.5 border-t border-slate-200 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between text-[11.5px] text-slate-600 leading-relaxed">
+        <p class="m-0">
+          Personal planning draft created on <strong class="text-ink">movenihon.com</strong> — adapt into your own words and verify against your local Japanese embassy&apos;s official form.
+        </p>
+        <span data-ib-sheet-authority class="font-mono text-[11px] text-slate-500 shrink-0">
+          Mission: {initialPassport.application_channel.authority_name}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <script
+    type="application/json"
+    data-itinerary-config
+    set:html={JSON.stringify(serializedConfig)}
+  />
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-itinerary-builder-root]');
+    if (!root) return;
+
+    var configEl = root.querySelector('script[data-itinerary-config]');
+    if (!configEl || !configEl.textContent) return;
+
+    var CONFIG = JSON.parse(configEl.textContent);
+    var PASSPORT_STORAGE_KEY = 'mn_passport';
+    var DRAFT_STORAGE_KEY = 'mn_itinerary_draft_v1';
+
+    var passportMap = {};
+    for (var pIdx = 0; pIdx < CONFIG.passports.length; pIdx += 1) {
+      passportMap[CONFIG.passports[pIdx].slug] = CONFIG.passports[pIdx];
+    }
+
+    var regionMap = {};
+    for (var rIdx = 0; rIdx < CONFIG.regions.length; rIdx += 1) {
+      regionMap[CONFIG.regions[rIdx].id] = CONFIG.regions[rIdx];
+    }
+
+    var presetMap = {};
+    for (var prIdx = 0; prIdx < CONFIG.presets.length; prIdx += 1) {
+      presetMap[CONFIG.presets[prIdx].id] = CONFIG.presets[prIdx];
+    }
+
+    var formEl = root.querySelector('[data-itinerary-controls]');
+    var passportSelect = root.querySelector('[data-ib-passport]');
+    var startMonthSelect = root.querySelector('[data-ib-start-month]');
+    var budgetToggle = root.querySelector('[data-ib-budget-toggle]');
+    var noticeBox = root.querySelector('[data-ib-embassy-notice]');
+    var noticeTitle = root.querySelector('[data-ib-notice-title]');
+    var noticeBody = root.querySelector('[data-ib-notice-body]');
+    var countryGuideLink = root.querySelector('[data-ib-country-guide-link]');
+    var countryGuideLabel = root.querySelector('[data-ib-country-guide-label]');
+    var monthPill = root.querySelector('[data-itinerary-month-pill]');
+    var warningPill = root.querySelector('[data-itinerary-warning-pill]');
+    var balanceNote = root.querySelector('[data-ib-balance-note]');
+    var progressBar = root.querySelector('[data-ib-progress-bar]');
+    var overlimitWarning = root.querySelector('[data-ib-overlimit-warning]');
+    var stopsContainer = root.querySelector('[data-ib-stops-list]');
+    var addStopBtn = root.querySelector('[data-ib-add-stop]');
+    var presetBtns = Array.prototype.slice.call(root.querySelectorAll('[data-ib-preset]'));
+    var printBtn = root.querySelector('[data-ib-print-btn]');
+    var copyBtn = root.querySelector('[data-ib-copy-btn]');
+    var copyLabel = root.querySelector('[data-ib-copy-label]');
+    var resetBtn = root.querySelector('[data-ib-reset-btn]');
+    var actionStatus = root.querySelector('[data-ib-action-status]');
+    var globalWarningBox = root.querySelector('[data-ib-global-warning]');
+    var globalWarningText = root.querySelector('[data-ib-global-warning-text]');
+
+    var sheetTitle = root.querySelector('[data-ib-sheet-title]');
+    var sheetSubtitle = root.querySelector('[data-ib-sheet-subtitle]');
+    var sheetPassport = root.querySelector('[data-ib-sheet-passport]');
+    var sheetDuration = root.querySelector('[data-ib-sheet-duration]');
+    var sheetAuthority = root.querySelector('[data-ib-sheet-authority]');
+    var previewTbody = root.querySelector('[data-ib-preview-tbody]');
+
+    function cloneStops(stops) {
+      return stops.map(function (s, idx) {
+        return {
+          id: s.id || 'stop-' + Date.now() + '-' + idx,
+          regionId: s.regionId || 'tokyo',
+          customRegion: s.customRegion || '',
+          months: Math.max(1, Math.min(12, parseInt(s.months, 10) || 1)),
+          activities: s.activities || '',
+          accommodation: s.accommodation || '',
+          workPlan: s.workPlan || '',
+          estimatedCostJpy: s.estimatedCostJpy || '',
+          expectedPayJpy: s.expectedPayJpy || '',
+        };
+      });
+    }
+
+    function getSeasonForMonth(month1To12) {
+      var m = (((month1To12 - 1) % 12) + 12) % 12 + 1;
+      if (m >= 3 && m <= 5) return 'spring';
+      if (m >= 6 && m <= 8) return 'summer';
+      if (m >= 9 && m <= 11) return 'autumn';
+      return 'winter';
+    }
+
+    function buildClientStartMonths(count) {
+      var now = new Date();
+      var baseYear = now.getFullYear();
+      var baseMonthIdx = now.getMonth();
+      var list = [];
+      for (var i = 0; i < count; i += 1) {
+        var total = baseYear * 12 + baseMonthIdx + i;
+        var yr = Math.floor(total / 12);
+        var mIdx = total % 12;
+        var mNum = mIdx + 1;
+        var val = yr + '-' + (mNum < 10 ? '0' + mNum : String(mNum));
+        var season = getSeasonForMonth(mNum);
+        list.push({
+          value: val,
+          label: CONFIG.monthNamesShort[mIdx] + ' ' + yr + ' (' + CONFIG.seasonLabels[season] + ')',
+        });
+      }
+      return list;
+    }
+
+    function parseStartYM(val) {
+      var m = /^(\d{4})-(\d{2})$/.exec((val || '').trim());
+      if (!m) return { year: 2027, month: 4 };
+      return { year: parseInt(m[1], 10), month: parseInt(m[2], 10) };
+    }
+
+    function detectVague(text) {
+      var normalized = (text || '').trim();
+      if (!normalized) return [];
+      var matches = [];
+      for (var i = 0; i < CONFIG.vagueRules.length; i += 1) {
+        var rule = CONFIG.vagueRules[i];
+        var rx = new RegExp(rule.pattern, rule.flags);
+        var found = rx.exec(normalized);
+        if (found) {
+          matches.push({
+            ruleId: rule.id,
+            term: found[0].trim(),
+            label: rule.label,
+            reason: rule.reason,
+            suggestion: rule.suggestion,
+          });
+        }
+      }
+      return matches;
+    }
+
+    function getEmbassyProfile(slug) {
+      var p = passportMap[slug] || CONFIG.passports[0];
+      if (!p.whEligible) {
+        return {
+          passportName: p.name,
+          passportShortName: p.shortName,
+          authorityName: p.authorityName,
+          guideUrl: p.guideUrl,
+          whEligible: false,
+          requiresBudgetColumns: false,
+          formTitle: 'Personal Japan Study & Travel Itinerary Plan',
+          documentSubtitle:
+            p.name + ' Passport — Personal Planning Draft (Does Not Replace Student COE)',
+          noticeTone: 'non-wh',
+          noticeTitle:
+            'No Working Holiday Treaty for ' +
+            p.name +
+            ' — Personal / Language School Planner Mode',
+          noticeBody:
+            p.name +
+            ' does not have a Working Holiday agreement with Japan. Use this builder as a personal relocation or language-school study planner — it does NOT replace an official Certificate of Eligibility (COE) filed by an accredited Japanese language school, university, or employer.',
+        };
+      }
+      if (p.slug === 'france') {
+        return {
+          passportName: p.name,
+          passportShortName: p.shortName,
+          authorityName: p.authorityName,
+          guideUrl: p.guideUrl,
+          whEligible: true,
+          requiresBudgetColumns: true,
+          formTitle: 'Programme de séjour / Outline of Intended Activities — Japan Working Holiday',
+          documentSubtitle:
+            'France Embassy Mode — Includes Estimated Costs (Dépenses) & Expected Pay (Revenus)',
+          noticeTone: 'france',
+          noticeTitle:
+            'France Embassy Mode Active: Estimated Costs & Expected Pay Columns Enabled',
+          noticeBody:
+            'The Embassy of Japan in France (Programme de séjour) asks applicants to outline estimated expenses and expected part-time income alongside places, activities, and housing. Both budget columns have been activated automatically below.',
+        };
+      }
+      return {
+        passportName: p.name,
+        passportShortName: p.shortName,
+        authorityName: p.authorityName,
+        guideUrl: p.guideUrl,
+        whEligible: true,
+        requiresBudgetColumns: false,
+        formTitle: 'Outline of Intended Activities — Japan Working Holiday',
+        documentSubtitle:
+          p.name + ' Applicant Draft — 80% Holiday & Cultural Exchange / 20% Incidental Work',
+        noticeTone: 'wh',
+        noticeTitle: p.name + ' Working Holiday Format Ready',
+        noticeBody:
+          'Draft concrete regional activities below, then transcribe them in your own words onto the official form issued by the ' +
+          p.authorityName +
+          '. Keep the plan visibly holiday-first and avoid generic filler.',
+      };
+    }
+
+    function getRegionLabel(stop) {
+      if (stop.regionId === 'custom') {
+        var c = (stop.customRegion || '').trim();
+        return c.length > 0 ? c : 'Custom Region';
+      }
+      var r = regionMap[stop.regionId];
+      return r ? r.label : 'Japan';
+    }
+
+    function computeSchedule(stops, startYM) {
+      var parsed = parseStartYM(startYM);
+      var cursor = 0;
+      var totalWarnings = 0;
+      var workMonths = 0;
+      var rows = [];
+
+      for (var i = 0; i < stops.length; i += 1) {
+        var stop = stops[i];
+        var duration = Math.max(1, Math.min(12, parseInt(stop.months, 10) || 1));
+        var startTotal = parsed.year * 12 + (parsed.month - 1) + cursor;
+        var endTotal = startTotal + duration - 1;
+        var sYr = Math.floor(startTotal / 12);
+        var sMo = (startTotal % 12) + 1;
+        var eYr = Math.floor(endTotal / 12);
+        var eMo = (endTotal % 12) + 1;
+        var sLabel = CONFIG.monthNamesShort[sMo - 1] + ' ' + sYr;
+        var eLabel = CONFIG.monthNamesShort[eMo - 1] + ' ' + eYr;
+        var periodLabel = duration === 1 ? sLabel : sLabel + ' – ' + eLabel;
+        var firstNum = cursor + 1;
+        var lastNum = cursor + duration;
+        var monthRangeLabel = duration === 1 ? 'Month ' + firstNum : 'Months ' + firstNum + '–' + lastNum;
+
+        cursor += duration;
+
+        var workTrim = (stop.workPlan || '').trim();
+        var hasWork =
+          workTrim.length > 0 && !/^(none|no work|holiday only|n\/a|-)\b/i.test(workTrim);
+        if (hasWork) workMonths += duration;
+
+        var warnings = detectVague((stop.activities || '') + '\n' + (stop.workPlan || ''));
+        totalWarnings += warnings.length;
+
+        rows.push({
+          index: i,
+          stop: stop,
+          regionLabel: getRegionLabel(stop),
+          periodLabel: periodLabel,
+          monthRangeLabel: monthRangeLabel,
+          season: getSeasonForMonth(sMo),
+          warnings: warnings,
+          hasWork: hasWork,
+        });
+      }
+
+      return {
+        rows: rows,
+        totalMonths: cursor,
+        exceedsTwelve: cursor > CONFIG.maxMonths,
+        workMonths: workMonths,
+        totalWarnings: totalWarnings,
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildPlainText(schedule, profile, showBudget) {
+      var lines = [
+        profile.formTitle.toUpperCase(),
+        'Applicant Passport: ' + profile.passportName,
+        'Total Planned Duration: ' +
+          schedule.totalMonths +
+          ' month' +
+          (schedule.totalMonths === 1 ? '' : 's'),
+        '',
+      ];
+      for (var i = 0; i < schedule.rows.length; i += 1) {
+        var row = schedule.rows[i];
+        lines.push(
+          '[' +
+            row.monthRangeLabel +
+            ' | ' +
+            row.periodLabel +
+            '] ' +
+            row.regionLabel +
+            ' (' +
+            CONFIG.seasonLabels[row.season] +
+            ')',
+        );
+        lines.push('- Intended Activities: ' + ((row.stop.activities || '').trim() || 'Not specified'));
+        lines.push(
+          '- Indicative Accommodation: ' +
+            ((row.stop.accommodation || '').trim() || 'Not specified'),
+        );
+        lines.push(
+          '- Optional Incidental Work (80/20 rule): ' +
+            ((row.stop.workPlan || '').trim() || 'None (holiday only)'),
+        );
+        if (showBudget) {
+          lines.push(
+            '- Estimated Monthly Costs: ' +
+              ((row.stop.estimatedCostJpy || '').trim() || 'Confirm estimate'),
+          );
+          lines.push(
+            '- Expected Monthly Pay: ' +
+              ((row.stop.expectedPayJpy || '').trim() || '0 (Savings)'),
+          );
+        }
+        lines.push('');
+      }
+      lines.push(
+        "Note: Personal planning draft created on movenihon.com — adapt into your own words and verify against your local Japanese embassy's official form.",
+      );
+      return lines.join('\n');
+    }
+
+    // Refresh 18 dynamic months client-side so dates never go stale
+    var dynamicMonths = buildClientStartMonths(18);
+    if (startMonthSelect) {
+      startMonthSelect.innerHTML = dynamicMonths
+        .map(function (m) {
+          return '<option value="' + escapeHtml(m.value) + '">' + escapeHtml(m.label) + '</option>';
+        })
+        .join('');
+    }
+
+    var state = {
+      passportSlug: passportSelect ? passportSelect.value : 'australia',
+      startMonth: dynamicMonths[0] ? dynamicMonths[0].value : CONFIG.defaultStartMonth,
+      includeBudgetColumns: false,
+      activePreset: 'classic-4-season',
+      stops: cloneStops(presetMap['classic-4-season'].stops),
+    };
+
+    // Hydrate saved draft from localStorage
+    try {
+      var rawDraft = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (rawDraft) {
+        var parsedDraft = JSON.parse(rawDraft);
+        if (parsedDraft && Array.isArray(parsedDraft.stops) && parsedDraft.stops.length > 0) {
+          state.stops = cloneStops(parsedDraft.stops);
+          if (typeof parsedDraft.startMonth === 'string' && /^\d{4}-\d{2}$/.test(parsedDraft.startMonth)) {
+            state.startMonth = parsedDraft.startMonth;
+          }
+          if (typeof parsedDraft.includeBudgetColumns === 'boolean') {
+            state.includeBudgetColumns = parsedDraft.includeBudgetColumns;
+          }
+          if (typeof parsedDraft.activePreset === 'string') {
+            state.activePreset = parsedDraft.activePreset;
+          }
+        }
+      }
+    } catch (_) {}
+
+    // Hydrate passport priority: ?country= query param > mn_passport localStorage > current default
+    var urlParams = new URLSearchParams(window.location.search);
+    var queryCountry = (urlParams.get('country') || '').trim().toLowerCase();
+    var savedPassport = '';
+    try {
+      savedPassport = (window.localStorage.getItem(PASSPORT_STORAGE_KEY) || '').trim().toLowerCase();
+    } catch (_) {}
+
+    if (queryCountry && passportMap[queryCountry]) {
+      state.passportSlug = queryCountry;
+    } else if (savedPassport && passportMap[savedPassport]) {
+      state.passportSlug = savedPassport;
+    }
+
+    if (state.passportSlug === 'france') {
+      state.includeBudgetColumns = true;
+    }
+
+    // Ensure state.startMonth exists in dropdown
+    if (startMonthSelect) {
+      var hasOption = false;
+      for (var o = 0; o < startMonthSelect.options.length; o += 1) {
+        if (startMonthSelect.options[o].value === state.startMonth) {
+          hasOption = true;
+          break;
+        }
+      }
+      if (!hasOption) {
+        var defaultApr = null;
+        for (var k = 0; k < dynamicMonths.length; k += 1) {
+          if (dynamicMonths[k].value.slice(5) === '04') {
+            defaultApr = dynamicMonths[k].value;
+            break;
+          }
+        }
+        state.startMonth = defaultApr || dynamicMonths[0].value;
+      }
+      startMonthSelect.value = state.startMonth;
+    }
+
+    if (passportSelect) passportSelect.value = state.passportSlug;
+    if (budgetToggle) budgetToggle.checked = state.includeBudgetColumns;
+
+    function persistDraft() {
+      try {
+        window.localStorage.setItem(
+          DRAFT_STORAGE_KEY,
+          JSON.stringify({
+            startMonth: state.startMonth,
+            includeBudgetColumns: state.includeBudgetColumns,
+            activePreset: state.activePreset,
+            stops: state.stops,
+          }),
+        );
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      if (!actionStatus) return;
+      actionStatus.textContent = msg;
+      actionStatus.classList.remove('hidden');
+      window.clearTimeout(actionStatus._mnTimer);
+      actionStatus._mnTimer = window.setTimeout(function () {
+        actionStatus.classList.add('hidden');
+      }, 3600);
+    }
+
+    function renderStopWarningsHtml(warnings) {
+      if (!warnings || warnings.length === 0) return '';
+      var items = warnings
+        .map(function (w) {
+          return (
+            '<li class="leading-snug">' +
+            '<strong class="font-bold text-amber-950">' +
+            escapeHtml(w.label) +
+            ':</strong> ' +
+            escapeHtml(w.reason) +
+            ' <span class="text-amber-900">Try: ' +
+            escapeHtml(w.suggestion) +
+            '</span>' +
+            '</li>'
+          );
+        })
+        .join('');
+      return (
+        '<div role="status" class="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 space-y-1.5">' +
+        '<div class="font-bold uppercase tracking-wider text-[11px] text-amber-900">Anti-Rejection Suggestion (Non-Blocking)</div>' +
+        '<ul class="m-0 pl-4 list-disc space-y-1">' +
+        items +
+        '</ul>' +
+        '</div>'
+      );
+    }
+
+    function renderStopsList(schedule) {
+      if (!stopsContainer) return;
+      var htmlParts = [];
+      for (var i = 0; i < schedule.rows.length; i += 1) {
+        var row = schedule.rows[i];
+        var s = row.stop;
+        var isCustom = s.regionId === 'custom';
+        var canMoveUp = i > 0;
+        var canMoveDown = i < schedule.rows.length - 1;
+        var canRemove = schedule.rows.length > 1;
+
+        var regionOptions = CONFIG.regions
+          .map(function (r) {
+            return (
+              '<option value="' +
+              escapeHtml(r.id) +
+              '"' +
+              (r.id === s.regionId ? ' selected' : '') +
+              '>' +
+              escapeHtml(r.label) +
+              '</option>'
+            );
+          })
+          .join('');
+
+        var monthOptions = '';
+        for (var m = 1; m <= 12; m += 1) {
+          monthOptions +=
+            '<option value="' +
+            m +
+            '"' +
+            (m === s.months ? ' selected' : '') +
+            '>' +
+            m +
+            (m === 1 ? ' month' : ' months') +
+            '</option>';
+        }
+
+        var budgetFields = state.includeBudgetColumns
+          ? '<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2 border-t border-slate-100">' +
+            '<div>' +
+            '<label for="ib-cost-' +
+            i +
+            '" class="block text-xs font-bold text-ink mb-1">Estimated Monthly Costs (JPY)</label>' +
+            '<input id="ib-cost-' +
+            i +
+            '" type="text" data-stop-field="estimatedCostJpy" data-stop-idx="' +
+            i +
+            '" value="' +
+            escapeHtml(s.estimatedCostJpy || '') +
+            '" placeholder="e.g. 150,000/mo" class="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs font-mono text-ink" />' +
+            '</div>' +
+            '<div>' +
+            '<label for="ib-pay-' +
+            i +
+            '" class="block text-xs font-bold text-ink mb-1">Expected Monthly Pay (JPY)</label>' +
+            '<input id="ib-pay-' +
+            i +
+            '" type="text" data-stop-field="expectedPayJpy" data-stop-idx="' +
+            i +
+            '" value="' +
+            escapeHtml(s.expectedPayJpy || '') +
+            '" placeholder="e.g. 80,000/mo or 0 (Savings)" class="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs font-mono text-ink" />' +
+            '</div>' +
+            '</div>'
+          : '';
+
+        htmlParts.push(
+          '<article data-stop-card="' +
+            i +
+            '" class="rounded-xl border ' +
+            (row.warnings.length > 0 ? 'border-amber-300' : 'border-slate-200') +
+            ' bg-white p-4 sm:p-5 space-y-4">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+            '<span class="inline-flex items-center rounded-full bg-ink px-2.5 py-0.5 font-mono text-[11px] font-bold text-white tabular-nums">' +
+            escapeHtml(row.monthRangeLabel) +
+            '</span>' +
+            '<span class="font-mono text-xs font-bold text-ink tabular-nums">' +
+            escapeHtml(row.periodLabel) +
+            '</span>' +
+            '<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">' +
+            escapeHtml(CONFIG.seasonLabels[row.season]) +
+            '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5">' +
+            '<button type="button" data-stop-suggest="' +
+            i +
+            '" class="inline-flex min-h-[34px] items-center rounded-lg border border-slate-200 bg-slate-50 hover:border-ink hover:bg-white px-2.5 py-1 text-[11px] font-bold text-ink transition-colors cursor-pointer">Fill ' +
+            escapeHtml(CONFIG.seasonLabels[row.season]) +
+            ' idea</button>' +
+            (canMoveUp
+              ? '<button type="button" data-stop-move-up="' +
+                i +
+                '" aria-label="Move stop up" class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-slate-200 bg-white hover:border-ink text-xs font-bold text-ink cursor-pointer">&uarr;</button>'
+              : '') +
+            (canMoveDown
+              ? '<button type="button" data-stop-move-down="' +
+                i +
+                '" aria-label="Move stop down" class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-slate-200 bg-white hover:border-ink text-xs font-bold text-ink cursor-pointer">&darr;</button>'
+              : '') +
+            (canRemove
+              ? '<button type="button" data-stop-remove="' +
+                i +
+                '" aria-label="Remove stop" class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-brand-dark cursor-pointer">&times;</button>'
+              : '') +
+            '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 gap-3 sm:grid-cols-12">' +
+            '<div class="' +
+            (isCustom ? 'sm:col-span-5' : 'sm:col-span-8') +
+            '">' +
+            '<label for="ib-region-' +
+            i +
+            '" class="block text-xs font-bold text-ink mb-1">Region / Base</label>' +
+            '<select id="ib-region-' +
+            i +
+            '" data-stop-field="regionId" data-stop-idx="' +
+            i +
+            '" class="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-semibold text-ink cursor-pointer">' +
+            regionOptions +
+            '</select>' +
+            '</div>' +
+            (isCustom
+              ? '<div class="sm:col-span-4">' +
+                '<label for="ib-custom-' +
+                i +
+                '" class="block text-xs font-bold text-ink mb-1">Custom City / Area</label>' +
+                '<input id="ib-custom-' +
+                i +
+                '" type="text" data-stop-field="customRegion" data-stop-idx="' +
+                i +
+                '" value="' +
+                escapeHtml(s.customRegion || '') +
+                '" placeholder="e.g. Kanazawa & Takayama" class="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm text-ink" />' +
+                '</div>'
+              : '') +
+            '<div class="' +
+            (isCustom ? 'sm:col-span-3' : 'sm:col-span-4') +
+            '">' +
+            '<label for="ib-months-' +
+            i +
+            '" class="block text-xs font-bold text-ink mb-1">Duration</label>' +
+            '<select id="ib-months-' +
+            i +
+            '" data-stop-field="months" data-stop-idx="' +
+            i +
+            '" class="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-semibold text-ink cursor-pointer">' +
+            monthOptions +
+            '</select>' +
+            '</div>' +
+            '</div>' +
+            '<div>' +
+            '<label for="ib-act-' +
+            i +
+            '" class="block text-xs font-bold text-ink mb-1">Planned Cultural &amp; Travel Activities (Name Specific Places &amp; Seasons)</label>' +
+            '<textarea id="ib-act-' +
+            i +
+            '" rows="3" data-stop-field="activities" data-stop-idx="' +
+            i +
+            '" placeholder="Name real neighborhoods, shrines, hikes, festivals, or workshops..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base sm:text-sm text-ink leading-relaxed">' +
+            escapeHtml(s.activities || '') +
+            '</textarea>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">' +
+            '<div>' +
+            '<label for="ib-acc-' +
+            i +
+            '" class="block text-xs font-bold text-ink mb-1">Indicative Accommodation</label>' +
+            '<input id="ib-acc-' +
+            i +
+            '" type="text" data-stop-field="accommodation" data-stop-idx="' +
+            i +
+            '" value="' +
+            escapeHtml(s.accommodation || '') +
+            '" placeholder="e.g. Sharehouse, guesthouse, seasonal lodge" class="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs text-ink" />' +
+            '</div>' +
+            '<div>' +
+            '<label for="ib-work-' +
+            i +
+            '" class="block text-xs font-bold text-ink mb-1">Optional Incidental Work (80/20 Rule)</label>' +
+            '<input id="ib-work-' +
+            i +
+            '" type="text" data-stop-field="workPlan" data-stop-idx="' +
+            i +
+            '" value="' +
+            escapeHtml(s.workPlan || '') +
+            '" placeholder="Leave blank or describe light part-time shifts" class="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs text-ink" />' +
+            '</div>' +
+            '</div>' +
+            budgetFields +
+            '<div data-stop-warnings="' +
+            i +
+            '">' +
+            renderStopWarningsHtml(row.warnings) +
+            '</div>' +
+            '</article>',
+        );
+      }
+      stopsContainer.innerHTML = htmlParts.join('');
+    }
+
+    function renderPreviewAndChrome(schedule, profile) {
+      // Notice styling
+      if (noticeBox && noticeTitle && noticeBody) {
+        noticeTitle.textContent = profile.noticeTitle;
+        noticeBody.textContent = profile.noticeBody;
+        if (profile.noticeTone === 'non-wh') {
+          noticeBox.className =
+            'rounded-xl border border-amber-300 bg-amber-50 p-4 flex items-start gap-3';
+        } else if (profile.noticeTone === 'france') {
+          noticeBox.className =
+            'rounded-xl border border-sky-200 bg-sky-50/80 p-4 flex items-start gap-3';
+        } else {
+          noticeBox.className =
+            'rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 flex items-start gap-3';
+        }
+      }
+
+      if (countryGuideLink) countryGuideLink.href = profile.guideUrl;
+      if (countryGuideLabel) {
+        countryGuideLabel.textContent = 'Open ' + profile.passportShortName + ' Embassy Checklist';
+      }
+
+      // Month progress pill + bar
+      if (monthPill) {
+        monthPill.textContent = schedule.totalMonths + ' / ' + CONFIG.maxMonths + ' months planned';
+        monthPill.className = schedule.exceedsTwelve
+          ? 'inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 font-mono text-xs font-extrabold text-amber-950 tabular-nums'
+          : 'inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-mono text-xs font-extrabold text-emerald-950 tabular-nums';
+      }
+
+      if (warningPill) {
+        if (schedule.totalWarnings > 0) {
+          warningPill.textContent =
+            schedule.totalWarnings +
+            (schedule.totalWarnings === 1 ? ' wording alert' : ' wording alerts');
+          warningPill.classList.remove('hidden');
+          warningPill.classList.add('inline-flex');
+        } else {
+          warningPill.classList.add('hidden');
+          warningPill.classList.remove('inline-flex');
+        }
+      }
+
+      if (balanceNote) {
+        balanceNote.textContent =
+          schedule.totalMonths +
+          ' / 12 months · ' +
+          schedule.workMonths +
+          'm with optional incidental work · Keep 80% holiday / 20% work';
+      }
+
+      if (progressBar) {
+        var pct = Math.min(100, Math.round((schedule.totalMonths / CONFIG.maxMonths) * 100));
+        progressBar.style.width = pct + '%';
+        progressBar.className = schedule.exceedsTwelve
+          ? 'h-full rounded-full bg-amber-600 transition-all duration-200'
+          : 'h-full rounded-full bg-[#065F46] transition-all duration-200';
+      }
+
+      if (overlimitWarning) {
+        overlimitWarning.classList.toggle('hidden', !schedule.exceedsTwelve);
+      }
+
+      // Global warning summary
+      if (globalWarningBox && globalWarningText) {
+        if (schedule.totalWarnings > 0) {
+          globalWarningText.textContent =
+            schedule.totalWarnings +
+            ' vague or high-risk phrase' +
+            (schedule.totalWarnings === 1 ? '' : 's') +
+            ' detected in Step 2. Review the amber suggestions above before exporting to maximize embassy approval odds.';
+          globalWarningBox.classList.remove('hidden');
+        } else {
+          globalWarningBox.classList.add('hidden');
+        }
+      }
+
+      // Preset active visual state
+      presetBtns.forEach(function (btn) {
+        var active = btn.getAttribute('data-ib-preset') === state.activePreset;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('border-ink', active);
+        btn.classList.toggle('bg-slate-50', active);
+        btn.classList.toggle('border-slate-200', !active);
+        btn.classList.toggle('bg-white', !active);
+      });
+
+      // Print sheet headers
+      if (sheetTitle) sheetTitle.textContent = profile.formTitle;
+      if (sheetSubtitle) sheetSubtitle.textContent = profile.documentSubtitle;
+      if (sheetPassport) sheetPassport.textContent = profile.passportName;
+      if (sheetDuration) {
+        sheetDuration.textContent =
+          schedule.totalMonths + ' month' + (schedule.totalMonths === 1 ? '' : 's');
+      }
+      if (sheetAuthority) sheetAuthority.textContent = 'Mission: ' + profile.authorityName;
+
+      // Toggle budget header columns
+      var budgetHeaders = root.querySelectorAll('thead [data-ib-col-budget]');
+      for (var h = 0; h < budgetHeaders.length; h += 1) {
+        budgetHeaders[h].classList.toggle('hidden', !state.includeBudgetColumns);
+      }
+
+      // Preview table rows
+      if (previewTbody) {
+        previewTbody.innerHTML = schedule.rows
+          .map(function (row) {
+            var budgetTds = state.includeBudgetColumns
+              ? '<td class="font-mono text-xs tabular-nums whitespace-nowrap">' +
+                escapeHtml(row.stop.estimatedCostJpy || '—') +
+                '</td>' +
+                '<td class="font-mono text-xs tabular-nums whitespace-nowrap">' +
+                escapeHtml(row.stop.expectedPayJpy || '0') +
+                '</td>'
+              : '';
+            return (
+              '<tr>' +
+              '<th scope="row" class="font-mono text-xs font-bold text-ink whitespace-nowrap align-top px-4 py-3.5 border-b border-slate-100">' +
+              '<div>' +
+              escapeHtml(row.periodLabel) +
+              '</div>' +
+              '<div class="mt-0.5 text-[11px] font-normal text-slate-500">' +
+              escapeHtml(row.monthRangeLabel + ' · ' + CONFIG.seasonLabels[row.season]) +
+              '</div>' +
+              '</th>' +
+              '<td class="font-bold text-ink">' +
+              escapeHtml(row.regionLabel) +
+              '</td>' +
+              '<td class="text-xs sm:text-[13.5px] leading-relaxed">' +
+              escapeHtml((row.stop.activities || '').trim() || 'Add specific places and cultural activities') +
+              '</td>' +
+              '<td class="text-xs leading-relaxed">' +
+              escapeHtml((row.stop.accommodation || '').trim() || 'Not specified') +
+              '</td>' +
+              '<td class="text-xs leading-relaxed">' +
+              escapeHtml((row.stop.workPlan || '').trim() || 'None (holiday only)') +
+              '</td>' +
+              budgetTds +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+    }
+
+    function renderAll(rebuildStopCards) {
+      var profile = getEmbassyProfile(state.passportSlug);
+      var schedule = computeSchedule(state.stops, state.startMonth);
+      if (rebuildStopCards) {
+        renderStopsList(schedule);
+      } else {
+        // Live update per-stop warning boxes without losing input focus
+        for (var i = 0; i < schedule.rows.length; i += 1) {
+          var row = schedule.rows[i];
+          var warnBox = stopsContainer
+            ? stopsContainer.querySelector('[data-stop-warnings="' + i + '"]')
+            : null;
+          if (warnBox) {
+            warnBox.innerHTML = renderStopWarningsHtml(row.warnings);
+          }
+          var card = stopsContainer
+            ? stopsContainer.querySelector('[data-stop-card="' + i + '"]')
+            : null;
+          if (card) {
+            card.classList.toggle('border-amber-300', row.warnings.length > 0);
+            card.classList.toggle('border-slate-200', row.warnings.length === 0);
+          }
+        }
+      }
+      renderPreviewAndChrome(schedule, profile);
+      persistDraft();
+    }
+
+    if (formEl) {
+      formEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+    }
+
+    function applyPassportChange(slug, broadcast) {
+      if (!passportMap[slug]) return;
+      state.passportSlug = slug;
+      if (passportSelect) passportSelect.value = slug;
+      if (slug === 'france') {
+        state.includeBudgetColumns = true;
+        if (budgetToggle) budgetToggle.checked = true;
+      }
+      if (broadcast) {
+        try {
+          window.localStorage.setItem(PASSPORT_STORAGE_KEY, slug);
+        } catch (_) {}
+        window.dispatchEvent(
+          new CustomEvent('mn:passport-change', {
+            detail: { slug: slug, source: 'itinerary-builder' },
+          }),
+        );
+      }
+      renderAll(true);
+    }
+
+    if (passportSelect) {
+      passportSelect.addEventListener('change', function () {
+        applyPassportChange(passportSelect.value, true);
+      });
+    }
+
+    window.addEventListener('mn:passport-change', function (ev) {
+      var detail = ev && ev.detail ? ev.detail : null;
+      if (!detail || detail.source === 'itinerary-builder') return;
+      if (detail.slug && passportMap[detail.slug]) {
+        applyPassportChange(detail.slug, false);
+      }
+    });
+
+    if (startMonthSelect) {
+      startMonthSelect.addEventListener('change', function () {
+        state.startMonth = startMonthSelect.value;
+        renderAll(true);
+      });
+    }
+
+    if (budgetToggle) {
+      budgetToggle.addEventListener('change', function () {
+        state.includeBudgetColumns = budgetToggle.checked;
+        renderAll(true);
+      });
+    }
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var presetId = btn.getAttribute('data-ib-preset');
+        var preset = presetMap[presetId];
+        if (!preset) return;
+        state.activePreset = presetId;
+        state.stops = cloneStops(preset.stops);
+        renderAll(true);
+        showToast('Loaded preset: ' + preset.label + ' (fully editable).');
+      });
+    });
+
+    if (addStopBtn) {
+      addStopBtn.addEventListener('click', function () {
+        if (state.stops.length >= 12) {
+          showToast('Maximum of 12 stops reached.');
+          return;
+        }
+        var currentSchedule = computeSchedule(state.stops, state.startMonth);
+        var remaining = Math.max(1, CONFIG.maxMonths - currentSchedule.totalMonths);
+        var defaultMonths = Math.min(2, remaining);
+        var nextRegion = regionMap['hiroshima-setouchi'] || CONFIG.regions[0];
+        var nextStartIdx =
+          (parseStartYM(state.startMonth).month - 1 + currentSchedule.totalMonths) % 12;
+        var nextSeason = getSeasonForMonth(nextStartIdx + 1);
+        state.activePreset = '';
+        state.stops.push({
+          id: 'stop-' + Date.now(),
+          regionId: nextRegion.id,
+          customRegion: '',
+          months: defaultMonths,
+          activities: nextRegion.seasonalActivities[nextSeason],
+          accommodation: nextRegion.defaultAccommodation,
+          workPlan: nextRegion.defaultIncidentalWork,
+          estimatedCostJpy: nextRegion.defaultEstimatedCostJpy.toLocaleString('en-US') + '/mo',
+          expectedPayJpy:
+            nextRegion.defaultExpectedPayJpy > 0
+              ? nextRegion.defaultExpectedPayJpy.toLocaleString('en-US') + '/mo'
+              : '0',
+        });
+        renderAll(true);
+      });
+    }
+
+    if (stopsContainer) {
+      stopsContainer.addEventListener('input', function (ev) {
+        var target = ev.target;
+        if (!target || !target.getAttribute) return;
+        var field = target.getAttribute('data-stop-field');
+        var idxStr = target.getAttribute('data-stop-idx');
+        if (!field || idxStr === null) return;
+        var idx = parseInt(idxStr, 10);
+        if (!state.stops[idx]) return;
+        state.activePreset = '';
+        if (field === 'months') {
+          state.stops[idx].months = Math.max(1, Math.min(12, parseInt(target.value, 10) || 1));
+          renderAll(true);
+          return;
+        }
+        state.stops[idx][field] = target.value;
+        renderAll(false);
+      });
+
+      stopsContainer.addEventListener('change', function (ev) {
+        var target = ev.target;
+        if (!target || !target.getAttribute) return;
+        var field = target.getAttribute('data-stop-field');
+        var idxStr = target.getAttribute('data-stop-idx');
+        if (!field || idxStr === null) return;
+        var idx = parseInt(idxStr, 10);
+        if (!state.stops[idx]) return;
+        state.activePreset = '';
+        if (field === 'regionId') {
+          state.stops[idx].regionId = target.value;
+          var reg = regionMap[target.value];
+          if (reg && target.value !== 'custom') {
+            var sched = computeSchedule(state.stops, state.startMonth);
+            var season = sched.rows[idx] ? sched.rows[idx].season : 'spring';
+            state.stops[idx].activities = reg.seasonalActivities[season];
+            state.stops[idx].accommodation = reg.defaultAccommodation;
+            state.stops[idx].workPlan = reg.defaultIncidentalWork;
+            state.stops[idx].estimatedCostJpy =
+              reg.defaultEstimatedCostJpy.toLocaleString('en-US') + '/mo';
+            state.stops[idx].expectedPayJpy =
+              reg.defaultExpectedPayJpy > 0
+                ? reg.defaultExpectedPayJpy.toLocaleString('en-US') + '/mo'
+                : '0';
+          }
+          renderAll(true);
+        } else if (field === 'months') {
+          state.stops[idx].months = Math.max(1, Math.min(12, parseInt(target.value, 10) || 1));
+          renderAll(true);
+        }
+      });
+
+      stopsContainer.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+        if (!btn) return;
+
+        var suggestIdx = btn.getAttribute('data-stop-suggest');
+        if (suggestIdx !== null) {
+          var sIdx = parseInt(suggestIdx, 10);
+          var stop = state.stops[sIdx];
+          if (!stop) return;
+          var reg = regionMap[stop.regionId] || regionMap.tokyo;
+          var sched = computeSchedule(state.stops, state.startMonth);
+          var season = sched.rows[sIdx] ? sched.rows[sIdx].season : 'spring';
+          stop.activities = reg.seasonalActivities[season];
+          stop.accommodation = reg.defaultAccommodation;
+          stop.workPlan = reg.defaultIncidentalWork;
+          renderAll(true);
+          return;
+        }
+
+        var upIdx = btn.getAttribute('data-stop-move-up');
+        if (upIdx !== null) {
+          var u = parseInt(upIdx, 10);
+          if (u > 0) {
+            var tmpUp = state.stops[u - 1];
+            state.stops[u - 1] = state.stops[u];
+            state.stops[u] = tmpUp;
+            state.activePreset = '';
+            renderAll(true);
+          }
+          return;
+        }
+
+        var downIdx = btn.getAttribute('data-stop-move-down');
+        if (downIdx !== null) {
+          var d = parseInt(downIdx, 10);
+          if (d >= 0 && d < state.stops.length - 1) {
+            var tmpDn = state.stops[d + 1];
+            state.stops[d + 1] = state.stops[d];
+            state.stops[d] = tmpDn;
+            state.activePreset = '';
+            renderAll(true);
+          }
+          return;
+        }
+
+        var remIdx = btn.getAttribute('data-stop-remove');
+        if (remIdx !== null) {
+          var r = parseInt(remIdx, 10);
+          if (state.stops.length > 1 && state.stops[r]) {
+            state.stops.splice(r, 1);
+            state.activePreset = '';
+            renderAll(true);
+          }
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var profile = getEmbassyProfile(state.passportSlug);
+        var schedule = computeSchedule(state.stops, state.startMonth);
+        var plain = buildPlainText(schedule, profile, state.includeBudgetColumns);
+
+        function onCopied() {
+          if (copyLabel) copyLabel.textContent = 'Copied plain text';
+          showToast('Plain text itinerary copied — paste into your embassy PDF or Word form.');
+          window.setTimeout(function () {
+            if (copyLabel) copyLabel.textContent = 'Copy as plain text';
+          }, 2400);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(plain).then(onCopied).catch(function () {
+            fallbackCopy(plain, onCopied);
+          });
+        } else {
+          fallbackCopy(plain, onCopied);
+        }
+      });
+    }
+
+    function fallbackCopy(text, cb) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        cb();
+      } catch (_) {
+        showToast('Could not access clipboard automatically. Use Save / Print as PDF instead.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        state.activePreset = 'classic-4-season';
+        state.stops = cloneStops(presetMap['classic-4-season'].stops);
+        state.includeBudgetColumns = state.passportSlug === 'france';
+        if (budgetToggle) budgetToggle.checked = state.includeBudgetColumns;
+        try {
+          window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+        } catch (_) {}
+        renderAll(true);
+        showToast('Itinerary reset to Classic 4-Season Loop.');
+      });
+    }
+
+    renderAll(true);
+  })();
+</script>

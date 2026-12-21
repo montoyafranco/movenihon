@@ -16,7 +16,8 @@ const passports = passportsData as PassportRecord[];
 const navLinks = [
   { href: '/countries', label: 'Countries', matchPrefixes: ['/countries', '/move-from'] },
   { href: '/visa-checker', label: 'Visa Checker', matchPrefixes: ['/visa-checker'] },
-  { href: '/tokyo-budget-calculator', label: '2027 Budget', matchPrefixes: ['/tokyo-budget-calculator'] },
+  { href: '/itinerary-builder', label: 'Itinerary', matchPrefixes: ['/itinerary-builder'] },
+  { href: '/tokyo-budget-calculator', label: 'Budget', matchPrefixes: ['/tokyo-budget-calculator'] },
   { href: '/guides', label: 'Guides', matchPrefixes: ['/guides'] },
   { href: '/about', label: 'About', matchPrefixes: ['/about'] },
 ];
@@ -46,15 +47,15 @@ const passportMeta = passports.map((p) => ({
       </span>
     </a>
 
-    <div class="flex min-w-0 items-center gap-2 md:gap-3 lg:gap-3 xl:gap-5">
-      <nav aria-label="Primary navigation" class="hidden items-center gap-3.5 lg:gap-4 xl:gap-5 md:flex">
+    <div class="flex min-w-0 items-center gap-2 md:gap-2.5 lg:gap-3 xl:gap-5">
+      <nav aria-label="Primary navigation" class="hidden items-center gap-3 lg:gap-3.5 xl:gap-5 md:flex">
         {navLinks.map((item) => {
           const active = isLinkActive(item.matchPrefixes);
           return (
             <a
               href={item.href}
               aria-current={active ? 'page' : undefined}
-              class={`whitespace-nowrap text-[13.5px] xl:text-sm font-semibold transition-colors ${
+              class={`whitespace-nowrap text-[13px] xl:text-sm font-semibold transition-colors ${
                 active ? 'text-brand-dark underline underline-offset-4' : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -155,6 +156,13 @@ const passportMeta = passports.map((p) => ({
                 {routePassport ? `Open ${routePassport.shortName} 2027 Guide →` : 'Open Guide →'}
               </a>
               <a
+                data-nav-passport-itinerary
+                href={routePassport ? `/itinerary-builder?country=${routePassport.slug}` : '/itinerary-builder'}
+                class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-ink no-underline transition-colors hover:bg-slate-50"
+              >
+                {routePassport ? `${routePassport.shortName} Itinerary Draft →` : 'Build Itinerary →'}
+              </a>
+              <a
                 data-nav-passport-calc
                 href={
                   routePassport
@@ -245,6 +253,7 @@ const passportMeta = passports.map((p) => ({
     const promptEl = panel?.querySelector<HTMLElement>('[data-nav-passport-prompt]') ?? null;
     const actionsEl = panel?.querySelector<HTMLElement>('[data-nav-passport-actions]') ?? null;
     const guideLink = panel?.querySelector<HTMLAnchorElement>('[data-nav-passport-guide]') ?? null;
+    const itineraryLink = panel?.querySelector<HTMLAnchorElement>('[data-nav-passport-itinerary]') ?? null;
     const calcLink = panel?.querySelector<HTMLAnchorElement>('[data-nav-passport-calc]') ?? null;
     const optionBtns = panel?.querySelectorAll<HTMLButtonElement>('[data-nav-passport-option]') ?? [];
     const metaEl = document.querySelector<HTMLScriptElement>('script[data-nav-passports-json]');
@@ -326,6 +335,10 @@ const passportMeta = passports.map((p) => ({
       if (guideLink) {
         guideLink.href = `/move-from/${entry.slug}`;
         guideLink.textContent = `Open ${entry.shortName} 2027 Guide →`;
+      }
+      if (itineraryLink) {
+        itineraryLink.href = `/itinerary-builder?country=${entry.slug}`;
+        itineraryLink.textContent = `${entry.shortName} Itinerary Draft →`;
       }
       if (calcLink) {
         calcLink.href = `/tokyo-budget-calculator?country=${entry.slug}&currency=${entry.currency}`;
