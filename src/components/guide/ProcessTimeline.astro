@@ -33,7 +33,7 @@ const pillClasses = {
 };
 ---
 
-<section id={id} data-guide-section class:list={['py-9 sm:py-11 border-t border-slate-200/80', className]}>
+<section id={id} data-guide-section class:list={['min-w-0 max-w-full py-9 sm:py-11 border-t border-slate-200/80', className]}>
   <div class="mb-6">
     <span class="eyebrow-label text-brand-dark block mb-1.5">{eyebrow}</span>
     <h2 class="font-display text-[clamp(1.45rem,2.3vw,1.9rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.18] mb-2">
@@ -47,7 +47,7 @@ const pillClasses = {
   </div>
 
   <!-- Desktop & Tablet: Clean 2x3 / 3x2 grid -->
-  <ol class="hidden sm:grid sm:grid-cols-2 gap-4 list-none p-0 m-0" data-toc-ignore>
+  <ol class="hidden sm:grid sm:grid-cols-2 gap-4 list-none p-0 m-0 min-w-0" data-toc-ignore>
     {steps.map((step) => (
       <li class="rounded-2xl bg-white border border-slate-200/90 p-5 flex flex-col justify-between min-w-0">
         <div class="min-w-0">

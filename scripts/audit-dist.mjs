@@ -356,7 +356,7 @@ for (const relHtml of htmlFiles) {
     assert(!hasNoIndex, `${relHtml}: unexpected noindex meta tag in production build`);
   }
 
-  // JSON-LD parse check
+  // JSON-LD parse check (supports unified @graph and standalone blocks)
   const ldMatches = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   if (!is404) {
     assert(ldMatches.length > 0, `${relHtml}: expected at least one JSON-LD block`);
@@ -364,7 +364,12 @@ for (const relHtml of htmlFiles) {
   const parsedSchemas = [];
   for (const m of ldMatches) {
     try {
-      parsedSchemas.push(JSON.parse(m[1]));
+      const parsed = JSON.parse(m[1]);
+      if (parsed && Array.isArray(parsed['@graph'])) {
+        parsedSchemas.push(...parsed['@graph']);
+      } else {
+        parsedSchemas.push(parsed);
+      }
     } catch (err) {
       throw new Error(`${relHtml}: invalid JSON-LD (${err.message})`);
     }

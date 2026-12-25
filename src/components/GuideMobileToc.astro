@@ -33,9 +33,13 @@ const firstLabel = visibleItems[0]?.label ?? 'Contents';
     <span class="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
       <span
         data-mobile-toc-counter
-        class="shrink-0 rounded-full bg-rose-50 border border-rose-200/70 px-2 py-0.5 font-mono text-[10.5px] font-bold text-brand-dark tabular-nums"
+        aria-hidden={visibleItems.length === 0 ? 'true' : undefined}
+        class:list={[
+          'shrink-0 rounded-full bg-rose-50 border border-rose-200/70 px-2 py-0.5 font-mono text-[10.5px] font-bold text-brand-dark tabular-nums',
+          visibleItems.length === 0 ? 'hidden' : '',
+        ]}
       >
-        1/{visibleItems.length}
+        {visibleItems.length > 0 ? `1/${visibleItems.length}` : ''}
       </span>
       <span data-mobile-toc-current class="min-w-0 truncate font-semibold text-ink">
         {firstLabel}

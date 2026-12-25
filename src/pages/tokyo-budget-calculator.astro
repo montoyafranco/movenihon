@@ -20,6 +20,17 @@ const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
     { name: 'Home', path: '/' },
     { name: 'Tokyo Budget Calculator', path: '/tokyo-budget-calculator' },
   ]}
+  extraJsonLd={[
+    {
+      '@type': 'WebApplication',
+      name: 'MoveNihon 2027 Tokyo Budget & 28h Income Calculator',
+      url: 'https://movenihon.com/tokyo-budget-calculator',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Any',
+      inLanguage: 'en',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ]}
 >
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
     <div class="max-w-3xl">

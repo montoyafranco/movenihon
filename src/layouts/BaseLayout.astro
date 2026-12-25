@@ -65,56 +65,75 @@ const resolvedBreadcrumbs: BreadcrumbItem[] =
           },
         ];
 
-const jsonLdBlocks: Record<string, unknown>[] = [];
+const headlineText = title.replace(/\s*\|\s*MoveNihon.*$/i, '').trim();
+const jsonLdGraph: Record<string, unknown>[] = [];
 
-if (cleanPath === '/') {
-  jsonLdBlocks.push({
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'MoveNihon',
-    url: siteUrl,
-    email: 'hello@movenihon.com',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Tokyo',
-      addressCountry: 'JP',
+if (!noindex && cleanPath !== '/404') {
+  jsonLdGraph.push(
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'MoveNihon',
+      url: siteUrl,
+      email: 'hello@movenihon.com',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Tokyo',
+        addressCountry: 'JP',
+      },
     },
-  });
-  jsonLdBlocks.push({
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'MoveNihon',
-    url: siteUrl,
-    inLanguage: 'en',
-  });
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/about#editorial-team`,
+      name: 'MoveNihon Editorial Team',
+      url: `${siteUrl}/about`,
+      parentOrganization: {
+        '@id': `${siteUrl}/#organization`,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'MoveNihon',
+      url: siteUrl,
+      inLanguage: 'en',
+      publisher: {
+        '@id': `${siteUrl}/#organization`,
+      },
+    },
+  );
 }
 
 if (isGuide) {
-  jsonLdBlocks.push({
-    '@context': 'https://schema.org',
+  jsonLdGraph.push({
     '@type': 'Article',
-    headline: title,
+    '@id': `${canonicalUrl}#article`,
+    headline: headlineText,
     description,
+    image: [ogImageUrl],
     datePublished: publishedAt,
     dateModified: modifiedAt,
     inLanguage: 'en',
     author: {
-      '@type': 'Organization',
-      name: 'MoveNihon Editorial Team',
+      '@id': `${siteUrl}/about#editorial-team`,
     },
     publisher: {
-      '@type': 'Organization',
-      name: 'MoveNihon',
-      url: siteUrl,
+      '@id': `${siteUrl}/#organization`,
     },
-    mainEntityOfPage: canonicalUrl,
+    isPartOf: {
+      '@id': `${siteUrl}/#website`,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
   });
 }
 
 if (!shouldNoIndex && cleanPath !== '/' && resolvedBreadcrumbs.length > 0) {
-  jsonLdBlocks.push({
-    '@context': 'https://schema.org',
+  jsonLdGraph.push({
     '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
     itemListElement: resolvedBreadcrumbs.map((crumb, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
@@ -126,9 +145,24 @@ if (!shouldNoIndex && cleanPath !== '/' && resolvedBreadcrumbs.length > 0) {
 
 for (const customBlock of extraJsonLd) {
   if (customBlock && typeof customBlock === 'object') {
-    jsonLdBlocks.push(customBlock);
+    const { '@context': _ctx, ...rest } = customBlock;
+    if (rest['@type'] === 'FAQPage' && !rest['@id']) {
+      rest['@id'] = `${canonicalUrl}#faq`;
+    }
+    jsonLdGraph.push(rest);
   }
 }
+
+const jsonLdDocument =
+  jsonLdGraph.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': jsonLdGraph,
+      }
+    : null;
+
+const serializeJsonLd = (data: Record<string, unknown>) =>
+  JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -170,9 +204,9 @@ for (const customBlock of extraJsonLd) {
       rel="stylesheet"
     />
 
-    {jsonLdBlocks.map((block) => (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
-    ))}
+    {jsonLdDocument && (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(jsonLdDocument)} />
+    )}
 
     <script
       is:inline
@@ -225,8 +259,14 @@ for (const customBlock of extraJsonLd) {
     </script>
   </head>
   <body class:list={[isGuide ? 'bg-white' : 'bg-surface', 'text-ink antialiased selection:bg-brand/15 selection:text-brand-dark']}>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-ink focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
     <Navbar currentPath={cleanPath} />
-    <main class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
     <Footer />

@@ -75,6 +75,8 @@ export function initGuideWayfinding(): void {
     ),
   );
   const sidebarAside = document.querySelector<HTMLElement>('[data-sidebar-toc-aside]');
+  const sidebarScrollEl =
+    document.querySelector<HTMLElement>('[data-sidebar-toc-scroll]') || sidebarAside;
   const sidebarLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('[data-sidebar-toc-link]'),
   );
@@ -102,13 +104,13 @@ export function initGuideWayfinding(): void {
     });
   });
 
-  if (sidebarAside) {
+  if (sidebarScrollEl) {
     const markManualTocInput = (): void => {
       lastManualTocInput = Date.now();
     };
-    sidebarAside.addEventListener('wheel', markManualTocInput, { passive: true });
-    sidebarAside.addEventListener('touchstart', markManualTocInput, { passive: true });
-    sidebarAside.addEventListener('pointerdown', markManualTocInput, { passive: true });
+    sidebarScrollEl.addEventListener('wheel', markManualTocInput, { passive: true });
+    sidebarScrollEl.addEventListener('touchstart', markManualTocInput, { passive: true });
+    sidebarScrollEl.addEventListener('pointerdown', markManualTocInput, { passive: true });
   }
 
   const render = (options: { isInitial?: boolean; forceTocCheck?: boolean } = {}): void => {
@@ -200,7 +202,7 @@ export function initGuideWayfinding(): void {
     if (isDesktop && (changed || forceTocCheck || isInitial)) {
       const manualRecent = !isInitial && Date.now() - lastManualTocInput < MANUAL_TOC_COOLDOWN_MS;
       if (!manualRecent) {
-        keepLinkVisibleInAside(sidebarAside, activeSidebarLink, isInitial);
+        keepLinkVisibleInAside(sidebarScrollEl, activeSidebarLink, isInitial);
       }
     }
   };

@@ -48,7 +48,18 @@ const faqItems: FaqItem[] = [
     { name: 'Home', path: '/' },
     { name: 'Itinerary Builder', path: '/itinerary-builder' },
   ]}
-  extraJsonLd={[buildFaqJsonLd(faqItems)]}
+  extraJsonLd={[
+    buildFaqJsonLd(faqItems),
+    {
+      '@type': 'WebApplication',
+      name: 'MoveNihon Japan Working Holiday Itinerary Builder',
+      url: 'https://movenihon.com/itinerary-builder',
+      applicationCategory: 'TravelApplication',
+      operatingSystem: 'Any',
+      inLanguage: 'en',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ]}
 >
   <div class="no-print">
     <GuideHero

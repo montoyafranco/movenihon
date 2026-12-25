@@ -38,7 +38,7 @@ const calcLabel = countryCurrency
   data-sidebar-toc-aside
   data-toc-depth={tocDepth}
   aria-label="Guide table of contents and tools"
-  class="hidden lg:block lg:sticky lg:top-[88px] lg:self-start max-h-[calc(100vh-110px)] overflow-y-auto pr-1 min-w-0 space-y-6 pb-6"
+  class="hidden lg:block lg:sticky lg:top-[88px] lg:self-start min-w-0 space-y-5 pb-6"
 >
   <div class="min-w-0">
     <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -46,9 +46,13 @@ const calcLabel = countryCurrency
       <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold tabular-nums shrink-0">
         <span
           data-sidebar-toc-counter
-          class="rounded-full bg-slate-100 px-2 py-0.5 text-ink"
+          aria-hidden={visibleItems.length === 0 ? 'true' : undefined}
+          class:list={[
+            'rounded-full bg-slate-100 px-2 py-0.5 text-ink',
+            visibleItems.length === 0 ? 'hidden' : '',
+          ]}
         >
-          1/{visibleItems.length}
+          {visibleItems.length > 0 ? `1/${visibleItems.length}` : ''}
         </span>
         <span data-sidebar-toc-pct class="text-money-dark">0%</span>
       </div>
@@ -61,7 +65,11 @@ const calcLabel = countryCurrency
       ></div>
     </div>
 
-    <nav aria-label="Desktop table of contents">
+    <nav
+      aria-label="Desktop table of contents"
+      data-sidebar-toc-scroll
+      class="max-h-[46vh] overflow-y-auto overscroll-contain toc-scroll pr-1"
+    >
       <ol class="relative list-none p-0 m-0 border-l-2 border-slate-200 space-y-0.5 text-[13px]">
         {visibleItems.map((item, idx) => (
           <li class="-ml-[2px]">
