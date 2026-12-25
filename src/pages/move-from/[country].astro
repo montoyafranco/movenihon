@@ -17,6 +17,7 @@ import DocumentStepCard from '../../components/guide/DocumentStepCard.astro';
 import DoDontMatrix from '../../components/guide/DoDontMatrix.astro';
 import EmbassyInfoCard from '../../components/guide/EmbassyInfoCard.astro';
 import CrossLinkBanner from '../../components/guide/CrossLinkBanner.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
 import Callout from '../../components/guide/Callout.astro';
@@ -249,11 +250,15 @@ const tocItems = [
   { id: 'street-traps', label: 'Do / Avoid & Street Traps' },
   { id: 'faq', label: `${passport.shortName} FAQ` },
 ];
+const answerFirstTitle = `Move to Japan from ${passport.shortName} (2027) | MoveNihon`;
+const answerFirstDesc = isWh
+  ? `2027 Japan relocation playbook for ${passport.shortName}: Working Holiday quota, fees, and repeat rules, embassy steps, real ${passport.currency} Tokyo budget, and FAQs.`
+  : `2027 Japan relocation playbook for ${passport.shortName}: Student 28h cap and Digital Nomad visa, embassy steps, real ${passport.currency} Tokyo budget, and FAQs.`;
 ---
 
 <BaseLayout
-  title={`Move to Japan from ${passport.name} (2027 Bible Guide) | MoveNihon`}
-  description={`Complete 2027 Japan relocation playbook for ${passport.name} citizens: official visa rules, 4-phase How to Apply guide, ${passport.application_channel.authority_name}, required documents, real ${passport.currency} budget, and ${faqItems.length} FAQs.`}
+  title={answerFirstTitle}
+  description={answerFirstDesc}
   isGuide={true}
   publishedAt="2026-12-15"
   modifiedAt={passport.last_verified}
@@ -300,6 +305,30 @@ const tocItems = [
   <div class="guide-layout mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <div class="grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_248px] xl:grid-cols-[minmax(0,1fr)_272px]">
       <article class="min-w-0">
+        <AnswerFirstBox label={`Direct Answer · ${passport.shortName} to Japan (2027)`}>
+          <p>
+            {isWh ? (
+              <>
+                <strong>{passport.name}</strong> citizens aged <strong>{passport.working_holiday.age_range ?? '18–30'}</strong> ordinarily residing in {passport.shortName} can move to Japan in 2027 on a <strong>Working Holiday visa</strong> ({passport.wh_highlights.quota_display}, {passport.wh_highlights.stay_display.replace(/^WH\s*·\s*/i, '')}, {passport.wh_highlights.repeat_possible ? 'repeat stay allowed under treaty rules' : 'once in a lifetime'}).
+              </>
+            ) : (
+              <>
+                <strong>{passport.name}</strong> has no Japan Working Holiday treaty, so the primary 2027 relocation paths are the <strong>Student Visa</strong> (up to 2 years via language school, capped at <strong>28h/week</strong> part-time work) or the 6-month <strong>Digital Nomad Visa</strong> (¥10,000,000+/year overseas income).
+              </>
+            )}{' '}
+            {isWh ? (
+              passport.working_holiday.proof_of_funds_local !== null ? (
+                <>Official proof of funds is <strong>{fundsDisplay}</strong> (bank liquidity you keep, never an expense), while a realistic 2-month Tokyo sharehouse landing budget totals about <strong>{formatCurrency(budget2Mo.outOfPocketTotalLocal, passport.currency, symbols)}</strong> ({formatCurrency(budget2Mo.outOfPocketTotalJpy, 'JPY', symbols)}).</>
+              ) : (
+                <>Confirm the exact minimum proof-of-funds balance directly with the mission, and budget roughly <strong>{formatCurrency(budget2Mo.outOfPocketTotalLocal, passport.currency, symbols)}</strong> ({formatCurrency(budget2Mo.outOfPocketTotalJpy, 'JPY', symbols)}) for realistic 2-month Tokyo landing spend.</>
+              )
+            ) : (
+              <>Expect <strong>¥1.5M–¥2.0M+</strong> in COE liquidity proof alongside roughly <strong>{formatCurrency(budget2Mo.outOfPocketTotalLocal, passport.currency, symbols)}</strong> ({formatCurrency(budget2Mo.outOfPocketTotalJpy, 'JPY', symbols)}) in 2-month Tokyo landing cash before tuition.</>
+            )}{' '}
+            Applications go through <strong>{passport.application_channel.authority_name}</strong>; check your edge cases in the <a href="/visa-checker">5-question visa checker</a> or price out living costs in the <a href={`/tokyo-budget-calculator?country=${passport.slug}&currency=${passport.currency}`}>{passport.currency} budget calculator</a>.
+          </p>
+        </AnswerFirstBox>
+
         <!-- 2x2 KPI Strip inside main column -->
         <KpiBentoStrip
           eyebrow={`${passport.shortName} → Japan · Quick Facts`}

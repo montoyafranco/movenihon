@@ -26,6 +26,8 @@ export interface GuideMeta {
   slug: string;
   title: string;
   shortTitle: string;
+  seoTitle: string;
+  seoDescription: string;
   category: GuideCategory;
   readTime: string;
   summary: string;
@@ -44,6 +46,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'tokyo-cost-of-living-2027',
     title: 'Real 2027 Tokyo Cost of Living: Ward Rents, Tax Spikes & Honest Tiers',
     shortTitle: '2027 Tokyo Cost of Living',
+    seoTitle: '2027 Tokyo Cost of Living: Real Tiers',
+    seoDescription:
+      'See real 2027 Tokyo monthly costs across Budget, Balanced, and 1K tiers, including outer-ward sharehouse rents, Year-2 Juminzei, and 28h work math.',
     category: 'Money & Budgeting',
     readTime: '7 min read',
     summary:
@@ -60,6 +65,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'japan-language-schools-without-agency-bias',
     title: 'Japanese Language Schools & Student Visa Without Agency Bias (2027)',
     shortTitle: 'Language Schools Without Bias',
+    seoTitle: 'Japan Language Schools: Real 2027 Costs',
+    seoDescription:
+      'Compare direct applications vs. commission-paid agencies, 2027 Tokyo tuition (¥460k-¥850k), COE deadlines, and the strict 28h/week Student work cap.',
     category: 'Visas & Schools',
     readTime: '8 min read',
     summary:
@@ -76,6 +84,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'tokyo-sharehouses-vs-apartments',
     title: 'Tokyo Sharehouses vs. Apartments: Avoiding the 5x Move-In Trap',
     shortTitle: 'Sharehouses vs. Apartments',
+    seoTitle: 'Tokyo Sharehouses vs. Apartments (2027)',
+    seoDescription:
+      'Skip 4-6x apartment move-in fees and guarantors. Compare Tokyo sharehouses (GG House, Oakhouse, Sakura House), Juminhyo rules, and UR Housing.',
     category: 'Housing',
     readTime: '7 min read',
     summary:
@@ -94,6 +105,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'japan-sim-esim-phone-number',
     title: 'Japanese Phone Number (070/080/090) vs. Travel eSIM for Residents',
     shortTitle: 'Japan Phone Number vs. eSIM',
+    seoTitle: 'Japan Phone Number vs. Travel eSIM (2027)',
+    seoDescription:
+      'Learn why tourist data eSIMs break down in Week 1 for banks and jobs, and compare 070/080/090 arrival voice SIMs against domestic MVNO plans.',
     category: 'Day-1 Logistics',
     readTime: '6 min read',
     summary:
@@ -110,6 +124,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'banking-wise-money-japan',
     title: 'Money, Wise & Opening a Japanese Bank Account (2027 Sequence)',
     shortTitle: 'Banking & Wise in Japan',
+    seoTitle: 'Japan Bank Account and Wise Setup (2027)',
+    seoDescription:
+      'Follow the strict Day 1-14 sequence to open Japan Post Bank (Yucho), navigate the 6-month megabank rule, and fund tuition via Wise at low FX.',
     category: 'Money & Budgeting',
     readTime: '7 min read',
     summary:
@@ -126,6 +143,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'japan-health-travel-insurance',
     title: 'Japan Health Insurance (NHI) vs. Travel Medical Coverage (2027)',
     shortTitle: 'Japan Health & Travel Insurance',
+    seoTitle: 'Japan Health Insurance (NHI) Guide 2027',
+    seoDescription:
+      'Understand mandatory 70% Japanese National Health Insurance (NHI), low Year-1 Keigen premiums, medicine customs rules, and travel gap coverage.',
     category: 'Day-1 Logistics',
     readTime: '6 min read',
     summary:
@@ -142,6 +162,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'first-14-days-in-japan',
     title: 'Your First 14 Days in Japan: Airport Zairyu Card to Yucho Bank Account',
     shortTitle: 'First 14 Days in Japan',
+    seoTitle: 'First 14 Days in Japan: Admin Sequence',
+    seoDescription:
+      'Follow the exact Day 0-14 order: Visit Japan Web QR, Zairyu Card, 070/080/090 phone, City Hall (NHI 70%, Pension Menjo), and Yucho Bank.',
     category: 'Day-1 Logistics',
     readTime: '10 min read',
     summary:
@@ -159,6 +182,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'working-in-japan-2027-wh-vs-student',
     title: 'Working in Japan 2027: Working Holiday vs. Student Visa 28h Cap & Taxes',
     shortTitle: 'Working in Japan (WH vs Student)',
+    seoTitle: 'Working in Japan: WH vs. Student 28h Cap',
+    seoDescription:
+      'Compare Working Holiday vs. Student Visa 28h/week rules, 2027 Tokyo hourly wages (¥1,280+ min), no-N2 jobs, 20.42% withholding, and Juminzei.',
     category: 'Work & Taxes',
     readTime: '8 min read',
     summary:
@@ -177,6 +203,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'transit-daily-life-and-leaving-japan',
     title: 'Transit, Daily Life & Leaving Japan Cleanly (2027 Checklist)',
     shortTitle: 'Transit, Daily Life & Leaving',
+    seoTitle: 'Tokyo Transit and Leaving Japan Cleanly',
+    seoDescription:
+      'Master Suica commuter passes, mandatory Tokyo bike liability insurance, ward moves, Tenshutsu-todoke exit steps, and pension lump-sum refunds.',
     category: 'Living & Leaving',
     readTime: '8 min read',
     summary:
@@ -193,6 +222,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'uber-eats-japan-2027',
     title: 'Uber Eats Japan 2027: Week-1 Approval, Yucho Katakana & Street Strategy',
     shortTitle: 'Uber Eats Japan 2027',
+    seoTitle: 'Uber Eats Japan 2027: Week-1 WH Setup',
+    seoDescription:
+      'Complete Week-1 Uber Eats Japan setup on Working Holiday: Zairyu back stamp, Yucho Furikomi, Partner Center visit, e-bike, and Quest math.',
     category: 'Work & Taxes',
     readTime: '9 min read',
     summary:
@@ -211,6 +243,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'japan-taxes-juminzei-pension',
     title: 'Japan Taxes, 20.42% Withholding, Juminzei & Pension Guide (2027)',
     shortTitle: 'Taxes, Juminzei & Pension',
+    seoTitle: 'Japan Taxes, Juminzei, Pension (2027)',
+    seoDescription:
+      "Decode Japan's 20.42% non-resident withholding, Kakutei Shinkoku for delivery riders, Year-2 Juminzei math, Pension Menjo, and lump-sum refunds.",
     category: 'Work & Taxes',
     readTime: '9 min read',
     summary:
@@ -227,6 +262,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'cheap-living-tokyo-street-hacks',
     title: 'Cheap Living in Tokyo 2027: Waribiki, Saizeriya, Utahiroba & Budget Wards',
     shortTitle: 'Cheap Living Tokyo Hacks',
+    seoTitle: 'Cheap Living in Tokyo: 2027 Street Hacks',
+    seoDescription:
+      'Cut daily Tokyo spend with post-19:30 waribiki stickers, Gyomu Super, OK Store, Saizeriya combos, Utahiroba karaoke, and affordable outer wards.',
     category: 'Living & Leaving',
     readTime: '8 min read',
     summary:
@@ -243,6 +281,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'tax-free-shopping-japan-2027',
     title: 'Japan Tax-Free Shopping Reform (2026–2027): Airport Refunds & Resident Tips',
     shortTitle: 'Tax-Free Shopping 2027',
+    seoTitle: 'Japan Tax-Free Reform 2026-2027 Guide',
+    seoDescription:
+      'Why Zairyu Card residents do not qualify for Tax-Free shopping, how the Nov 2026 airport refund system works, and top resident point cards.',
     category: 'Living & Leaving',
     readTime: '6 min read',
     summary:
@@ -259,6 +300,9 @@ export const GUIDES: GuideMeta[] = [
     slug: 'best-cities-japan-working-holiday-2027',
     title: 'Best Cities for Japan Working Holiday 2027: Tokyo Outer Wards, Osaka, Fukuoka & Sapporo',
     shortTitle: 'Best Cities Japan WH 2027',
+    seoTitle: 'Best Cities for Japan WH 2027 Compared',
+    seoDescription:
+      'Compare Tokyo outer wards, Osaka, Fukuoka, and Sapporo for 2027 Working Holiday: real sharehouse rents, hourly wages, seasons, and job access.',
     category: 'Housing',
     readTime: '8 min read',
     summary:

@@ -16,6 +16,7 @@ import Callout from '../../components/guide/Callout.astro';
 import ProcessTimeline, { type TimelineStep } from '../../components/guide/ProcessTimeline.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -110,8 +111,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -142,6 +143,12 @@ const faqs: FaqItem[] = [
           badgeLabel="Priority Admin Sequence · 2027"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · First 14 Days in Japan Admin Order">
+          <p>
+            Complete your first 14 days in Japan in strict domino order: (0) land with your Visit Japan Web QR and collect your <strong>Zairyu Card</strong> (plus the 28h work stamp if on a Student Visa), (1) move into a registerable fixed address and get a <strong>070/080/090 voice SIM</strong>, (2) finish City Hall in one morning (<em>Tennyu-todoke</em>, <strong>NHI 70% Keigen</strong>, and <strong>Pension Zengaku Menjo</strong>), then (3) open <strong>Japan Post Bank (Yucho)</strong>. Municipal filings cost ¥0 (~¥300 per <em>Juminhyo</em> copy).
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="Legal Deadline"
@@ -201,7 +208,7 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <p>
-            Before leaving arrivals, withdraw roughly <strong><span data-jpy="35000">¥35,000</span>–<span data-jpy="50000">¥50,000</span></strong> in yen cash at a Seven Bank ATM inside the terminal. Even with Mobile Suica active, municipal certificates, coin laundromats, and konbini bill slips still require cash.
+            Before leaving arrivals, withdraw roughly <strong><span data-jpy="35000">¥35,000</span>–<span data-jpy="50000">¥50,000</span></strong> in yen cash at a Seven Bank ATM inside the terminal. Even with Mobile Suica active, municipal certificates, coin laundromats, and konbini bill slips still require cash. Double-check your full landing runway in the <a href="/tokyo-budget-calculator">Tokyo Budget Calculator</a> before boarding.
           </p>
 
           <h3>Step 1 · Fixed Address &amp; Solving the Phone Number Dilemma (Days 1–3)</h3>

@@ -14,6 +14,7 @@ import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -60,8 +61,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -93,6 +94,12 @@ const faqs: FaqItem[] = [
           hideBreadcrumb={true}
         />
 
+        <AnswerFirstBox label="Direct Answer · Japan Health Insurance (NHI) vs. Travel Medical">
+          <p>
+            Every Working Holiday or Student Visa resident staying over 3 months must enroll in municipal <strong>National Health Insurance (NHI)</strong> at City Hall—private travel insurance never waives it. NHI pays <strong>70%</strong> of clinic, dental, and prescription bills; declaring ¥0 prior-year Japan income applies the <strong>70% Keigen reduction</strong>, dropping Year-1 premiums to roughly <strong>¥1,800–¥2,500/month</strong>. Keep travel medical coverage for flights, repatriation, and the landing gap (or the mandatory ¥10,000,000+ Digital Nomad requirement).
+          </p>
+        </AnswerFirstBox>
+
         <QuickSummaryCard
           metricLabel="NHI Copay Split"
           metricValue="70% Gov / 30% You"
@@ -111,7 +118,7 @@ const faqs: FaqItem[] = [
 
           <h2 id="nhi-mandatory">1. National Health Insurance (NHI): Mandatory for &gt;3 Months</h2>
           <p>
-            When you enter Japan on a Working Holiday or Student Visa, you receive a Residence Card and must register your address at your municipal ward office within 14 days. During that same visit, the ward clerk enrolls you in <strong>National Health Insurance (<em>Kokumin Kenko Hoken</em>)</strong> unless a full-time Japanese employer enrolls you in company insurance (<em>Shakai Hoken</em>).
+            When you enter Japan on a Working Holiday or Student Visa, you receive a Residence Card and must register your address at your municipal ward office within 14 days (see the full <a href="/guides/first-14-days-in-japan">City Hall combo checklist</a> and confirm <a href="/guides/tokyo-sharehouses-vs-apartments">sharehouse Juminhyo eligibility</a> first). During that same visit, the ward clerk enrolls you in <strong>National Health Insurance (<em>Kokumin Kenko Hoken</em>)</strong> unless a full-time Japanese employer enrolls you in company insurance (<em>Shakai Hoken</em>).
           </p>
 
           <CalloutBox type="official" title="Official Legal Rule — Private Travel Cover Cannot Opt You Out of NHI">
@@ -130,7 +137,7 @@ const faqs: FaqItem[] = [
           </p>
           <ul>
             <li><strong>Year 1 (Prior-year Japan income = ¥0):</strong> File a <strong>Shotoku Shinkoku / Juminzei Shinkoku</strong> declaring ¥0 prior-year Japan income on the day you register at City Hall. With 70% <em>Keigen</em> applied, Year-1 bills typically drop to roughly <strong><span data-jpy="1800">¥1,800</span>–<span data-jpy="2500">¥2,500</span>/month</strong> (MoveNihon still budgets conservatively in Year-1 runway plans). If an unreduced ¥4,500–¥5,000+ booklet arrives, bring it back to City Hall to file the ¥0 declaration and request reissued slips.</li>
-            <li><strong>Year 2 (Starting June after Year-1 earnings):</strong> Once you earn wages in Japan, your June assessment reflects that income. Working 20–28 hours/week typically nudges Year-2 NHI up alongside municipal residence tax (<em>Juminzei</em>).</li>
+            <li><strong>Year 2 (Starting June after Year-1 earnings):</strong> Once you earn wages in Japan, your June assessment reflects that income. Working 20–28 hours/week typically nudges Year-2 NHI up alongside municipal residence tax (<em>Juminzei</em>)—factor both into our <a href="/guides/tokyo-cost-of-living-2027">Year-2 Tokyo cost guide</a>.</li>
           </ul>
 
           <h2 id="what-nhi-misses">3. What NHI Does NOT Cover</h2>
@@ -189,7 +196,7 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <p>
-            <strong>Practical clinic &amp; emergency numbers in Tokyo:</strong> Start at a local neighborhood clinic (<em>Kuriniiku</em>) rather than walking straight into a large hospital without a referral letter (<em>Shokaijo</em>), or you face a non-insured <strong>Sentei Ryo</strong> surcharge of <strong><span data-jpy="7700">¥7,700</span>–<span data-jpy="11000">¥11,000</span></strong>. Save <strong>Himawari</strong> (<code>03-5285-8181</code>, daily 09:00–20:00 multilingual Tokyo doctor finder), <strong>AMDA International Medical Information Center</strong> (<code>03-6233-9266</code>), <strong>#7119</strong> (24/7 nurse triage line), and <strong>119</strong> (free state ambulance for true emergencies; for bicycle traffic collisions, call <strong>110</strong> police first for the insurance report).
+            <strong>Practical clinic &amp; emergency numbers in Tokyo:</strong> Start at a local neighborhood clinic (<em>Kuriniiku</em>) rather than walking straight into a large hospital without a referral letter (<em>Shokaijo</em>), or you face a non-insured <strong>Sentei Ryo</strong> surcharge of <strong><span data-jpy="7700">¥7,700</span>–<span data-jpy="11000">¥11,000</span></strong>. Save <strong>Himawari</strong> (<code>03-5285-8181</code>, daily 09:00–20:00 multilingual Tokyo doctor finder), <strong>AMDA International Medical Information Center</strong> (<code>03-6233-9266</code>), <strong>#7119</strong> (24/7 nurse triage line), and <strong>119</strong> (free state ambulance for true emergencies; for bicycle traffic collisions, call <strong>110</strong> police first for the insurance report). Keep a working <a href="/guides/japan-sim-esim-phone-number">070/080/090 voice line</a> for clinic callbacks, and verify Digital Nomad rules on the <a href="/visa-checker">passport visa checker</a>.
           </p>
 
           <h2 id="clinics-and-otc">5. Tokyo Clinics, OTC Equivalents, Dental &amp; Mental Health</h2>

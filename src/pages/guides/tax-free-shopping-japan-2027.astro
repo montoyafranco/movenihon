@@ -14,6 +14,7 @@ import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -57,8 +58,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -89,6 +90,12 @@ const faqs: FaqItem[] = [
           badgeLabel="JTA / NTA Reform · Nov 2026"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · Japan Tax-Free Shopping Reform (2026–2027)">
+          <p>
+            Working Holiday, Student, and Work Visa holders with a <strong>Zairyu Card</strong> do <strong>not</strong> qualify for Tax-Free shopping in Japan and pay the standard 10% consumption tax (8% on groceries). Only short-term visitors (&lt;6 months) qualify. Since <strong>November 1, 2026</strong>, tourists pay full price in store, scan their passport at an airport Customs Kiosk <strong>before checking bags</strong>, and receive the 10% refund on exit—with sealed plastic bags and the ¥500,000 consumables cap abolished.
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="Resident Eligibility"
@@ -171,7 +178,7 @@ const faqs: FaqItem[] = [
               <strong>Scan passport / Visit Japan Web QR BEFORE bag drop:</strong> Stop at the automated <em>Customs Tax-Free Kiosk</em> in the departures hall <strong>before</strong> handing checked bags to the airline counter.
             </li>
             <li>
-              <strong>Green Light vs. Red Light:</strong> Green approves your export automatically—drop your bag and collect your refund via your linked card, e-wallet, or designated airport counter. Red triggers physical inspection; if any receipted item is missing or already checked in cargo, the 10% refund is denied.
+              <strong>Green Light vs. Red Light:</strong> Green approves your export automatically—drop your bag and collect your refund via your linked card, e-wallet, or designated airport counter. Red triggers physical inspection; if any receipted item is missing or already checked in cargo, the 10% refund is denied. (If departing permanently as a resident, follow our <a href="/guides/transit-daily-life-and-leaving-japan">final departure airport checklist</a> instead.)
             </li>
           </ol>
 
@@ -221,7 +228,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox variant="tip" title="Daily Food & Living Savings Go Even Further">
             <p>
-              Pair these shopping strategies with our <a href="/guides/cheap-living-tokyo-street-hacks">Cheap Living Tokyo Street Hacks</a> guide—supermarket <em>waribiki</em> hours save residents far more every month than a one-time 10% Tax-Free rebate ever could.
+              Pair these shopping strategies with our <a href="/guides/cheap-living-tokyo-street-hacks">Cheap Living Tokyo Street Hacks</a> guide—supermarket <em>waribiki</em> hours save residents far more every month than a one-time 10% Tax-Free rebate ever could. Set up clean yen payments after landing using our <a href="/guides/first-14-days-in-japan">First 14 Days admin sequence</a> and <a href="/guides/banking-wise-money-japan">Wise and Yucho Bank guide</a>, then track real monthly spend in the <a href="/tokyo-budget-calculator">Tokyo Budget Calculator</a>.
             </p>
           </CalloutBox>
         </div>

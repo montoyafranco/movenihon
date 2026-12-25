@@ -15,6 +15,7 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
 import Callout from '../../components/guide/Callout.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -61,8 +62,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -93,6 +94,12 @@ const faqs: FaqItem[] = [
           badgeLabel="Legal Work & Tax Rules · 2027"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · Working in Japan 2027 (WH vs. Student 28h)">
+          <p>
+            <strong>Working Holiday</strong> visa holders have <strong>no 28-hour weekly limit</strong> and can work full-time <em>baito</em>, night-shift logistics, teaching, or eligible delivery apps (<em>gyomu itaku</em>). <strong>Student Visa</strong> holders need 資格外活動許可 and face a hard <strong>28h/week rolling cap</strong> (40h on official breaks), limited primarily to payroll jobs. <strong>Tokyo minimum wage is ¥1,280/h</strong> (Oct 2026); night shifts (+25%) pay <strong>¥1,600–¥1,950/h</strong>. <em>Fuzoku</em> venues are banned for all visas. Confirm your eligibility in the <a href="/visa-checker">passport visa checker</a>.
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="Student Cap"
@@ -240,7 +247,7 @@ const faqs: FaqItem[] = [
             Western-style designed CVs work against you for Japanese <em>baito</em> and traditional shops. Employers expect the standardized <strong>JIS Rirekisho</strong> format with a formal <strong>3 × 4 cm ID photo</strong> (plain light background, clean shirt—taken at station <em>Ki-Re-i</em> booths or printed at a konbini):
           </p>
           <ul class="check-list">
-            <li><strong>Header &amp; Furigana:</strong> Your Romaji name plus Katakana reading matching your Zairyu Card and bank passbook, exact ward address, and active <code>070/080/090</code> phone number.</li>
+            <li><strong>Header &amp; Furigana:</strong> Your Romaji name plus Katakana reading matching your Zairyu Card and <a href="/guides/banking-wise-money-japan">Japan Post Bank (Yucho) passbook</a>, exact ward address, and active <code>070/080/090</code> phone number.</li>
             <li><strong>Chronological history (<em>Gakureki</em> / <em>Shokureki</em>):</strong> Education and past work ordered oldest-to-newest by entry/exit month and year (<em>Nyusha</em> / <em>Taisha</em>).</li>
             <li><strong>Certifications &amp; availability (<em>Shibo Doki</em> / <em>Kibo-ran</em>):</strong> List JLPT level (if any), English fluency, exact days/hours you can work, your nearest rail line, and remaining visa validity.</li>
           </ul>

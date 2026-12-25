@@ -1,0 +1,23 @@
+---
+export interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = 'Direct Answer · TL;DR', class: className = '' } = Astro.props;
+---
+
+<section
+  data-answer-first
+  data-toc-ignore
+  aria-label="Direct Answer Summary"
+  class:list={[
+    'my-5 rounded-2xl border border-slate-200/90 border-l-4 border-l-brand bg-slate-50/75 px-5 py-4 sm:px-6 sm:py-5',
+    className,
+  ]}
+>
+  <p class="eyebrow-label text-brand-dark m-0 mb-2">{label}</p>
+  <div class="text-[15px] leading-[1.68] text-ink space-y-2 [&>p]:m-0">
+    <slot />
+  </div>
+</section>

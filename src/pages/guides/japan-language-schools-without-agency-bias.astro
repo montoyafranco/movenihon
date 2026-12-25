@@ -14,6 +14,7 @@ import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -57,8 +58,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -89,6 +90,12 @@ const faqs: FaqItem[] = [
           badgeLabel="ISA Rules + Unbiased School Math"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · Japanese Language Schools and Student Visa (2027)">
+          <p>
+            A Tokyo Japanese language school costs roughly <strong>¥460,000 for 6 months</strong> or <strong>¥850,000 for 1 year</strong> upfront once your COE is approved, plus <strong>¥1.5M–¥2.0M+</strong> in bank liquidity proof. Applying directly costs the exact same published tuition as using a &ldquo;free&rdquo; agency (which earns <strong>10%–20% commission</strong> from partner schools). Apply <strong>5–7 months before</strong> Jan/Apr/Jul/Oct intakes, keep attendance above <strong>80%</strong>, and obey the strict <strong>28-hour/week</strong> work limit.
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="1-Yr Tuition Ref"
@@ -209,7 +216,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox type="math" title="Bucket 4 Reality — COE Proof of Funds Is Not Tuition">
             <p>
-              To sponsor a 1-year Student COE, schools and ISA typically require bank statements showing <strong>¥1,500,000–¥2,000,000+</strong> in liquid savings (from you or a financial sponsor). That balance is legal liquidity proof—not an extra fee—but you must show clean, non-erratic bank history 6 months before arrival.
+              To sponsor a 1-year Student COE, schools and ISA typically require bank statements showing <strong>¥1,500,000–¥2,000,000+</strong> in liquid savings (from you or a financial sponsor). That balance is legal liquidity proof—not an extra fee—but you must show clean, non-erratic bank history 6 months before arrival. Compare low-fee international transfers in our <a href="/guides/banking-wise-money-japan">Wise tuition transfer breakdown</a> and skip overpriced partner dorms using <a href="/guides/tokyo-sharehouses-vs-apartments">independent Tokyo sharehouses</a>.
             </p>
           </CalloutBox>
 
@@ -225,7 +232,7 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <p>
-            <strong>Working Holiday vs. Student Visa work rules:</strong> Working Holiday holders face no 28-hour cap and may generally accept standard shifts or independent contractor arrangements (<em>gyomu itaku</em>, including delivery apps) depending on contract terms. Student Visa holders are strictly capped at <strong>28h/week</strong> with 資格外活動許可, and independent contractor or app-based delivery gigs are generally restricted or discouraged because ISA requires objectively verifiable shift hours.
+            <strong>Working Holiday vs. Student Visa work rules:</strong> Working Holiday holders face no 28-hour cap and may generally accept standard shifts or independent contractor arrangements (<em>gyomu itaku</em>, including delivery apps) depending on contract terms. Student Visa holders are strictly capped at <strong>28h/week</strong> with 資格外活動許可, and independent contractor or app-based delivery gigs are generally restricted or discouraged because ISA requires objectively verifiable shift hours. See full hourly pay math in our <a href="/guides/working-in-japan-2027-wh-vs-student">WH vs. Student work rules guide</a>, and budget mandatory municipal cover with our <a href="/guides/japan-health-travel-insurance">NHI enrollment guide</a>.
           </p>
 
           <p>

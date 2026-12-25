@@ -14,6 +14,7 @@ import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -57,8 +58,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -90,6 +91,12 @@ const faqs: FaqItem[] = [
           hideBreadcrumb={true}
         />
 
+        <AnswerFirstBox label="Direct Answer · Japanese Phone Number vs. Travel eSIM (2027)">
+          <p>
+            If you stay over 90 days on a Working Holiday or Student Visa, you need a real Japanese <strong>070, 080, or 090 voice + SMS number</strong>—tourist data-only eSIMs fail verification at Japanese banks, job interviews, and delivery apps within Week 1. Arrival providers like <strong>Mobal</strong> or <strong>Sakura Mobile</strong> (¥3,200–¥6,500/mo) activate immediately on foreign cards; cheaper domestic MVNOs like <strong>Rakuten Mobile</strong> (¥1,078–¥3,278/mo) or <strong>IIJmio</strong> (¥850–¥2,000/mo) require your stamped Zairyu Card address first.
+          </p>
+        </AnswerFirstBox>
+
         <QuickSummaryCard
           metricLabel="Day-1 SIM Budget"
           metricValue="¥4,000–¥7,920"
@@ -114,7 +121,7 @@ const faqs: FaqItem[] = [
             Most travel eSIMs sold online route data over international roaming agreements (often via Hong Kong or Singapore gateways) with <strong>zero Japanese phone number</strong> and zero SMS capability. For a 2-week holiday, that is ideal. For a Working Holiday or Student Visa resident, five daily bottlenecks appear immediately:
           </p>
           <ul>
-            <li><strong>Japanese bank accounts:</strong> Japan Post Bank (Yucho), Sony Bank, and megabanks require a domestic 070/080/090 number for account opening and SMS security tokens.</li>
+            <li><strong>Japanese bank accounts:</strong> Japan Post Bank (Yucho), Sony Bank, and megabanks require a domestic 070/080/090 number for account opening and SMS security tokens (see our <a href="/guides/banking-wise-money-japan">Japanese bank onboarding sequence</a>).</li>
             <li><strong>Part-time job callbacks:</strong> Managers at cafes, convenience stores, and English schools still phone candidates directly rather than messaging on WhatsApp.</li>
             <li><strong>Package, bike-share &amp; delivery apps:</strong> Yamato Transport/Sagawa re-delivery, e-bike sharing apps (<strong>LUUP</strong>, <strong>Docomo Bike Share</strong>, <strong>CycleTrip</strong>), and Working Holiday delivery onboarding (<a href="/guides/uber-eats-japan-2027">Uber Eats Japan</a>) all require domestic +81 SMS OTP verification. (Tip: WH couriers can deduct the work-use share of monthly mobile bills as <em>Keihi</em> on their <em>Kakutei Shinkoku</em> return.)</li>
             <li><strong>Mobile PayPay &amp; concert tickets:</strong> Japanese apps verify residency via domestic SMS codes; foreign numbers fail validation.</li>
@@ -191,12 +198,12 @@ const faqs: FaqItem[] = [
           </p>
           <ul>
             <li><strong>Path A (Speed first):</strong> Activate <strong>Mobal</strong>, <strong>Sakura Mobile</strong>, or <strong>GTN Mobile</strong> with your foreign card right away so you have a <code>070/080/090</code> number before visiting City Hall or Yucho Bank, then port out later if you want lower per-GB pricing.</li>
-            <li><strong>Path B (Lowest cost from Week 1):</strong> Land on a short data-only eSIM (<strong>Ubigi</strong> on NTT Docomo network for best nationwide coverage, <strong>Airalo</strong> for cheap small packs, or <strong>Holafly</strong> for unlimited data—skip bulky Pocket Wi-Fi unless sharing across 3–4 devices). Register your address at City Hall first; once your Zairyu Card back is stamped, sign up directly for <strong>Rakuten Mobile</strong> (tiered pricing: <strong>¥1,078 ≤3 GB · ¥2,178 ≤20 GB · ¥3,278 unlimited</strong>, accepts foreign Visa/Mastercard like Wise), <strong>povo2.0</strong>, <strong>IIJmio</strong> (~¥850–¥2,000/mo), or <strong>LINEMO</strong> (¥990 for 3 GB / ¥2,728 for 20 GB on SoftBank, strong subway coverage once you hold a Japanese bank/card).</li>
+            <li><strong>Path B (Lowest cost from Week 1):</strong> Land on a short data-only eSIM (<strong>Ubigi</strong> on NTT Docomo network for best nationwide coverage, <strong>Airalo</strong> for cheap small packs, or <strong>Holafly</strong> for unlimited data—skip bulky Pocket Wi-Fi unless sharing across 3–4 devices). Register your <a href="/guides/tokyo-sharehouses-vs-apartments">fixed residential address</a> at City Hall first following our <a href="/guides/first-14-days-in-japan">First 14 Days checklist</a>; once your Zairyu Card back is stamped, sign up directly for <strong>Rakuten Mobile</strong> (tiered pricing: <strong>¥1,078 ≤3 GB · ¥2,178 ≤20 GB · ¥3,278 unlimited</strong>, accepts foreign Visa/Mastercard like Wise), <strong>povo2.0</strong>, <strong>IIJmio</strong> (~¥850–¥2,000/mo), or <strong>LINEMO</strong> (¥990 for 3 GB / ¥2,728 for 20 GB on SoftBank, strong subway coverage once you hold a Japanese bank/card).</li>
           </ul>
 
           <CalloutBox type="street" title="Tokyo Street Note — Check 5 Things Before Flying">
             <p>
-              Verify your phone is <strong>SIM-unlocked</strong>, supports Japanese LTE bands (especially Docomo Band 1 / Band 19), and check whether your arrival SIM charges an early-cancellation or MNP port-out fee before signing up. Also remember: if you are on a 6-month Digital Nomad Visa, you will not receive a Residence Card, so skip domestic MVNOs entirely and stick with an eSIM or arrival plan.
+              Verify your phone is <strong>SIM-free (no carrier lock)</strong>, supports Japanese LTE bands (especially Docomo Band 1 / Band 19), and check whether your arrival SIM charges an early-cancellation or MNP port-out fee before signing up. Also remember: if you are on a 6-month Digital Nomad Visa, you will not receive a Residence Card, so skip domestic MVNOs entirely and verify coverage requirements in our <a href="/guides/japan-health-travel-insurance">Digital Nomad &amp; NHI guide</a>.
             </p>
           </CalloutBox>
 

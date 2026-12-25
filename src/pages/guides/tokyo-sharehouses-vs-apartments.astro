@@ -15,6 +15,7 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
 import Callout from '../../components/guide/Callout.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -59,8 +60,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -91,6 +92,12 @@ const faqs: FaqItem[] = [
           badgeLabel="Tokyo Housing Math · 2027"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · Tokyo Sharehouses vs. Apartments (2027)">
+          <p>
+            A standard unfurnished ¥90,000/month Tokyo apartment requires <strong>¥440,000–¥560,000+</strong> upfront (deposit, non-refundable <em>reikin</em> key money, agency fee, guarantor) plus <strong>¥120,000–¥180,000</strong> for appliances. Foreigner-friendly sharehouses (<strong>GG House</strong>, <strong>Oakhouse</strong>, <strong>Sakura House</strong>) launch for <strong>¥88,000–¥123,000</strong> all-in with utilities and zero Japanese guarantor. Confirm <strong>Zairyu Card / Juminhyo</strong> ward registration in writing before paying any deposit.
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="Sharehouse Move-In"
@@ -182,7 +189,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox type="official" title="Official Ward Rule — Confirm Juminhyo Registration First">
             <p>
-              To open a Japanese bank account and enroll in National Health Insurance, you must register your address (住民票 / <em>Juminhyo</em>) at your municipal ward office within 14 days of moving in. Do <strong>not</strong> book tourist hostels or short-term vacation rentals that refuse resident registration—verify <em>Juminhyo</em> support before paying.
+              To open a Japanese bank account and enroll in National Health Insurance, you must register your address (住民票 / <em>Juminhyo</em>) at your municipal ward office within 14 days of moving in (required before opening <a href="/guides/banking-wise-money-japan">Japan Post Bank (Yucho)</a> or getting a <a href="/guides/japan-sim-esim-phone-number">domestic MVNO phone plan</a>). Do <strong>not</strong> book tourist hostels or short-term vacation rentals that refuse resident registration—verify <em>Juminhyo</em> support before paying.
             </p>
           </CalloutBox>
 
@@ -223,7 +230,7 @@ const faqs: FaqItem[] = [
           </ul>
 
           <p>
-            <strong>Smartest budget Tokyo wards (without losing rail access):</strong> Crossing a river or sitting 15–20 minutes outside the Yamanote loop slashes rent by 25–35%: <strong>Adachi-ku</strong> (Kita-Senju, Ayase, Takenotsuka: sharehouses ¥43k–¥58k, flat streets, Gyomu Super &amp; OK Store), <strong>Edogawa-ku</strong> (Kasai, Koiwa: ¥45k–¥62k, direct Tozai/Sobu lines), <strong>Suginami-ku</strong> (Koenji, Asagaya: ¥58k–¥75k, 6–10 min to Shinjuku on JR Chuo), and <strong>Nakano-ku</strong> (¥60k–¥78k, 5 min to Shinjuku). Going one or two stations past the Tokyo border into <strong>Soka / Kawaguchi (Saitama)</strong> or <strong>Ichikawa / Matsudo (Chiba)</strong> drops sharehouses to ¥35,000–¥45,000/mo—just verify your commuter pass (<em>Teikiken</em>) math if your employer does not reimburse transit.
+            <strong>Smartest budget Tokyo wards (without losing rail access):</strong> Crossing a river or sitting 15–20 minutes outside the Yamanote loop slashes rent by 25–35%: <strong>Adachi-ku</strong> (Kita-Senju, Ayase, Takenotsuka: sharehouses ¥43k–¥58k, flat streets, Gyomu Super &amp; OK Store), <strong>Edogawa-ku</strong> (Kasai, Koiwa: ¥45k–¥62k, direct Tozai/Sobu lines), <strong>Suginami-ku</strong> (Koenji, Asagaya: ¥58k–¥75k, 6–10 min to Shinjuku on JR Chuo), and <strong>Nakano-ku</strong> (¥60k–¥78k, 5 min to Shinjuku). Going one or two stations past the Tokyo border into <strong>Soka / Kawaguchi (Saitama)</strong> or <strong>Ichikawa / Matsudo (Chiba)</strong> drops sharehouses to ¥35,000–¥45,000/mo—just verify your commuter pass (<em>Teikiken</em>) math if your employer does not reimburse transit. See how Tokyo outer wards stack up against Osaka, Fukuoka, and Sapporo in our <a href="/guides/best-cities-japan-working-holiday-2027">2027 WH city comparison</a>.
           </p>
 
           <Callout variant="field-note" label="Field Notes · Reported by Movers" title="Thin Walls, Kuyakusho Registration & Post-Move Address Updates">

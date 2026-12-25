@@ -15,6 +15,7 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
 import Callout from '../../components/guide/Callout.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import IncomeTaxSimulator from '../../components/IncomeTaxSimulator.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
@@ -61,8 +62,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -93,6 +94,12 @@ const faqs: FaqItem[] = [
           badgeLabel="NTA & Nenkin Rules · 2027"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · Japan Taxes, Juminzei and Pension (2027)">
+          <p>
+            Working Holiday employees staying under 1 year are generally taxed as non-residents at a flat <strong>20.42%</strong> on Japanese wages (fiscal residents &gt;1 year pay progressive rates after the <strong>¥740k</strong> salary + up to <strong>¥1,040k</strong> basic deductions). Municipal residence tax (<em>Juminzei</em>, ~10%) is <strong>¥0 in Year 1</strong> and only bills in June if registered on January 1. Apply for the <strong>Zengaku Menjo</strong> full exemption (¥0) on FY2026 National Pension (<strong>¥17,920/mo</strong>) during your <a href="/guides/first-14-days-in-japan">first 14 days at City Hall</a>.
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="Non-Resident Rate"
@@ -162,7 +169,7 @@ const faqs: FaqItem[] = [
             <li><strong>Do not confuse national and municipal filing:</strong> Even when exempt from national <em>Kakutei Shinkoku</em> (or earning ≤¥200,000 extra), you may still need a municipal <strong>Juminzei Shinkoku</strong> declaration at your <em>Kuyakusho</em>—which is also what triggers your 70% Year-1 NHI reduction (<em>Keigen</em>).</li>
           </ul>
           <p>
-            <strong>White (<em>Shiroiro</em>) vs. Blue (<em>Aoiro</em>) filing:</strong> Most 1-year Working Holiday movers use simple White Filing—just track income and receipts (<em>ryoshusho</em>) in a spreadsheet. If staying long term, filing <em>Kaigyo Todoke</em> + Blue Filing approval within 2 months of starting (or by March 15) with double-entry bookkeeping (e.g., Freee or Money Forward) unlocks up to an extra <strong><span data-jpy="650000">¥650,000</span></strong> deduction via e-Tax, cutting income tax, Year-2 Juminzei, and NHI premiums simultaneously.
+            <strong>White (<em>Shiroiro</em>) vs. Blue (<em>Aoiro</em>) filing:</strong> Most 1-year Working Holiday movers use simple White Filing—just track income and receipts (<em>ryoshusho</em>) in a spreadsheet. If staying long term, filing <em>Kaigyo Todoke</em> + Blue Filing approval within 2 months of starting (or by March 15) with double-entry bookkeeping (e.g., Freee or Money Forward) grants up to an extra <strong><span data-jpy="650000">¥650,000</span></strong> deduction via e-Tax, cutting income tax, Year-2 Juminzei, and NHI premiums simultaneously. Compare hourly take-home rules in our <a href="/guides/working-in-japan-2027-wh-vs-student">WH vs. Student work guide</a>.
           </p>
           <p>
             <strong>Deductible expenses (<em>Keihi</em>) to keep receipts for:</strong> bicycle/e-bike purchase or rental, spare battery, repairs, thermal bag, phone mount, powerbank, rain gear, helmet, work-use share of your mobile plan, and proportional home-office rent/electricity (<em>Kaji Anbun</em>) for remote freelancers. Every documented yen of <em>Keihi</em> cuts income tax, Year-2 Juminzei, and next year&apos;s NHI simultaneously.
@@ -173,7 +180,7 @@ const faqs: FaqItem[] = [
             Juminzei (~<strong>10%</strong> of prior calendar year taxable income plus roughly <strong><span data-jpy="5000">¥5,000</span></strong> flat per-capita levy) is often called the "Year-2 tax shock"—but most 1-year Working Holiday travelers never actually receive a slip for four simple reasons:
           </p>
           <ul>
-            <li><strong>The January 1 snapshot:</strong> You only owe next year&apos;s Juminzei if you still hold a registered address (<em>Juminhyo</em>) in Japan on <strong>January 1</strong>. Leave permanently with <em>Tenshutsu-todoke</em> before December 31 and no June bill is generated.</li>
+            <li><strong>The January 1 snapshot:</strong> You only owe next year&apos;s Juminzei if you still hold a registered address (<em>Juminhyo</em>) in Japan on <strong>January 1</strong>. Leave permanently using our <a href="/guides/transit-daily-life-and-leaving-japan">clean exit checklist</a> (<em>Tenshutsu-todoke</em>) before December 31 and no June bill is generated.</li>
             <li><strong>Exempt income floor:</strong> Most Tokyo wards waive Juminzei when prior-year earnings fall below roughly <strong><span data-jpy="930000">¥930,000</span>–<span data-jpy="1000000">¥1,000,000</span></strong>.</li>
             <li><strong>Automatic payroll split (<em>Tokubetsu Choshu</em>):</strong> Full-time employees staying past Year 1 pay in 12 quiet monthly deductions from June to May.</li>
             <li><strong>Paper slips (<em>Futsu Choshu</em>):</strong> Independent riders, students switching visas, or workers who leave a company mid-year receive 4 quarterly slips in June (due June, August, October, and January). Simply park 8–10% of net earnings aside and pay cleanly.</li>
@@ -198,7 +205,7 @@ const faqs: FaqItem[] = [
             Residents aged 20–59 are automatically enrolled in <strong>Kokumin Nenkin</strong> (official <strong>FY2026 rate: <span data-jpy="17920">¥17,920</span>/month</strong>, ~¥215,040/year) unless covered by company pension (<em>Kosei Nenkin</em>). If you just landed with zero prior-year Japanese income, apply at your ward office pension desk for <strong>Full Exemption (<em>Zengaku Menjo</em> = ¥0/mo)</strong>—or partial reductions (3/4 = ¥4,480, 1/2 = ¥8,960, 1/4 = ¥13,440)—or <strong>Payment Deferral (<em>Nofu Yuyo</em>)</strong> if under age 50 and not a student. Language-school students: check whether your school is on the Japan Pension Service approved list before choosing <em>Gakusei Nofu Tokurei</em>; many language schools are excluded and should file <em>Zengaku Menjo</em> or <em>Nofu Yuyo</em> instead. Standard exemptions run <strong>July to June</strong> (ask for <em>Keizoku Shinsa</em> auto-renewal, allow 2–3 months for approval without paying requested months, and note retroactive eligibility covers up to 2 years and 1 month on unpaid months).
           </p>
           <p>
-            <strong>Menjo vs. Lump-Sum Withdrawal (<em>Dattai Ichijikin</em>):</strong> For a 1-year Working Holiday, requesting <em>Zengaku Menjo</em> from Day 1 is usually the cleanest move because lump-sum refunds on Kokumin Nenkin under 1 year rarely return 100% and take months after leaving. If you actually <strong>paid</strong> into Kokumin Nenkin or company <em>Kosei Nenkin</em> for <strong>6+ months</strong> (exempt <em>Menjo</em> months do not count), you can claim <em>Dattai Ichijikin</em> within 2 years after filing <em>Tenshutsu-todoke</em> and leaving Japan. Because <em>Kosei Nenkin</em> refunds withhold 20.42%, appoint a trusted Japanese-resident Tax Representative (<em>Nozei Kanrinin</em>) before leaving to reclaim that withheld slice.
+            <strong>Menjo vs. Lump-Sum Withdrawal (<em>Dattai Ichijikin</em>):</strong> For a 1-year Working Holiday, requesting <em>Zengaku Menjo</em> from Day 1 is usually the cleanest move because lump-sum refunds on Kokumin Nenkin under 1 year rarely return 100% and take months after leaving. If you actually <strong>paid</strong> into Kokumin Nenkin or company <em>Kosei Nenkin</em> for <strong>6+ months</strong> (exempt <em>Menjo</em> months do not count), you can claim <em>Dattai Ichijikin</em> within 2 years after filing <em>Tenshutsu-todoke</em> and leaving Japan. Because <em>Kosei Nenkin</em> refunds withhold 20.42%, appoint a trusted Japanese-resident Tax Representative (<em>Nozei Kanrinin</em>) before leaving and receive JPY via <a href="/guides/banking-wise-money-japan">Wise or Yucho Bank setup</a>. Model your yearly cashflow in the <a href="/tokyo-budget-calculator">2027 Tokyo budget calculator</a>.
           </p>
         </div>
 

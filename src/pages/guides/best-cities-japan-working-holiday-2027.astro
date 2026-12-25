@@ -13,6 +13,7 @@ import CalloutBox from '../../components/CalloutBox.astro';
 import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import Callout from '../../components/guide/Callout.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
 import { GUIDES } from '../../data/guides';
@@ -58,8 +59,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -90,6 +91,12 @@ const faqs: FaqItem[] = [
           badgeLabel="2027 Urban City & Wage Comparison"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · Best Cities for Japan Working Holiday 2027">
+          <p>
+            For most Working Holiday arrivals in 2027, <strong>Tokyo outer wards</strong> (Adachi-ku, Nerima-ku, Itabashi, Kita-ku) are the strongest first base: private sharehouses run <strong>¥48,000–¥66,000/month</strong> while paying Japan&apos;s highest minimum wage (<strong>¥1,280/h</strong>) and deepest no-N2 job pool. <strong>Osaka</strong> (¥42,000–¥60,000 rent) is the best balanced alternative; <strong>Fukuoka</strong> and <strong>Sapporo</strong> cut rent further but trade off English-accessible shifts. You can switch cities anytime by filing <em>Tenshutsu-todoke</em> and <em>Tennyu-todoke</em>.
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="Monthly Cost Range"
@@ -147,7 +154,7 @@ const faqs: FaqItem[] = [
                 <span class="city-tag">Itabashi / Kita-ku</span>
               </div>
               <p>
-                Unbeatable first base for independent movers. Outer wards like Kita-Senju, Ayase, Nerima, and Akabane keep sharehouse rent low while unlocking Japan&apos;s deepest everyday <em>baito</em> market, highest hourly pay, no-guarantor housing inventory, and peak Uber Eats delivery demand.
+                Unbeatable first base for independent movers. Outer wards like Kita-Senju, Ayase, Nerima, and Akabane keep sharehouse rent low while giving you access to Japan&apos;s deepest everyday <em>baito</em> market, highest hourly pay, no-guarantor housing inventory, and peak <a href="/guides/uber-eats-japan-2027">Uber Eats delivery demand</a>.
               </p>
               <ul>
                 <li><strong>Wages:</strong> <span data-jpy="1280">¥1,280</span>–<span data-jpy="1550">¥1,550</span>/hr day · <span data-jpy="1600">¥1,600</span>–<span data-jpy="1950">¥1,950</span>/hr night</li>
@@ -227,7 +234,7 @@ const faqs: FaqItem[] = [
               What independent Working Holiday residents consistently report: landing in an outer Tokyo ward (Adachi-ku, Nerima-ku, Itabashi-ku, or Kita-ku) cuts housing cost by 30%–40% right away while keeping full access to Tokyo&apos;s daily <em>baito</em> market, Gyomu Super / OK Store groceries, and rapid trains into every central hub.
             </p>
             <p>
-              When job hunting in Tokyo (Shinjuku), Osaka (Umeda), Nagoya, or Fukuoka without JLPT N2, the free government <strong>Employment Service Centres for Foreigners (Hello Work)</strong> are consistently cited as the most reliable starting point for legitimate payroll jobs with zero placement fees.
+              When job hunting in Tokyo (Shinjuku), Osaka (Umeda), Nagoya, or Fukuoka without JLPT N2, the free government <strong>Employment Service Centres for Foreigners (Hello Work)</strong> are consistently cited as the most reliable starting point for legitimate payroll jobs with zero placement fees. Compare hourly tracks in our <a href="/guides/working-in-japan-2027-wh-vs-student">WH vs. Student work guide</a>, or map a multi-city year in the <a href="/itinerary-builder">free WH itinerary builder</a>.
             </p>
           </Callout>
 

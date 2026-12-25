@@ -14,6 +14,7 @@ import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -58,8 +59,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -91,6 +92,12 @@ const faqs: FaqItem[] = [
           hideBreadcrumb={true}
         />
 
+        <AnswerFirstBox label="Direct Answer · Opening a Japanese Bank Account (2027)">
+          <p>
+            You cannot open a Japanese bank account before landing. Follow the strict four-step order: clear airport immigration for your <strong>Zairyu Card</strong>, register a fixed address (<a href="/guides/tokyo-sharehouses-vs-apartments">sharehouse or apartment lease</a>) at City Hall within 14 days, activate a <a href="/guides/japan-sim-esim-phone-number">070/080/090 Japanese voice SIM</a>, then open <strong>Japan Post Bank (Yucho)</strong> or Sony Bank. Megabanks routinely decline newcomers under the 6-month FEFTA rule, so fund upfront tuition and move-in costs through <strong>Wise</strong> first.
+          </p>
+        </AnswerFirstBox>
+
         <QuickSummaryCard
           metricLabel="Bank Onboarding Order"
           metricValue="4 Strict Steps"
@@ -112,7 +119,7 @@ const faqs: FaqItem[] = [
             Do not queue at a bank branch until steps 1 through 3 are physically in your hand:
           </p>
           <ol class="list-decimal pl-5 space-y-2 mb-4">
-            <li><strong>Clear Airport Immigration (Day 1):</strong> Receive your Residence Card (<em>Zairyu Card</em>) at Narita, Haneda, or Kansai. If you are on a Student Visa, request your 28h/week work permit stamp right at the booth.</li>
+            <li><strong>Clear Airport Immigration (Day 1):</strong> Receive your Residence Card (<em>Zairyu Card</em>) at Narita, Haneda, or Kansai. If you are on a Student Visa, request your 28h/week work permit stamp right at the booth. Follow the full <a href="/guides/first-14-days-in-japan">Day 0–14 arrival sequence</a> so nothing runs out of order.</li>
             <li><strong>Register Your Address at City Hall / Ward Office (Days 2–7):</strong> Bring your passport, Residence Card, and sharehouse/apartment lease. The clerk prints your Tokyo address onto the back of your card and enrolls you in National Health Insurance.</li>
             <li><strong>Activate Your Japanese 070/080/090 Phone Number (Days 1–7):</strong> Banks require a domestic phone number to verify your application and SMS alerts.</li>
             <li><strong>Apply for Your First Japanese Bank Account (Days 7–14):</strong> Bring your Residence Card (with printed address), passport, Student/WH proof, and Japanese phone number.</li>
@@ -232,7 +239,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox type="street" title="Tokyo Street Note — Cash Still Matters in Month 1">
             <p>
-              Keep <span data-jpy="30000">¥30,000</span>–<span data-jpy="40000">¥40,000</span> in physical yen notes during Week 1 for ward office certificates, initial IC card loading (if not using Apple Wallet Suica/PASMO), and coin-operated laundromats in budget sharehouses.
+              Keep <span data-jpy="30000">¥30,000</span>–<span data-jpy="40000">¥40,000</span> in physical yen notes during Week 1 for ward office certificates, initial IC card loading (if not using Apple Wallet Suica/PASMO), and coin-operated laundromats in budget sharehouses. Once payroll starts, review 20.42% withholding and Year-2 billing in our <a href="/guides/japan-taxes-juminzei-pension">Japan tax and pension guide</a>.
             </p>
           </CalloutBox>
 

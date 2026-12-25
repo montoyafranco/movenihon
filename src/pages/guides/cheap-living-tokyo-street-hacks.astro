@@ -14,6 +14,7 @@ import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -59,8 +60,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -92,6 +93,12 @@ const faqs: FaqItem[] = [
           hideBreadcrumb={true}
         />
 
+        <AnswerFirstBox label="Direct Answer · How to Live Cheap in Tokyo (2027)">
+          <p>
+            Living cheaply in Tokyo starts with dropping daily konbini habits (35%–60% markup) and renting outside the Yamanote core. Buy groceries at <strong>Gyomu Super</strong> or <strong>OK Store</strong>, grab 20%–50% off <em>waribiki</em> bentos after 19:30, eat warm meals at <strong>Saizeriya</strong> (~¥500–¥600 with Drink Bar), and live in outer wards like Adachi-ku, Nerima-ku, or Itabashi (¥48,000–¥66,000 sharehouse rent vs. ¥85,000+ central). A realistic lean day costs roughly <strong>¥2,500</strong> instead of ¥11,000+ tourist spending.
+          </p>
+        </AnswerFirstBox>
+
         <QuickSummaryCard
           metricLabel="Daily Spend Gap"
           metricValue="~¥2,500 vs ¥11k+"
@@ -105,7 +112,7 @@ const faqs: FaqItem[] = [
 
         <div class="guide-prose mt-6">
           <p>
-            Tokyo has a reputation for draining savings, yet newcomers living like locals spend dramatically less than visitors stuck in Shibuya restaurants and convenience stores. Drop tourist habits in Week 1 and your monthly cushion stretches twice as far.
+            Tokyo has a reputation for draining savings, yet newcomers living like locals spend dramatically less than visitors stuck in Shibuya restaurants and convenience stores. Drop tourist habits in Week 1 and pair these habits with our <a href="/guides/tokyo-cost-of-living-2027">2027 Tokyo monthly cost breakdown</a> and <a href="/guides/transit-daily-life-and-leaving-japan">commuter pass strategy</a> so your cash cushion lasts twice as long.
           </p>
 
           <h2 id="supermarkets-waribiki">1. Supermarkets First &amp; Evening Waribiki Stickers</h2>
@@ -150,7 +157,7 @@ const faqs: FaqItem[] = [
 
           <h2 id="budget-wards">5. Affordable Tokyo Wards vs. Central Tokyo</h2>
           <p>
-            Choosing an outer 23-ward station saves more money every month than skipping twenty coffees combined:
+            Choosing an outer 23-ward station saves more money every month than skipping twenty coffees combined. Compare those wards against Osaka, Fukuoka, and Sapporo in our <a href="/guides/best-cities-japan-working-holiday-2027">2027 Japan Working Holiday city comparison</a>, and avoid bank FX markups with our <a href="/guides/banking-wise-money-japan">Wise and Yucho Bank setup guide</a>:
           </p>
 
           <div class="not-prose city-grid">

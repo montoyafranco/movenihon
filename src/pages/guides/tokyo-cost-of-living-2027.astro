@@ -14,6 +14,7 @@ import PartnerLink from '../../components/PartnerLink.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CommunityBanner from '../../components/guide/CommunityBanner.astro';
 import ContextualCta from '../../components/guide/ContextualCta.astro';
+import AnswerFirstBox from '../../components/guide/AnswerFirstBox.astro';
 import { GUIDES } from '../../data/guides';
 import { buildFaqJsonLd, type FaqItem } from '../../lib/seo';
 
@@ -57,8 +58,8 @@ const faqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title={`${guide.title} | MoveNihon`}
-  description={guide.summary}
+  title={`${guide.seoTitle} | MoveNihon`}
+  description={guide.seoDescription}
   isGuide={true}
   publishedAt={guide.datePublished}
   modifiedAt={guide.dateModified}
@@ -89,6 +90,12 @@ const faqs: FaqItem[] = [
           badgeLabel="MoveNihon Real Math · 2027"
           hideBreadcrumb={true}
         />
+
+        <AnswerFirstBox label="Direct Answer · 2027 Tokyo Cost of Living (Real Monthly Spend)">
+          <p>
+            A single resident living in Tokyo in 2027 spends <strong>¥136,000/month</strong> (outer-ward sharehouse, Budget), <strong>¥156,000/month</strong> (standard private-room sharehouse, Balanced), or <strong>¥218,000/month+</strong> (furnished 1R/1K studio, Comfortable)—excluding flights, one-time move-in fees, and embassy Proof of Funds liquidity. Essentials (groceries, transit, mobile, Year-1 NHI) average <strong>¥78,000/month</strong>; housing and June Year-2 <em>Juminzei</em> bills drive the biggest jumps.
+          </p>
+        </AnswerFirstBox>
 
         <QuickSummaryCard
           metricLabel="Balanced Baseline"
@@ -153,7 +160,7 @@ const faqs: FaqItem[] = [
 
           <CalloutBox type="math" title="MoveNihon Real Math — Don't Confuse Monthly Burn With Day-1 Cash">
             <p>
-              Monthly living costs tell only half the story. Landing in Tokyo also requires upfront move-in fees (¥30,000–¥95,000), a Day-1 starter kit (¥28,000 for bedding and ward setup), and your initial flight—putting total 2-month launch cash around <strong><span data-jpy="592500">¥592,500</span> (~$3,662 USD)</strong> on a balanced sharehouse plan.
+              Monthly living costs tell only half the story. Landing in Tokyo also requires upfront move-in fees (¥30,000–¥95,000), a Day-1 starter kit (¥28,000 for bedding and ward setup), and your initial flight—putting total 2-month launch cash around <strong><span data-jpy="592500">¥592,500</span> (~$3,662 USD)</strong> on a balanced sharehouse plan. Compare options in our <a href="/guides/tokyo-sharehouses-vs-apartments">Tokyo sharehouse vs. apartment guide</a>.
             </p>
           </CalloutBox>
 
@@ -162,7 +169,7 @@ const faqs: FaqItem[] = [
             Rent moves your budget faster than skipping daily coffee ever will. A private room in an Adachi-ku, Nerima-ku, or Itabashi-ku sharehouse runs <strong>¥58,000–¥82,000/month</strong> with electricity, gas, water, and fiber Wi-Fi included, while comparable space inside Shibuya-ku or Minato-ku easily hits ¥110,000–¥155,000/month.
           </p>
           <p>
-            Japan&apos;s commuter rail network makes outer 23-ward neighborhoods practical for daily life. Living near Kita-Senju (Adachi-ku), Nerima, or Akabane adds roughly 15–20 minutes on the train compared to Shinjuku, yet frees ¥35,000+ every month.
+            Japan&apos;s commuter rail network makes outer 23-ward neighborhoods practical for daily life. Living near Kita-Senju (Adachi-ku), Nerima, or Akabane adds roughly 15–20 minutes on the train compared to Shinjuku, yet frees ¥35,000+ every month. Pair lower rent with <a href="/guides/cheap-living-tokyo-street-hacks">supermarket waribiki and Saizeriya food hacks</a> to keep daily burn lean.
           </p>
 
           <div class="guide-table-wrap guide-table-cards my-5">
@@ -216,7 +223,7 @@ const faqs: FaqItem[] = [
           </CalloutBox>
 
           <p>
-            If you stay only 12 months on a Working Holiday and leave before January 1 of the following year, you generally avoid the next June cycle—confirm deregistration at your ward office before flying out. If you stay 18–24 months on a Working Holiday or Student Visa, ring-fence 8–10% of local earnings in a separate sub-account so June tax slips never ambush your rent.
+            If you stay only 12 months on a Working Holiday and leave before January 1 of the following year, you generally avoid the next June cycle—confirm deregistration at your ward office before flying out. If you stay 18–24 months on a Working Holiday or Student Visa, ring-fence 8–10% of local earnings in a separate sub-account so June tax slips never ambush your rent. Read exact formulas in our <a href="/guides/japan-taxes-juminzei-pension">Japan tax and Year-2 Juminzei guide</a> and <a href="/guides/japan-health-travel-insurance">NHI 70% reduction breakdown</a>.
           </p>
 
           <h2 id="part-time-offset">4. How Much 28h/Week Work Actually Covers</h2>
@@ -224,7 +231,7 @@ const faqs: FaqItem[] = [
             Under Japan&apos;s Student Visa rules, part-time work is strictly capped at <strong>28 hours per week</strong> during school terms (up to 40 hours/week on official long breaks) once ISA grants work permission. Working Holiday holders face no 28-hour cap, though adult entertainment venues (<em>fuzoku</em>) remain strictly off-limits for both visas.
           </p>
           <p>
-            At Tokyo&apos;s 2027 entry wage range (legal minimum rose to <strong>¥1,280/hour</strong> in October 2026; typical city shifts run <strong>¥1,280–¥1,550/hour</strong>), working 20 hours/week at ¥1,300/hour yields roughly <strong>¥112,580/month</strong> gross—enough to cover 72% of a Balanced ¥156,000/month lifestyle, leaving a ~¥43,400/month savings gap. Pushing to the full 28h cap at ¥1,300/hour yields ~¥157,612/month gross, barely breaking even on living costs while still leaving tuition and emergencies uncovered.
+            At Tokyo&apos;s 2027 entry wage range (legal minimum rose to <strong>¥1,280/hour</strong> in October 2026; typical city shifts run <strong>¥1,280–¥1,550/hour</strong>), working 20 hours/week at ¥1,300/hour yields roughly <strong>¥112,580/month</strong> gross—enough to cover 72% of a Balanced ¥156,000/month lifestyle, leaving a ~¥43,400/month savings gap. Pushing to the full 28h cap at ¥1,300/hour yields ~¥157,612/month gross, barely breaking even on living costs while still leaving tuition and emergencies uncovered. Review full legal rules in our <a href="/guides/working-in-japan-2027-wh-vs-student">Working in Japan WH vs. Student guide</a>.
           </p>
 
           <CalloutBox type="street" title="Tokyo Street Note — Don't Wire Home Savings Through Retail Bank Spreads">
