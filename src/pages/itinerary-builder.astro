@@ -9,6 +9,7 @@ import GuideNextPrev from '../components/GuideNextPrev.astro';
 import costsData from '../data/tokyo-costs-2027.json';
 import { buildFaqJsonLd, type FaqItem } from '../lib/seo';
 import type { TokyoCostsData } from '../lib/calculators';
+import { toAbsoluteUrl } from '../lib/site-config';
 
 const costs = costsData as TokyoCostsData;
 
@@ -53,7 +54,7 @@ const faqItems: FaqItem[] = [
     {
       '@type': 'WebApplication',
       name: 'MoveNihon Japan Working Holiday Itinerary Builder',
-      url: 'https://movenihon.com/itinerary-builder',
+      url: toAbsoluteUrl('/itinerary-builder'),
       applicationCategory: 'TravelApplication',
       operatingSystem: 'Any',
       inLanguage: 'en',

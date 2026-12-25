@@ -763,10 +763,13 @@ export function buildChronologicalSchedule(
   };
 }
 
+import { SITE_APEX_DOMAIN } from './site-config.ts';
+
 export function formatItineraryPlainText(
   schedule: ChronologicalSchedule,
   profile: EmbassyItineraryProfile,
   includeBudgetColumns: boolean,
+  siteDomain: string = SITE_APEX_DOMAIN,
 ): string {
   const lines: string[] = [
     profile.formTitle.toUpperCase(),
@@ -798,7 +801,7 @@ export function formatItineraryPlainText(
   }
 
   lines.push(
-    "Note: Personal planning draft created on movenihon.com — adapt into your own words and verify against your local Japanese embassy's official form.",
+    `Note: Personal planning draft created on ${siteDomain} — adapt into your own words and verify against your local Japanese embassy's official form.`,
   );
 
   return lines.join('\n');

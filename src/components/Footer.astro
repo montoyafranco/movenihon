@@ -5,6 +5,7 @@ import FlagIcon from './FlagIcon.astro';
 import BrandMark from './BrandMark.astro';
 import { GUIDES } from '../data/guides';
 import { getPlanningCycle, type PassportRecord, type TokyoCostsData } from '../lib/calculators';
+import { SITE_CONTACT_EMAIL } from '../lib/site-config';
 
 const passports = passportsData as PassportRecord[];
 const costs = costsData as TokyoCostsData;
@@ -25,7 +26,7 @@ const cycle = getPlanningCycle(costs.fx_reference_meta.as_of);
           Real numbers for people actually making the move to Japan in 2027. Independent editorial publication — zero school agency bias.
         </p>
         <p class="mt-3 text-xs text-slate-200">
-          Contact: <a href="mailto:hello@movenihon.com" class="text-white underline hover:text-emerald-300">hello@movenihon.com</a>
+          Contact: <a href={`mailto:${SITE_CONTACT_EMAIL}`} class="text-white underline hover:text-emerald-300">{SITE_CONTACT_EMAIL}</a>
         </p>
       </div>
 

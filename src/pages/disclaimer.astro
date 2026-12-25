@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_APEX_DOMAIN } from '../lib/site-config';
 ---
 
 <BaseLayout
@@ -18,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>1. Not Licensed Legal, Immigration, or Tax Advice</h2>
     <p>
-      MoveNihon provides general informational guides and budgeting tools only. Nothing on <code>movenihon.com</code> constitutes licensed Japanese immigration scrivener advice (行政書士 / Gyoseishoshi), legal representation, or licensed tax counsel (税理士 / Zeirishi).
+      MoveNihon provides general informational guides and budgeting tools only. Nothing on <code>{SITE_APEX_DOMAIN}</code> constitutes licensed Japanese immigration scrivener advice (行政書士 / Gyoseishoshi), legal representation, or licensed tax counsel (税理士 / Zeirishi).
     </p>
     <p>
       If any information on MoveNihon differs from the Ministry of Foreign Affairs of Japan (MOFA), the Immigration Services Agency of Japan (ISA), or an official Embassy or Consulate-General of Japan in your country, <strong>the official government authority always prevails</strong>.

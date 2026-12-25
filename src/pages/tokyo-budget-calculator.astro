@@ -6,6 +6,7 @@ import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 import SourceBadge from '../components/SourceBadge.astro';
 import costsData from '../data/tokyo-costs-2027.json';
 import { type CurrencyCode, type TokyoCostsData } from '../lib/calculators';
+import { toAbsoluteUrl } from '../lib/site-config';
 
 const costs = costsData as TokyoCostsData;
 const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
@@ -24,7 +25,7 @@ const fxEntries = Object.entries(costs.fx_reference_meta.rates_per_unit).filter(
     {
       '@type': 'WebApplication',
       name: 'MoveNihon 2027 Tokyo Budget & 28h Income Calculator',
-      url: 'https://movenihon.com/tokyo-budget-calculator',
+      url: toAbsoluteUrl('/tokyo-budget-calculator'),
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Any',
       inLanguage: 'en',

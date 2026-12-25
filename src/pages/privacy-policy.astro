@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONTACT_EMAIL } from '../lib/site-config';
 ---
 
 <BaseLayout
@@ -47,7 +48,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>5. Contact</h2>
     <p>
-      For privacy inquiries, reach the MoveNihon Editorial Team at <a href="mailto:hello@movenihon.com">hello@movenihon.com</a>.
+      For privacy inquiries, reach the MoveNihon Editorial Team at <a href={`mailto:${SITE_CONTACT_EMAIL}`}>{SITE_CONTACT_EMAIL}</a>.
     </p>
   </article>
 </BaseLayout>

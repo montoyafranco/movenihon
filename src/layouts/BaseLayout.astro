@@ -3,6 +3,12 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import {
+  IS_STAGING,
+  SITE_CONTACT_EMAIL,
+  SITE_URL,
+  toAbsoluteUrl,
+} from '../lib/site-config';
 
 export interface BreadcrumbItem {
   name: string;
@@ -33,10 +39,8 @@ const {
   extraJsonLd = [],
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://movenihon.com';
-const ogImageUrl = ogImage.startsWith('http')
-  ? ogImage
-  : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? SITE_URL;
+const ogImageUrl = toAbsoluteUrl(ogImage);
 
 const normalizePath = (pathname: string): string => {
   let cleaned = pathname.replace(/\.html$/i, '').replace(/\/index$/i, '');
@@ -47,9 +51,8 @@ const normalizePath = (pathname: string): string => {
 };
 
 const cleanPath = normalizePath(Astro.url.pathname);
-const canonicalUrl = `${siteUrl}${cleanPath === '/' ? '' : cleanPath}`;
-const isStaging = import.meta.env.PUBLIC_IS_STAGING === 'true';
-const shouldNoIndex = isStaging || noindex;
+const canonicalUrl = toAbsoluteUrl(cleanPath);
+const shouldNoIndex = IS_STAGING || noindex;
 const gaId = import.meta.env.PUBLIC_GA_ID;
 
 const resolvedBreadcrumbs: BreadcrumbItem[] =
@@ -75,7 +78,7 @@ if (!noindex && cleanPath !== '/404') {
       '@id': `${siteUrl}/#organization`,
       name: 'MoveNihon',
       url: siteUrl,
-      email: 'hello@movenihon.com',
+      email: SITE_CONTACT_EMAIL,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Tokyo',

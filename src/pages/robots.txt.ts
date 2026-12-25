@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
+import { IS_STAGING, SITE_URL } from '../lib/site-config';
 
 export const prerender = true;
 
 export const GET: APIRoute = () => {
-  const isStaging = import.meta.env.PUBLIC_IS_STAGING === 'true';
-  const body = isStaging
+  const body = IS_STAGING
     ? 'User-agent: *\nDisallow: /\n'
-    : 'User-agent: *\nAllow: /\n\nSitemap: https://movenihon.com/sitemap-index.xml\n';
+    : `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap-index.xml\n`;
 
   return new Response(body, {
     headers: {

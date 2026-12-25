@@ -4,6 +4,7 @@ import SourceBadge from '../components/SourceBadge.astro';
 import passportsData from '../data/passports.json';
 import costsData from '../data/tokyo-costs-2027.json';
 import type { PassportRecord, TokyoCostsData } from '../lib/calculators';
+import { SITE_CONTACT_EMAIL } from '../lib/site-config';
 
 const passports = passportsData as PassportRecord[];
 const costs = costsData as TokyoCostsData;
@@ -58,7 +59,7 @@ const costs = costsData as TokyoCostsData;
 
     <h2>Corrections &amp; Contact</h2>
     <p>
-      Spotted an updated embassy fee schedule, quota change, or broken government link? Email <a href="mailto:hello@movenihon.com">hello@movenihon.com</a> with the primary official URL and the MoveNihon Editorial Team will review it promptly.
+      Spotted an updated embassy fee schedule, quota change, or broken government link? Email <a href={`mailto:${SITE_CONTACT_EMAIL}`}>{SITE_CONTACT_EMAIL}</a> with the primary official URL and the MoveNihon Editorial Team will review it promptly.
     </p>
   </article>
 </BaseLayout>

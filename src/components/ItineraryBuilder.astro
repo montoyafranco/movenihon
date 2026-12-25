@@ -14,6 +14,7 @@ import {
   VAGUE_PHRASE_RULES,
 } from '../lib/itinerary';
 import type { PassportRecord } from '../lib/calculators';
+import { SITE_APEX_DOMAIN } from '../lib/site-config';
 
 export interface Props {
   initialSlug?: string;
@@ -31,6 +32,7 @@ const initialProfile = getEmbassyItineraryProfile(initialPassport);
 const initialSchedule = buildChronologicalSchedule(defaultPreset.stops, defaultStartMonth);
 
 const serializedConfig = {
+  siteDomain: SITE_APEX_DOMAIN,
   maxMonths: MAX_ITINERARY_MONTHS,
   monthNamesShort: MONTH_NAMES_SHORT,
   seasonLabels: SEASON_LABELS,
@@ -476,7 +478,7 @@ const serializedConfig = {
       <!-- Sheet Footer Note (Always visible in PDF/Print) -->
       <div class="mt-5 pt-3.5 border-t border-slate-200 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between text-[11.5px] text-slate-600 leading-relaxed">
         <p class="m-0">
-          Personal planning draft created on <strong class="text-ink">movenihon.com</strong> — adapt into your own words and verify against your local Japanese embassy&apos;s official form.
+          Personal planning draft created on <strong class="text-ink">{SITE_APEX_DOMAIN}</strong> — adapt into your own words and verify against your local Japanese embassy&apos;s official form.
         </p>
         <span data-ib-sheet-authority class="font-mono text-[11px] text-slate-500 shrink-0">
           Mission: {initialPassport.application_channel.authority_name}
@@ -799,7 +801,9 @@ const serializedConfig = {
         lines.push('');
       }
       lines.push(
-        "Note: Personal planning draft created on movenihon.com — adapt into your own words and verify against your local Japanese embassy's official form.",
+        "Note: Personal planning draft created on " +
+          (CONFIG.siteDomain || 'MoveNihon') +
+          " — adapt into your own words and verify against your local Japanese embassy's official form.",
       );
       return lines.join('\n');
     }
