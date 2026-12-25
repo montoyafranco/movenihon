@@ -8,6 +8,7 @@ import { GUIDES } from '../src/data/guides.ts';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
+const SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://movenihon.com').trim().replace(/\/+$/, '');
 const passports = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src', 'data', 'passports.json'), 'utf8'),
 );
@@ -53,6 +54,10 @@ test('Enterprise guide component kit exists in src/components/guide/ and Icon.as
     'src/components/guide/CrossLinkBanner.astro',
     'src/components/guide/CommunityBanner.astro',
     'src/components/guide/ContextualCta.astro',
+    'src/components/guide/AnswerFirstBox.astro',
+    'src/lib/site-config.ts',
+    '.env.example',
+    'docs/seo/GSC_REFRESH_SOP.md',
     'src/components/ItineraryBuilder.astro',
     'src/pages/itinerary-builder.astro',
     'src/lib/itinerary.ts',
@@ -103,6 +108,9 @@ test('All 14 guide pages and [country].astro include CommunityBanner + Contextua
   for (const file of pagesToCheck) {
     const content = fs.readFileSync(file, 'utf8');
     const rel = path.relative(ROOT, file);
+    if (!rel.endsWith('itinerary-builder.astro')) {
+      assert.ok(content.includes('<AnswerFirstBox'), `${rel}: missing AnswerFirstBox`);
+    }
     assert.ok(content.includes('<FaqAccordion'), `${rel}: missing FaqAccordion`);
     assert.ok(content.includes('<CommunityBanner'), `${rel}: missing CommunityBanner`);
     assert.ok(content.includes('<ContextualCta'), `${rel}: missing ContextualCta`);
@@ -112,6 +120,19 @@ test('All 14 guide pages and [country].astro include CommunityBanner + Contextua
       `${rel}: closing funnel must follow FaqAccordion -> CommunityBanner -> ContextualCta order`,
     );
   }
+});
+
+test('vercel.json enforces security headers and immutable /_astro cache control', () => {
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  assert.ok(Array.isArray(vercelCfg.headers) && vercelCfg.headers.length >= 2, 'vercel.json missing headers');
+  const globalRule = vercelCfg.headers.find((h) => h.source === '/(.*)');
+  assert.ok(globalRule, 'vercel.json missing global /(.*) header rule');
+  const keys = new Set((globalRule.headers || []).map((h) => h.key));
+  for (const reqKey of ['X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Permissions-Policy']) {
+    assert.ok(keys.has(reqKey), `vercel.json missing security header "${reqKey}"`);
+  }
+  const astroRule = vercelCfg.headers.find((h) => h.source === '/_astro/(.*)');
+  assert.ok(astroRule, 'vercel.json missing immutable cache rule for /_astro/(.*)');
 });
 
 test('Compiled dist/ verifies fonts, sitemap routes, H1 em-dash hygiene, and zero forbidden UI emojis', () => {
@@ -132,7 +153,7 @@ test('Compiled dist/ verifies fonts, sitemap routes, H1 em-dash hygiene, and zer
   const sitemap0 = fs.readFileSync(sitemap0Path, 'utf8');
   for (const p of passports) {
     assert.ok(
-      sitemap0.includes(`https://movenihon.com/move-from/${p.slug}`),
+      sitemap0.includes(`${SITE_URL}/move-from/${p.slug}`),
       `Missing /move-from/${p.slug} in dist/sitemap-0.xml`,
     );
     assert.ok(
@@ -142,7 +163,7 @@ test('Compiled dist/ verifies fonts, sitemap routes, H1 em-dash hygiene, and zer
   }
   for (const g of GUIDES) {
     assert.ok(
-      sitemap0.includes(`https://movenihon.com/guides/${g.slug}`),
+      sitemap0.includes(`${SITE_URL}/guides/${g.slug}`),
       `Missing /guides/${g.slug} in dist/sitemap-0.xml`,
     );
     assert.ok(
@@ -199,7 +220,7 @@ test('Compiled dist/ verifies fonts, sitemap routes, H1 em-dash hygiene, and zer
   const itineraryPath = path.join(DIST, 'itinerary-builder.html');
   assert.ok(fs.existsSync(itineraryPath), 'Missing dist/itinerary-builder.html');
   assert.ok(
-    sitemap0.includes('https://movenihon.com/itinerary-builder'),
+    sitemap0.includes(`${SITE_URL}/itinerary-builder`),
     'Missing /itinerary-builder in dist/sitemap-0.xml',
   );
   const itineraryHtml = fs.readFileSync(itineraryPath, 'utf8');

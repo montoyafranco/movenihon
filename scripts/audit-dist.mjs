@@ -62,7 +62,8 @@ const guidesIndexExists =
   fs.existsSync(path.join(distDir, 'guides/index.html'));
 assert(guidesIndexExists, 'Missing expected build artifact: dist/guides.html or dist/guides/index.html');
 
-// 2. Verify robots.txt matches PUBLIC_IS_STAGING
+// 2. Verify robots.txt matches PUBLIC_IS_STAGING and PUBLIC_SITE_URL
+const expectedSiteUrl = (process.env.PUBLIC_SITE_URL || 'https://movenihon.com').trim().replace(/\/+$/, '');
 const isStaging = process.env.PUBLIC_IS_STAGING === 'true';
 const robotsTxt = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
 if (isStaging) {
@@ -70,8 +71,8 @@ if (isStaging) {
 } else {
   assert(robotsTxt.includes('Allow: /'), 'Production robots.txt must include Allow: /');
   assert(
-    robotsTxt.includes('Sitemap: https://movenihon.com/sitemap-index.xml'),
-    'Production robots.txt must declare Sitemap URL',
+    robotsTxt.includes(`Sitemap: ${expectedSiteUrl}/sitemap-index.xml`),
+    `Production robots.txt must declare Sitemap URL (${expectedSiteUrl}/sitemap-index.xml)`,
   );
 }
 
@@ -119,11 +120,51 @@ function resolveInternalHref(rawHref) {
   return candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile());
 }
 
+function decodeHtmlEntities(input) {
+  return input
+    .replace(/&amp;|&#38;/gi, '&')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&quot;|&#34;/gi, '"')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>');
+}
+
+const distPageMap = new Map();
+const inboundMainLinks = new Map();
+for (const relHtml of htmlFiles) {
+  const html = fs.readFileSync(path.join(distDir, relHtml), 'utf8');
+  const route = relHtml === 'index.html' ? '/' : `/${relHtml.replace(/\.html$/, '')}`;
+  const ids = new Set();
+  for (const idMatch of html.matchAll(/\bid=["']([^"']+)["']/g)) {
+    ids.add(idMatch[1]);
+  }
+  distPageMap.set(route, { relHtml, html, ids });
+  inboundMainLinks.set(route, 0);
+}
+
+const seenTitles = new Map();
+const seenDescs = new Map();
+let maxTitleLen = 0;
+let maxDescLen = 0;
+let minGuideLinks = Infinity;
+let maxGuideLinks = 0;
+let hashAnchorsChecked = 0;
+
 const bannedCliches = [
   /land of the rising sun/i,
   /embark on an unforgettable journey/i,
-  /unlock your dream life/i,
+  /in today['’]s fast-paced world/i,
+  /let['’]s dive in/i,
+  /\bunlock(?:s|ed|ing)?\b/i,
+  /\bharness(?:es|ed|ing)?\b/i,
+  /\bdelve(?:s|d|ing)?\b/i,
+  /\bseamless(?:ly)?\b/i,
+  /\brobust(?:ly)?\b/i,
+  /\bcutting-edge\b/i,
   /game-changer/i,
+  /it['’]s important to note/i,
+  /whether you['’]re a\b/i,
+  /whether you are a\b/i,
   /look no further/i,
   /without breaking the bank/i,
   /act now!/i,
@@ -327,26 +368,87 @@ for (const relHtml of htmlFiles) {
   );
 
   // Handoff Check 3: Valid canonical & absolute og:image on all content pages
+  const routeKey = relHtml === 'index.html' ? '/' : `/${relHtml.replace(/\.html$/, '')}`;
+  const currentIds = distPageMap.get(routeKey)?.ids ?? new Set();
   if (!is404) {
     const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
     assert(
       canonicalMatch &&
-        canonicalMatch[1].startsWith('https://movenihon.com') &&
+        canonicalMatch[1].startsWith(expectedSiteUrl) &&
         !canonicalMatch[1].toLowerCase().endsWith('.html'),
       `${relHtml}: missing or invalid canonical URL (${canonicalMatch?.[1] ?? 'none'})`,
     );
     const ogImgMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
     assert(
-      ogImgMatch && ogImgMatch[1].startsWith('https://movenihon.com/'),
+      ogImgMatch && ogImgMatch[1].startsWith(`${expectedSiteUrl}/`),
       `${relHtml}: missing or non-absolute og:image (${ogImgMatch?.[1] ?? 'none'})`,
     );
   }
 
-  // Title & meta description
-  const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+  // Unique SERP <title> & <meta description> guards (entity-decoded length)
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   assert(titleMatch && titleMatch[1].trim().length > 0, `${relHtml}: missing or empty <title>`);
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
   assert(descMatch && descMatch[1].trim().length > 0, `${relHtml}: missing or empty meta description`);
+  const decodedTitle = decodeHtmlEntities(titleMatch[1].trim());
+  const decodedDesc = decodeHtmlEntities(descMatch[1].trim());
+
+  if (!is404) {
+    assert(
+      decodedTitle.length <= 65,
+      `${relHtml}: <title> exceeds 65-char hard cap (${decodedTitle.length}): "${decodedTitle}"`,
+    );
+    if (decodedTitle.length > 60) {
+      console.warn(`WARN ${relHtml}: <title> > 60 chars (${decodedTitle.length}): "${decodedTitle}"`);
+    }
+    assert(
+      !seenTitles.has(decodedTitle),
+      `${relHtml}: duplicate <title> "${decodedTitle}" (also on ${seenTitles.get(decodedTitle)})`,
+    );
+    seenTitles.set(decodedTitle, relHtml);
+    if (decodedTitle.length > maxTitleLen) maxTitleLen = decodedTitle.length;
+
+    assert(
+      decodedDesc.length <= 160,
+      `${relHtml}: <meta description> exceeds 160-char hard cap (${decodedDesc.length})`,
+    );
+    if (decodedDesc.length > 155) {
+      console.warn(`WARN ${relHtml}: <meta description> > 155 chars (${decodedDesc.length})`);
+    }
+    assert(
+      !seenDescs.has(decodedDesc),
+      `${relHtml}: duplicate <meta description> (also on ${seenDescs.get(decodedDesc)})`,
+    );
+    seenDescs.set(decodedDesc, relHtml);
+    if (decodedDesc.length > maxDescLen) maxDescLen = decodedDesc.length;
+  }
+
+  // Accessibility skip link, <main id="main-content">, single H1 & zero heading skips
+  assert(
+    html.includes('href="#main-content"') && /<main\b[^>]*\bid=["']main-content["']/i.test(html),
+    `${relHtml}: missing skip link href="#main-content" or <main id="main-content">`,
+  );
+  const headingLevels = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
+  const h1Count = headingLevels.filter((lvl) => lvl === 1).length;
+  assert(h1Count === 1, `${relHtml}: expected exactly 1 <h1>, got ${h1Count}`);
+  for (let i = 1; i < headingLevels.length; i += 1) {
+    assert(
+      headingLevels[i] <= headingLevels[i - 1] + 1,
+      `${relHtml}: heading hierarchy skip h${headingLevels[i - 1]} -> h${headingLevels[i]}`,
+    );
+  }
+
+  // Track inbound links from <main> for orphan detection
+  const mainSlice = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || ['', html])[1];
+  const seenInboundFromHere = new Set();
+  for (const lm of mainSlice.matchAll(/<a\b[^>]*href=["'](\/[^"'#?]*)/gi)) {
+    const rawTarget = decodeHtmlEntities(lm[1].trim());
+    const targetRoute = rawTarget === '/' ? '/' : rawTarget.replace(/\/+$/, '');
+    if (targetRoute !== routeKey && distPageMap.has(targetRoute) && !seenInboundFromHere.has(targetRoute)) {
+      seenInboundFromHere.add(targetRoute);
+      inboundMainLinks.set(targetRoute, (inboundMainLinks.get(targetRoute) || 0) + 1);
+    }
+  }
 
   // Robots check
   const hasNoIndex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
@@ -375,6 +477,52 @@ for (const relHtml of htmlFiles) {
     }
   }
 
+  // Validate unified @graph Organization, WebSite, BreadcrumbList & non-empty fields
+  if (!is404) {
+    const hasOrgNode = parsedSchemas.some(
+      (s) => s['@type'] === 'Organization' && String(s['@id'] || '').endsWith('/#organization'),
+    );
+    const hasWebSiteNode = parsedSchemas.some(
+      (s) => s['@type'] === 'WebSite' && String(s['@id'] || '').endsWith('/#website'),
+    );
+    assert(hasOrgNode, `${relHtml}: missing Organization #organization node in JSON-LD @graph`);
+    assert(hasWebSiteNode, `${relHtml}: missing WebSite #website node in JSON-LD @graph`);
+
+    if (!isStaging && routeKey !== '/') {
+      const hasBreadcrumb = parsedSchemas.some((s) => s['@type'] === 'BreadcrumbList');
+      assert(hasBreadcrumb, `${relHtml}: missing BreadcrumbList JSON-LD node`);
+    }
+
+    for (const node of parsedSchemas) {
+      for (const reqKey of ['name', 'headline', 'description', 'item']) {
+        if (Object.prototype.hasOwnProperty.call(node, reqKey)) {
+          assert(
+            typeof node[reqKey] === 'string' && node[reqKey].trim().length > 0,
+            `${relHtml}: empty JSON-LD field "${reqKey}" on @type=${node['@type']}`,
+          );
+        }
+      }
+      if (node['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+        for (const item of node.itemListElement) {
+          assert(
+            typeof item.name === 'string' && item.name.trim().length > 0 &&
+              typeof item.item === 'string' && item.item.trim().length > 0,
+            `${relHtml}: empty BreadcrumbList item name/url`,
+          );
+        }
+      }
+    }
+  }
+
+  if (
+    relHtml === 'visa-checker.html' ||
+    relHtml === 'tokyo-budget-calculator.html' ||
+    relHtml === 'itinerary-builder.html'
+  ) {
+    const hasWebApp = parsedSchemas.some((s) => s['@type'] === 'WebApplication');
+    assert(hasWebApp, `${relHtml}: missing WebApplication JSON-LD node`);
+  }
+
   if (guideRelPaths.has(relHtml)) {
     const hasArticle = parsedSchemas.some((s) => s['@type'] === 'Article');
     const faqSchema = parsedSchemas.find((s) => s['@type'] === 'FAQPage');
@@ -384,6 +532,28 @@ for (const relHtml of htmlFiles) {
       faqSchema && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= minFaqs,
       `${relHtml}: missing FAQPage JSON-LD with >= ${minFaqs} questions`,
     );
+    assert(
+      html.includes('data-answer-first'),
+      `${relHtml}: missing AnswerFirstBox ([data-answer-first])`,
+    );
+    // Controlled contextual internal link count (AnswerFirstBox + .guide-prose up to #faq)
+    const afBlock = (html.match(/<section[^>]*data-answer-first[\s\S]*?<\/section>/i) || [''])[0];
+    const proseStart = html.indexOf('class="guide-prose');
+    const faqStart = html.indexOf('id="faq"');
+    const proseBlock = proseStart !== -1 && faqStart !== -1 ? html.slice(proseStart, faqStart) : '';
+    const contextualTargets = new Set();
+    for (const cm of `${afBlock} ${proseBlock}`.matchAll(/<a\b[^>]*href=["'](\/[^"'#?]*)/gi)) {
+      const targetRoute = cm[1] === '/' ? '/' : cm[1].replace(/\/+$/, '');
+      if (targetRoute !== routeKey && distPageMap.has(targetRoute)) {
+        contextualTargets.add(targetRoute);
+      }
+    }
+    assert(
+      contextualTargets.size >= 4 && contextualTargets.size <= 10,
+      `${relHtml}: expected 4-10 unique contextual internal links in guide body (got ${contextualTargets.size})`,
+    );
+    if (contextualTargets.size < minGuideLinks) minGuideLinks = contextualTargets.size;
+    if (contextualTargets.size > maxGuideLinks) maxGuideLinks = contextualTargets.size;
     assert(
       html.includes('id="guide-desktop-progress-bar"'),
       `${relHtml}: missing unified #guide-desktop-progress-bar`,
@@ -434,6 +604,10 @@ for (const relHtml of htmlFiles) {
       assert(html.includes(phaseId), `${relHtml}: missing hardened How-to-Apply ${phaseId}`);
     }
     assert(
+      html.includes('data-answer-first'),
+      `${relHtml}: missing AnswerFirstBox ([data-answer-first])`,
+    );
+    assert(
       html.includes('Field Notes · Reported by Movers'),
       `${relHtml}: missing E-E-A-T Field Notes callout`,
     );
@@ -459,18 +633,25 @@ for (const relHtml of htmlFiles) {
     );
   }
 
-  // Internal link check + Handoff Check 2: zero internal href="...html"
+  // Internal link check + decoded #hash anchor check + Handoff Check 2: zero internal href="...html"
   const allHrefMatches = [...html.matchAll(/href="([^"]*)"/gi)];
   for (const m of allHrefMatches) {
-    const href = m[1];
+    const href = decodeHtmlEntities(m[1].trim());
     if (
       href.startsWith('http://') ||
       href.startsWith('https://') ||
       href.startsWith('mailto:') ||
       href.startsWith('tel:') ||
-      href.startsWith('#') ||
       href.startsWith('javascript:')
     ) {
+      continue;
+    }
+    if (href.startsWith('#')) {
+      const id = href.slice(1);
+      if (id) {
+        assert(currentIds.has(id), `${relHtml}: broken local anchor "${href}"`);
+        hashAnchorsChecked += 1;
+      }
       continue;
     }
     const cleanTarget = href.split('#')[0].split('?')[0];
@@ -480,10 +661,20 @@ for (const relHtml of htmlFiles) {
     }
     if (href.startsWith('/')) {
       assert(resolveInternalHref(href), `${relHtml}: broken internal link "${href}"`);
+      const parsed = new URL(href, 'https://audit.invalid');
+      const targetRoute = parsed.pathname === '/' ? '/' : parsed.pathname.replace(/\/+$/, '');
+      const hash = parsed.hash ? parsed.hash.slice(1) : '';
+      if (hash && distPageMap.has(targetRoute)) {
+        assert(
+          distPageMap.get(targetRoute).ids.has(hash),
+          `${relHtml}: broken cross-page anchor "${href}"`,
+        );
+        hashAnchorsChecked += 1;
+      }
     }
   }
 
-  // Handoff Check 5: zero broken or placeholder [data-affiliate] links
+  // Handoff Check 5: zero broken/placeholder [data-affiliate] links & mandatory rel="sponsored"
   const anchorMatches = [...html.matchAll(/<a\b[^>]*\bdata-affiliate="[^"]*"[^>]*>/gi)];
   for (const m of anchorMatches) {
     const tag = m[0];
@@ -492,6 +683,10 @@ for (const relHtml of htmlFiles) {
     assert(
       hrefVal !== '' && hrefVal !== '#' && hrefVal.startsWith('https://'),
       `${relHtml}: broken [data-affiliate] anchor href="${hrefVal}"`,
+    );
+    assert(
+      /\brel=["'][^"']*\bsponsored\b[^"']*["']/i.test(tag),
+      `${relHtml}: [data-affiliate] anchor missing rel="sponsored" (${tag})`,
     );
     assert(
       !/example\.com|placeholder|todo/i.test(hrefVal),
@@ -625,6 +820,22 @@ assert(
   'move-from/france.html: missing Phase B link to /itinerary-builder?country=france',
 );
 
+// Orphan check across /guides/* and /move-from/*
+for (const g of GUIDES) {
+  const route = `/guides/${g.slug}`;
+  assert(
+    (inboundMainLinks.get(route) || 0) >= 1,
+    `Orphan guide route detected (0 inbound <main> links): ${route}`,
+  );
+}
+for (const p of passports) {
+  const route = `/move-from/${p.slug}`;
+  assert(
+    (inboundMainLinks.get(route) || 0) >= 1,
+    `Orphan country route detected (0 inbound <main> links): ${route}`,
+  );
+}
+
 console.log(
-  `audit-dist: OK (${htmlFiles.length} HTML files, ${passports.length} Bible country routes w/ FAQPage JSON-LD, ${passports.length} static /move-from links on / & /countries, 0 HeroInboundMap SVG, PassportComparator OK, ${GUIDES.length} guides w/ full wayfinding & FAQPage JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 gate OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] links OK, ${waLinksChecked} wa.me links OK, 0 Spanish WhatsApp group leaks, 0 taj-marker/taj-ink leaks, 0 decorative kanji classes, 0 .mn-marker on dark/legal/404 surfaces, 0 broken links, 0 personal names, 0 IntersectionObserver, 0 orphan CSS classes, 0 low-contrast white-on-light-green elements)`,
+  `audit-dist: OK (${htmlFiles.length} HTML files, site=${expectedSiteUrl}, staging=${isStaging}, unique titles max=${maxTitleLen}, unique descs max=${maxDescLen}, guide contextual links=${minGuideLinks}-${maxGuideLinks}, 0 orphans, ${hashAnchorsChecked} #hash anchors OK, ${passports.length} Bible country routes & ${GUIDES.length} guides w/ AnswerFirst + FAQPage + @graph JSON-LD, ${requiredBrandAssets.length} brand/OG assets incl. og-default.png ${(ogDefaultStat.size / 1024).toFixed(1)} KB, Consent Mode v2 OK, ${internalDotHtmlCount} internal .html links, ${affiliateLinksChecked} [data-affiliate] rel="sponsored" OK, ${waLinksChecked} wa.me links OK, 0 AI clichés, 0 personal names, 0 IntersectionObserver, 0 taj-* leaks, 0 decorative kanji classes, 0 .mn-marker on dark/legal/404, 0 low-contrast elements)`,
 );
